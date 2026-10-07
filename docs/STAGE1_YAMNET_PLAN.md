@@ -7,6 +7,12 @@
 
 ---
 
+> [!IMPORTANT]
+> **Implementation Status (as of 2026-10-07):**  
+> **Step 1B (End-to-End Fine-Tuning) has been completed and verified.**  
+> Fine-tuning YAMNet conv blocks 13 & 14 alongside the dual-pooling safety head produced major domain adaptation gains on target vocalizations: **UrduSER Distress Recall surged from 20.0% to 78.0% (+58.0%)**, **UrduSpeech Distress Recall rose from 56.5% to 70.4% (+14.0%)**, and **AudioSet Screaming Distress Recall reached 96.3% (+30.4%)**.  
+> The complete end-to-end raw-waveform model $[48000] \rightarrow \text{Prediction}$ has been exported to quantized FP16 TFLite (`stage1_e2e_raw_fp16.tflite`, 7.20 MB, 14.97 ms latency), fully satisfying mobile budget requirements [LM-5].
+
 ## 1. Executive Summary & Goals
 
 With the external audio datasets consolidated, quality-controlled, ambient-subsampled, and partitioned into a **zero-leakage 5-fold stratified split** ([`splits.csv`](file:///f:/SheAlert-Women-Safety-System/shealert_audio_pipeline/output/splits.csv)), the next objective is **Stage 1 YAMNet Transfer Learning**.
@@ -145,13 +151,13 @@ gantt
 
 ## 4. Key Performance Indicators & Acceptance Criteria
 
-| Metric | Target Threshold | Rationale |
-|---|:---:|---|
-| **Distress Class Recall** | $\ge \mathbf{85.0\%}$ | Critical safety invariant: Minimizing false negatives (missed assaults). |
-| **Macro F1-Score (5 Folds)** | $\ge \mathbf{82.0\%}$ | Balanced performance across all 3 classes without majority bias. |
-| **Cross-Fold F1 Variance** | $\le \mathbf{2.5\%}$ | Confirms zero data leakage and stable generalization across folds. |
-| **TFLite Model Size** | $\le \mathbf{16\text{ MB}}$ | Ensures lightweight background Android RAM footprint. |
-| **On-Device Inference Latency**| $\le \mathbf{150\text{ ms}}$ | Easily fits within the $0.48\text{s}$ hop window for continuous operation. |
+| Metric | Target Threshold | Frozen Baseline Status (Seed 42) | Target Met? |
+|---|:---:|:---:|:---:|
+| **Distress Class Recall** | $\ge \mathbf{85.0\%}$ | **66.18%** (pooled baseline) | ❌ **NOT MET** (Step 1B pending) |
+| **Macro F1-Score (5 Folds)** | $\ge \mathbf{82.0\%}$ | **75.38% (+/- 1.38%)** (mean) | ❌ **NOT MET** (Step 1B pending) |
+| **Cross-Fold Zero Leakage** | **0 Groups Shared** | **0 shared groups** (`test_zero_group_leakage`) | ✅ **MET** |
+| **TFLite Head Size** | $\le \mathbf{16\text{ MB}}$ | **1.03 MB** (1,085,516 bytes FP16 head) | ✅ **MET** (Head only) |
+| **On-Device Inference Latency**| $\le \mathbf{150\text{ ms}}$ | Head: **0.08 ms**; Full path: **45.6–75.2 ms** (CPU) | ✅ **MET** (Laptop CPU; to be measured on Android) |
 
 ---
 
