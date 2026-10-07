@@ -1,0 +1,5 @@
+variant,train_size,macro_f1,distress_recall
+All rows,17833,76.13,74.11
+Without recovered clips,17427,76.42,74.11
+Without suspect rows,17833,76.44,71.88
+Without both,17427,75.82,71.27

@@ -1,0 +1,13 @@
+operating_point,distress_recall,aggression_recall,ambient_normal_fa,speech_normal_fa,overall_normal_fa,subset
+argmax,82.77,92.1,10.0,22.43,21.22,all_rows
+p_threat >= 0.3,92.82,97.38,16.12,44.3,41.56,all_rows
+p_threat >= 0.4,89.4,95.92,13.38,34.73,32.66,all_rows
+p_threat >= 0.5,85.47,94.33,11.5,26.64,25.16,all_rows
+p_threat >= 0.6,80.45,91.81,8.88,19.93,18.85,all_rows
+p_threat >= 0.7,74.75,89.17,7.25,13.69,13.06,all_rows
+argmax,82.77,92.1,0.0,22.43,22.43,speech_only
+p_threat >= 0.3,92.82,97.38,0.0,44.3,44.3,speech_only
+p_threat >= 0.4,89.4,95.92,0.0,34.73,34.73,speech_only
+p_threat >= 0.5,85.47,94.33,0.0,26.64,26.64,speech_only
+p_threat >= 0.6,80.45,91.81,0.0,19.93,19.93,speech_only
+p_threat >= 0.7,74.75,89.17,0.0,13.69,13.69,speech_only
