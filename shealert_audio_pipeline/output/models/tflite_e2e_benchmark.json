@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-10-07 03:48:37",
+  "source_head": "fine_tuned_head_best.keras",
+  "input_shape": [
+    48000
+  ],
+  "input_sample_rate": 16000,
+  "num_classes": 3,
+  "fp32": {
+    "path": "stage1_e2e_raw_fp32.tflite",
+    "size_mb": 14.352432250976562,
+    "latency_ms_mean": 12.360876000093413,
+    "latency_ms_std": 0.739506359075569,
+    "max_parity_diff": 0.0
+  },
+  "fp16": {
+    "path": "stage1_e2e_raw_fp16.tflite",
+    "size_mb": 7.199977874755859,
+    "latency_ms_mean": 14.967259999866656,
+    "latency_ms_std": 5.371121712197122,
+    "max_parity_diff": 0.0
+  },
+  "constraints": {
+    "size_budget_mb": 15.0,
+    "latency_budget_ms": 50.0,
+    "size_pass": true,
+    "latency_pass": true
+  }
+}
