@@ -1,6 +1,6 @@
 # SheAlert: An Automatic Women Safety System Using Sensors, Audio, and Camera
 
-[![Tests](https://img.shields.io/badge/pytest-28%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/pytest-50%20passed-brightgreen.svg)]()
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)]()
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Flutter-purple.svg)]()
 [![Institution](https://img.shields.io/badge/Air%20University-Islamabad-red.svg)]()
@@ -24,7 +24,7 @@ Existing women safety applications suffer from a fundamental flaw: they require 
 | Team Member | Reg. No. | Role & Module Responsibilities |
 |---|---|---|
 | **Mahad Jokhio** | 231242 | **Motion & Sensor AI**: Module 1 (Sensor Acquisition & Normalization), Module 2 (Multiclass Motion LSTM, TFLite deployment, placement study). |
-| **Moaz Hassan Khan Manj** | 231168 | **Audio AI & Fusion Logic**: Module 3 (Noise Cancellation & Cascaded VAD), Module 4 (Urdu Distress Audio Pipeline & YAMNet Fine-Tuning), Module 5 (Context-Adaptive Late Fusion). |
+| **Moaz Hassan Khan Manj** | 231168 | **Audio AI & Fusion Logic**: Module 3 (Noise Cancellation & Cascaded VAD), Module 4 (Urdu Distress Audio Pipeline & Stage 1 Frozen YAMNet Classifier / Fine-Tuning), Module 5 (Context-Adaptive Late Fusion). |
 | **Hunain Ahmed** | 231156 | **System Intelligence & Validation**: Module 6 (Confirmation Window & Duress PIN), Module 7 (Camera Fail-Safe), Module 8 (Alert Package & FCM/SMS Dispatch), Module 9 (Flutter App & User Feedback). |
 
 **Supervisory Committee:**
@@ -54,7 +54,7 @@ flowchart TD
         M3_Tier1 -- Voice Absent --> Sleep["Low-Power Idle"]
         M3_Tier1 -- Voice Present --> M3_Tier2["[FR-3.3] Tier 2: Rule-Based Filter\n(Pitch, Energy, Zero-Crossing)"]
         M3_Tier2 -- Normal Speech --> Drop["Discard Window"]
-        M3_Tier2 -- 2 of 3 Anomalies Pass --> M4_Tier3["[FR-3.4 / M4] Tier 3: YAMNet (TFLite)\nFine-Tuned Distress Classifier"]
+        M3_Tier2 -- 2 of 3 Anomalies Pass --> M4_Tier3["[FR-3.4 / M4] Tier 3: YAMNet (TFLite)\nStage 1 Distress Classifier (Frozen YAMNet + MLP Head)"]
         M4_Tier3 --> SAudio["a = audio confidence score"]
     end
 
@@ -99,8 +99,10 @@ SheAlert-Women-Safety-System/
 │   ├── config.py                      # Dataset paths, taxonomy, thresholds
 │   ├── utils.py                       # Audio QC gate (SNR, dynamic clipping, corrupt handling)
 │   ├── consolidate.py                 # Ingestion, QC filtering, manifest generation, 5-fold split
+│   ├── cascade/                       # Module 3 3-Tier Cascaded Acoustic Pipeline (FR-3.0 - FR-3.5)
+│   ├── fusion/                        # Module 5 Context-Adaptive Late Fusion Engine (FR-5.1 - FR-5.4)
 │   ├── loaders/                       # Loaders for 10 acoustic datasets
-│   ├── analysis/                      # Combinatorial seed search & clipping analysis
+│   ├── analysis/                      # Empirical benchmarks, seed search, and verification
 │   ├── output/                        # Manifests, splits, and verification summaries
 │   │   ├── unified_manifest.csv       # 30,264 clean clips post-QC
 │   │   ├── training_manifest.csv      # 22,368 clips (ambient subsampled to <=40% Normal)
@@ -108,7 +110,7 @@ SheAlert-Women-Safety-System/
 │   │   ├── rejected_clips.csv         # 1,692 rejected clips with exact reasons
 │   │   ├── SPLIT_INFO.txt             # Split verification and checksums
 │   │   └── corpus_summary.txt         # Comprehensive dataset & fold distribution metrics
-│   ├── tests/                         # Automated pytest test suites (28 tests)
+│   ├── tests/                         # Automated pytest test suites (50 tests)
 │   └── requirements.txt               # Audio pipeline Python dependencies
 └── audio data set fyp/                # Local raw audio data directories
 ```
@@ -118,12 +120,14 @@ SheAlert-Women-Safety-System/
 ## 📊 Audio Pipeline Highlights (Current Completed Work)
 
 * **Multi-Corpus Consolidation:** Unified 10 external datasets (SEMOUR+, UrbanSound8K, UrduSpeech, CREMA-D, ESC-50, UrduSER, AudioSet Screaming, RAVDESS, URDU-Dataset, RealWorld-Urdu) totaling **31,956 raw audio clips**.
-* **Adaptive Quality Control (QC):** Built automated filtering in `utils.py` rejecting corrupted files, sub-60ms fragments, and low-SNR noise ($<10\text{ dB}$).
-* **Dynamic Clipping Rescue:** Developed a relative dynamic clipping threshold ($\text{Peak} - 0.05 \cdot (\text{Peak} - \text{RMS})$) that **rescued 688 valid high-energy distress screams** from being falsely discarded as clipping distortion.
-* **Ambient Subsampling ($\le 40\%$ Normal Cap):** Subsampled ambient datasets down to 800 clips, balancing the training manifest ($22,368$ clips) to **33.4% Distress, 29.6% Aggression, 36.9% Normal**.
-* **Zero-Leakage 5-Fold Group Stratification:** Combinatorial optimization (Seed 11) partitioned clips into 5 perfectly balanced folds ($4,458$ clips each, **0.02% size variation**) with **absolute zero group/speaker leakage across folds** and all 9 datasets represented per fold.
+* **Adaptive Quality Control (QC):** Built automated filtering in `utils.py` rejecting corrupted files, sub-0.3s fragments (minimum duration 0.3 s), low-SNR noise ($\text{SNR} < 3\text{ dB}$), and severe clipping ($>0.1\%$ samples $\ge 0.999$ full scale). Total 1,692 rejected clips (1,307 low_snr + 323 clipped + 62 too_short).
+* **Clipping Exemption:** Applied dataset-level clipping exemption for high-energy vocal corpora (`semour`, `urduser`, `urdu_dataset_master`, `audioset_scream`) where `clip_frac` is recorded for every clip in both manifests, recovering **688 clips** that would otherwise be rejected.
+* **Ambient Subsampling ($\le 40\%$ Normal Cap):** Subsampled ambient datasets down to 800 clips (UrbanSound8K: 640, ESC-50: 160), balancing the training manifest ($22,368$ clips) to **33.4% Distress, 29.6% Aggression, 36.9% Normal**.
+* **Zero-Leakage 5-Fold Group Stratification:** Combinatorial optimization (Seed 11) partitioned clips into 5 balanced folds with **absolute zero group/speaker leakage across folds** (confirmed by group-overlap test: 0 shared groups) and all 9 datasets represented per fold.
+* **Module 3 (3-Tier Audio Cascade):** Implemented Spectral Noise Reduction (FR-3.0), Tier 1 WebRTC VAD (FR-3.2), Tier 2 Lightweight DSP Filter (FR-3.3: RMS, Pitch, ZCR 2-of-3 voting), and Mic Interruption Watchdog (FR-3.5). Confirmed 100% early discard of ambient noise and normal speech before YAMNet (~11 ms latency).
+* **Module 5 (Context-Adaptive Late Fusion):** Implemented dynamic weighted fusion ($\text{Threat} = W_1 \cdot s + W_2 \cdot a$), noise and running state modulation, hardware fail-safe fallbacks, and user personalization feedback loop.
 * **Isolated OOD Partition:** Isolated *RealWorld-Urdu* ($77$ clips) as an independent out-of-distribution benchmark.
-* **Automated Verification:** 28 automated tests covering path formatting, schema invariants, loader functionality, clipping thresholds, and cross-fold zero leakage.
+* **Automated Verification:** 50 automated tests covering QC filtering, cross-fold zero leakage, 3-tier cascade early-exits, and context-adaptive late fusion.
 
 ---
 
@@ -139,7 +143,7 @@ pip install -r requirements.txt
 ```bash
 pytest tests/ -v
 ```
-*(All 28 tests should pass).*
+*(All 50 tests should pass).*
 
 ### 3. Generate or Inspect Manifests
 ```bash
