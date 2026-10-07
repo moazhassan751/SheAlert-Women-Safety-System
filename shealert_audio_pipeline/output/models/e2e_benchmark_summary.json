@@ -1,0 +1,21 @@
+{
+  "model_name": "shealert_e2e_audio_fp16.tflite",
+  "size_bytes": 8872640,
+  "size_mb": 8.46160888671875,
+  "input_shape": [
+    48000
+  ],
+  "output_shape": [
+    3
+  ],
+  "target_sr": 16000,
+  "duration_sec": 3.0,
+  "max_parity_diff_real_audio": 0.2305387258529663,
+  "mean_parity_diff_real_audio": 0.006397233672661215,
+  "class_agreement_pct": 100.0,
+  "latency_mean_ms": 13.061296000050788,
+  "latency_median_ms": 12.734550000459421,
+  "latency_p95_ms": 14.211735000071712,
+  "host_hardware": "Intel Core i3-10110U CPU @ 2.10GHz (Laptop CPU)",
+  "android_status": "Ready for Android Integration; Physical phone latency pending."
+}
