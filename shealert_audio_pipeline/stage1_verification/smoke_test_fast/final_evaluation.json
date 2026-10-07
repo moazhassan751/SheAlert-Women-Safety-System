@@ -1,0 +1,95 @@
+{
+  "baseline_frozen": {
+    "macro_f1": 40.67872523686478,
+    "distress_recall": 55.00000000000001,
+    "aggression_recall": 15.0,
+    "normal_recall": 60.0,
+    "urduspeech_distress_rec": 50.0,
+    "urduser_distress_rec": 50.0,
+    "scream_distress_rec": 60.0,
+    "urduspeech_aggr_rec": 14.285714285714285,
+    "urduser_aggr_rec": 16.666666666666664,
+    "speech_normal_fa": 40.0,
+    "confusion_matrix": [
+      [
+        11,
+        2,
+        7
+      ],
+      [
+        13,
+        3,
+        4
+      ],
+      [
+        6,
+        2,
+        12
+      ]
+    ]
+  },
+  "fine_tuned_e2e": {
+    "macro_f1": 43.40659340659341,
+    "distress_recall": 65.0,
+    "aggression_recall": 15.0,
+    "normal_recall": 60.0,
+    "urduspeech_distress_rec": 62.5,
+    "urduser_distress_rec": 50.0,
+    "scream_distress_rec": 70.0,
+    "urduspeech_aggr_rec": 14.285714285714285,
+    "urduser_aggr_rec": 16.666666666666664,
+    "speech_normal_fa": 40.0,
+    "confusion_matrix": [
+      [
+        13,
+        1,
+        6
+      ],
+      [
+        13,
+        3,
+        4
+      ],
+      [
+        6,
+        2,
+        12
+      ]
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2690125644207,
+      "metrics": {
+        "macro_f1": 43.40659340659341,
+        "distress_recall": 65.0,
+        "aggression_recall": 15.0,
+        "normal_recall": 60.0,
+        "urduspeech_distress_rec": 62.5,
+        "urduser_distress_rec": 50.0,
+        "scream_distress_rec": 70.0,
+        "urduspeech_aggr_rec": 14.285714285714285,
+        "urduser_aggr_rec": 16.666666666666664,
+        "speech_normal_fa": 40.0,
+        "confusion_matrix": [
+          [
+            13,
+            1,
+            6
+          ],
+          [
+            13,
+            3,
+            4
+          ],
+          [
+            6,
+            2,
+            12
+          ]
+        ]
+      }
+    }
+  ]
+}

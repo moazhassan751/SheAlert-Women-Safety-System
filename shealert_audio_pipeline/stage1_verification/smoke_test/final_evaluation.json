@@ -1,0 +1,95 @@
+{
+  "baseline_frozen": {
+    "macro_f1": 37.301587301587304,
+    "distress_recall": 0.0,
+    "aggression_recall": 33.33333333333333,
+    "normal_recall": 84.61538461538461,
+    "urduspeech_distress_rec": 0.0,
+    "urduser_distress_rec": 0.0,
+    "scream_distress_rec": 0.0,
+    "urduspeech_aggr_rec": 33.33333333333333,
+    "urduser_aggr_rec": 0.0,
+    "speech_normal_fa": 15.384615384615385,
+    "confusion_matrix": [
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        11
+      ]
+    ]
+  },
+  "fine_tuned_e2e": {
+    "macro_f1": 37.301587301587304,
+    "distress_recall": 0.0,
+    "aggression_recall": 33.33333333333333,
+    "normal_recall": 84.61538461538461,
+    "urduspeech_distress_rec": 0.0,
+    "urduser_distress_rec": 0.0,
+    "scream_distress_rec": 0.0,
+    "urduspeech_aggr_rec": 33.33333333333333,
+    "urduser_aggr_rec": 0.0,
+    "speech_normal_fa": 15.384615384615385,
+    "confusion_matrix": [
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        11
+      ]
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7240854740142822,
+      "metrics": {
+        "macro_f1": 37.301587301587304,
+        "distress_recall": 0.0,
+        "aggression_recall": 33.33333333333333,
+        "normal_recall": 84.61538461538461,
+        "urduspeech_distress_rec": 0.0,
+        "urduser_distress_rec": 0.0,
+        "scream_distress_rec": 0.0,
+        "urduspeech_aggr_rec": 33.33333333333333,
+        "urduser_aggr_rec": 0.0,
+        "speech_normal_fa": 15.384615384615385,
+        "confusion_matrix": [
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            0,
+            11
+          ]
+        ]
+      }
+    }
+  ]
+}
