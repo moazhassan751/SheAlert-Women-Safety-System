@@ -41,7 +41,9 @@ All emotional classes and sound events are mapped into a standardized 3-class ta
 
 * **Distress (Label 0):** Acoustic signatures indicating acute peril, physical attack, or extreme fear:
   * Screams, shrieks, high-pitched vocal panic (*AudioSet Screaming*, *SEMOUR+ Fearful*, *UrduSER Fear*, *CREMA-D Fear*, *RAVDESS Fear*).
-  * Verbal calls for help, cries, distress utterances (*UrduSpeech Distress*).
+* **Distress (Label 0):** Acoustic signatures indicating acute peril, physical attack, or extreme fear:
+  * Screams, shrieks, high-pitched vocal panic (*AudioSet Screaming*, *SEMOUR+ Fearful*, *UrduSER Fear*, *CREMA-D Fear*, *RAVDESS Fear*).
+  * Machine-mapped emotional dialogue from *UrduSpeech* (Note: Distress and Aggression labels in UrduSpeech come from the dataset's machine-generated emotion text mapped by keywords; 221 of 1,207 Distress clips match only "anxious", 83 of 1,059 Aggression clips match only "threat", and 43 clips match keywords across several classes. These labels were not verified by listening and do not necessarily represent actual calls for help).
 * **Aggression (Label 1):** Threatening acoustic dynamics, shouting, aggressive confrontation, and anger:
   * Angry shouting, verbal assaults (*SEMOUR+ Angry*, *UrduSER Angry*, *CREMA-D Anger*, *RAVDESS Anger*, *UrduSpeech Aggression*, *RealWorld-Urdu Aggression*).
 * **Normal (Label 2):** Non-threat baseline acoustic environment:
@@ -58,11 +60,11 @@ The raw audio files exhibited significant variance in sampling rates (8 kHz to 4
 flowchart LR
     RawAudio["Raw Audio File"] --> C1{"File Corrupted / Empty?"}
     C1 -- Yes --> R1["Reject: unreadable"]
-    C1 -- No --> C2{"Duration < 60ms?"}
+    C1 -- No --> C2{"Duration < 0.3s?"}
     C2 -- Yes --> R2["Reject: too_short"]
-    C2 -- No --> C3{"SNR < 10 dB?"}
+    C2 -- No --> C3{"SNR < 3 dB?"}
     C3 -- Yes --> R3["Reject: low_snr"]
-    C3 -- No --> C4{"Excessive Clipping?\n(Dynamic Relative Peak)"}
+    C3 -- No --> C4{"Excessive Clipping?\n(Samples >= 0.999 > 0.1%)"}
     C4 -- Yes --> R4["Reject: clipped"]
     C4 -- No --> Pass["Retained in Manifest"]
 ```
@@ -70,18 +72,21 @@ flowchart LR
 ### 4.1 Robust Audio File Reading
 Files are initially decoded using `soundfile` for maximum read speed. If header corruption or codec issues occur (common in MP3s), the system seamlessly falls back to `librosa.load(..., sr=None, mono=True)`. Unreadable or 0-byte files are cataloged under `unreadable`.
 
-### 4.2 Minimum Duration Floor ($60\text{ ms}$)
-A conservative floor of 60 ms eliminates empty files and sub-frame click transients, while preserving abrupt, authentic distress shrieks and gasp onsets that would be destroyed by arbitrary multi-second cuts.
+### 4.2 Minimum Duration Floor ($0.3\text{ s}$)
+A conservative floor of $0.3\text{ s}$ eliminates empty files and sub-frame click transients, while preserving abrupt, authentic distress shrieks and gasp onsets that would be destroyed by arbitrary multi-second cuts ($62$ clips dropped as `too_short`).
 
 ### 4.3 Signal-to-Noise Ratio (SNR) Estimation
-Background noise floor is estimated using the 10th percentile energy envelope across 20 ms frames. Audio with estimated $\text{SNR} < 10\text{ dB}$ is rejected as too contaminated for model convergence (1,307 clips dropped, predominantly noisy ambient recordings in UrbanSound8K).
+Background noise floor is estimated using the 10th percentile energy envelope across 20 ms frames. Audio with estimated $\text{SNR} < 3\text{ dB}$ is rejected as too contaminated for model convergence ($1,307$ clips dropped, predominantly noisy ambient recordings in UrbanSound8K).
 
-### 4.4 The Dynamic Clipping Rescue
-* **The Problem:** Standard hard clipping detection (`samples >= 0.99`) mistakenly flagged authentic, passionate distress screams in *SEMOUR+* and *AudioSet* as clipped audio. Screaming naturally exhibits high acoustic intensity that touches ADC headroom without square-wave saturation.
-* **The Mathematical Solution:** We implemented an adaptive dynamic clipping boundary:
-  $$\text{Clip Threshold} = \text{Peak} - 0.05 \cdot (\text{Peak} - \text{RMS})$$
-  Clips are only discarded if more than $0.5\%$ (`CLIP_MAX_PERCENT = 0.005`) of total samples cross this boundary. Additionally, certified distress scream corpora (`audioset_scream`, `semour`) were granted clipping exemptions.
-* **The Impact:** **688 high-intensity screams were successfully rescued** and restored to the dataset, significantly boosting the acoustic diversity of the critical `Distress` class without allowing flat-top distortion.
+### 4.4 Clipping Detection & Dataset Exemptions
+* **Standard Clipping Check:** Audio samples are evaluated against a full-scale threshold of $0.999$. If the fraction of samples with absolute amplitude $\ge 0.999$ exceeds the maximum allowable fraction ceiling of $0.001$ ($0.1\%$), the clip is rejected as `clipped`. The exact fraction of clipped samples (`clip_frac`) is computed and recorded for every clip in both `unified_manifest.csv` and `training_manifest.csv`.
+* **Dataset Exemptions:** To preserve authentic recordings across specific critical corpora, a categorical exemption list was configured in `config.py`:
+  $$\text{CLIP\_EXEMPT\_DATASETS} = [\text{"semour"}, \text{"urduser"}, \text{"urdu\_dataset\_master"}, \text{"audioset\_scream"}]$$
+  For datasets in this list, the clipping rejection is bypassed regardless of `clip_frac`.
+* **Impact & Rejection Breakdown:** **688 clips were recovered by this exemption** (total rejected clips dropped from $2,380$ before the exemption to $1,692$). The final QC gate rejected $1,692$ clips total, consisting of:
+  * **1,307** `low_snr`
+  * **323** `clipped`
+  * **62** `too_short`
 
 ---
 
@@ -147,35 +152,54 @@ Located in [`shealert_audio_pipeline/tests/`](file:///f:/SheAlert-Women-Safety-S
 * `test_config.py`: Verifies directory paths, taxonomy constraints, and output file locations.
 * `test_loaders.py`: Verifies loading mechanics across all 10 dataset loaders.
 * `test_manifest.py`: Verifies relative path formatting, group ID extraction, QC rejection outputs, 40% normal cap, fold size equality, and mathematical zero-leakage invariant.
-* `test_utils.py`: Unit tests for SNR estimation, dynamic clipping thresholds, and synthetic audio edge cases.
+* `test_utils.py`: Unit tests for SNR estimation, clipping detection/exemption, and synthetic audio edge cases.
 * `test_yamnet.py`: Unit tests verifying model architecture, probability normalization, and end-to-end waveform inference.
 
 To execute the complete test suite:
 ```bash
 pytest shealert_audio_pipeline/tests -v
 ```
-*(Result: 31 passed in ~21s).*
+*(Result: 31 passed).*
 
 ---
 
-## 9. Stage 1 Transfer Learning Results & Benchmarks
+## 9. Stage 1 Baseline Results & Verification
+
+Stage 1 is evaluated using **frozen YAMNet embeddings (2048-d, mean and max pooled) with an MLP head** (Dense 256 -> BatchNorm -> Dropout 0.3 -> Dense 64 -> BatchNorm -> Dropout 0.2 -> Dense 3). End-to-end fine-tuning (Step 1B of STAGE1_YAMNET_PLAN.md) has not been done.
 
 ### 9.1 5-Fold Cross-Validation Metrics (`splits.csv`)
-Trained on 22,291 clips across 5 folds with dual-pooled embeddings (2048-dim) and safety-weighted loss ($w_{\text{Distress}} = 1.2$):
+Trained on 22,291 clips across 5 frozen folds with dual-pooled embeddings (2048-dim) and safety-weighted loss ($w_{\text{Distress}} = 1.2$):
 
-| Metric | 5-Fold Mean (+/- Std Dev) | Best Single Fold (Fold 2) |
+| Metric | Documented (Original Run) | Reproduced (Seed 42) |
 |---|:---:|:---:|
-| **Macro F1-Score** | **75.91% (+/- 1.93%)** | **78.61%** |
-| **Distress Recall** | **67.96% (+/- 3.80%)** | **70.48%** |
-| **Aggression Recall** | **77.86% (+/- 3.38%)** | **79.00%** |
-| **Normal Precision** | **77.27% (+/- 2.73%)** | **78.29%** |
-| **Overall Accuracy** | **76.03% (+/- 1.87%)** | **78.71%** |
+| **Mean 5-Fold Macro-F1** | 75.91% (+/- 1.93%) | **75.38% (+/- 1.38%)** |
+| **Pooled Out-of-Fold Macro-F1** | — | **75.40%** |
+| **Pooled Distress Recall** | — | **66.18%** |
+| **Source-Only Baseline Macro-F1** | — | **46.69%** |
+| **Speech-Only Pooled Macro-F1** | — | **73.94%** |
 
-*Key Takeaway:* The low standard deviation across folds ($\sigma = 1.93\%$) demonstrates that the greedy + local search split successfully eliminated speaker leakage and created stable, generalizable partitions.
+*Status against Plan Targets:* The target metrics (Distress recall $\ge 85.0\%$, Macro-F1 $\ge 82.0\%$) are **NOT yet met**; these figures represent the frozen-embedding baseline.
 
-### 9.2 On-Device TFLite Deployment & Quantization (LM-5)
-Exported from `export_tflite.py` and benchmarked over 100 runs on local CPU:
+*Distress Misclassification & False Alarm Breakdown:*
+* For true Distress clips (pooled recall 66.18%): **1,057** were predicted as `Aggression` and **1,471** were predicted as `Normal`.
+* Speech `Normal` clips predicted as threat: **19.82%** (980 predicted as Distress + 491 predicted as Aggression out of 7,422 speech Normal clips).
 
-* **FP32 Model Size:** 2.07 MB
-* **FP16 Quantized Model Size:** **1.03 MB (1,060 KB)** (Target: $\le 16\text{ MB}$)
-* **Inference Latency (FP16):** **0.068 ms per prediction** (Target: $\le 200\text{ ms}$, over 2,900x faster than real-time budget!)
+*Per-Source Findings:*
+* **Distress Recall:** `urduser`: **37.80%**, `urduspeech`: **46.56%**, `audioset_scream`: **92.65%**.
+* **Aggression Recall:** `urduspeech`: **51.51%**, `ravdess`: **44.79%**.
+
+*Zero-Leakage Invariant:* Zero data leakage is demonstrated by the group-overlap test (0 groups shared across folds in `splits.csv`), not by fold variance.
+
+*Ablation Variants (Held-out Fold 2, 4,124 common test clips):*
+Evaluated on common held-out clips excluding recovered clipped clips (`clip_frac > 0.001` in exempt datasets) and UrduSpeech suspect/multi-match rows:
+* **All rows:** Macro-F1 = **77.90%**, Distress Recall = **71.22%**
+* **Without recovered clips:** Macro-F1 = **76.73%**, Distress Recall = **70.04%**
+* **Without suspect rows:** Macro-F1 = **76.87%**, Distress Recall = **72.19%**
+* **Without both:** Macro-F1 = **77.57%**, Distress Recall = **71.64%**
+*(The differences are within the fold-to-fold spread, so no conclusion is drawn).*
+
+### 9.2 TFLite Deployment & Latency Benchmarks
+The exported models [`stage1_head_fp32.tflite`](file:///f:/SheAlert-Women-Safety-System/shealert_audio_pipeline/output/models/stage1_head_fp32.tflite) (2,167,112 bytes) and [`stage1_head_fp16.tflite`](file:///f:/SheAlert-Women-Safety-System/shealert_audio_pipeline/output/models/stage1_head_fp16.tflite) (1,085,516 bytes) contain the classification head only; input is a 2048-d embedding vector.
+
+* **Head-Only Latency (FP16):** **0.0800 ms** (mean over 100 runs on local CPU, p95: 0.1387 ms).
+* **Full-Path Latency (Waveform -> YAMNet -> Pool -> Head):** Measured on laptop CPU at 45.6 to 75.2 ms with an inconsistency being re-measured, and has not been measured on Android.
