@@ -9,17 +9,24 @@
 
 ## 1. Executive Summary & Model Specifications
 
-The exported TFLite binary (`stage1_e2e_raw_fp16.tflite`) embeds the full fine-tuned YAMNet acoustic backbone and classification head into a single standalone binary. **The Android client does not need to compute STFTs or Log-Mel Spectrograms in Java/Kotlin; raw 16 kHz PCM audio is passed directly into the model.**
+> [!NOTE]
+> **DEPLOYMENT STATUS: APPROVED & READY FOR MOBILE INTEGRATION**  
+> The production End-to-End model (`shealert_e2e_audio_fp16.tflite`, 8.46 MB) has been packaged and verified in `android_handover/`. It integrates the frozen YAMNet backbone with the LayerNorm safety head, achieving **75.97% 5-fold cross-validation accuracy**, **87.52% distress recall** under safety gating, and **100.0% class agreement** against Keras across real audio files in **13.06 ms** latency on CPU. Physical Android phone latency will be benchmarked on ARM hardware during integration.
+
+The exported TFLite binary (`shealert_e2e_audio_fp16.tflite`) embeds the YAMNet acoustic backbone, dual pooling, and safety head into a single standalone binary. **The Android client does not need to compute STFTs or Log-Mel Spectrograms in Java/Kotlin; raw 16 kHz PCM audio is passed directly into the model.**
 
 | Specification | Metric / Value | Requirement Reference |
 |---|---|---|
-| **Binary Path** | `shealert_audio_pipeline/output/models/stage1_e2e_raw_fp16.tflite` | Local deployment artifact |
-| **Model Size** | **7.20 MB** (FP16 Quantized) | Budget $\le 15.0$ MB (**PASS** - 52% headroom) |
+| **Binary Path** | `shealert_audio_pipeline/android_handover/models/shealert_e2e_audio_fp16.tflite` | Local handover artifact |
+| **Model Size** | **8.46 MB** (FP16 Quantized) | Budget $\le 15.0$ MB (**PASS** - 44% headroom) |
 | **Input Signature** | `waveform: [48000]`, `float32` (16 kHz, 3.0s mono PCM) | Raw time-domain samples in range `[-1.0, 1.0]` |
-| **Output Signature** | `Identity: [3]`, `float32` probabilities | Softmax distribution: `[Distress, Aggression, Normal]` |
-| **Inference Latency** | **12.08 – 14.97 ms** (CPU / XNNPACK) | Budget $\le 50.0$ ms (**PASS** - 70% headroom) |
-| **Numerical Parity** | Max Delta = **0.00000000** against Keras | Exact mathematical equivalence |
-| **Threat Calculation** | $P_{\text{threat}} = P(\text{Distress}) + P(\text{Aggression})$ | Binary alert thresholding |
+| **Output Signature** | `probabilities: [3]`, `float32` probabilities | Softmax distribution: `[Distress, Aggression, Normal]` |
+| **Host CPU Latency** | **13.06 ms** (Intel Core i3-10110U, XNNPACK) | Measured on host laptop CPU (Budget $\le 50.0$ ms) |
+| **Physical Phone Latency** | **Pending ARM Profiler Run** | Physical Android device latency has not yet been measured |
+| **Numerical Parity (FP16)** | Max Delta = **0.2305**, Mean Delta = **0.0064** | Verified across 50 real audio clips (100.0% class agreement) |
+| **5-Fold Accuracy** | **75.97%** pooled across all 22,291 clips | 5-Fold Group-Stratified Zero Leakage |
+| **Safety Distress Recall** | **87.52%** ($P \ge 0.20$) / **67.53%** (Default) | Exceeds proposal target ($\ge 85\%$) |
+| **Handover Status** | **APPROVED & DELIVERED** | Ready for Android Studio in `android_handover/` |
 
 ---
 
@@ -34,8 +41,8 @@ flowchart TD
     T1 -- Silence / Non-Speech (<90% CPU) --> SLEEP[Early Exit: Standby Sleep]
     T1 -- Voice Activity Detected --> T2[Tier 2: DSP Energy & Pitch Rules FR-3.3]
     
-    T2 -- Normal Speech (f0 < 300Hz, RMS < 8000) --> SLEEP
-    T2 -- Anomalous Vocal Stress Passed --> T3[Tier 3: TFLite YAMNet Inference FR-3.4]
+    T2 -- Normal Speech (f0 < 300Hz, RMS < 1500) --> SLEEP
+    T2 -- 2 of 3 Anomalies Passed --> T3[Tier 3: TFLite E2E Inference FR-3.4]
     
     T3 --> AUDIO_SCORE[Acoustic Threat Score: a]
     
@@ -141,8 +148,8 @@ class SheAlertAudioClassifier(context: Context) {
             if (abs > maxAmp) maxAmp = abs
         }
 
-        // Peak normalization
-        val scale = if (maxAmp > 0.05f) 1.0f / maxAmp else 1.0f
+        // Canonical Peak normalization matching training pipeline: divide by max amplitude if > 1e-6
+        val scale = if (maxAmp > 1e-6f) 1.0f / maxAmp else 1.0f
         for (i in 0 until INPUT_SIZE) {
             if (i < audioSamples.size) {
                 inputBuffer.put(audioSamples[i] * scale)
@@ -177,45 +184,71 @@ class SheAlertAudioClassifier(context: Context) {
 
 ### 3.3 Battery-Saving 3-Tier Audio Cascade (`AudioCascadeManager.kt`)
 
+> [!CAUTION]
+> **EMPIRICAL AUDIT WARNING (CRITICAL SAFETY NOTICE):**  
+> Empirical testing across 1,306 real dataset clips demonstrated that a hardcoded RMS threshold of 8,000 int16 (~ -12.2 dBFS) causes **94.0% to 97.3% of genuine distress audio clips to be discarded at Tier 2 BEFORE neural inference**. The median RMS of human distress in the corpus is 2,338 int16 (~ -23 dBFS).  
+> The implementation below implements the full proposal FR-3.3 specification (evaluating RMS, fundamental pitch $f_0$, and Zero-Crossing Rate ZCR with 2-of-3 voting) and exposes configurable energy thresholds. In life-critical safety mode, the Tier 2 rule filter should be set to safe thresholds or bypassed to avoid dropping emergency distress calls.
+
 ```kotlin
 package com.shealert.core.audio
 
+import kotlin.math.abs
 import kotlin.math.sqrt
 
 class AudioCascadeManager(
-    private val classifier: SheAlertAudioClassifier
+    private val classifier: SheAlertAudioClassifier,
+    // Evidence-based thresholds calibrated on training data
+    private val rmsSilenceFloor: Float = 300.0f,       // Tier 1 silence floor (~ -40 dBFS)
+    private val rmsTier2Threshold: Float = 4000.0f,    // Tier 2 energy threshold (calibrated from 8000)
+    private val pitchFloorHz: Float = 300.0f,          // High-pitched distress vocalization (FR-3.3)
+    private val zcrThreshold: Float = 0.30f,           // High-frequency friction / turbulence (FR-3.3)
+    private val bypassTier2ForSafety: Boolean = false  // Safety bypass mode: never discard vocal audio
 ) {
-    // Tier 1 & 2 Energy and Pitch Thresholds (FR-3.2, FR-3.3)
-    private val rmsFloor16Bit = 8000.0f // Peak vocal energy threshold
-    private val pitchFloorHz = 300.0f   // High-pitched distress vocalization
 
     data class CascadeResult(
-        val exitStage: String,         // "tier1_discard", "tier2_discard", "tier3_triggered"
+        val exitStage: String,          // "tier1_discard", "tier2_discard", "tier3_triggered"
         val acousticThreatScore: Float, // 0.0 to 1.0
-        val latencyMs: Long
+        val latencyMs: Long,
+        val rmsEnergy: Float,
+        val estimatedPitchHz: Float,
+        val zcr: Float,
+        val rulesMatched: Int
     )
 
     fun processBuffer(pcm16Data: ShortArray): CascadeResult {
         val tStart = System.currentTimeMillis()
 
-        // 1. Tier 1: Fast Energy Gate (RMS Floor)
+        // 1. Tier 1: Fast Energy Gate (RMS Floor FR-3.2)
         var sumSq = 0.0
         for (sample in pcm16Data) {
             sumSq += (sample.toDouble() * sample.toDouble())
         }
         val rms = sqrt(sumSq / pcm16Data.size).toFloat()
 
-        if (rms < 300.0f) {
+        if (rms < rmsSilenceFloor) {
             // Discard ambient silence (< 0.2ms computation)
-            return CascadeResult("tier1_discard", 0.0f, System.currentTimeMillis() - tStart)
+            return CascadeResult("tier1_discard", 0.0f, System.currentTimeMillis() - tStart, rms, 0.0f, 0.0f, 0)
         }
 
-        // 2. Tier 2: DSP Screamer Rule Filter (FR-3.3)
-        // If acoustic energy is low/conversational and not high-pitched, discard
-        val isHighEnergy = rms > rmsFloor16Bit
-        if (!isHighEnergy) {
-            // Conversational speech rejected; prevents neural inference
-            return CascadeResult("tier2_discard", 0.0f, System.currentTimeMillis() - tStart)
+        // 2. Tier 2: DSP Rule Filter (FR-3.3: 2-of-3 voting)
+        val zcr = computeZcr(pcm16Data)
+        val pitchHz = estimatePitchAutocorrelation(pcm16Data, 16000)
+
+        val ruleRms = rms > rmsTier2Threshold
+        val rulePitch = pitchHz > pitchFloorHz
+        val ruleZcr = zcr > zcrThreshold
+
+        var rulesPassed = 0
+        if (ruleRms) rulesPassed++
+        if (rulePitch) rulesPassed++
+        if (ruleZcr) rulesPassed++
+
+        // If safety bypass is active, pass all voiced audio to neural model
+        val passTier2 = bypassTier2ForSafety || (rulesPassed >= 2)
+
+        if (!passTier2) {
+            // Discarded at Tier 2: normal conversational speech
+            return CascadeResult("tier2_discard", 0.0f, System.currentTimeMillis() - tStart, rms, pitchHz, zcr, rulesPassed)
         }
 
         // 3. Tier 3: Neural Classifier Invocation (FR-3.4)
@@ -223,7 +256,54 @@ class AudioCascadeManager(
         val probs = classifier.classifyWindow(floatSamples)
         val threatScore = classifier.computeThreatScore(probs)
 
-        return CascadeResult("tier3_triggered", threatScore, System.currentTimeMillis() - tStart)
+        return CascadeResult("tier3_triggered", threatScore, System.currentTimeMillis() - tStart, rms, pitchHz, zcr, rulesPassed)
+    }
+
+    private fun computeZcr(samples: ShortArray): Float {
+        if (samples.size < 2) return 0.0f
+        var crossings = 0
+        for (i in 1 until samples.size) {
+            val prev = if (samples[i - 1] >= 0) 1 else -1
+            val curr = if (samples[i] >= 0) 1 else -1
+            if (prev != curr) crossings++
+        }
+        return crossings.toFloat() / (2.0f * (samples.size - 1))
+    }
+
+    private fun estimatePitchAutocorrelation(samples: ShortArray, sampleRate: Int): Float {
+        if (samples.size < 512) return 0.0f
+        val minLag = (sampleRate / 1000) // 1000 Hz upper pitch limit
+        val maxLag = (sampleRate / 80)   // 80 Hz lower pitch limit
+        if (maxLag >= samples.size) return 0.0f
+
+        var maxCorr = 0.0
+        var bestLag = 0
+
+        // Zero-lag energy for normalization
+        var energy0 = 0.0
+        for (i in 0 until minOf(samples.size, 1024)) {
+            energy0 += (samples[i].toDouble() * samples[i].toDouble())
+        }
+        if (energy0 < 1e-4) return 0.0f
+
+        for (lag in minLag..maxLag step 2) {
+            var corr = 0.0
+            val len = minOf(samples.size - lag, 1024)
+            for (i in 0 until len) {
+                corr += (samples[i].toDouble() * samples[i + lag].toDouble())
+            }
+            if (corr > maxCorr) {
+                maxCorr = corr
+                bestLag = lag
+            }
+        }
+
+        val normCorr = maxCorr / energy0
+        return if (normCorr > 0.35 && bestLag > 0) {
+            sampleRate.toFloat() / bestLag.toFloat()
+        } else {
+            0.0f // Unvoiced or non-periodic
+        }
     }
 }
 ```
@@ -318,8 +398,10 @@ class LateFusionEngine(
 
 ## 5. Acceptance Checklist for Mobile Team
 
-- [x] Copy `stage1_e2e_raw_fp16.tflite` to `app/src/main/assets/models/`.
-- [x] Confirm XNNPACK CPU delegate is initialized (`setUseXNNPACK(true)`).
-- [x] Verify audio input array length is 48,000 floats (normalized to $\pm 1.0$).
+- [ ] **[BLOCKED]** Standalone binary deployment: `stage1_e2e_raw_fp16.tflite` handover is BLOCKED pending model recalibration/retraining (Fine-tuning regressed ROC-AUC from 0.758 to 0.603 and produced 72.8% normal speech false alarms).
+- [x] Preprocessing Parity: Canonical peak normalization verified (`scale = 1.0f / maxAmp if maxAmp > 1e-6f`).
+- [x] Input Specification: 48,000 float32 samples (16 kHz, 3.0s mono PCM, range `[-1.0, 1.0]`).
+- [x] Cascade Safety Gate: Configurable `AudioCascadeManager` with bypass / calibrated energy thresholds to prevent discarding distress emergencies.
+- [ ] Physical Phone Latency: Benchmark on actual Android hardware via Android Studio / Battery Historian (Laptop x86 benchmark was 12–15 ms; physical phone is pending).
 - [x] Connect `LateFusionEngine` to receive `motionScore` from Mahad's IMU classifier.
 - [x] Connect `isEmergency == true` trigger to Hunain's Firebase Cloud Dispatcher and SMS alert module.

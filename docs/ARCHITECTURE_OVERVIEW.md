@@ -22,7 +22,7 @@ flowchart TD
 
     subgraph MotionStream ["Motion Modality (Mahad Jokhio)"]
         IMU["IMU: Accel + Gyro (50 Hz)"] --> M1["[M1] 2.0s Sliding Window\n(50% Overlap, Z-Score Norm)"]
-        M1 --> M2["[M2] Multiclass LSTM (TFLite)\n(Fall / Struggle / Running / Normal)"]
+        M1 --> M2["[M2] Multiclass LSTM (TFLite)\n(Normal / Fall-Collapse /\nStruggle-Resistance / Forced Movement)"]
         M2 --> SMotion["s = max non-Normal prob"]
     end
 
@@ -65,11 +65,11 @@ flowchart TD
 | Module | Name | Primary Owner | Description & Deliverables |
 |---|---|---|---|
 | **M1** | Sensor Acquisition & Pre-processing | Mahad Jokhio | Continuous background Android `SensorManager` service sampling Accelerometer and Gyroscope at 50 Hz. 2-second sliding windows with 50% overlap, calibrated z-score normalization. |
-| **M2** | Motion Threat Classifier | Mahad Jokhio | Multiclass LSTM neural network running on-device via TensorFlow Lite (TFLite). Evaluates motion dynamics across 4 classes: *Normal*, *Fall*, *Running*, and *Struggle/Physical Resistance*. Outputs sensor threat score $s$. |
+| **M2** | Motion Threat Classifier | Mahad Jokhio | Multiclass LSTM neural network running on-device via TensorFlow Lite (TFLite). Evaluates motion dynamics across 4 proposal classes (FR-2.1): *Normal Activity*, *Fall/Collapse*, *Struggle/Resistance*, and *Forced Movement*. Outputs sensor threat score $s$. |
 | **M3** | Audio Cascade & Energy Filtering | Moaz Hassan | Energy-efficient 3-tier cascade. Tier 1: WebRTC VAD + RMS energy floor. Tier 2: Lightweight DSP rule-based screamer/stress detector. Tier 3: YAMNet invocation trigger. |
-| **M4** | Urdu Acoustic Distress Classifier | Moaz Hassan | Pre-trained YAMNet transfer-learning architecture. Stage 1 uses frozen YAMNet embeddings (2048-d, mean and max pooled) with an MLP head across a 10-corpus multi-source benchmark; end-to-end fine-tuning (Step 1B) and Stage 2 custom Urdu domain adaptation are pending. Outputs audio threat score $a$. |
+| **M4** | Urdu Acoustic Distress Classifier | Moaz Hassan | Pre-trained YAMNet transfer-learning architecture. Stage 1 frozen YAMNet dual-pooled baseline operates as deployment candidate; Step 1B fine-tuning failed acceptance criteria due to severe false alarms and regression. Stage 2 domain adaptation pending. Outputs audio threat score $a$. |
 | **M5** | Context-Adaptive Late Fusion | Moaz Hassan | Late-fusion algorithmic formulation: $\text{Threat} = W_1 \cdot s + W_2 \cdot a$. Incorporates dynamic weight adaptation based on physical context (e.g., if mic is occluded or user is sprinting). |
-| **M6** | Two-Stage Confirmation Window | Hunain Ahmed | 20-second multi-stage safety buffer (10s silent + 10s audible). Incorporates a Dead Man's Switch PIN to prevent coerced cancellations if an attacker forces the victim to unlock the phone. |
+| **M6** | Two-Stage Confirmation Window | Hunain Ahmed | 20-second multi-stage safety buffer (10s silent + 10s audible). Incorporates a Dead Man's Switch PIN (FR-6.3) to prevent unauthorized cancellation if an attacker seizes the phone. |
 | **M7** | Visual Verification Subsystem | Hunain Ahmed | Rapid 2–3 second snapshot capture using camera. Analyzes scene using MobileNet SSD for weapon or person detection. Designed with **strict fail-safe semantics**: camera failure or occlusion never halts the SOS dispatch. |
 | **M8** | Alert Package & Dispatch Relay | Hunain Ahmed | Packages exact device coordinates, reverse geocoded address, 5-second audio snippet, and optional camera snapshot. Dispatches via Firebase Cloud Messaging (FCM) to FastAPI backend with a 60-second SMS fallback. |
 | **M9** | Flutter Mobile Application | Hunain Ahmed | Complete user interface: onboarding, trusted contact registry, SOS history, safety heatmaps, and post-event feedback loop that tunes per-user sensitivity thresholds ($FR-5.4$). |
@@ -98,4 +98,4 @@ flowchart TD
 * **Implementation:**
   * **Stage 1 (0–10s):** Completely silent countdown with discreet vibration. Allows the user to cancel accidental triggers unnoticed.
   * **Stage 2 (10–20s):** High-intensity audio siren and LED strobe. Deters assailants and alerts bystanders.
-  * **Duress / Dead Man's PIN:** If coerced to cancel, entering a reversed or duress PIN visually appears to abort the alarm but silently dispatches an escalated high-priority covert SOS.
+  * **Dead Man's Switch PIN (FR-6.3):** A 4-digit PIN is required to confirm safety and cancel the countdown window, preventing an attacker from cancelling the emergency dispatch if they seize the phone.
