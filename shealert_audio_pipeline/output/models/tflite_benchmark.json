@@ -1,9 +1,11 @@
 {
-  "source_model": "stage1_head_best.keras",
-  "input_feature_dim": 2048,
-  "fp32_model_size_kb": 2116.3203125,
-  "fp16_model_size_kb": 1060.07421875,
-  "fp32_latency_ms": 0.08061599801294506,
-  "fp16_latency_ms": 0.0683650013525039,
-  "timestamp": "2026-10-02 01:09:53"
+  "model_name": "stage1_head_fp16.tflite",
+  "size_bytes": 2408384,
+  "size_kb": 2351.9375,
+  "max_parity_diff": 0.0005638003349304199,
+  "mean_parity_diff": 8.381968655157834e-05,
+  "class_agreement_pct": 100.0,
+  "mean_latency_ms": 0.18789199997627293,
+  "median_latency_ms": 0.17965000006370246,
+  "p95_latency_ms": 0.22943999947528934
 }

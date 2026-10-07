@@ -1,0 +1,193 @@
+{
+  "mean_macro_f1": 75.78976879055735,
+  "std_macro_f1": 1.655138599213969,
+  "mean_distress_recall": 67.52781471482362,
+  "std_distress_recall": 2.8526040568677073,
+  "mean_aggression_recall": 76.04245640636847,
+  "std_aggression_recall": 3.1074907554085205,
+  "mean_normal_precision": 75.89843358056916,
+  "std_normal_precision": 2.693791308144829,
+  "speech_normal_fa": 17.503250975292588,
+  "fold_metrics": [
+    {
+      "fold": 0,
+      "macro_f1": 77.69470122153037,
+      "distress_recall": 71.50501672240802,
+      "aggression_recall": 80.81880212282032,
+      "normal_recall": 80.9610705596107,
+      "normal_precision": 80.52026618269812,
+      "accuracy": 77.74786899955137,
+      "confusion_matrix": [
+        [
+          1069,
+          202,
+          224
+        ],
+        [
+          155,
+          1066,
+          98
+        ],
+        [
+          229,
+          84,
+          1331
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "macro_f1": 74.40256609082107,
+      "distress_recall": 65.35117056856188,
+      "aggression_recall": 73.08567096285064,
+      "normal_recall": 84.61070559610707,
+      "normal_precision": 74.22625400213447,
+      "accuracy": 74.74203678779722,
+      "confusion_matrix": [
+        [
+          977,
+          198,
+          320
+        ],
+        [
+          192,
+          964,
+          163
+        ],
+        [
+          167,
+          86,
+          1391
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "macro_f1": 77.7074140504547,
+      "distress_recall": 70.41499330655957,
+      "aggression_recall": 76.57316148597423,
+      "normal_recall": 85.41033434650456,
+      "normal_precision": 76.90202517788724,
+      "accuracy": 77.77030058322117,
+      "confusion_matrix": [
+        [
+          1052,
+          136,
+          306
+        ],
+        [
+          193,
+          1010,
+          116
+        ],
+        [
+          195,
+          45,
+          1405
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "macro_f1": 75.43851969435397,
+      "distress_recall": 64.54849498327759,
+      "aggression_recall": 77.48294162244125,
+      "normal_recall": 84.12408759124088,
+      "normal_precision": 72.63655462184873,
+      "accuracy": 75.59443696724989,
+      "confusion_matrix": [
+        [
+          965,
+          173,
+          357
+        ],
+        [
+          133,
+          1022,
+          164
+        ],
+        [
+          178,
+          83,
+          1383
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "macro_f1": 73.70564289562657,
+      "distress_recall": 65.81939799331103,
+      "aggression_recall": 72.25170583775588,
+      "normal_recall": 82.79635258358662,
+      "normal_precision": 75.20706791827719,
+      "accuracy": 73.98519847499439,
+      "confusion_matrix": [
+        [
+          984,
+          215,
+          296
+        ],
+        [
+          213,
+          953,
+          153
+        ],
+        [
+          215,
+          68,
+          1362
+        ]
+      ]
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "threshold": 0.15,
+      "distress_recall": 91.54401926679154,
+      "speech_normal_fa": 49.64889466840052,
+      "macro_f1": 66.43090126485461
+    },
+    {
+      "threshold": 0.2,
+      "distress_recall": 87.51672464543752,
+      "speech_normal_fa": 38.647594278283485,
+      "macro_f1": 69.9394860112846
+    },
+    {
+      "threshold": 0.25,
+      "distress_recall": 83.5028097404335,
+      "speech_normal_fa": 31.31339401820546,
+      "macro_f1": 72.18796285297321
+    },
+    {
+      "threshold": 0.30000000000000004,
+      "distress_recall": 79.27481937382927,
+      "speech_normal_fa": 25.773732119635888,
+      "macro_f1": 73.80088356399229
+    },
+    {
+      "threshold": 0.3500000000000001,
+      "distress_recall": 75.36794219962538,
+      "speech_normal_fa": 21.820546163849155,
+      "macro_f1": 74.84446598187647
+    },
+    {
+      "threshold": 0.40000000000000013,
+      "distress_recall": 71.5012041744715,
+      "speech_normal_fa": 18.725617685305593,
+      "macro_f1": 75.46040335481553
+    },
+    {
+      "threshold": 0.45000000000000007,
+      "distress_recall": 67.40701097136741,
+      "speech_normal_fa": 16.072821846553968,
+      "macro_f1": 75.47152754364843
+    },
+    {
+      "threshold": 0.5000000000000001,
+      "distress_recall": 64.008563018464,
+      "speech_normal_fa": 13.940182054616384,
+      "macro_f1": 75.45942849175673
+    }
+  ]
+}
