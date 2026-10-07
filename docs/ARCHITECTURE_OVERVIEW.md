@@ -32,7 +32,7 @@ flowchart TD
         M3_Tier1 -- Voice Absent --> Sleep["Low-Power Idle"]
         M3_Tier1 -- Voice Present --> M3_Tier2["[FR-3.3] Tier 2: Rule-Based Filter\n(Pitch, Energy, Zero-Crossing)"]
         M3_Tier2 -- Normal Speech --> Drop["Discard Window"]
-        M3_Tier2 -- 2 of 3 Anomalies Pass --> M4_Tier3["[FR-3.4 / M4] Tier 3: YAMNet (TFLite)\nFine-Tuned Distress Classifier"]
+        M3_Tier2 -- 2 of 3 Anomalies Pass --> M4_Tier3["[FR-3.4 / M4] Tier 3: YAMNet (TFLite)\nStage 1 Distress Classifier (Frozen YAMNet + MLP Head)"]
         M4_Tier3 --> SAudio["a = audio confidence score"]
     end
 
@@ -67,7 +67,7 @@ flowchart TD
 | **M1** | Sensor Acquisition & Pre-processing | Mahad Jokhio | Continuous background Android `SensorManager` service sampling Accelerometer and Gyroscope at 50 Hz. 2-second sliding windows with 50% overlap, calibrated z-score normalization. |
 | **M2** | Motion Threat Classifier | Mahad Jokhio | Multiclass LSTM neural network running on-device via TensorFlow Lite (TFLite). Evaluates motion dynamics across 4 classes: *Normal*, *Fall*, *Running*, and *Struggle/Physical Resistance*. Outputs sensor threat score $s$. |
 | **M3** | Audio Cascade & Energy Filtering | Moaz Hassan | Energy-efficient 3-tier cascade. Tier 1: WebRTC VAD + RMS energy floor. Tier 2: Lightweight DSP rule-based screamer/stress detector. Tier 3: YAMNet invocation trigger. |
-| **M4** | Urdu Acoustic Distress Classifier | Moaz Hassan | Pre-trained YAMNet transfer-learning architecture fine-tuned on an expansive multi-source dataset (10 corpora, 30k+ clips) and a custom Urdu distress corpus (Stage 2). Outputs audio threat score $a$. |
+| **M4** | Urdu Acoustic Distress Classifier | Moaz Hassan | Pre-trained YAMNet transfer-learning architecture. Stage 1 uses frozen YAMNet embeddings (2048-d, mean and max pooled) with an MLP head across a 10-corpus multi-source benchmark; end-to-end fine-tuning (Step 1B) and Stage 2 custom Urdu domain adaptation are pending. Outputs audio threat score $a$. |
 | **M5** | Context-Adaptive Late Fusion | Moaz Hassan | Late-fusion algorithmic formulation: $\text{Threat} = W_1 \cdot s + W_2 \cdot a$. Incorporates dynamic weight adaptation based on physical context (e.g., if mic is occluded or user is sprinting). |
 | **M6** | Two-Stage Confirmation Window | Hunain Ahmed | 20-second multi-stage safety buffer (10s silent + 10s audible). Incorporates a Dead Man's Switch PIN to prevent coerced cancellations if an attacker forces the victim to unlock the phone. |
 | **M7** | Visual Verification Subsystem | Hunain Ahmed | Rapid 2–3 second snapshot capture using camera. Analyzes scene using MobileNet SSD for weapon or person detection. Designed with **strict fail-safe semantics**: camera failure or occlusion never halts the SOS dispatch. |
