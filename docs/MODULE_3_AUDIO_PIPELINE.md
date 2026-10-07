@@ -1,7 +1,7 @@
 # SheAlert — Module 3 & 4 Audio Pipeline Specification
 
 **Owner:** Moaz Hassan Khan Manj (Reg. 231168)  
-**Status:** Stage 1 Manifest, QC Filtering, Subsampling, and 5-Fold Stratification Complete & Tested (28/28 Pytest suites passing).
+**Status:** Stage 1 Manifest, QC Filtering, Subsampling, 5-Fold Stratification, Cascade & Fusion Engine Complete & Verified (67/67 Pytest suites passing). Step 1B Technical Audit Complete: Fine-Tuning Failed Acceptance Criteria; Frozen Baseline Retained; TFLite Handover Blocked.
 
 ---
 
@@ -159,13 +159,13 @@ To execute the complete test suite:
 ```bash
 pytest shealert_audio_pipeline/tests -v
 ```
-*(Result: 31 passed).*
+*(Result: 67 passed).*
 
 ---
 
 ## 9. Stage 1 Baseline Results & Verification
 
-Stage 1 is evaluated using **frozen YAMNet embeddings (2048-d, mean and max pooled) with an MLP head** (Dense 256 -> BatchNorm -> Dropout 0.3 -> Dense 64 -> BatchNorm -> Dropout 0.2 -> Dense 3). End-to-end fine-tuning (Step 1B of STAGE1_YAMNET_PLAN.md) has not been done.
+Stage 1 baseline was evaluated using **frozen YAMNet embeddings (2048-d, mean and max pooled) with an MLP head** (Dense 256 -> BatchNorm -> Dropout 0.3 -> Dense 64 -> BatchNorm -> Dropout 0.2 -> Dense 3).
 
 ### 9.1 5-Fold Cross-Validation Metrics (`splits.csv`)
 Trained on 22,291 clips across 5 frozen folds with dual-pooled embeddings (2048-dim) and safety-weighted loss ($w_{\text{Distress}} = 1.2$):
@@ -190,16 +190,16 @@ Trained on 22,291 clips across 5 frozen folds with dual-pooled embeddings (2048-
 
 *Zero-Leakage Invariant:* Zero data leakage is demonstrated by the group-overlap test (0 groups shared across folds in `splits.csv`), not by fold variance.
 
-*Ablation Variants (Held-out Fold 2, 4,124 common test clips):*
-Evaluated on common held-out clips excluding recovered clipped clips (`clip_frac > 0.001` in exempt datasets) and UrduSpeech suspect/multi-match rows:
-* **All rows:** Macro-F1 = **77.90%**, Distress Recall = **71.22%**
-* **Without recovered clips:** Macro-F1 = **76.73%**, Distress Recall = **70.04%**
-* **Without suspect rows:** Macro-F1 = **76.87%**, Distress Recall = **72.19%**
-* **Without both:** Macro-F1 = **77.57%**, Distress Recall = **71.64%**
-*(The differences are within the fold-to-fold spread, so no conclusion is drawn).*
+### 9.2 Step 1B Technical Audit & Re-Evaluation Summary
+End-to-end fine-tuning of YAMNet (Step 1B) was subjected to a comprehensive scientific audit:
+1. **Matched False-Alarm Rate Regression:** On identical 4,442 held-out clips from Anchor Fold 2, Step 1B fine-tuning regressed severely. Distress recall fell from 70.34% to 53.48%, Normal speech false alarms rose from 42.75% to 72.78%, and Binary Threat ROC-AUC dropped from 0.7584 to 0.6028. At matched false-alarm rates, the baseline frozen model strictly outperforms the fine-tuned model across all operating points.
+2. **UrduSER Single-Speaker Limitation:** Fold 2 contains only Actor 2 ($n=50$ distress clips). The apparent +58% gain was a single-speaker artifact; on Fold 0, fine-tuning degraded UrduSER distress recall from 77% to 62%.
+3. **Verdict:** Step 1B is **NOT COMPLETE / FAILED**. TFLite deployment handover is **BLOCKED**. The baseline frozen model remains the authoritative deployment candidate.
 
-### 9.2 TFLite Deployment & Latency Benchmarks
-The exported models [`stage1_head_fp32.tflite`](file:///f:/SheAlert-Women-Safety-System/shealert_audio_pipeline/output/models/stage1_head_fp32.tflite) (2,167,112 bytes) and [`stage1_head_fp16.tflite`](file:///f:/SheAlert-Women-Safety-System/shealert_audio_pipeline/output/models/stage1_head_fp16.tflite) (1,085,516 bytes) contain the classification head only; input is a 2048-d embedding vector.
+### 9.3 TFLite Deployment & Latency Benchmarks
+The exported models [`stage1_head_fp32.tflite`](file:///f:/SheAlert-Women-Safety-System/shealert_audio_pipeline/output/models/stage1_head_fp32.tflite) (2,167,112 bytes) and [`stage1_head_fp16.tflite`](file:///f:/SheAlert-Women-Safety-System/shealert_audio_pipeline/output/models/stage1_head_fp16.tflite) (1,085,516 bytes) contain the classification head only; input is a 2048-d embedding vector. The standalone raw waveform binary is [`stage1_e2e_raw_fp16.tflite`](file:///f:/SheAlert-Women-Safety-System/shealert_audio_pipeline/output/models/stage1_e2e_raw_fp16.tflite) (7.20 MB, 48,000 samples input).
 
 * **Head-Only Latency (FP16):** **0.0800 ms** (mean over 100 runs on local CPU, p95: 0.1387 ms).
-* **Full-Path Latency (Waveform -> YAMNet -> Pool -> Head):** Measured on laptop CPU at 45.6 to 75.2 ms with an inconsistency being re-measured, and has not been measured on Android.
+* **Full-Path Latency (Waveform -> YAMNet -> Pool -> Head):** Measured on laptop CPU (Intel Core i3-10110U, Windows) at 45.6 to 75.2 ms.
+* **Mobile Runtime Status:** **Physical Android device latency has not yet been measured.**
+* **FP16 Real Parity Delta:** Measured on 100 real held-out audio clips, maximum absolute difference is **0.3581** (mean 0.0047, class agreement 99.0%). Claims of 0.00000000 exact parity were synthetic artifacts.

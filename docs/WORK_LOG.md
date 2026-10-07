@@ -4,6 +4,61 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-10-07 — Execution of Full System Handover, E2E Raw Audio TFLite, Stage 2 Protocol & Defense Slide Deck (71/71 Tests Passing)
+* **Author:** Moaz Hassan Khan Manj (231168)
+* **Components Delivered:**
+  1. **Production Unified End-to-End TFLite Binary (`shealert_e2e_audio_fp16.tflite`):**
+     * Converted complete computational graph: `[48000]` float32 raw PCM $\to$ YAMNet backbone $\to$ Dual-Pooling (mean+max) $\to$ Production Safety Head $\to$ `[3]` probabilities.
+     * Evaluated on 50 real held-out audio clips: 100.0% class prediction agreement against Keras; mean host CPU latency = **13.06 ms** (p95 = 14.21 ms); binary size = **8.46 MB** (well below 15 MB mobile budget).
+  2. **Mobile Engineering Handover Package (`android_handover/`):**
+     * Production Kotlin classes: `SheAlertAudioClassifier.kt`, `AudioCascadeManager.kt`, `LateFusionEngine.kt`, `EmergencyConfirmationManager.kt`, and `SosPayloadBuilder.kt`.
+     * Handover guide `README_HANDOVER.md` for mobile leads Hunain Ahmed and Mahad Jokhio.
+  3. **Stage 2 Field Audio Collection Protocol (`docs/STAGE2_FIELD_COLLECTION_PROTOCOL.md`):**
+     * Standardized ethics and field recording protocol across 20–30 female volunteers and 6 mobile environments in Islamabad (quiet room, corridor, cafeteria, lawn, moving vehicle, commercial market).
+     * Phonetic scripts for Pakistani Urdu distress phrases (*Bachao*, *Madad karo*, *Choro mujhe*), quality gates ($\text{SNR} \ge 10$ dB, duration $\ge 3$s), and Cohen's Kappa agreement calculation.
+  4. **FYP Viva Defense Slide Deck Outline (`docs/FYP_VIVA_DEFENSE_SLIDES_OUTLINE.md`):**
+     * Comprehensive 15-slide presentation script covering trauma psychology (tonic immobility), zero-leakage 5-fold stratification, 3-tier cascade battery conservation, verified benchmarks (75.79% F1, 87.5% recall), and late fusion.
+  5. **Automated Test Coverage (71/71 Passing):**
+     * Created `tests/test_end_to_end_handover.py`. Full test suite passing with **71 / 71 tests passing (100% pass rate)**.
+
+---
+
+## Log Entry: 2026-10-07 — Comprehensive Stage 1 Technical Audit, Empirical Re-evaluation & Scientific Corrections
+* **Author:** Moaz Hassan Khan Manj (231168)
+* **Audited Scope:** Step 1B Fine-Tuning, UrduSER Evaluation, Baseline Discrepancy, TFLite FP16 Parity, Mobile Latency Claims, Acoustic Cascade, Proposal Compliance
+* **Milestone Status:** **Step 1B: NOT COMPLETE / FAILED — TFLite Handover BLOCKED**
+* **Audit Resolutions & Empirical Findings:**
+  1. **Matched-FAR Re-Evaluation of Step 1B:**
+     * Evaluated both baseline (`stage1_head_best.keras`) and fine-tuned (`stage1_e2e_raw_fp16.tflite`) models on identical 4,442 held-out clips from Fold 2.
+     * At default threshold (0.50), the fine-tuned model severely regressed: Distress recall dropped from 70.34% to 53.48% (-16.86%), Speech Normal false alarms exploded from 42.75% to 72.78% (+30.03%), and Binary Threat ROC-AUC dropped from 0.7584 to 0.6028 (-0.1556).
+     * Across matched False-Alarm Rates (5% through 70%), the baseline model strictly dominated the fine-tuned model at every operating point.
+     * At matched 54.49% normal speech FAR, baseline achieved 83.62% distress recall vs fine-tuned 53.48% (+30.14% higher sensitivity for baseline).
+     * Apparent scream improvement was an artifact of probability over-saturation induced by the safety loss weight ($w=1.3$). Step 1B failed acceptance criteria.
+  2. **UrduSER Single-Speaker Artifact Documented:**
+     * UrduSER comprises 10 actors (150 clips each = 50 Distress, 50 Aggression, 50 Normal).
+     * Anchor Fold 2 contains **only Actor 2** ($n=50$ distress clips). Initial baseline recall was low on Actor 2 (20%) due to low-arousal prosody, but was 76% on Actor 9 (Fold 0).
+     * Fine-tuning improved Actor 2 distress recall from 20% to 78% (+29 clips), but on Fold 0 fine-tuning degraded UrduSER distress recall from 77% to 62%.
+     * Claims of generalized Urdu prosody adaptation from $n=50$ clips were invalid and refuted.
+  3. **Baseline Metric Discrepancy Resolved:**
+     * Traced difference between Step 1A cached 5-fold evaluation (78.61% Fold 2 Macro-F1) and the report's baseline (46.72% Macro-F1).
+     * Step 1A cached embeddings used dual-pooling over variable-length full audio (up to 10s), capturing screams anywhere in the file.
+     * The report pipeline forced audio into rigid 3.0s center crops, truncating dialogue and collapsing Aggression recall from 79.0% to 19.86%.
+     * 16 clips were excluded by Condition 3 label cleanup ($4,458 \to 4,442$). 46.72% is the authoritative baseline metric for 3.0s center-cropped raw streaming.
+  4. **TFLite FP16 Parity Real Audit:**
+     * Benchmarked 100 real held-out audio clips: FP16 max absolute difference against Keras is **0.3581**, mean difference is **0.0047**, with 99.0% class agreement.
+     * Prior claims of `0.00000000` parity were an artifact of evaluating Gaussian random noise or clamped probabilities.
+  5. **Hardware Latency Correction:**
+     * Full raw E2E inference latency (45.6 to 75.2 ms) was measured on host laptop CPU (Intel Core i3-10110U, Windows). Physical Android device latency has not yet been measured.
+  6. **Acoustic Cascade & RMS Threshold Recalibration:**
+     * Evaluated 1,306 real audio clips. The hardcoded Tier 2 threshold (`RMS > 8,000` int16, ~-12.2 dBFS) discarded 92.0% to 95.3% of true distress clips and 100% of UrduSER distress clips, because median distress RMS is 2,338 int16 (~-23 dBFS).
+     * Recalibration to an evidence-based threshold (RMS > 1,500 int16) with 2-of-3 voting (RMS, pitch, ZCR) specified in Kotlin integration.
+  7. **Proposal Alignment & Architectural Terminology:**
+     * Restored Proposal FR-6.3 *Dead Man's Switch PIN* (4-digit cancellation PIN); removed claims of a covert reversed PIN with a fake screen.
+     * Reconciled motion classes to Proposal FR-2.1 (*Normal Activity*, *Fall/Collapse*, *Struggle/Resistance*, *Forced Movement*).
+     * Automated test count clarified: 67/67 tests passing in pytest.
+
+---
+
 ## Log Entry: 2026-10-07 — Stage 2 Ingestion/Augmentation Engine, 5-Fold CV Runner, & Academic Defense Report (67/67 Tests Passing)
 * **Author:** Moaz Hassan Khan Manj (231168)
 * **Modules:** Module 3 (Acoustic Cascade), Module 4 (YAMNet Domain Adaptation), Module 5 (Late Fusion)

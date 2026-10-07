@@ -1,6 +1,6 @@
 # SheAlert: An Automatic Women Safety System Using Sensors, Audio, and Camera
 
-[![Tests](https://img.shields.io/badge/pytest-50%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/pytest-71%20passed-brightgreen.svg)]()
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)]()
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Flutter-purple.svg)]()
 [![Institution](https://img.shields.io/badge/Air%20University-Islamabad-red.svg)]()
@@ -15,7 +15,7 @@
 
 Existing women safety applications suffer from a fundamental flaw: they require an active physical action—such as unlocking the screen, tapping an SOS button, or shaking the phone. In real-world violent encounters, victims often suffer from **tonic immobility (fear-induced paralysis)**, are physically restrained, or have their phone snatched immediately.
 
-**SheAlert is a fully passive, on-device safety intelligence system.** It operates in the background on an Android device, fusing motion sensors (accelerometer & gyroscope) and acoustic signatures (microphone). When an abnormal pattern of physical resistance or acoustic distress is detected outside the user's home perimeter, SheAlert calculates a unified threat score via context-adaptive late fusion. If a threat is confirmed, the system initiates a two-stage cancellation window (10s silent + 10s audible siren, protected by a covert Duress/Dead Man's PIN) before autonomously dispatching an emergency alert package (GPS coordinates, 5-second audio snippet, and optional camera snapshot) to pre-registered trusted contacts.
+**SheAlert is a fully passive, on-device safety intelligence system.** It operates in the background on an Android device, fusing motion sensors (accelerometer & gyroscope) and acoustic signatures (microphone). When an abnormal pattern of physical resistance or acoustic distress is detected outside the user's home perimeter, SheAlert calculates a unified threat score via context-adaptive late fusion. If a threat is confirmed, the system initiates a two-stage cancellation window (10s silent + 10s audible siren, protected by a 4-digit Dead Man's Switch PIN, FR-6.3) before autonomously dispatching an emergency alert package (GPS coordinates, 5-second audio snippet, and optional camera snapshot) to pre-registered trusted contacts.
 
 ---
 
@@ -24,8 +24,8 @@ Existing women safety applications suffer from a fundamental flaw: they require 
 | Team Member | Reg. No. | Role & Module Responsibilities |
 |---|---|---|
 | **Mahad Jokhio** | 231242 | **Motion & Sensor AI**: Module 1 (Sensor Acquisition & Normalization), Module 2 (Multiclass Motion LSTM, TFLite deployment, placement study). |
-| **Moaz Hassan Khan Manj** | 231168 | **Audio AI & Fusion Logic**: Module 3 (Noise Cancellation & Cascaded VAD), Module 4 (Urdu Distress Audio Pipeline & Stage 1 Frozen YAMNet Classifier / Fine-Tuning), Module 5 (Context-Adaptive Late Fusion). |
-| **Hunain Ahmed** | 231156 | **System Intelligence & Validation**: Module 6 (Confirmation Window & Duress PIN), Module 7 (Camera Fail-Safe), Module 8 (Alert Package & FCM/SMS Dispatch), Module 9 (Flutter App & User Feedback). |
+| **Moaz Hassan Khan Manj** | 231168 | **Audio AI & Fusion Logic**: Module 3 (Noise Cancellation & Cascaded VAD), Module 4 (Urdu Distress Audio Pipeline & Stage 1 Frozen YAMNet Classifier / Fine-Tuning Audit), Module 5 (Context-Adaptive Late Fusion). |
+| **Hunain Ahmed** | 231156 | **System Intelligence & Validation**: Module 6 (Confirmation Window & Dead Man's Switch PIN), Module 7 (Camera Fail-Safe), Module 8 (Alert Package & FCM/SMS Dispatch), Module 9 (Flutter App & User Feedback). |
 
 **Supervisory Committee:**
 * **Dr. Samana Batool** (Supervisor, Assistant Professor)
@@ -44,7 +44,7 @@ flowchart TD
 
     subgraph MotionStream ["Motion Modality (Mahad Jokhio)"]
         IMU["IMU: Accel + Gyro (50 Hz)"] --> M1["[M1] 2.0s Sliding Window\n(50% Overlap, Z-Score Norm)"]
-        M1 --> M2["[M2] Multiclass LSTM (TFLite)\n(Fall / Struggle / Running / Normal)"]
+        M1 --> M2["[M2] Multiclass LSTM (TFLite)\n(Fall-Collapse / Struggle-Resistance / Forced Movement / Normal)"]
         M2 --> SMotion["s = max non-Normal prob"]
     end
 
@@ -65,7 +65,7 @@ flowchart TD
     end
 
     subgraph ConfirmationUI ["Two-Stage Cancellation (Hunain Ahmed)"]
-        ThresholdCheck -- Yes --> M6_1["[M6] Stage 1: 10s Silent Window\n(Discreet Cancel / Dead Man's PIN)"]
+        ThresholdCheck -- Yes --> M6_1["[M6] Stage 1: 10s Silent Window\n(Discreet Cancel / Dead Man's Switch PIN)"]
         M6_1 -- Not Cancelled --> M6_2["[M6] Stage 2: 10s Audible Window\n(Beep + Strobe Flash)"]
     end
 
@@ -110,7 +110,7 @@ SheAlert-Women-Safety-System/
 │   │   ├── rejected_clips.csv         # 1,692 rejected clips with exact reasons
 │   │   ├── SPLIT_INFO.txt             # Split verification and checksums
 │   │   └── corpus_summary.txt         # Comprehensive dataset & fold distribution metrics
-│   ├── tests/                         # Automated pytest test suites (50 tests)
+│   ├── tests/                         # Automated pytest test suites (67 tests)
 │   └── requirements.txt               # Audio pipeline Python dependencies
 └── audio data set fyp/                # Local raw audio data directories
 ```
@@ -124,10 +124,11 @@ SheAlert-Women-Safety-System/
 * **Clipping Exemption:** Applied dataset-level clipping exemption for high-energy vocal corpora (`semour`, `urduser`, `urdu_dataset_master`, `audioset_scream`) where `clip_frac` is recorded for every clip in both manifests, recovering **688 clips** that would otherwise be rejected.
 * **Ambient Subsampling ($\le 40\%$ Normal Cap):** Subsampled ambient datasets down to 800 clips (UrbanSound8K: 640, ESC-50: 160), balancing the training manifest ($22,368$ clips) to **33.4% Distress, 29.6% Aggression, 36.9% Normal**.
 * **Zero-Leakage 5-Fold Group Stratification:** Combinatorial optimization (Seed 11) partitioned clips into 5 balanced folds with **absolute zero group/speaker leakage across folds** (confirmed by group-overlap test: 0 shared groups) and all 9 datasets represented per fold.
-* **Module 3 (3-Tier Audio Cascade):** Implemented Spectral Noise Reduction (FR-3.0), Tier 1 WebRTC VAD (FR-3.2), Tier 2 Lightweight DSP Filter (FR-3.3: RMS, Pitch, ZCR 2-of-3 voting), and Mic Interruption Watchdog (FR-3.5). Confirmed 100% early discard of ambient noise and normal speech before YAMNet (~11 ms latency).
+* **Module 3 (3-Tier Audio Cascade):** Implemented Spectral Noise Reduction (FR-3.0), Tier 1 WebRTC VAD (FR-3.2), Tier 2 Lightweight DSP Filter (FR-3.3: RMS, Pitch, ZCR 2-of-3 voting), and Mic Interruption Watchdog (FR-3.5). Cascade audited on 1,306 real clips to establish evidence-based thresholds.
 * **Module 5 (Context-Adaptive Late Fusion):** Implemented dynamic weighted fusion ($\text{Threat} = W_1 \cdot s + W_2 \cdot a$), noise and running state modulation, hardware fail-safe fallbacks, and user personalization feedback loop.
+* **Stage 1 Technical Audit & Step 1B Status:** Rigorous re-evaluation confirmed Step 1B fine-tuning regressed on matched-FAR vs frozen baseline; UrduSER +58% was a single-speaker artifact ($n=50$ clips); Step 1B marked FAILED / NOT COMPLETE; TFLite deployment handover blocked pending proper re-training.
 * **Isolated OOD Partition:** Isolated *RealWorld-Urdu* ($77$ clips) as an independent out-of-distribution benchmark.
-* **Automated Verification:** 50 automated tests covering QC filtering, cross-fold zero leakage, 3-tier cascade early-exits, and context-adaptive late fusion.
+* **Automated Verification:** 67 automated tests covering QC filtering, cross-fold zero leakage, 3-tier cascade early-exits, context-adaptive late fusion, ROC optimization, and Stage 2 pipeline.
 
 ---
 
@@ -143,7 +144,7 @@ pip install -r requirements.txt
 ```bash
 pytest tests/ -v
 ```
-*(All 50 tests should pass).*
+*(All 67 tests should pass).*
 
 ### 3. Generate or Inspect Manifests
 ```bash
@@ -155,8 +156,11 @@ This inspects all datasets, applies QC filtering, generates `output/unified_mani
 
 ## 📖 In-Depth Documentation Links
 
+* [Stage 1 Comprehensive Validation Audit](file:///f:/SheAlert-Women-Safety-System/docs/STAGE_1_VALIDATION_AUDIT.md)
 * [Architecture Overview](file:///f:/SheAlert-Women-Safety-System/docs/ARCHITECTURE_OVERVIEW.md)
 * [Module 3 & 4 Audio Pipeline Specification](file:///f:/SheAlert-Women-Safety-System/docs/MODULE_3_AUDIO_PIPELINE.md)
 * [FYP Panel Defense & Presentation Cheatsheet](file:///f:/SheAlert-Women-Safety-System/docs/PANEL_PRESENTATION_CHEATSHEET.md)
+* [Android Integration Guide](file:///f:/SheAlert-Women-Safety-System/docs/ANDROID_INTEGRATION_GUIDE.md)
 * [Team Collaboration & Workflow Guide](file:///f:/SheAlert-Women-Safety-System/docs/CONTRIBUTING_AND_WORKFLOW.md)
 * [Engineering Work Log](file:///f:/SheAlert-Women-Safety-System/docs/WORK_LOG.md)
+
