@@ -1,0 +1,61 @@
+{
+  "folds_included": [
+    "2"
+  ],
+  "fold_records": [
+    {
+      "fold": "2",
+      "macro_f1": 44.66515457281977,
+      "distress_recall": 53.4755677907777,
+      "aggression_recall": 35.62691131498471,
+      "normal_recall": 45.508625817965495,
+      "urduspeech_distress_rec": 70.43010752688173,
+      "urduser_distress_rec": 78.0,
+      "scream_distress_rec": 96.27329192546584
+    }
+  ],
+  "aggregate_statistics": {
+    "macro_f1": {
+      "mean": 44.66515457281977,
+      "std": 0.0,
+      "min": 44.66515457281977,
+      "max": 44.66515457281977
+    },
+    "distress_recall": {
+      "mean": 53.4755677907777,
+      "std": 0.0,
+      "min": 53.4755677907777,
+      "max": 53.4755677907777
+    },
+    "aggression_recall": {
+      "mean": 35.62691131498471,
+      "std": 0.0,
+      "min": 35.62691131498471,
+      "max": 35.62691131498471
+    },
+    "normal_recall": {
+      "mean": 45.508625817965495,
+      "std": 0.0,
+      "min": 45.508625817965495,
+      "max": 45.508625817965495
+    },
+    "urduspeech_distress_rec": {
+      "mean": 70.43010752688173,
+      "std": 0.0,
+      "min": 70.43010752688173,
+      "max": 70.43010752688173
+    },
+    "urduser_distress_rec": {
+      "mean": 78.0,
+      "std": 0.0,
+      "min": 78.0,
+      "max": 78.0
+    },
+    "scream_distress_rec": {
+      "mean": 96.27329192546584,
+      "std": 0.0,
+      "min": 96.27329192546584,
+      "max": 96.27329192546584
+    }
+  }
+}
