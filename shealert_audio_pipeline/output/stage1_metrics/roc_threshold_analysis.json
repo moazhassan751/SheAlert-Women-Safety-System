@@ -1,0 +1,82 @@
+{
+  "target_dataset": "realworld_urdu",
+  "sample_count": 77,
+  "threat_count": 38,
+  "normal_count": 39,
+  "roc_auc": 0.45883940620782726,
+  "pr_auc": 0.4739618933697881,
+  "latency_mean_ms": 12.083092207382373,
+  "latency_p95_ms": 13.096439998480491,
+  "preset_modes": {
+    "Safe (T=0.65)": {
+      "threshold": 0.65,
+      "tp": 30,
+      "fp": 34,
+      "tn": 5,
+      "fn": 8,
+      "tpr_sensitivity": 0.7894736842105263,
+      "fpr": 0.8717948717948718,
+      "specificity": 0.1282051282051282,
+      "precision": 0.46875,
+      "f1_score": 0.5882352941176471,
+      "accuracy": 0.45454545454545453,
+      "youden_j": -0.08232118758434548
+    },
+    "Standard (T=0.50)": {
+      "threshold": 0.5,
+      "tp": 30,
+      "fp": 34,
+      "tn": 5,
+      "fn": 8,
+      "tpr_sensitivity": 0.7894736842105263,
+      "fpr": 0.8717948717948718,
+      "specificity": 0.1282051282051282,
+      "precision": 0.46875,
+      "f1_score": 0.5882352941176471,
+      "accuracy": 0.45454545454545453,
+      "youden_j": -0.08232118758434548
+    },
+    "Aggressive (T=0.35)": {
+      "threshold": 0.35,
+      "tp": 30,
+      "fp": 34,
+      "tn": 5,
+      "fn": 8,
+      "tpr_sensitivity": 0.7894736842105263,
+      "fpr": 0.8717948717948718,
+      "specificity": 0.1282051282051282,
+      "precision": 0.46875,
+      "f1_score": 0.5882352941176471,
+      "accuracy": 0.45454545454545453,
+      "youden_j": -0.08232118758434548
+    }
+  },
+  "youden_optimal": {
+    "threshold": 0.05,
+    "tp": 30,
+    "fp": 34,
+    "tn": 5,
+    "fn": 8,
+    "tpr_sensitivity": 0.7894736842105263,
+    "fpr": 0.8717948717948718,
+    "specificity": 0.1282051282051282,
+    "precision": 0.46875,
+    "f1_score": 0.5882352941176471,
+    "accuracy": 0.45454545454545453,
+    "youden_j": -0.08232118758434548
+  },
+  "f1_optimal": {
+    "threshold": 0.05,
+    "tp": 30,
+    "fp": 34,
+    "tn": 5,
+    "fn": 8,
+    "tpr_sensitivity": 0.7894736842105263,
+    "fpr": 0.8717948717948718,
+    "specificity": 0.1282051282051282,
+    "precision": 0.46875,
+    "f1_score": 0.5882352941176471,
+    "accuracy": 0.45454545454545453,
+    "youden_j": -0.08232118758434548
+  }
+}
