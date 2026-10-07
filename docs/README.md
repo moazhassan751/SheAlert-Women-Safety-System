@@ -24,7 +24,7 @@ This documentation is maintained side-by-side with the codebase so that all team
 SheAlert is developed by BS Artificial Intelligence students at Air University, Islamabad (Department of Creative Technologies):
 
 * **Mahad Jokhio (231242)**: Motion & Sensor AI (*Module 1: Sensor Collection & Normalization, Module 2: Multiclass LSTM*).
-* **Moaz Hassan Khan Manj (231168)**: Audio Pipeline & Fusion Engine (*Module 3: Pre-processing & Cascaded VAD, Module 4: Urdu Distress Audio Fine-tuning, Module 5: Context-Adaptive Late Fusion*).
+* **Moaz Hassan Khan Manj (231168)**: Audio Pipeline & Fusion Engine (*Module 3: Pre-processing & Cascaded VAD, Module 4: Urdu Distress Audio Pipeline (Stage 1 Frozen YAMNet + MLP Head; Fine-Tuning Pending), Module 5: Context-Adaptive Late Fusion*).
 * **Hunain Ahmed (231156)**: Confirmation UI, SOS Pipeline & App (*Module 6: Confirmation Window, Module 7: Camera Fail-Safe, Module 8: Alert Dispatch, Module 9: Flutter App & Validation*).
 
 **Supervisory Team:**
@@ -43,4 +43,4 @@ cd shealert_audio_pipeline
 pytest -v
 ```
 
-All 28 automated test suites should pass cleanly.
+All 50 automated tests should pass cleanly.
