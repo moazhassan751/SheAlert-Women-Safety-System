@@ -11,6 +11,7 @@ shealert_audio_pipeline/output/cached_embeddings/
 # Local pipeline backup snapshots
 shealert_audio_pipeline/output_backup_*/
 shealert_audio_pipeline/output_frozen_split_v1/
+docs_backup_before_fix/
 
 # Python Cache & Bytecode
 __pycache__/
