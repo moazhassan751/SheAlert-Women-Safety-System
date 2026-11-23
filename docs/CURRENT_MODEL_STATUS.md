@@ -1,0 +1,132 @@
+# SheAlert Current Model Status
+
+**Status date:** 2026-11-23
+
+This document is the canonical source for current Stage 1 audio-model claims. Historical and rejected experiment values remain in archived audit reports and must not be presented as current.
+
+## 1. Authoritative model
+
+Current validated candidate:
+
+- Frozen YAMNet 1024-dimensional frame embeddings
+- Mean pooling plus max pooling
+- 2048-dimensional feature vector
+- StandardScaler
+- Ridge classification head
+- Three classes: Distress, Aggression, Normal
+- 3-second center-crop input
+- 16 kHz, 48,000 float32 samples
+
+The ridge head is not YAMNet fine-tuning and does not alter YAMNet weights.
+
+## 2. Verified data split
+
+- Public datasets only
+- 22,229 clips in the verified five-fold public-CV split
+- 21,889 clips used in the corrected 5-fold verified-CV ridge comparison
+- 76 RealWorld-Urdu clips held out from model selection
+- 340 ambiguous UrduSpeech clips excluded and quarantined
+- Nested 3-way rotations
+- Three seeds: 11, 29, 43
+- Threshold and calibration fitting are validation-only
+
+The 340 quarantined rows are not silently relabeled or hidden in the test set. They remain documented in `output/label_assignment_audit.csv`.
+
+## 3. Validated performance
+
+Three-seed ridge result:
+
+| Metric | Value |
+|---|---:|
+| Pooled macro-F1 | 73.2984% |
+| Pooled weighted-F1 | 73.3619% |
+| Pooled accuracy | 73.5529% |
+
+Per-class pooled performance:
+
+| Class | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Distress | 70.4808% | 62.6996% | 66.3629% |
+| Aggression | 75.3998% | 77.6991% | 76.5322% |
+| Normal | 74.3858% | 79.8048% | 77.0001% |
+
+Verified frozen MLP baseline:
+
+- Pooled macro-F1: 71.6431%
+- Ridge improvement: +1.6553 percentage points
+
+These values supersede older 22,291-clip and full-clip results for the corrected, deployment-matched public-CV protocol.
+
+## 4. Matched-FAR results
+
+Mean validation-fitted temperature: 0.5592.
+
+| Normal false-alarm rate target | Distress recall | Distress precision |
+|---:|---:|---:|
+| 1% | 19.14 +/- 4.50% | 90.95% |
+| 5% | 42.87 +/- 4.52% | 82.37% |
+| 10% | 55.65 +/- 4.20% | 74.28% |
+| 20% | 70.53 +/- 3.25% | 63.99% |
+
+Distress ROC-AUC: 0.8356 +/- 0.0121.
+
+Distress PR-AUC: 0.7398 +/- 0.0183.
+
+These are clip-window results. False alarms per monitoring hour and k-of-n temporal smoothing are not yet measured because continuous held-out streams are unavailable.
+
+## 5. TFLite deployment
+
+| Artifact | Size | Host mean latency |
+|---|---:|---:|
+| Ridge FP32 TFLite | 12.311 MB | 13.78 ms |
+| Ridge FP16 TFLite | 6.178 MB | 13.73 ms |
+| Ridge Keras head | 0.165 MB | Not applicable |
+
+Real-audio parity:
+
+- 100 real held-out Fold 2 clips
+- FP32 class agreement: 100%
+- FP16 class agreement: 100%
+- FP16 maximum probability difference: 0.01005989
+
+Physical Android latency is NOT MEASURED.
+
+## 6. Out-of-distribution result
+
+RealWorld-Urdu:
+
+- 76 clips
+- 37 Aggression
+- 39 Normal
+- 0 Distress
+- Ridge accuracy: 43.42%
+
+This set cannot validate assault-distress recall. It is retained as an independent domain-shift check only.
+
+## 7. Files
+
+- Keras candidate: `shealert_audio_pipeline/output/models/shealert_verified_ridge_head.keras`
+- FP32 candidate: `shealert_audio_pipeline/output/models/shealert_verified_ridge_fp32.tflite`
+- FP16 candidate: `shealert_audio_pipeline/output/models/shealert_verified_ridge_fp16.tflite`
+- Three-seed CV result: `shealert_audio_pipeline/output/verified_head_variants.json`
+- Matched-FAR result: `shealert_audio_pipeline/output/ridge_matched_far.json`
+- Real-audio parity: `shealert_audio_pipeline/stage1_verification/verified_ridge/real_audio_parity.json`
+- Reproduction script: `shealert_audio_pipeline/export_verified_ridge_head.py`
+
+## 8. Rejected historical results
+
+Do not use these as current model claims:
+
+- 75.97% and 75.79% historical aggregate accuracy/F1
+- 87.52% historical safety-gated distress recall
+- 78.61% full-clip cached baseline
+- 46.72% center-crop baseline
+- 44.67% fine-tuned macro-F1
+- 72.78% fine-tuned Normal FAR
+- Fine-tuned 68% FP16 class agreement
+
+These values describe older datasets, splitting protocols, full-clip pooling, or rejected fine-tuned artifacts.
+
+## 9. Current limitation
+
+The current model does not cover custom assault-specific Urdu phrases such as bachao, madad karo, and choro mujhe. Those phrases are not in the public-corpus model and remain outside public-data Stage 1.
