@@ -19,7 +19,7 @@ sys.path.insert(0, str(PIPELINE_ROOT))
 
 import config
 from utils import resolve_relative_path
-from models.yamnet_classifier import load_yamnet_backbone
+from models.yamnet_classifier import apply_finetuned_yamnet_weights, load_yamnet_backbone
 from train_stage1_e2e import load_audio_waveform
 
 def test_parity(num_clips: int = 100):
@@ -39,13 +39,8 @@ def test_parity(num_clips: int = 100):
     print("Loading YAMNet backbone...")
     yamnet = load_yamnet_backbone()
     if yamnet_weights_path.exists():
-        y = yamnet._yamnet
-        target_vars = [v for v in y.variables if "layer14" in v.name or "layer13" in v.name]
-        trainable = [v for v in target_vars if "kernel" in v.name or "beta" in v.name]
-        weights = np.load(str(yamnet_weights_path))
-        for i, v in enumerate(trainable):
-            v.assign(weights[f"w_{i}"])
-        print(f"Assigned {len(trainable)} fine-tuned weights.")
+        restored = apply_finetuned_yamnet_weights(yamnet, yamnet_weights_path)
+        print(f"Assigned {restored} fine-tuned weights.")
         
     @tf.function(input_signature=[tf.TensorSpec(shape=[48000], dtype=tf.float32)])
     def keras_predict(wav):

@@ -23,7 +23,13 @@ sys.path.insert(0, str(PIPELINE_ROOT))
 
 import config
 from utils import resolve_relative_path
-from models.yamnet_classifier import load_yamnet_backbone, LABEL_TO_INDEX, INDEX_TO_LABEL, NUM_CLASSES
+from models.yamnet_classifier import (
+    apply_finetuned_yamnet_weights,
+    load_yamnet_backbone,
+    LABEL_TO_INDEX,
+    INDEX_TO_LABEL,
+    NUM_CLASSES,
+)
 from train_stage1_e2e import load_audio_waveform
 
 
@@ -116,13 +122,8 @@ def main():
     print("\n[1/2] Evaluating Fine-Tuned Keras End-to-End Model...")
     yamnet = load_yamnet_backbone()
     if args.yamnet_weights.exists():
-        y = yamnet._yamnet
-        target_vars = [v for v in y.variables if "layer14" in v.name or "layer13" in v.name]
-        yamnet_trainable = [v for v in target_vars if "kernel" in v.name or "beta" in v.name]
-        best_weights = np.load(str(args.yamnet_weights))
-        for i, v in enumerate(yamnet_trainable):
-            v.assign(best_weights[f"w_{i}"])
-        print(f"  Applied fine-tuned weights to {len(yamnet_trainable)} backbone tensors.")
+        restored = apply_finetuned_yamnet_weights(yamnet, args.yamnet_weights)
+        print(f"  Applied fine-tuned weights to {restored} backbone tensors.")
 
     head = tf.keras.models.load_model(str(args.head_path))
 

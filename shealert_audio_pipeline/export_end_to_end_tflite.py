@@ -27,7 +27,11 @@ PIPELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PIPELINE_ROOT))
 
 import config
-from models.yamnet_classifier import load_yamnet_backbone, NUM_CLASSES
+from models.yamnet_classifier import (
+    apply_finetuned_yamnet_weights,
+    load_yamnet_backbone,
+    NUM_CLASSES,
+)
 
 
 class EndToEndDualPoolingModule(tf.Module):
@@ -150,13 +154,8 @@ def main():
 
     if args.yamnet_weights and args.yamnet_weights.exists():
         print(f"Applying fine-tuned YAMNet weights from {args.yamnet_weights.name}...")
-        y = yamnet._yamnet
-        target_vars = [v for v in y.variables if "layer14" in v.name or "layer13" in v.name]
-        yamnet_trainable = [v for v in target_vars if "kernel" in v.name or "beta" in v.name]
-        best_weights = np.load(str(args.yamnet_weights))
-        for i, v in enumerate(yamnet_trainable):
-            v.assign(best_weights[f"w_{i}"])
-        print(f"Successfully applied fine-tuned weights to {len(yamnet_trainable)} backbone tensors.")
+        restored = apply_finetuned_yamnet_weights(yamnet, args.yamnet_weights)
+        print(f"Successfully applied fine-tuned weights to {restored} backbone tensors.")
 
     print(f"Loading trained safety classifier head from {args.head_path.name}...")
     head = tf.keras.models.load_model(str(args.head_path))

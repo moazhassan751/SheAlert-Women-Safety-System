@@ -36,6 +36,7 @@ sys.path.insert(0, str(PIPELINE_ROOT))
 import config
 from utils import resolve_relative_path
 from models.yamnet_classifier import (
+    apply_finetuned_yamnet_weights,
     load_yamnet_backbone,
     build_classifier_head,
     LABEL_TO_INDEX,
@@ -77,8 +78,14 @@ def parse_args():
     parser.add_argument(
         "--distress-weight",
         type=float,
-        default=1.3,
+        default=1.0,
         help="Loss multiplier for Distress class.",
+    )
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=32,
+        help="Mini-batch size for stable BatchNorm and gradient updates.",
     )
     parser.add_argument(
         "--output-dir",
@@ -445,8 +452,9 @@ def main():
     # 6. Optimizer, LR Schedule & Gradient-Safe Train Step
     class_weights = tf.constant([args.distress_weight, 1.0, 1.0], dtype=tf.float32)
 
-    warmup_steps = args.warmup_epochs * len(train_data)
-    total_steps = args.epochs * len(train_data)
+    num_batches = max(1, (len(train_data) + args.batch_size - 1) // args.batch_size)
+    warmup_steps = args.warmup_epochs * num_batches
+    total_steps = args.epochs * num_batches
 
     class WarmupCosineDecay(tf.keras.optimizers.schedules.LearningRateSchedule):
         """Linear warmup followed by cosine decay — standard for fine-tuning pre-trained networks."""
@@ -485,21 +493,33 @@ def main():
 
     @tf.function(
         input_signature=[
-            tf.TensorSpec(shape=[48000], dtype=tf.float32),
-            tf.TensorSpec(shape=[], dtype=tf.int32),
+            tf.TensorSpec(shape=[None, 48000], dtype=tf.float32),
+            tf.TensorSpec(shape=[None], dtype=tf.int32),
         ]
     )
-    def train_step(wav, label):
+    def train_step(wav_batch, label_batch):
         with tf.GradientTape() as tape:
-            _, embs, _ = yamnet_model(wav)
-            mean_emb = tf.reduce_mean(embs, axis=0)
-            max_emb = tf.reduce_max(embs, axis=0)
-            dual_emb = tf.expand_dims(tf.concat([mean_emb, max_emb], axis=0), 0)
-            probs = head(dual_emb, training=True)
+            def dual_pool_one(wav):
+                _, embs, _ = yamnet_model(wav)
+                mean_emb = tf.reduce_mean(embs, axis=0)
+                max_emb = tf.reduce_max(embs, axis=0)
+                return tf.concat([mean_emb, max_emb], axis=0)
 
-            sample_weight = tf.gather(class_weights, label)
-            one_hot = tf.one_hot(label, NUM_CLASSES)
-            loss = tf.reduce_sum(-one_hot * tf.math.log(tf.clip_by_value(probs, 1e-7, 1.0))) * sample_weight
+            dual_emb = tf.map_fn(
+                dual_pool_one,
+                wav_batch,
+                fn_output_signature=tf.TensorSpec(shape=[2048], dtype=tf.float32),
+            )
+            probs = head(dual_emb, training=False)
+
+            sample_weight = tf.gather(class_weights, label_batch)
+            one_hot = tf.one_hot(label_batch, NUM_CLASSES)
+            loss = tf.reduce_mean(
+                tf.reduce_sum(
+                    -one_hot * tf.math.log(tf.clip_by_value(probs, 1e-7, 1.0)),
+                    axis=1,
+                ) * sample_weight
+            )
 
         grads = tape.gradient(loss, all_trainable)
         grads = [g if g is not None else tf.zeros_like(v) for g, v in zip(grads, all_trainable)]
@@ -518,28 +538,43 @@ def main():
         t_epoch_start = time.time()
         np.random.shuffle(train_data)
         running_loss = 0.0
+        completed_clips = 0
 
-        for i, item in enumerate(train_data):
-            if "waveform" in item:
-                wav = item["waveform"]
-            else:
-                abs_p = resolve_relative_path(item["filepath"])
-                if not abs_p.exists():
-                    continue
-                try:
-                    wav = load_audio_waveform(abs_p)
-                except Exception:
-                    continue
+        for batch_start in range(0, len(train_data), args.batch_size):
+            batch_items = train_data[batch_start:batch_start + args.batch_size]
+            waveforms = []
+            labels = []
+            for item in batch_items:
+                if "waveform" in item:
+                    wav = item["waveform"]
+                else:
+                    abs_p = resolve_relative_path(item["filepath"])
+                    if not abs_p.exists():
+                        continue
+                    try:
+                        wav = load_audio_waveform(abs_p)
+                    except Exception:
+                        continue
+                waveforms.append(wav)
+                labels.append(item["label_idx"])
 
-            wav_t = tf.constant(wav, dtype=tf.float32)
-            label_t = tf.constant(item["label_idx"], dtype=tf.int32)
-            loss_val = train_step(wav_t, label_t)
+            if not waveforms:
+                continue
+            wav_batch = tf.constant(np.stack(waveforms), dtype=tf.float32)
+            label_batch = tf.constant(np.asarray(labels, dtype=np.int32), dtype=tf.int32)
+            loss_val = train_step(wav_batch, label_batch)
             running_loss += float(loss_val)
+            completed_clips += len(waveforms)
 
-            if (i + 1) % 500 == 0:
-                print(f"  [Epoch {epoch}] Step {i+1}/{len(train_data)} | Avg Loss: {running_loss/(i+1):.4f}", flush=True)
+            batch_number = batch_start // args.batch_size + 1
+            if batch_number % 16 == 0:
+                print(
+                    f"  [Epoch {epoch}] Batch {batch_number}/{num_batches} "
+                    f"| Avg Loss: {running_loss/max(completed_clips//args.batch_size, 1):.4f}",
+                    flush=True,
+                )
 
-        epoch_loss = running_loss / len(train_data)
+        epoch_loss = running_loss / num_batches
         epoch_time = time.time() - t_epoch_start
 
         # Validate after each epoch
@@ -551,8 +586,8 @@ def main():
         val_scream = val_metrics["scream_distress_rec"]
         val_fa = val_metrics["speech_normal_fa"]
 
-        # Composite score: balances overall quality (F1) with safety priority (Distress Recall)
-        composite = 0.6 * val_macro + 0.4 * val_dist
+        # Select on overall quality and safety recall, while penalizing Normal speech false alarms.
+        composite = 0.6 * val_macro + 0.4 * val_dist - 0.25 * val_fa
 
         print(
             f"Epoch {epoch:2d}/{args.epochs:2d} ({epoch_time:.1f}s) | "
@@ -578,6 +613,7 @@ def main():
             np.savez(
                 str(args.output_dir / "fine_tuned_yamnet_weights.npz"),
                 **{f"w_{i}": v.numpy() for i, v in enumerate(yamnet_trainable)},
+                variable_names=np.asarray([v.name for v in yamnet_trainable], dtype=object),
             )
             print(f"  --> New best (Composite={composite:.2f}, F1={val_macro:.2f}%, DistRec={val_dist:.2f}%)")
         else:
@@ -594,9 +630,8 @@ def main():
     if best_head_path.exists() and best_weights_path.exists():
         print(f"\nRestoring best checkpoint from epoch {best_epoch} for final evaluation...")
         head = tf.keras.models.load_model(str(best_head_path))
-        best_weights = np.load(str(best_weights_path))
-        for i, v in enumerate(yamnet_trainable):
-            v.assign(best_weights[f"w_{i}"])
+        restored = apply_finetuned_yamnet_weights(yamnet_model, best_weights_path)
+        print(f"Restored {restored} fine-tuned YAMNet tensors by variable name.")
 
     # 8. Final Report & Comparison
     final_metrics = evaluate_model(yamnet_model, head, val_data)

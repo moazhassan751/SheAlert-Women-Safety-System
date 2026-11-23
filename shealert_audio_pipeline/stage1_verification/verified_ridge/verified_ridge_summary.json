@@ -1,0 +1,59 @@
+{
+  "public_data_only": true,
+  "verified_label_subset": true,
+  "alpha": 1.0,
+  "train_rows": 21889,
+  "train_macro_f1": 0.816951749295999,
+  "train_confusion_matrix": [
+    [
+      5325,
+      805,
+      1071
+    ],
+    [
+      559,
+      5438,
+      496
+    ],
+    [
+      696,
+      339,
+      7160
+    ]
+  ],
+  "per_class": {
+    "Distress": {
+      "precision": 0.8092705167173252,
+      "recall": 0.7394806276905985,
+      "f1-score": 0.7728031347507438,
+      "support": 7201.0
+    },
+    "Aggression": {
+      "precision": 0.826192646611972,
+      "recall": 0.8375173263514554,
+      "f1-score": 0.8318164435946462,
+      "support": 6493.0
+    },
+    "Normal": {
+      "precision": 0.8204423054887132,
+      "recall": 0.8737034777303234,
+      "f1-score": 0.8462356695426072,
+      "support": 8195.0
+    },
+    "accuracy": 0.818813102471561,
+    "macro avg": {
+      "precision": 0.8186351562726703,
+      "recall": 0.8169004772574592,
+      "f1-score": 0.816951749295999,
+      "support": 21889.0
+    },
+    "weighted avg": {
+      "precision": 0.8184727734849924,
+      "recall": 0.818813102471561,
+      "f1-score": 0.8178007608160176,
+      "support": 21889.0
+    }
+  },
+  "head_path": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\stage1_verification\\verified_ridge\\verified_ridge_head.keras",
+  "ridge_parameters": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\stage1_verification\\verified_ridge\\ridge_parameters.npz"
+}

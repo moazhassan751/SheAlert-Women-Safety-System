@@ -33,6 +33,42 @@ def load_yamnet_backbone(local_path: Optional[str] = None) -> tf.saved_model:
     return tf.saved_model.load(model_path)
 
 
+def apply_finetuned_yamnet_weights(yamnet_model: tf.saved_model, weights_path: Path) -> int:
+    """Restore fine-tuned YAMNet tensors by variable name, with legacy index fallback."""
+    y = yamnet_model._yamnet
+    target_vars = [
+        variable for variable in y.variables
+        if ("layer14" in variable.name or "layer13" in variable.name)
+        and ("kernel" in variable.name or "beta" in variable.name)
+    ]
+    weights = np.load(str(weights_path), allow_pickle=True)
+    names = weights["variable_names"] if "variable_names" in weights.files else None
+
+    if names is not None:
+        name_to_array = {
+            str(name): weights[f"w_{index}"]
+            for index, name in enumerate(names.tolist())
+        }
+        restored = 0
+        for variable in target_vars:
+            if variable.name in name_to_array:
+                variable.assign(name_to_array[variable.name])
+                restored += 1
+        if restored != len(target_vars):
+            raise ValueError(
+                f"Fine-tuned YAMNet weight mismatch: restored {restored}/{len(target_vars)} tensors"
+            )
+        return restored
+
+    if len(target_vars) != len(
+        [key for key in weights.files if key.startswith("w_")]
+    ):
+        raise ValueError("Legacy fine-tuned YAMNet weight count mismatch")
+    for index, variable in enumerate(target_vars):
+        variable.assign(weights[f"w_{index}"])
+    return len(target_vars)
+
+
 def build_classifier_head(
     embedding_dim: int = EMBEDDING_DIM,
     num_classes: int = NUM_CLASSES,

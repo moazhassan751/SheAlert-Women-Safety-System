@@ -1,0 +1,16 @@
+{
+  "num_clips": 100,
+  "head": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\stage1_verification\\verified_ridge\\verified_ridge_head.keras",
+  "fp32": {
+    "max_abs_diff": 6.22868537902832e-06,
+    "mean_abs_diff": 1.0446707392475219e-06,
+    "class_agreement_pct": 100.0,
+    "keras_to_ground_truth_agreement_pct": 85.0
+  },
+  "fp16": {
+    "max_abs_diff": 0.010059893131256104,
+    "mean_abs_diff": 0.0014326921664178371,
+    "class_agreement_pct": 100.0,
+    "keras_to_ground_truth_agreement_pct": 85.0
+  }
+}
