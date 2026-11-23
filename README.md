@@ -1,6 +1,6 @@
 # SheAlert: An Automatic Women Safety System Using Sensors, Audio, and Camera
 
-[![Tests](https://img.shields.io/badge/pytest-71%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/pytest-82%20passed-brightgreen.svg)]()
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)]()
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Flutter-purple.svg)]()
 [![Institution](https://img.shields.io/badge/Air%20University-Islamabad-red.svg)]()
@@ -126,13 +126,17 @@ SheAlert-Women-Safety-System/
 * **Zero-Leakage 5-Fold Group Stratification:** Combinatorial optimization (Seed 11) partitioned clips into 5 balanced folds with **absolute zero group/speaker leakage across folds** (confirmed by group-overlap test: 0 shared groups) and all 9 datasets represented per fold.
 * **Module 3 (3-Tier Audio Cascade):** Implemented Spectral Noise Reduction (FR-3.0), Tier 1 WebRTC VAD (FR-3.2), Tier 2 Lightweight DSP Filter (FR-3.3: RMS, Pitch, ZCR 2-of-3 voting), and Mic Interruption Watchdog (FR-3.5). Cascade audited on 1,306 real clips to establish evidence-based thresholds.
 * **Module 5 (Context-Adaptive Late Fusion):** Implemented dynamic weighted fusion ($\text{Threat} = W_1 \cdot s + W_2 \cdot a$), noise and running state modulation, hardware fail-safe fallbacks, and user personalization feedback loop.
-* **Stage 1 Technical Audit & Step 1B Status:** Rigorous re-evaluation confirmed Step 1B fine-tuning regressed on matched-FAR vs frozen baseline; UrduSER +58% was a single-speaker artifact ($n=50$ clips); Step 1B marked FAILED / NOT COMPLETE; TFLite deployment handover blocked pending proper re-training.
-* **Isolated OOD Partition:** Isolated *RealWorld-Urdu* ($77$ clips) as an independent out-of-distribution benchmark.
-* **Automated Verification:** 67 automated tests covering QC filtering, cross-fold zero leakage, 3-tier cascade early-exits, context-adaptive late fusion, ROC optimization, and Stage 2 pipeline.
+* **Stage 1 Technical Audit & Step 1B Status:** Rigorous re-evaluation confirmed Step 1B fine-tuning regressed on matched-FAR vs frozen baseline; UrduSER +58% was a single-speaker artifact ($n=50$ clips); Step 1B is rejected. The corrected ridge candidate is the latest validated head.
+* **Isolated OOD Partition:** RealWorld-Urdu remains held out as an independent out-of-distribution benchmark. The corrected set contains 76 clips and no Distress labels.
+* **Current verified ridge candidate:** 73.30% pooled macro-F1, 73.55% pooled accuracy, 6.18 MB FP16 TFLite, 100% real-clip FP16 class agreement. Full details are in `docs/CURRENT_MODEL_STATUS.md`.
+* **Automated Verification:** 82 automated tests cover QC filtering, cross-fold zero leakage, 3-tier cascade early-exits, context-adaptive late fusion, ROC optimization, Stage 1/2 pipeline guards, and verified ridge exports.
 
 ---
 
 ## 🛠 Quickstart: Running & Verifying the Pipeline
+
+> **Canonical current model status:** [`docs/CURRENT_MODEL_STATUS.md`](docs/CURRENT_MODEL_STATUS.md)
+> Historical reports may contain superseded full-clip, fine-tuned, or pre-deduplication values. Use the canonical status document for current claims.
 
 ### 1. Environment Setup
 ```bash
@@ -144,7 +148,7 @@ pip install -r requirements.txt
 ```bash
 pytest tests/ -v
 ```
-*(All 67 tests should pass).*
+*(All 82 project tests should pass.)*
 
 ### 3. Generate or Inspect Manifests
 ```bash

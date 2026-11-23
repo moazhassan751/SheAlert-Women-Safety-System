@@ -10,6 +10,7 @@ This documentation is maintained side-by-side with the codebase so that all team
 
 | Document | Purpose | Target Audience |
 |---|---|---|
+| [Current Model Status](CURRENT_MODEL_STATUS.md) | Canonical current ridge/frozen-YAMNet metrics, artifacts, matched-FAR results, and historical rejection notes. | All Team Members, Supervisors, Panel |
 | [System Architecture Overview](file:///f:/SheAlert-Women-Safety-System/docs/ARCHITECTURE_OVERVIEW.md) | High-level system design, multi-modal pipeline, functional requirements (FR), and module boundaries. | All Team Members, Supervisors, Panel |
 | [Stage 1 Technical Validation Audit](file:///f:/SheAlert-Women-Safety-System/docs/STAGE_1_VALIDATION_AUDIT.md) | Comprehensive scientific audit, matched-FAR comparison, UrduSER speaker analysis, and Step 1B resolution. | Supervisors, External Examiners, Panel |
 | [Android Integration & Mobile Deployment Guide](file:///f:/SheAlert-Women-Safety-System/docs/ANDROID_INTEGRATION_GUIDE.md) | Complete Kotlin integration guide, 3-tier cascade, late fusion, and TFLite execution. | Mobile Leads (Hunain, Mahad) |
@@ -47,4 +48,4 @@ cd shealert_audio_pipeline
 pytest -v
 ```
 
-All 71 automated tests should pass cleanly (100% pass rate).
+All 82 SheAlert project tests should pass cleanly (100% pass rate). Root pytest discovery is restricted to `shealert_audio_pipeline/tests/`.
