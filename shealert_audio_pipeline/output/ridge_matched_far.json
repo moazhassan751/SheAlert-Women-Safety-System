@@ -1,0 +1,1573 @@
+{
+  "public_data_only": true,
+  "verified_label_subset": true,
+  "method": "validation-fitted temperature and validation-fitted Normal-FAR thresholds",
+  "mean_temperature": 0.5591934773190562,
+  "temperature_std": 0.017379783297151088,
+  "operating_points": {
+    "0.01": {
+      "mean_threshold": 0.869960983800237,
+      "mean_distress_recall": 0.19137384403446164,
+      "std_distress_recall": 0.04503751572511361,
+      "mean_normal_false_alarm_rate": 0.010233689251933187,
+      "std_normal_false_alarm_rate": 0.004386840634747214,
+      "mean_distress_precision": 0.9095063986864229
+    },
+    "0.05": {
+      "mean_threshold": 0.6507304074647666,
+      "mean_distress_recall": 0.4287197685803118,
+      "std_distress_recall": 0.04523607536991141,
+      "mean_normal_false_alarm_rate": 0.048409657466670156,
+      "std_normal_false_alarm_rate": 0.010250850922911519,
+      "mean_distress_precision": 0.8236604233488484
+    },
+    "0.1": {
+      "mean_threshold": 0.508364483657811,
+      "mean_distress_recall": 0.5565146777575444,
+      "std_distress_recall": 0.04200647858520576,
+      "mean_normal_false_alarm_rate": 0.1015247829846745,
+      "std_normal_false_alarm_rate": 0.01589828607574419,
+      "mean_distress_precision": 0.742787685964491
+    },
+    "0.2": {
+      "mean_threshold": 0.33246253395609343,
+      "mean_distress_recall": 0.7052899913519525,
+      "std_distress_recall": 0.03247969412967891,
+      "mean_normal_false_alarm_rate": 0.20805700400534455,
+      "std_normal_false_alarm_rate": 0.026991109589009864,
+      "mean_distress_precision": 0.6399130977752279
+    }
+  },
+  "records": [
+    {
+      "seed": 11,
+      "test_fold": 0,
+      "val_fold": 1,
+      "temperature": 0.5693571736326197,
+      "distress_roc_auc": 0.8257622164721661,
+      "distress_pr_auc": 0.7348094099184483,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8221923745689814,
+          "distress_recall": 0.2551867219917012,
+          "distress_precision": 0.8956310679611651,
+          "normal_false_alarm_rate": 0.018050541516245487,
+          "confusion_matrix": [
+            [
+              369,
+              504,
+              573
+            ],
+            [
+              13,
+              1121,
+              137
+            ],
+            [
+              30,
+              139,
+              1493
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6005069432872419,
+          "distress_recall": 0.4827109266943292,
+          "distress_precision": 0.8116279069767441,
+          "normal_false_alarm_rate": 0.06558363417569193,
+          "confusion_matrix": [
+            [
+              698,
+              349,
+              399
+            ],
+            [
+              53,
+              1090,
+              128
+            ],
+            [
+              109,
+              126,
+              1427
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.4989980121347322,
+          "distress_recall": 0.578838174273859,
+          "distress_precision": 0.7361477572559367,
+          "normal_false_alarm_rate": 0.12575210589651023,
+          "confusion_matrix": [
+            [
+              837,
+              290,
+              319
+            ],
+            [
+              91,
+              1059,
+              121
+            ],
+            [
+              209,
+              112,
+              1341
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.3487783326345761,
+          "distress_recall": 0.69432918395574,
+          "distress_precision": 0.6267166042446941,
+          "normal_false_alarm_rate": 0.2490974729241877,
+          "confusion_matrix": [
+            [
+              1004,
+              197,
+              245
+            ],
+            [
+              184,
+              984,
+              103
+            ],
+            [
+              414,
+              85,
+              1163
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "test_fold": 1,
+      "val_fold": 2,
+      "temperature": 0.5370812386941196,
+      "distress_roc_auc": 0.8236281110415263,
+      "distress_pr_auc": 0.7306067749846415,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8763643459510195,
+          "distress_recall": 0.17581653926337734,
+          "distress_precision": 0.8971631205673759,
+          "normal_false_alarm_rate": 0.006798516687268232,
+          "confusion_matrix": [
+            [
+              253,
+              607,
+              579
+            ],
+            [
+              18,
+              1160,
+              139
+            ],
+            [
+              11,
+              251,
+              1356
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6367605780230267,
+          "distress_recall": 0.43710910354412785,
+          "distress_precision": 0.8168831168831169,
+          "normal_false_alarm_rate": 0.03893695920889988,
+          "confusion_matrix": [
+            [
+              629,
+              415,
+              395
+            ],
+            [
+              78,
+              1113,
+              126
+            ],
+            [
+              63,
+              238,
+              1317
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.47284615229179794,
+          "distress_recall": 0.5837387074357192,
+          "distress_precision": 0.7291666666666666,
+          "normal_false_alarm_rate": 0.09517923362175525,
+          "confusion_matrix": [
+            [
+              840,
+              307,
+              292
+            ],
+            [
+              158,
+              1049,
+              110
+            ],
+            [
+              154,
+              212,
+              1252
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.2971230799585119,
+          "distress_recall": 0.7157748436414176,
+          "distress_precision": 0.622356495468278,
+          "normal_false_alarm_rate": 0.1996291718170581,
+          "confusion_matrix": [
+            [
+              1030,
+              206,
+              203
+            ],
+            [
+              302,
+              930,
+              85
+            ],
+            [
+              323,
+              175,
+              1120
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "test_fold": 2,
+      "val_fold": 3,
+      "temperature": 0.5494521307256203,
+      "distress_roc_auc": 0.8410622571007873,
+      "distress_pr_auc": 0.7421648341535036,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8905803916946989,
+          "distress_recall": 0.16596931659693165,
+          "distress_precision": 0.937007874015748,
+          "normal_false_alarm_rate": 0.005415162454873646,
+          "confusion_matrix": [
+            [
+              238,
+              476,
+              720
+            ],
+            [
+              7,
+              1123,
+              150
+            ],
+            [
+              9,
+              116,
+              1537
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6995977301500405,
+          "distress_recall": 0.3633193863319386,
+          "distress_precision": 0.8336,
+          "normal_false_alarm_rate": 0.03910950661853189,
+          "confusion_matrix": [
+            [
+              521,
+              334,
+              579
+            ],
+            [
+              39,
+              1100,
+              141
+            ],
+            [
+              65,
+              101,
+              1496
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.5578637789484677,
+          "distress_recall": 0.48675034867503486,
+          "distress_precision": 0.7704194260485652,
+          "normal_false_alarm_rate": 0.07701564380264742,
+          "confusion_matrix": [
+            [
+              698,
+              255,
+              481
+            ],
+            [
+              80,
+              1069,
+              131
+            ],
+            [
+              128,
+              92,
+              1442
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.3498481762404004,
+          "distress_recall": 0.6645746164574616,
+          "distress_precision": 0.6664335664335664,
+          "normal_false_alarm_rate": 0.17087845968712395,
+          "confusion_matrix": [
+            [
+              953,
+              143,
+              338
+            ],
+            [
+              193,
+              975,
+              112
+            ],
+            [
+              284,
+              78,
+              1300
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "test_fold": 3,
+      "val_fold": 4,
+      "temperature": 0.5871835820756728,
+      "distress_roc_auc": 0.8566081227610896,
+      "distress_pr_auc": 0.7729847897325726,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8564510943714853,
+          "distress_recall": 0.22955326460481099,
+          "distress_precision": 0.9277777777777778,
+          "normal_false_alarm_rate": 0.010500308832612723,
+          "confusion_matrix": [
+            [
+              334,
+              509,
+              612
+            ],
+            [
+              9,
+              1101,
+              193
+            ],
+            [
+              17,
+              142,
+              1460
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6430663691325713,
+          "distress_recall": 0.46872852233676976,
+          "distress_precision": 0.8317073170731707,
+          "normal_false_alarm_rate": 0.054354539839407044,
+          "confusion_matrix": [
+            [
+              682,
+              333,
+              440
+            ],
+            [
+              50,
+              1069,
+              184
+            ],
+            [
+              88,
+              126,
+              1405
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.49814896635908196,
+          "distress_recall": 0.6020618556701031,
+          "distress_precision": 0.7493584260051326,
+          "normal_false_alarm_rate": 0.10747374922791847,
+          "confusion_matrix": [
+            [
+              876,
+              226,
+              353
+            ],
+            [
+              119,
+              1012,
+              172
+            ],
+            [
+              174,
+              118,
+              1327
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.32497390415807964,
+          "distress_recall": 0.7615120274914089,
+          "distress_precision": 0.641946697566628,
+          "normal_false_alarm_rate": 0.22606547251389747,
+          "confusion_matrix": [
+            [
+              1108,
+              119,
+              228
+            ],
+            [
+              252,
+              908,
+              143
+            ],
+            [
+              366,
+              89,
+              1164
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "test_fold": 4,
+      "val_fold": 0,
+      "temperature": 0.5528932614672492,
+      "distress_roc_auc": 0.8308911453478393,
+      "distress_pr_auc": 0.7184062976929528,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.904216712415,
+          "distress_recall": 0.13034337771548704,
+          "distress_precision": 0.8899521531100478,
+          "normal_false_alarm_rate": 0.01040391676866585,
+          "confusion_matrix": [
+            [
+              186,
+              557,
+              684
+            ],
+            [
+              6,
+              1081,
+              235
+            ],
+            [
+              17,
+              124,
+              1493
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6737204167309526,
+          "distress_recall": 0.3917309039943938,
+          "distress_precision": 0.8244837758112095,
+          "normal_false_alarm_rate": 0.044063647490820076,
+          "confusion_matrix": [
+            [
+              559,
+              358,
+              510
+            ],
+            [
+              47,
+              1049,
+              226
+            ],
+            [
+              72,
+              116,
+              1446
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.5139655085549744,
+          "distress_recall": 0.5311843027330063,
+          "distress_precision": 0.7288461538461538,
+          "normal_false_alarm_rate": 0.102203182374541,
+          "confusion_matrix": [
+            [
+              758,
+              262,
+              407
+            ],
+            [
+              115,
+              996,
+              211
+            ],
+            [
+              167,
+              98,
+              1369
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.3415891767888992,
+          "distress_recall": 0.6902592852137351,
+          "distress_precision": 0.6421121251629727,
+          "normal_false_alarm_rate": 0.19461444308445533,
+          "confusion_matrix": [
+            [
+              985,
+              167,
+              275
+            ],
+            [
+              231,
+              910,
+              181
+            ],
+            [
+              318,
+              78,
+              1238
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "test_fold": 0,
+      "val_fold": 1,
+      "temperature": 0.5693571736326197,
+      "distress_roc_auc": 0.8257622164721661,
+      "distress_pr_auc": 0.7348094099184483,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8221923745689814,
+          "distress_recall": 0.2551867219917012,
+          "distress_precision": 0.8956310679611651,
+          "normal_false_alarm_rate": 0.018050541516245487,
+          "confusion_matrix": [
+            [
+              369,
+              504,
+              573
+            ],
+            [
+              13,
+              1121,
+              137
+            ],
+            [
+              30,
+              139,
+              1493
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6005069432872419,
+          "distress_recall": 0.4827109266943292,
+          "distress_precision": 0.8116279069767441,
+          "normal_false_alarm_rate": 0.06558363417569193,
+          "confusion_matrix": [
+            [
+              698,
+              349,
+              399
+            ],
+            [
+              53,
+              1090,
+              128
+            ],
+            [
+              109,
+              126,
+              1427
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.4989980121347322,
+          "distress_recall": 0.578838174273859,
+          "distress_precision": 0.7361477572559367,
+          "normal_false_alarm_rate": 0.12575210589651023,
+          "confusion_matrix": [
+            [
+              837,
+              290,
+              319
+            ],
+            [
+              91,
+              1059,
+              121
+            ],
+            [
+              209,
+              112,
+              1341
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.3487783326345761,
+          "distress_recall": 0.69432918395574,
+          "distress_precision": 0.6267166042446941,
+          "normal_false_alarm_rate": 0.2490974729241877,
+          "confusion_matrix": [
+            [
+              1004,
+              197,
+              245
+            ],
+            [
+              184,
+              984,
+              103
+            ],
+            [
+              414,
+              85,
+              1163
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "test_fold": 1,
+      "val_fold": 2,
+      "temperature": 0.5370812386941196,
+      "distress_roc_auc": 0.8236281110415263,
+      "distress_pr_auc": 0.7306067749846415,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8763643459510195,
+          "distress_recall": 0.17581653926337734,
+          "distress_precision": 0.8971631205673759,
+          "normal_false_alarm_rate": 0.006798516687268232,
+          "confusion_matrix": [
+            [
+              253,
+              607,
+              579
+            ],
+            [
+              18,
+              1160,
+              139
+            ],
+            [
+              11,
+              251,
+              1356
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6367605780230267,
+          "distress_recall": 0.43710910354412785,
+          "distress_precision": 0.8168831168831169,
+          "normal_false_alarm_rate": 0.03893695920889988,
+          "confusion_matrix": [
+            [
+              629,
+              415,
+              395
+            ],
+            [
+              78,
+              1113,
+              126
+            ],
+            [
+              63,
+              238,
+              1317
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.47284615229179794,
+          "distress_recall": 0.5837387074357192,
+          "distress_precision": 0.7291666666666666,
+          "normal_false_alarm_rate": 0.09517923362175525,
+          "confusion_matrix": [
+            [
+              840,
+              307,
+              292
+            ],
+            [
+              158,
+              1049,
+              110
+            ],
+            [
+              154,
+              212,
+              1252
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.2971230799585119,
+          "distress_recall": 0.7157748436414176,
+          "distress_precision": 0.622356495468278,
+          "normal_false_alarm_rate": 0.1996291718170581,
+          "confusion_matrix": [
+            [
+              1030,
+              206,
+              203
+            ],
+            [
+              302,
+              930,
+              85
+            ],
+            [
+              323,
+              175,
+              1120
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "test_fold": 2,
+      "val_fold": 3,
+      "temperature": 0.5494521307256203,
+      "distress_roc_auc": 0.8410622571007873,
+      "distress_pr_auc": 0.7421648341535036,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8905803916946989,
+          "distress_recall": 0.16596931659693165,
+          "distress_precision": 0.937007874015748,
+          "normal_false_alarm_rate": 0.005415162454873646,
+          "confusion_matrix": [
+            [
+              238,
+              476,
+              720
+            ],
+            [
+              7,
+              1123,
+              150
+            ],
+            [
+              9,
+              116,
+              1537
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6995977301500405,
+          "distress_recall": 0.3633193863319386,
+          "distress_precision": 0.8336,
+          "normal_false_alarm_rate": 0.03910950661853189,
+          "confusion_matrix": [
+            [
+              521,
+              334,
+              579
+            ],
+            [
+              39,
+              1100,
+              141
+            ],
+            [
+              65,
+              101,
+              1496
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.5578637789484677,
+          "distress_recall": 0.48675034867503486,
+          "distress_precision": 0.7704194260485652,
+          "normal_false_alarm_rate": 0.07701564380264742,
+          "confusion_matrix": [
+            [
+              698,
+              255,
+              481
+            ],
+            [
+              80,
+              1069,
+              131
+            ],
+            [
+              128,
+              92,
+              1442
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.3498481762404004,
+          "distress_recall": 0.6645746164574616,
+          "distress_precision": 0.6664335664335664,
+          "normal_false_alarm_rate": 0.17087845968712395,
+          "confusion_matrix": [
+            [
+              953,
+              143,
+              338
+            ],
+            [
+              193,
+              975,
+              112
+            ],
+            [
+              284,
+              78,
+              1300
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "test_fold": 3,
+      "val_fold": 4,
+      "temperature": 0.5871835820756728,
+      "distress_roc_auc": 0.8566081227610896,
+      "distress_pr_auc": 0.7729847897325726,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8564510943714853,
+          "distress_recall": 0.22955326460481099,
+          "distress_precision": 0.9277777777777778,
+          "normal_false_alarm_rate": 0.010500308832612723,
+          "confusion_matrix": [
+            [
+              334,
+              509,
+              612
+            ],
+            [
+              9,
+              1101,
+              193
+            ],
+            [
+              17,
+              142,
+              1460
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6430663691325713,
+          "distress_recall": 0.46872852233676976,
+          "distress_precision": 0.8317073170731707,
+          "normal_false_alarm_rate": 0.054354539839407044,
+          "confusion_matrix": [
+            [
+              682,
+              333,
+              440
+            ],
+            [
+              50,
+              1069,
+              184
+            ],
+            [
+              88,
+              126,
+              1405
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.49814896635908196,
+          "distress_recall": 0.6020618556701031,
+          "distress_precision": 0.7493584260051326,
+          "normal_false_alarm_rate": 0.10747374922791847,
+          "confusion_matrix": [
+            [
+              876,
+              226,
+              353
+            ],
+            [
+              119,
+              1012,
+              172
+            ],
+            [
+              174,
+              118,
+              1327
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.32497390415807964,
+          "distress_recall": 0.7615120274914089,
+          "distress_precision": 0.641946697566628,
+          "normal_false_alarm_rate": 0.22606547251389747,
+          "confusion_matrix": [
+            [
+              1108,
+              119,
+              228
+            ],
+            [
+              252,
+              908,
+              143
+            ],
+            [
+              366,
+              89,
+              1164
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "test_fold": 4,
+      "val_fold": 0,
+      "temperature": 0.5528932614672492,
+      "distress_roc_auc": 0.8308911453478393,
+      "distress_pr_auc": 0.7184062976929528,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.904216712415,
+          "distress_recall": 0.13034337771548704,
+          "distress_precision": 0.8899521531100478,
+          "normal_false_alarm_rate": 0.01040391676866585,
+          "confusion_matrix": [
+            [
+              186,
+              557,
+              684
+            ],
+            [
+              6,
+              1081,
+              235
+            ],
+            [
+              17,
+              124,
+              1493
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6737204167309526,
+          "distress_recall": 0.3917309039943938,
+          "distress_precision": 0.8244837758112095,
+          "normal_false_alarm_rate": 0.044063647490820076,
+          "confusion_matrix": [
+            [
+              559,
+              358,
+              510
+            ],
+            [
+              47,
+              1049,
+              226
+            ],
+            [
+              72,
+              116,
+              1446
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.5139655085549744,
+          "distress_recall": 0.5311843027330063,
+          "distress_precision": 0.7288461538461538,
+          "normal_false_alarm_rate": 0.102203182374541,
+          "confusion_matrix": [
+            [
+              758,
+              262,
+              407
+            ],
+            [
+              115,
+              996,
+              211
+            ],
+            [
+              167,
+              98,
+              1369
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.3415891767888992,
+          "distress_recall": 0.6902592852137351,
+          "distress_precision": 0.6421121251629727,
+          "normal_false_alarm_rate": 0.19461444308445533,
+          "confusion_matrix": [
+            [
+              985,
+              167,
+              275
+            ],
+            [
+              231,
+              910,
+              181
+            ],
+            [
+              318,
+              78,
+              1238
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "test_fold": 0,
+      "val_fold": 1,
+      "temperature": 0.5693571736326197,
+      "distress_roc_auc": 0.8257622164721661,
+      "distress_pr_auc": 0.7348094099184483,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8221923745689814,
+          "distress_recall": 0.2551867219917012,
+          "distress_precision": 0.8956310679611651,
+          "normal_false_alarm_rate": 0.018050541516245487,
+          "confusion_matrix": [
+            [
+              369,
+              504,
+              573
+            ],
+            [
+              13,
+              1121,
+              137
+            ],
+            [
+              30,
+              139,
+              1493
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6005069432872419,
+          "distress_recall": 0.4827109266943292,
+          "distress_precision": 0.8116279069767441,
+          "normal_false_alarm_rate": 0.06558363417569193,
+          "confusion_matrix": [
+            [
+              698,
+              349,
+              399
+            ],
+            [
+              53,
+              1090,
+              128
+            ],
+            [
+              109,
+              126,
+              1427
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.4989980121347322,
+          "distress_recall": 0.578838174273859,
+          "distress_precision": 0.7361477572559367,
+          "normal_false_alarm_rate": 0.12575210589651023,
+          "confusion_matrix": [
+            [
+              837,
+              290,
+              319
+            ],
+            [
+              91,
+              1059,
+              121
+            ],
+            [
+              209,
+              112,
+              1341
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.3487783326345761,
+          "distress_recall": 0.69432918395574,
+          "distress_precision": 0.6267166042446941,
+          "normal_false_alarm_rate": 0.2490974729241877,
+          "confusion_matrix": [
+            [
+              1004,
+              197,
+              245
+            ],
+            [
+              184,
+              984,
+              103
+            ],
+            [
+              414,
+              85,
+              1163
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "test_fold": 1,
+      "val_fold": 2,
+      "temperature": 0.5370812386941196,
+      "distress_roc_auc": 0.8236281110415263,
+      "distress_pr_auc": 0.7306067749846415,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8763643459510195,
+          "distress_recall": 0.17581653926337734,
+          "distress_precision": 0.8971631205673759,
+          "normal_false_alarm_rate": 0.006798516687268232,
+          "confusion_matrix": [
+            [
+              253,
+              607,
+              579
+            ],
+            [
+              18,
+              1160,
+              139
+            ],
+            [
+              11,
+              251,
+              1356
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6367605780230267,
+          "distress_recall": 0.43710910354412785,
+          "distress_precision": 0.8168831168831169,
+          "normal_false_alarm_rate": 0.03893695920889988,
+          "confusion_matrix": [
+            [
+              629,
+              415,
+              395
+            ],
+            [
+              78,
+              1113,
+              126
+            ],
+            [
+              63,
+              238,
+              1317
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.47284615229179794,
+          "distress_recall": 0.5837387074357192,
+          "distress_precision": 0.7291666666666666,
+          "normal_false_alarm_rate": 0.09517923362175525,
+          "confusion_matrix": [
+            [
+              840,
+              307,
+              292
+            ],
+            [
+              158,
+              1049,
+              110
+            ],
+            [
+              154,
+              212,
+              1252
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.2971230799585119,
+          "distress_recall": 0.7157748436414176,
+          "distress_precision": 0.622356495468278,
+          "normal_false_alarm_rate": 0.1996291718170581,
+          "confusion_matrix": [
+            [
+              1030,
+              206,
+              203
+            ],
+            [
+              302,
+              930,
+              85
+            ],
+            [
+              323,
+              175,
+              1120
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "test_fold": 2,
+      "val_fold": 3,
+      "temperature": 0.5494521307256203,
+      "distress_roc_auc": 0.8410622571007873,
+      "distress_pr_auc": 0.7421648341535036,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8905803916946989,
+          "distress_recall": 0.16596931659693165,
+          "distress_precision": 0.937007874015748,
+          "normal_false_alarm_rate": 0.005415162454873646,
+          "confusion_matrix": [
+            [
+              238,
+              476,
+              720
+            ],
+            [
+              7,
+              1123,
+              150
+            ],
+            [
+              9,
+              116,
+              1537
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6995977301500405,
+          "distress_recall": 0.3633193863319386,
+          "distress_precision": 0.8336,
+          "normal_false_alarm_rate": 0.03910950661853189,
+          "confusion_matrix": [
+            [
+              521,
+              334,
+              579
+            ],
+            [
+              39,
+              1100,
+              141
+            ],
+            [
+              65,
+              101,
+              1496
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.5578637789484677,
+          "distress_recall": 0.48675034867503486,
+          "distress_precision": 0.7704194260485652,
+          "normal_false_alarm_rate": 0.07701564380264742,
+          "confusion_matrix": [
+            [
+              698,
+              255,
+              481
+            ],
+            [
+              80,
+              1069,
+              131
+            ],
+            [
+              128,
+              92,
+              1442
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.3498481762404004,
+          "distress_recall": 0.6645746164574616,
+          "distress_precision": 0.6664335664335664,
+          "normal_false_alarm_rate": 0.17087845968712395,
+          "confusion_matrix": [
+            [
+              953,
+              143,
+              338
+            ],
+            [
+              193,
+              975,
+              112
+            ],
+            [
+              284,
+              78,
+              1300
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "test_fold": 3,
+      "val_fold": 4,
+      "temperature": 0.5871835820756728,
+      "distress_roc_auc": 0.8566081227610896,
+      "distress_pr_auc": 0.7729847897325726,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.8564510943714853,
+          "distress_recall": 0.22955326460481099,
+          "distress_precision": 0.9277777777777778,
+          "normal_false_alarm_rate": 0.010500308832612723,
+          "confusion_matrix": [
+            [
+              334,
+              509,
+              612
+            ],
+            [
+              9,
+              1101,
+              193
+            ],
+            [
+              17,
+              142,
+              1460
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6430663691325713,
+          "distress_recall": 0.46872852233676976,
+          "distress_precision": 0.8317073170731707,
+          "normal_false_alarm_rate": 0.054354539839407044,
+          "confusion_matrix": [
+            [
+              682,
+              333,
+              440
+            ],
+            [
+              50,
+              1069,
+              184
+            ],
+            [
+              88,
+              126,
+              1405
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.49814896635908196,
+          "distress_recall": 0.6020618556701031,
+          "distress_precision": 0.7493584260051326,
+          "normal_false_alarm_rate": 0.10747374922791847,
+          "confusion_matrix": [
+            [
+              876,
+              226,
+              353
+            ],
+            [
+              119,
+              1012,
+              172
+            ],
+            [
+              174,
+              118,
+              1327
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.32497390415807964,
+          "distress_recall": 0.7615120274914089,
+          "distress_precision": 0.641946697566628,
+          "normal_false_alarm_rate": 0.22606547251389747,
+          "confusion_matrix": [
+            [
+              1108,
+              119,
+              228
+            ],
+            [
+              252,
+              908,
+              143
+            ],
+            [
+              366,
+              89,
+              1164
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "test_fold": 4,
+      "val_fold": 0,
+      "temperature": 0.5528932614672492,
+      "distress_roc_auc": 0.8308911453478393,
+      "distress_pr_auc": 0.7184062976929528,
+      "operating_points": {
+        "0.01": {
+          "threshold_from_validation": 0.904216712415,
+          "distress_recall": 0.13034337771548704,
+          "distress_precision": 0.8899521531100478,
+          "normal_false_alarm_rate": 0.01040391676866585,
+          "confusion_matrix": [
+            [
+              186,
+              557,
+              684
+            ],
+            [
+              6,
+              1081,
+              235
+            ],
+            [
+              17,
+              124,
+              1493
+            ]
+          ]
+        },
+        "0.05": {
+          "threshold_from_validation": 0.6737204167309526,
+          "distress_recall": 0.3917309039943938,
+          "distress_precision": 0.8244837758112095,
+          "normal_false_alarm_rate": 0.044063647490820076,
+          "confusion_matrix": [
+            [
+              559,
+              358,
+              510
+            ],
+            [
+              47,
+              1049,
+              226
+            ],
+            [
+              72,
+              116,
+              1446
+            ]
+          ]
+        },
+        "0.1": {
+          "threshold_from_validation": 0.5139655085549744,
+          "distress_recall": 0.5311843027330063,
+          "distress_precision": 0.7288461538461538,
+          "normal_false_alarm_rate": 0.102203182374541,
+          "confusion_matrix": [
+            [
+              758,
+              262,
+              407
+            ],
+            [
+              115,
+              996,
+              211
+            ],
+            [
+              167,
+              98,
+              1369
+            ]
+          ]
+        },
+        "0.2": {
+          "threshold_from_validation": 0.3415891767888992,
+          "distress_recall": 0.6902592852137351,
+          "distress_precision": 0.6421121251629727,
+          "normal_false_alarm_rate": 0.19461444308445533,
+          "confusion_matrix": [
+            [
+              985,
+              167,
+              275
+            ],
+            [
+              231,
+              910,
+              181
+            ],
+            [
+              318,
+              78,
+              1238
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

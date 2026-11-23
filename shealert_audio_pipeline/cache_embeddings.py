@@ -11,6 +11,8 @@ tuning by 10x-20x without repetitive spectrogram computation.
 import sys
 import os
 import argparse
+import json
+import hashlib
 import time
 from pathlib import Path
 from typing import Dict, Any, List, Optional
@@ -58,6 +60,12 @@ def parse_args():
         default=None,
         help="Optional limit on number of clips per fold (for smoke testing).",
     )
+    parser.add_argument(
+        "--window-mode",
+        choices=["full", "center-3s"],
+        default="full",
+        help="Temporal window used before YAMNet: full clip or deployment-matched 3 s center crop.",
+    )
     return parser.parse_args()
 
 
@@ -92,6 +100,7 @@ def process_fold(
     yamnet_model: Any,
     output_path: Path,
     limit: Optional[int] = None,
+    window_mode: str = "full",
 ):
     """Processes all clips in a single fold and writes output_path.npz."""
     if limit is not None:
@@ -122,6 +131,13 @@ def process_fold(
 
         try:
             waveform = load_and_preprocess_audio(abs_path)
+            if window_mode == "center-3s":
+                target_samples = 48000
+                if len(waveform) > target_samples:
+                    start = (len(waveform) - target_samples) // 2
+                    waveform = waveform[start:start + target_samples]
+                elif len(waveform) < target_samples:
+                    waveform = np.pad(waveform, (0, target_samples - len(waveform)), mode="constant")
             # Pass to YAMNet (expects float32 1-D tensor)
             wav_tensor = tf.constant(waveform, dtype=tf.float32)
             _, embeddings, _ = yamnet_model(wav_tensor)
@@ -176,6 +192,15 @@ def main():
         sys.exit(1)
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    cache_config = {
+        "window_mode": args.window_mode,
+        "target_sr": 16000,
+        "window_samples": 48000,
+        "pooling": ["mean", "max"],
+        "splits_file": str(splits_file.resolve()),
+    }
+    cache_key = hashlib.sha256(json.dumps(cache_config, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+    (output_dir / f"cache_config_{cache_key}.json").write_text(json.dumps(cache_config, indent=2), encoding="utf-8")
     df_splits = pd.read_csv(splits_file)
     print(f"Loaded splits from {splits_file}: Total rows = {len(df_splits)}")
 
@@ -185,7 +210,11 @@ def main():
     print("YAMNet loaded successfully.")
 
     for fold_name in args.folds:
-        out_npz = output_dir / f"fold_{fold_name}.npz"
+        if args.window_mode == "center-3s":
+            out_npz = output_dir / "center_3s" / f"fold_{fold_name}.npz"
+            out_npz.parent.mkdir(parents=True, exist_ok=True)
+        else:
+            out_npz = output_dir / f"fold_{fold_name}.npz"
         if out_npz.exists() and not args.force:
             print(f"[Fold {fold_name}] Already exists at {out_npz}. Skipping (use --force to overwrite).")
             continue
@@ -195,7 +224,7 @@ def main():
             print(f"[Fold {fold_name}] No rows found for this fold in splits.csv!")
             continue
 
-        process_fold(fold_name, df_fold, yamnet_model, out_npz, limit=args.limit)
+        process_fold(fold_name, df_fold, yamnet_model, out_npz, limit=args.limit, window_mode=args.window_mode)
 
     print("\nAll requested folds cached successfully.")
 
