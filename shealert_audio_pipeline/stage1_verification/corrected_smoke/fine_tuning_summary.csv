@@ -1,0 +1,9 @@
+metric,baseline_frozen,fine_tuned_e2e,delta
+Macro F1 (%),71.72557172557174,71.72557172557174,0.0
+Pooled Distress Recall (%),66.66666666666666,66.66666666666666,0.0
+UrduSpeech Distress Recall (%),57.14285714285714,57.14285714285714,0.0
+UrduSER Distress Recall (%),25.0,25.0,0.0
+AudioSet Scream Distress Rec (%),90.0,90.0,0.0
+UrduSpeech Aggression Rec (%),58.82352941176471,58.82352941176471,0.0
+UrduSER Aggression Rec (%),75.0,75.0,0.0
+Normal Speech False Alarm (%),14.285714285714285,14.285714285714285,0.0

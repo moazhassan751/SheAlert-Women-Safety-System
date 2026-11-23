@@ -1,0 +1,96 @@
+{
+  "baseline_frozen": {
+    "macro_f1": 71.72557172557174,
+    "distress_recall": 66.66666666666666,
+    "aggression_recall": 61.904761904761905,
+    "normal_recall": 85.71428571428571,
+    "urduspeech_distress_rec": 57.14285714285714,
+    "urduser_distress_rec": 25.0,
+    "scream_distress_rec": 90.0,
+    "urduspeech_aggr_rec": 58.82352941176471,
+    "urduser_aggr_rec": 75.0,
+    "speech_normal_fa": 14.285714285714285,
+    "confusion_matrix": [
+      [
+        14,
+        1,
+        6
+      ],
+      [
+        1,
+        13,
+        7
+      ],
+      [
+        1,
+        2,
+        18
+      ]
+    ]
+  },
+  "fine_tuned_e2e": {
+    "macro_f1": 71.72557172557174,
+    "distress_recall": 66.66666666666666,
+    "aggression_recall": 61.904761904761905,
+    "normal_recall": 85.71428571428571,
+    "urduspeech_distress_rec": 57.14285714285714,
+    "urduser_distress_rec": 25.0,
+    "scream_distress_rec": 90.0,
+    "urduspeech_aggr_rec": 58.82352941176471,
+    "urduser_aggr_rec": 75.0,
+    "speech_normal_fa": 14.285714285714285,
+    "confusion_matrix": [
+      [
+        14,
+        1,
+        6
+      ],
+      [
+        1,
+        13,
+        7
+      ],
+      [
+        1,
+        2,
+        18
+      ]
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.132086455821991,
+      "composite_score": 66.13058113058113,
+      "metrics": {
+        "macro_f1": 71.72557172557174,
+        "distress_recall": 66.66666666666666,
+        "aggression_recall": 61.904761904761905,
+        "normal_recall": 85.71428571428571,
+        "urduspeech_distress_rec": 57.14285714285714,
+        "urduser_distress_rec": 25.0,
+        "scream_distress_rec": 90.0,
+        "urduspeech_aggr_rec": 58.82352941176471,
+        "urduser_aggr_rec": 75.0,
+        "speech_normal_fa": 14.285714285714285,
+        "confusion_matrix": [
+          [
+            14,
+            1,
+            6
+          ],
+          [
+            1,
+            13,
+            7
+          ],
+          [
+            1,
+            2,
+            18
+          ]
+        ]
+      }
+    }
+  ]
+}
