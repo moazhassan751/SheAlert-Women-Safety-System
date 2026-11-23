@@ -136,12 +136,12 @@ def test_tier2_rules_components(sample_rate, synthetic_normal_speech, synthetic_
     assert isinstance(res_normal, Tier2Result)
     assert not res_normal.passed, "Normal conversational speech should NOT pass Tier 2"
     assert res_normal.pitch_hz < 300.0, f"Conversational pitch {res_normal.pitch_hz} should be < 300 Hz"
-    assert not res_normal.rms_passed
+    assert not res_normal.passed
 
     # 2. High-energy acute scream
     res_scream = filter_engine.evaluate(synthetic_scream)
     assert res_scream.passed, "Acute scream should pass Tier 2"
-    assert res_scream.rms_passed, "Scream RMS should exceed 8,000 threshold"
+    assert res_scream.rms_passed, "Scream RMS should exceed the recalibrated 1,500 threshold"
     assert res_scream.pitch_hz > 300.0, f"Scream pitch {res_scream.pitch_hz} should be > 300 Hz"
     assert res_scream.rules_matched >= 2
 

@@ -4,20 +4,20 @@ SheAlert Out-Of-Distribution (OOD) Benchmark Report (FR-4.4, LM-5)
 Dataset               : RealWorld-Urdu (Zero-Shot Unconstrained Field Recordings)
 Evaluated Artifact    : stage1_e2e_raw_fp16.tflite (FP16 Quantized Standalone TFLite)
 Total OOD Samples     : 77 clips (38 Aggression, 39 Normal)
-Overall Accuracy      : 6.49%
-Numerical Parity Delta: 0.00000000
+Overall Accuracy      : 38.96%
+Numerical Parity Delta: 0.99968648
 
 Per-Class Performance:
 ---------------------------------------------------------------------------
 Class        | Precision | Recall    | F1-Score  | Support
 ---------------------------------------------------------------------------
-Aggression   |     0.00% |     0.00% |     0.00% |      38
-Normal       |    38.46% |    12.82% |    19.23% |      39
+Aggression   |   100.00% |     7.89% |    14.63% |      38
+Normal       |    54.00% |    69.23% |    60.67% |      39
 ---------------------------------------------------------------------------
-Macro Avg    |    19.23% |     6.41% |     9.62% |      77
+Macro Avg    |    77.00% |    38.56% |    37.65% |      77
 
 Confusion Matrix (Rows=Ground Truth, Cols=Predicted: [0=Distress, 1=Aggression, 2=Normal]):
   Distress (0)   : [0, 0, 0] (Note: RealWorld-Urdu has 0 distress clips)
-  Aggression (1) : [30, 0, 8]
-  Normal (2)     : [34, 0, 5]
+  Aggression (1) : [12, 3, 23]
+  Normal (2)     : [12, 0, 27]
 ===========================================================================

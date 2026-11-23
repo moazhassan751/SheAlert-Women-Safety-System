@@ -1,16 +1,16 @@
 {
   "num_clips": 100,
   "fp16": {
-    "max_abs_diff": 0.3581324517726898,
-    "mean_abs_diff": 0.004661308601498604,
-    "class_agreement_pct": 99.0,
+    "max_abs_diff": 0.9999950528144836,
+    "mean_abs_diff": 0.3499644100666046,
+    "class_agreement_pct": 68.0,
     "bitwise_identical": false
   },
   "fp32": {
-    "max_abs_diff": 0.00040912628173828125,
-    "mean_abs_diff": 3.5553339330363087e-06,
+    "max_abs_diff": 4.76837158203125e-07,
+    "mean_abs_diff": 8.827151454227078e-09,
     "class_agreement_pct": 100.0,
     "bitwise_identical": false
   },
-  "non_saturated_count": 2
+  "non_saturated_count": 1
 }

@@ -37,7 +37,7 @@ class Tier2RuleFilter:
     def __init__(
         self,
         sample_rate: int = 16000,
-        rms_threshold_16bit: float = 8000.0,
+        rms_threshold_16bit: float = 1500.0,
         pitch_threshold_hz: float = 300.0,
         zcr_threshold: float = 0.3,
         min_rules_to_pass: int = 2,
