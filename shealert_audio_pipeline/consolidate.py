@@ -107,6 +107,57 @@ def deduplicate_by_path(records: list[dict]) -> tuple[list[dict], Counter]:
     return unique_records, dropped_by_source
 
 
+def deduplicate_by_content(records: list[dict]) -> tuple[list[dict], Counter]:
+    """Deduplicate identical audio bytes and remove conflicting duplicate labels."""
+    hash_to_records = {}
+    for rec in sorted(records, key=lambda r: str(r["filepath"])):
+        path = Path(str(rec["filepath"]))
+        try:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        except Exception:
+            continue
+        hash_to_records.setdefault(digest, []).append(rec)
+
+    conflicting_hashes = set()
+    duplicate_keep_one_hashes = set()
+    for digest, group in hash_to_records.items():
+        if len(group) < 2:
+            continue
+        labels = {str(rec["label"]) for rec in group}
+        if len(labels) > 1:
+            conflicting_hashes.add(digest)
+        else:
+            duplicate_keep_one_hashes.add(digest)
+
+    conflicting_paths = {
+        str(rec["filepath"])
+        for digest in conflicting_hashes
+        for rec in hash_to_records[digest]
+    }
+    dropped_by_source = Counter()
+    kept_hashes = set()
+    unique_records = []
+
+    for rec in sorted(records, key=lambda r: str(r["filepath"])):
+        path = str(rec["filepath"])
+        if path in conflicting_paths:
+            dropped_by_source[rec["source_dataset"]] += 1
+            continue
+        try:
+            digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+        except Exception:
+            unique_records.append(rec)
+            continue
+        if digest in duplicate_keep_one_hashes:
+            if digest in kept_hashes:
+                dropped_by_source[rec["source_dataset"]] += 1
+                continue
+            kept_hashes.add(digest)
+        unique_records.append(rec)
+
+    return unique_records, dropped_by_source
+
+
 def _check_record_qc(rec: dict) -> tuple[dict, bool, str, float, float]:
     ok, reason, duration, clip_frac = passes_qc(
         rec["filepath"],
@@ -450,6 +501,15 @@ def main():
     # Deduplicate by real resolved path
     records, duplicates_dropped = deduplicate_by_path(records)
     print(f"Total after path deduplication: {len(records)} (dropped {sum(duplicates_dropped.values())})")
+
+    # Deduplicate identical file content, removing ambiguous cross-label duplicates.
+    records, content_duplicates_dropped = deduplicate_by_content(records)
+    for source, count in content_duplicates_dropped.items():
+        duplicates_dropped[source] += count
+    print(
+        f"Total after content deduplication: {len(records)} "
+        f"(dropped {sum(content_duplicates_dropped.values())} additional duplicates)"
+    )
 
     rejected_count = 0
     rejection_reasons = Counter()

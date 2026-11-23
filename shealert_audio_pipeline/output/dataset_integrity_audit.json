@@ -1,0 +1,188 @@
+{
+  "training_manifest": {
+    "name": "training_manifest",
+    "rows": 22368,
+    "class_counts": {
+      "Normal": 8261,
+      "Distress": 7474,
+      "Aggression": 6633
+    },
+    "source_counts": {
+      "semour": 10435,
+      "urduspeech": 5608,
+      "cremad": 2534,
+      "urduser": 1500,
+      "audioset_scream": 830,
+      "urbansound8k": 640,
+      "ravdess": 384,
+      "urdu_dataset_master": 200,
+      "esc50": 160,
+      "realworld_urdu": 77
+    },
+    "speaker_count": 1140,
+    "group_count": 2632,
+    "invalid_labels": [],
+    "missing_paths": [],
+    "missing_path_count": 0,
+    "unreadable_count": 0,
+    "unreadable": [],
+    "exact_duplicate_groups": [],
+    "exact_duplicate_group_count": 0,
+    "exact_duplicate_extra_rows": 0,
+    "audio_stats": {
+      "note": "use --probe-all-audio for full raw-file audio checks"
+    }
+  },
+  "unified_manifest": {
+    "name": "unified_manifest",
+    "rows": 30264,
+    "class_counts": {
+      "Normal": 16157,
+      "Distress": 7474,
+      "Aggression": 6633
+    },
+    "source_counts": {
+      "semour": 10435,
+      "urbansound8k": 6960,
+      "urduspeech": 5608,
+      "cremad": 2534,
+      "esc50": 1736,
+      "urduser": 1500,
+      "audioset_scream": 830,
+      "ravdess": 384,
+      "urdu_dataset_master": 200,
+      "realworld_urdu": 77
+    },
+    "speaker_count": 1140,
+    "group_count": 4515,
+    "invalid_labels": [],
+    "missing_paths": [],
+    "missing_path_count": 0,
+    "unreadable_count": 0,
+    "unreadable": [],
+    "exact_duplicate_groups": [],
+    "exact_duplicate_group_count": 0,
+    "exact_duplicate_extra_rows": 0,
+    "audio_stats": {
+      "note": "use --probe-all-audio for full raw-file audio checks"
+    }
+  },
+  "splits": {
+    "fold_counts": {
+      "0": {
+        "rows": 4458,
+        "groups": 511,
+        "class_counts": {
+          "Normal": 1644,
+          "Distress": 1495,
+          "Aggression": 1319
+        }
+      },
+      "1": {
+        "rows": 4458,
+        "groups": 510,
+        "class_counts": {
+          "Normal": 1644,
+          "Distress": 1495,
+          "Aggression": 1319
+        }
+      },
+      "2": {
+        "rows": 4458,
+        "groups": 512,
+        "class_counts": {
+          "Normal": 1645,
+          "Distress": 1494,
+          "Aggression": 1319
+        }
+      },
+      "3": {
+        "rows": 4458,
+        "groups": 511,
+        "class_counts": {
+          "Normal": 1644,
+          "Distress": 1495,
+          "Aggression": 1319
+        }
+      },
+      "4": {
+        "rows": 4459,
+        "groups": 511,
+        "class_counts": {
+          "Normal": 1645,
+          "Distress": 1495,
+          "Aggression": 1319
+        }
+      }
+    },
+    "cross_fold_overlap_pairs": [],
+    "nested_group_overlap": [
+      {
+        "test_fold": "0",
+        "val_fold": "1",
+        "train_folds": [
+          "2",
+          "3",
+          "4"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      },
+      {
+        "test_fold": "1",
+        "val_fold": "2",
+        "train_folds": [
+          "0",
+          "3",
+          "4"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      },
+      {
+        "test_fold": "2",
+        "val_fold": "3",
+        "train_folds": [
+          "0",
+          "1",
+          "4"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      },
+      {
+        "test_fold": "3",
+        "val_fold": "4",
+        "train_folds": [
+          "0",
+          "1",
+          "2"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      },
+      {
+        "test_fold": "4",
+        "val_fold": "0",
+        "train_folds": [
+          "1",
+          "2",
+          "3"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      }
+    ]
+  },
+  "ood_independence": {
+    "ood_rows": 77,
+    "overlap_with_five_fold_cv_paths": 0,
+    "overlap_examples": []
+  },
+  "exact_duplicate_cross_fold_hits": []
+}

@@ -1,0 +1,126 @@
+{
+  "training_manifest_rows": 22305,
+  "source_mappings": {
+    "cremad": "CREMA-D FEA=Distress, ANG=Aggression; filename emotion code is the source annotation.",
+    "ravdess": "RAVDESS 06=fearful=Distress, 05=angry=Aggression; audio-only speech and source filename emotion code.",
+    "urduser": "UrduSER Fear=Distress, Angry=Aggression, Neutral=Normal; immediate emotion-folder annotation.",
+    "urdu_dataset_master": "URDU-Dataset-master Angry=Aggression, Neutral=Normal; ambiguous distress/fear labels are absent.",
+    "semour": "SEMOUR+ Fearful=Distress, Anger=Aggression, Neutral=Normal; immediate emotion-folder annotation.",
+    "urduspeech": "Machine-transcript emotion description is mapped through the source manifest's sheAlert_class; conflicts and anxious-only labels remain ambiguous.",
+    "audioset_scream": "All retained clips are derived from a screaming-audio source and mapped to Distress.",
+    "esc50": "Environmental audio categories are mapped to Normal; these are background/ambient events, not normal conversational speech.",
+    "urbansound8k": "Environmental audio categories are mapped to Normal; gun_shot is excluded.",
+    "realworld_urdu": "RealWorld-Urdu Angry=Aggression and Neutral=Normal; held out from model selection and kept as independent OOD."
+  },
+  "all_rows": {
+    "rows": 22305,
+    "by_status": {
+      "metadata_verified": 21089,
+      "class_mapping_verified": 800,
+      "ambiguous_unverified": 340,
+      "ood_metadata_verified": 76
+    },
+    "by_source": {
+      "audioset_scream": {
+        "metadata_verified": 830
+      },
+      "cremad": {
+        "metadata_verified": 2532
+      },
+      "esc50": {
+        "class_mapping_verified": 160
+      },
+      "ravdess": {
+        "metadata_verified": 384
+      },
+      "realworld_urdu": {
+        "ood_metadata_verified": 76
+      },
+      "semour": {
+        "metadata_verified": 10435
+      },
+      "urbansound8k": {
+        "class_mapping_verified": 640
+      },
+      "urdu_dataset_master": {
+        "metadata_verified": 200
+      },
+      "urduser": {
+        "metadata_verified": 1500
+      },
+      "urduspeech": {
+        "metadata_verified": 5208,
+        "ambiguous_unverified": 340
+      }
+    },
+    "excluded_for_verified_eval": 340
+  },
+  "included_verified_rows": {
+    "rows": 21965,
+    "by_status": {
+      "metadata_verified": 21089,
+      "class_mapping_verified": 800,
+      "ood_metadata_verified": 76
+    },
+    "by_source": {
+      "audioset_scream": {
+        "metadata_verified": 830
+      },
+      "cremad": {
+        "metadata_verified": 2532
+      },
+      "esc50": {
+        "class_mapping_verified": 160
+      },
+      "ravdess": {
+        "metadata_verified": 384
+      },
+      "realworld_urdu": {
+        "ood_metadata_verified": 76
+      },
+      "semour": {
+        "metadata_verified": 10435
+      },
+      "urbansound8k": {
+        "class_mapping_verified": 640
+      },
+      "urdu_dataset_master": {
+        "metadata_verified": 200
+      },
+      "urduser": {
+        "metadata_verified": 1500
+      },
+      "urduspeech": {
+        "metadata_verified": 5208
+      }
+    },
+    "excluded_for_verified_eval": 0
+  },
+  "excluded_ambiguous_rows": {
+    "rows": 340,
+    "by_status": {
+      "ambiguous_unverified": 340
+    },
+    "by_source": {
+      "urduspeech": {
+        "ambiguous_unverified": 340
+      }
+    },
+    "excluded_for_verified_eval": 340
+  },
+  "class_distribution_original": {
+    "Normal": 8234,
+    "Distress": 7453,
+    "Aggression": 6618
+  },
+  "class_distribution_included_verified": {
+    "Normal": 8234,
+    "Distress": 7201,
+    "Aggression": 6530
+  },
+  "limitation": "Metadata/folder verification does not prove every recording's semantic content; human listening is required for 100% semantic claim.",
+  "verified_splits": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\output\\verified_splits.csv",
+  "verified_splits_rows": 21965,
+  "verified_splits_cv_rows": 21889,
+  "verified_splits_ood_rows": 76
+}

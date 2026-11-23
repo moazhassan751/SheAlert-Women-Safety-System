@@ -1289,8 +1289,6 @@ CREMA-D/AudioMP3/1017_ITS_ANG_XX.mp3,Aggression,cremad,2.444,cremad_1017,cremad_
 CREMA-D/AudioMP3/1017_ITS_FEA_XX.mp3,Distress,cremad,1.608,cremad_1017,cremad_1017,0.0
 CREMA-D/AudioMP3/1017_IWL_ANG_XX.mp3,Aggression,cremad,1.895,cremad_1017,cremad_1017,0.0
 CREMA-D/AudioMP3/1017_IWL_FEA_XX.mp3,Distress,cremad,2.208,cremad_1017,cremad_1017,0.0
-CREMA-D/AudioMP3/1017_IWW_ANG_XX.mp3,Aggression,cremad,1.999,cremad_1017,cremad_1017,0.0
-CREMA-D/AudioMP3/1017_IWW_FEA_XX.mp3,Distress,cremad,1.999,cremad_1017,cremad_1017,0.0
 CREMA-D/AudioMP3/1017_MTI_ANG_XX.mp3,Aggression,cremad,2.652,cremad_1017,cremad_1017,0.0
 CREMA-D/AudioMP3/1017_MTI_FEA_XX.mp3,Distress,cremad,2.496,cremad_1017,cremad_1017,0.0
 CREMA-D/AudioMP3/1017_TAI_ANG_XX.mp3,Aggression,cremad,2.13,cremad_1017,cremad_1017,0.0
@@ -5489,7 +5487,6 @@ RealWorld-Urdu/Angry/WhatsApp Audio 2025-12-20 at 11.31.48_b3303786.wav,Aggressi
 RealWorld-Urdu/Angry/WhatsApp Audio 2025-12-20 at 12.02.24_059f05f2.waptt.wav,Aggression,realworld_urdu,6.038,,realworld_urdu_WhatsApp Audio 2025-12-20 at 12.02.24_059f05f2.waptt,1e-05
 RealWorld-Urdu/Angry/WhatsApp Audio 2025-12-20 at 12.42.26_60a79a3c.waptt.wav,Aggression,realworld_urdu,5.293,,realworld_urdu_WhatsApp Audio 2025-12-20 at 12.42.26_60a79a3c.waptt,0.0
 RealWorld-Urdu/Angry/WhatsApp Audio 2025-12-20 at 13.27.30_1626fb78.waptt.wav,Aggression,realworld_urdu,6.194,,realworld_urdu_WhatsApp Audio 2025-12-20 at 13.27.30_1626fb78.waptt,0.0
-RealWorld-Urdu/Angry/WhatsApp Audio 2025-12-20 at 13.27.30_d10e9738.waptt.wav,Aggression,realworld_urdu,6.194,,realworld_urdu_WhatsApp Audio 2025-12-20 at 13.27.30_d10e9738.waptt,0.0
 RealWorld-Urdu/Angry/WhatsApp Audio 2025-12-20 at 13.38.16_b11ec5c0.wav,Aggression,realworld_urdu,6.694,,realworld_urdu_WhatsApp Audio 2025-12-20 at 13.38.16_b11ec5c0,1.6e-05
 RealWorld-Urdu/Angry/WhatsApp Audio 2025-12-20 at 16.14.38_b21c1c00.wav,Aggression,realworld_urdu,8.174,,realworld_urdu_WhatsApp Audio 2025-12-20 at 16.14.38_b21c1c00,1e-05
 RealWorld-Urdu/Angry/WhatsApp Audio 2025-12-20 at 16.45.19_ebd89e26.waptt.wav,Aggression,realworld_urdu,6.534,,realworld_urdu_WhatsApp Audio 2025-12-20 at 16.45.19_ebd89e26.waptt,0.0
@@ -25409,10 +25406,7 @@ UrduSpeech/Aggression/SPEAKER_0592_DRAMA_006634.wav,Aggression,urduspeech,13.331
 UrduSpeech/Aggression/SPEAKER_0599_DRAMA_006664.wav,Aggression,urduspeech,3.577,urduspeech_SPEAKER_0599,urduspeech_SPEAKER_0599,0.0
 UrduSpeech/Aggression/SPEAKER_0600_DRAMA_006666.wav,Aggression,urduspeech,1.299,urduspeech_SPEAKER_0600,urduspeech_SPEAKER_0600,0.0
 UrduSpeech/Aggression/SPEAKER_0608_DRAMA_006707.wav,Aggression,urduspeech,2.97,urduspeech_SPEAKER_0608,urduspeech_SPEAKER_0608,0.0
-UrduSpeech/Aggression/SPEAKER_0616_DRAMA_006836.wav,Aggression,urduspeech,1.89,urduspeech_SPEAKER_0616,urduspeech_SPEAKER_0616,0.0
-UrduSpeech/Aggression/SPEAKER_0616_DRAMA_006837.wav,Aggression,urduspeech,3.577,urduspeech_SPEAKER_0616,urduspeech_SPEAKER_0616,0.0
 UrduSpeech/Aggression/SPEAKER_0616_DRAMA_006838.wav,Aggression,urduspeech,2.075,urduspeech_SPEAKER_0616,urduspeech_SPEAKER_0616,0.0
-UrduSpeech/Aggression/SPEAKER_0625_DRAMA_006880.wav,Aggression,urduspeech,2.97,urduspeech_SPEAKER_0625,urduspeech_SPEAKER_0625,0.0
 UrduSpeech/Aggression/SPEAKER_0652_DRAMA_007088.wav,Aggression,urduspeech,3.155,urduspeech_SPEAKER_0652,urduspeech_SPEAKER_0652,0.0
 UrduSpeech/Aggression/SPEAKER_0652_DRAMA_007089.wav,Aggression,urduspeech,4.101,urduspeech_SPEAKER_0652,urduspeech_SPEAKER_0652,0.0
 UrduSpeech/Aggression/SPEAKER_0652_DRAMA_007091.wav,Aggression,urduspeech,9.416,urduspeech_SPEAKER_0652,urduspeech_SPEAKER_0652,0.0
@@ -25545,8 +25539,6 @@ UrduSpeech/Aggression/SPEAKER_1140_DRAMA_011129.wav,Aggression,urduspeech,5.434,
 UrduSpeech/Aggression/SPEAKER_1140_DRAMA_011138.wav,Aggression,urduspeech,3.696,urduspeech_SPEAKER_1140,urduspeech_SPEAKER_1140,0.0
 UrduSpeech/Aggression/SPEAKER_1151_DRAMA_011157.wav,Aggression,urduspeech,6.362,urduspeech_SPEAKER_1151,urduspeech_SPEAKER_1151,0.0
 UrduSpeech/Aggression/SPEAKER_1151_DRAMA_011169.wav,Aggression,urduspeech,3.038,urduspeech_SPEAKER_1151,urduspeech_SPEAKER_1151,0.0
-UrduSpeech/Aggression/SPEAKER_1160_DRAMA_011232.wav,Aggression,urduspeech,1.587,urduspeech_SPEAKER_1160,urduspeech_SPEAKER_1160,0.0
-UrduSpeech/Aggression/SPEAKER_1167_DRAMA_011244.wav,Aggression,urduspeech,7.611,urduspeech_SPEAKER_1167,urduspeech_SPEAKER_1167,0.0
 UrduSpeech/Aggression/SPEAKER_1177_DRAMA_011290.wav,Aggression,urduspeech,10.294,urduspeech_SPEAKER_1177,urduspeech_SPEAKER_1177,0.0
 UrduSpeech/Aggression/SPEAKER_1179_DRAMA_011314.wav,Aggression,urduspeech,5.518,urduspeech_SPEAKER_1179,urduspeech_SPEAKER_1179,0.0
 UrduSpeech/Aggression/SPEAKER_1192_DRAMA_011374.wav,Aggression,urduspeech,4.016,urduspeech_SPEAKER_1192,urduspeech_SPEAKER_1192,0.0
@@ -25565,9 +25557,6 @@ UrduSpeech/Aggression/SPEAKER_1248_DRAMA_011836.wav,Aggression,urduspeech,6.581,
 UrduSpeech/Aggression/SPEAKER_1260_DRAMA_011889.wav,Aggression,urduspeech,4.826,urduspeech_SPEAKER_1260,urduspeech_SPEAKER_1260,0.0
 UrduSpeech/Aggression/SPEAKER_1260_DRAMA_011897.wav,Aggression,urduspeech,3.29,urduspeech_SPEAKER_1260,urduspeech_SPEAKER_1260,0.0
 UrduSpeech/Aggression/SPEAKER_1261_DRAMA_011899.wav,Aggression,urduspeech,1.688,urduspeech_SPEAKER_1261,urduspeech_SPEAKER_1261,0.0
-UrduSpeech/Aggression/SPEAKER_1264_DRAMA_011912.wav,Aggression,urduspeech,4.826,urduspeech_SPEAKER_1264,urduspeech_SPEAKER_1264,0.0
-UrduSpeech/Aggression/SPEAKER_1264_DRAMA_011920.wav,Aggression,urduspeech,3.29,urduspeech_SPEAKER_1264,urduspeech_SPEAKER_1264,0.0
-UrduSpeech/Aggression/SPEAKER_1265_DRAMA_011922.wav,Aggression,urduspeech,1.688,urduspeech_SPEAKER_1265,urduspeech_SPEAKER_1265,0.0
 UrduSpeech/Aggression/SPEAKER_1265_DRAMA_011923.wav,Aggression,urduspeech,2.987,urduspeech_SPEAKER_1265,urduspeech_SPEAKER_1265,0.0
 UrduSpeech/Aggression/SPEAKER_1266_DRAMA_011934.wav,Aggression,urduspeech,1.384,urduspeech_SPEAKER_1266,urduspeech_SPEAKER_1266,0.0
 UrduSpeech/Aggression/SPEAKER_1266_DRAMA_011940.wav,Aggression,urduspeech,4.505,urduspeech_SPEAKER_1266,urduspeech_SPEAKER_1266,0.0
@@ -25699,16 +25688,11 @@ UrduSpeech/Aggression/SPEAKER_1514_DRAMA_014500.wav,Aggression,urduspeech,1.688,
 UrduSpeech/Aggression/SPEAKER_1515_DRAMA_014489.wav,Aggression,urduspeech,7.391,urduspeech_SPEAKER_1515,urduspeech_SPEAKER_1515,0.0
 UrduSpeech/Aggression/SPEAKER_1520_DRAMA_014545.wav,Aggression,urduspeech,4.877,urduspeech_SPEAKER_1520,urduspeech_SPEAKER_1520,0.0
 UrduSpeech/Aggression/SPEAKER_1521_DRAMA_014556.wav,Aggression,urduspeech,2.615,urduspeech_SPEAKER_1521,urduspeech_SPEAKER_1521,0.0
-UrduSpeech/Aggression/SPEAKER_1521_DRAMA_014570.wav,Aggression,urduspeech,3.696,urduspeech_SPEAKER_1521,urduspeech_SPEAKER_1521,0.0
 UrduSpeech/Aggression/SPEAKER_1522_DRAMA_014558.wav,Aggression,urduspeech,2.058,urduspeech_SPEAKER_1522,urduspeech_SPEAKER_1522,0.0
-UrduSpeech/Aggression/SPEAKER_1522_DRAMA_014568.wav,Aggression,urduspeech,1.688,urduspeech_SPEAKER_1522,urduspeech_SPEAKER_1522,0.0
-UrduSpeech/Aggression/SPEAKER_1522_DRAMA_014585.wav,Aggression,urduspeech,5.451,urduspeech_SPEAKER_1522,urduspeech_SPEAKER_1522,0.0
-UrduSpeech/Aggression/SPEAKER_1523_DRAMA_014557.wav,Aggression,urduspeech,7.391,urduspeech_SPEAKER_1523,urduspeech_SPEAKER_1523,0.0
 UrduSpeech/Aggression/SPEAKER_1523_DRAMA_014561.wav,Aggression,urduspeech,3.898,urduspeech_SPEAKER_1523,urduspeech_SPEAKER_1523,0.0
 UrduSpeech/Aggression/SPEAKER_1524_DRAMA_014582.wav,Aggression,urduspeech,2.075,urduspeech_SPEAKER_1524,urduspeech_SPEAKER_1524,0.0
 UrduSpeech/Aggression/SPEAKER_1525_DRAMA_014578.wav,Aggression,urduspeech,2.734,urduspeech_SPEAKER_1525,urduspeech_SPEAKER_1525,0.0
 UrduSpeech/Aggression/SPEAKER_1527_DRAMA_014604.wav,Aggression,urduspeech,3.341,urduspeech_SPEAKER_1527,urduspeech_SPEAKER_1527,0.0
-UrduSpeech/Aggression/SPEAKER_1528_DRAMA_014613.wav,Aggression,urduspeech,4.877,urduspeech_SPEAKER_1528,urduspeech_SPEAKER_1528,0.0
 UrduSpeech/Aggression/SPEAKER_1533_DRAMA_014658.wav,Aggression,urduspeech,2.497,urduspeech_SPEAKER_1533,urduspeech_SPEAKER_1533,0.0
 UrduSpeech/Aggression/SPEAKER_1534_DRAMA_014675.wav,Aggression,urduspeech,4.776,urduspeech_SPEAKER_1534,urduspeech_SPEAKER_1534,0.0
 UrduSpeech/Aggression/SPEAKER_1538_DRAMA_014682.wav,Aggression,urduspeech,4.269,urduspeech_SPEAKER_1538,urduspeech_SPEAKER_1538,0.0
@@ -26192,10 +26176,7 @@ UrduSpeech/Distress/SPEAKER_0260_FILM_003449.wav,Distress,urduspeech,9.518,urdus
 UrduSpeech/Distress/SPEAKER_0262_FILM_003494.wav,Distress,urduspeech,4.101,urduspeech_SPEAKER_0262,urduspeech_SPEAKER_0262,0.0
 UrduSpeech/Distress/SPEAKER_0265_FILM_003577.wav,Distress,urduspeech,2.311,urduspeech_SPEAKER_0265,urduspeech_SPEAKER_0265,0.0
 UrduSpeech/Distress/SPEAKER_0265_NEWS_001781.wav,Distress,urduspeech,10.817,urduspeech_SPEAKER_0265,urduspeech_SPEAKER_0265,0.0
-UrduSpeech/Distress/SPEAKER_0268_DRAMA_002632.wav,Distress,urduspeech,18.022,urduspeech_SPEAKER_0268,urduspeech_SPEAKER_0268,0.0
 UrduSpeech/Distress/SPEAKER_0270_DRAMA_002687.wav,Distress,urduspeech,10.581,urduspeech_SPEAKER_0270,urduspeech_SPEAKER_0270,0.0
-UrduSpeech/Distress/SPEAKER_0270_DRAMA_002689.wav,Distress,urduspeech,6.986,urduspeech_SPEAKER_0270,urduspeech_SPEAKER_0270,0.0
-UrduSpeech/Distress/SPEAKER_0270_DRAMA_002773.wav,Distress,urduspeech,6.615,urduspeech_SPEAKER_0270,urduspeech_SPEAKER_0270,0.0
 UrduSpeech/Distress/SPEAKER_0271_FILM_003563.wav,Distress,urduspeech,5.805,urduspeech_SPEAKER_0271,urduspeech_SPEAKER_0271,0.0
 UrduSpeech/Distress/SPEAKER_0272_DRAMA_002609.wav,Distress,urduspeech,4.437,urduspeech_SPEAKER_0272,urduspeech_SPEAKER_0272,0.0
 UrduSpeech/Distress/SPEAKER_0272_DRAMA_002637.wav,Distress,urduspeech,1.316,urduspeech_SPEAKER_0272,urduspeech_SPEAKER_0272,0.0
@@ -26538,10 +26519,8 @@ UrduSpeech/Distress/SPEAKER_0546_DRAMA_006275.wav,Distress,urduspeech,1.788,urdu
 UrduSpeech/Distress/SPEAKER_0551_DRAMA_006264.wav,Distress,urduspeech,2.11,urduspeech_SPEAKER_0551,urduspeech_SPEAKER_0551,0.0
 UrduSpeech/Distress/SPEAKER_0556_DRAMA_006293.wav,Distress,urduspeech,7.695,urduspeech_SPEAKER_0556,urduspeech_SPEAKER_0556,0.0
 UrduSpeech/Distress/SPEAKER_0556_DRAMA_006297.wav,Distress,urduspeech,2.953,urduspeech_SPEAKER_0556,urduspeech_SPEAKER_0556,0.0
-UrduSpeech/Distress/SPEAKER_0556_DRAMA_006304.wav,Distress,urduspeech,1.536,urduspeech_SPEAKER_0556,urduspeech_SPEAKER_0556,0.0
 UrduSpeech/Distress/SPEAKER_0557_DRAMA_006363.wav,Distress,urduspeech,2.581,urduspeech_SPEAKER_0557,urduspeech_SPEAKER_0557,0.0
 UrduSpeech/Distress/SPEAKER_0557_DRAMA_006364.wav,Distress,urduspeech,2.633,urduspeech_SPEAKER_0557,urduspeech_SPEAKER_0557,0.0
-UrduSpeech/Distress/SPEAKER_0562_DRAMA_006351.wav,Distress,urduspeech,2.11,urduspeech_SPEAKER_0562,urduspeech_SPEAKER_0562,0.0
 UrduSpeech/Distress/SPEAKER_0574_DRAMA_006479.wav,Distress,urduspeech,1.535,urduspeech_SPEAKER_0574,urduspeech_SPEAKER_0574,0.0
 UrduSpeech/Distress/SPEAKER_0580_DRAMA_006535.wav,Distress,urduspeech,3.544,urduspeech_SPEAKER_0580,urduspeech_SPEAKER_0580,0.0
 UrduSpeech/Distress/SPEAKER_0580_DRAMA_006536.wav,Distress,urduspeech,14.412,urduspeech_SPEAKER_0580,urduspeech_SPEAKER_0580,0.0
@@ -26554,7 +26533,6 @@ UrduSpeech/Distress/SPEAKER_0594_DRAMA_006649.wav,Distress,urduspeech,1.451,urdu
 UrduSpeech/Distress/SPEAKER_0598_DRAMA_006662.wav,Distress,urduspeech,16.555,urduspeech_SPEAKER_0598,urduspeech_SPEAKER_0598,0.0
 UrduSpeech/Distress/SPEAKER_0598_DRAMA_006780.wav,Distress,urduspeech,5.552,urduspeech_SPEAKER_0598,urduspeech_SPEAKER_0598,0.0
 UrduSpeech/Distress/SPEAKER_0598_DRAMA_006804.wav,Distress,urduspeech,2.717,urduspeech_SPEAKER_0598,urduspeech_SPEAKER_0598,0.0
-UrduSpeech/Distress/SPEAKER_0599_DRAMA_006663.wav,Distress,urduspeech,1.89,urduspeech_SPEAKER_0599,urduspeech_SPEAKER_0599,0.0
 UrduSpeech/Distress/SPEAKER_0601_DRAMA_006773.wav,Distress,urduspeech,1.232,urduspeech_SPEAKER_0601,urduspeech_SPEAKER_0601,0.0
 UrduSpeech/Distress/SPEAKER_0602_DRAMA_006670.wav,Distress,urduspeech,2.802,urduspeech_SPEAKER_0602,urduspeech_SPEAKER_0602,0.0
 UrduSpeech/Distress/SPEAKER_0602_DRAMA_006671.wav,Distress,urduspeech,16.925,urduspeech_SPEAKER_0602,urduspeech_SPEAKER_0602,0.0
@@ -26562,15 +26540,9 @@ UrduSpeech/Distress/SPEAKER_0604_DRAMA_006763.wav,Distress,urduspeech,2.7,urdusp
 UrduSpeech/Distress/SPEAKER_0604_DRAMA_006781.wav,Distress,urduspeech,3.274,urduspeech_SPEAKER_0604,urduspeech_SPEAKER_0604,0.0
 UrduSpeech/Distress/SPEAKER_0608_DRAMA_006732.wav,Distress,urduspeech,2.531,urduspeech_SPEAKER_0608,urduspeech_SPEAKER_0608,0.0
 UrduSpeech/Distress/SPEAKER_0612_DRAMA_006771.wav,Distress,urduspeech,6.227,urduspeech_SPEAKER_0612,urduspeech_SPEAKER_0612,0.0
-UrduSpeech/Distress/SPEAKER_0615_DRAMA_006953.wav,Distress,urduspeech,5.552,urduspeech_SPEAKER_0615,urduspeech_SPEAKER_0615,0.0
-UrduSpeech/Distress/SPEAKER_0615_DRAMA_006977.wav,Distress,urduspeech,2.717,urduspeech_SPEAKER_0615,urduspeech_SPEAKER_0615,0.0
 UrduSpeech/Distress/SPEAKER_0616_DRAMA_006846.wav,Distress,urduspeech,2.717,urduspeech_SPEAKER_0616,urduspeech_SPEAKER_0616,0.0
 UrduSpeech/Distress/SPEAKER_0617_DRAMA_006869.wav,Distress,urduspeech,4.0,urduspeech_SPEAKER_0617,urduspeech_SPEAKER_0617,0.0
-UrduSpeech/Distress/SPEAKER_0618_DRAMA_006946.wav,Distress,urduspeech,1.232,urduspeech_SPEAKER_0618,urduspeech_SPEAKER_0618,0.0
 UrduSpeech/Distress/SPEAKER_0618_DRAMA_006961.wav,Distress,urduspeech,1.974,urduspeech_SPEAKER_0618,urduspeech_SPEAKER_0618,0.0
-UrduSpeech/Distress/SPEAKER_0619_DRAMA_006843.wav,Distress,urduspeech,2.802,urduspeech_SPEAKER_0619,urduspeech_SPEAKER_0619,0.0
-UrduSpeech/Distress/SPEAKER_0619_DRAMA_006844.wav,Distress,urduspeech,16.925,urduspeech_SPEAKER_0619,urduspeech_SPEAKER_0619,0.0
-UrduSpeech/Distress/SPEAKER_0621_DRAMA_006954.wav,Distress,urduspeech,3.274,urduspeech_SPEAKER_0621,urduspeech_SPEAKER_0621,0.0
 UrduSpeech/Distress/SPEAKER_0624_DRAMA_006881.wav,Distress,urduspeech,3.476,urduspeech_SPEAKER_0624,urduspeech_SPEAKER_0624,0.0
 UrduSpeech/Distress/SPEAKER_0632_DRAMA_007006.wav,Distress,urduspeech,1.452,urduspeech_SPEAKER_0632,urduspeech_SPEAKER_0632,0.0
 UrduSpeech/Distress/SPEAKER_0639_DRAMA_007031.wav,Distress,urduspeech,1.299,urduspeech_SPEAKER_0639,urduspeech_SPEAKER_0639,0.0
@@ -26772,20 +26744,14 @@ UrduSpeech/Distress/SPEAKER_1126_DRAMA_010976.wav,Distress,urduspeech,4.623,urdu
 UrduSpeech/Distress/SPEAKER_1127_DRAMA_011010.wav,Distress,urduspeech,17.043,urduspeech_SPEAKER_1127,urduspeech_SPEAKER_1127,0.0
 UrduSpeech/Distress/SPEAKER_1131_DRAMA_011061.wav,Distress,urduspeech,7.948,urduspeech_SPEAKER_1131,urduspeech_SPEAKER_1131,0.0
 UrduSpeech/Distress/SPEAKER_1132_DRAMA_011065.wav,Distress,urduspeech,1.383,urduspeech_SPEAKER_1132,urduspeech_SPEAKER_1132,0.0
-UrduSpeech/Distress/SPEAKER_1135_DRAMA_011082.wav,Distress,urduspeech,7.948,urduspeech_SPEAKER_1135,urduspeech_SPEAKER_1135,0.0
 UrduSpeech/Distress/SPEAKER_1135_DRAMA_011085.wav,Distress,urduspeech,1.587,urduspeech_SPEAKER_1135,urduspeech_SPEAKER_1135,0.0
-UrduSpeech/Distress/SPEAKER_1136_DRAMA_011086.wav,Distress,urduspeech,1.383,urduspeech_SPEAKER_1136,urduspeech_SPEAKER_1136,0.0
 UrduSpeech/Distress/SPEAKER_1138_DRAMA_011095.wav,Distress,urduspeech,9.535,urduspeech_SPEAKER_1138,urduspeech_SPEAKER_1138,0.0
 UrduSpeech/Distress/SPEAKER_1138_DRAMA_011097.wav,Distress,urduspeech,13.635,urduspeech_SPEAKER_1138,urduspeech_SPEAKER_1138,0.0
 UrduSpeech/Distress/SPEAKER_1154_DRAMA_011194.wav,Distress,urduspeech,8.202,urduspeech_SPEAKER_1154,urduspeech_SPEAKER_1154,0.0
 UrduSpeech/Distress/SPEAKER_1159_DRAMA_011228.wav,Distress,urduspeech,3.426,urduspeech_SPEAKER_1159,urduspeech_SPEAKER_1159,0.0
-UrduSpeech/Distress/SPEAKER_1162_DRAMA_011234.wav,Distress,urduspeech,7.611,urduspeech_SPEAKER_1162,urduspeech_SPEAKER_1162,0.0
-UrduSpeech/Distress/SPEAKER_1165_DRAMA_011242.wav,Distress,urduspeech,1.587,urduspeech_SPEAKER_1165,urduspeech_SPEAKER_1165,0.0
 UrduSpeech/Distress/SPEAKER_1166_DRAMA_011243.wav,Distress,urduspeech,6.8,urduspeech_SPEAKER_1166,urduspeech_SPEAKER_1166,0.0
 UrduSpeech/Distress/SPEAKER_1171_DRAMA_011257.wav,Distress,urduspeech,7.307,urduspeech_SPEAKER_1171,urduspeech_SPEAKER_1171,0.0
 UrduSpeech/Distress/SPEAKER_1171_DRAMA_011264.wav,Distress,urduspeech,1.823,urduspeech_SPEAKER_1171,urduspeech_SPEAKER_1171,0.0
-UrduSpeech/Distress/SPEAKER_1173_DRAMA_011275.wav,Distress,urduspeech,1.823,urduspeech_SPEAKER_1173,urduspeech_SPEAKER_1173,0.0
-UrduSpeech/Distress/SPEAKER_1175_DRAMA_011286.wav,Distress,urduspeech,1.823,urduspeech_SPEAKER_1175,urduspeech_SPEAKER_1175,0.0
 UrduSpeech/Distress/SPEAKER_1188_DRAMA_011353.wav,Distress,urduspeech,1.519,urduspeech_SPEAKER_1188,urduspeech_SPEAKER_1188,0.0
 UrduSpeech/Distress/SPEAKER_1188_DRAMA_011362.wav,Distress,urduspeech,7.357,urduspeech_SPEAKER_1188,urduspeech_SPEAKER_1188,0.0
 UrduSpeech/Distress/SPEAKER_1212_DRAMA_011485.wav,Distress,urduspeech,3.425,urduspeech_SPEAKER_1212,urduspeech_SPEAKER_1212,0.0
@@ -26912,8 +26878,6 @@ UrduSpeech/Distress/SPEAKER_1497_DRAMA_014407.wav,Distress,urduspeech,5.13,urdus
 UrduSpeech/Distress/SPEAKER_1498_DRAMA_014397.wav,Distress,urduspeech,8.472,urduspeech_SPEAKER_1498,urduspeech_SPEAKER_1498,0.0
 UrduSpeech/Distress/SPEAKER_1498_DRAMA_014398.wav,Distress,urduspeech,10.243,urduspeech_SPEAKER_1498,urduspeech_SPEAKER_1498,0.0
 UrduSpeech/Distress/SPEAKER_1504_DRAMA_014446.wav,Distress,urduspeech,4.27,urduspeech_SPEAKER_1504,urduspeech_SPEAKER_1504,0.0
-UrduSpeech/Distress/SPEAKER_1513_DRAMA_014485.wav,Distress,urduspeech,1.316,urduspeech_SPEAKER_1513,urduspeech_SPEAKER_1513,0.0
-UrduSpeech/Distress/SPEAKER_1514_DRAMA_014517.wav,Distress,urduspeech,5.451,urduspeech_SPEAKER_1514,urduspeech_SPEAKER_1514,0.0
 UrduSpeech/Distress/SPEAKER_1521_DRAMA_014562.wav,Distress,urduspeech,3.443,urduspeech_SPEAKER_1521,urduspeech_SPEAKER_1521,0.0
 UrduSpeech/Distress/SPEAKER_1533_DRAMA_014648.wav,Distress,urduspeech,2.498,urduspeech_SPEAKER_1533,urduspeech_SPEAKER_1533,0.0
 UrduSpeech/Distress/SPEAKER_1539_DRAMA_014683.wav,Distress,urduspeech,5.552,urduspeech_SPEAKER_1539,urduspeech_SPEAKER_1539,0.0
@@ -28550,7 +28514,6 @@ UrduSpeech/Normal/SPEAKER_0134_COMEDY_SHOW_003522.wav,Normal,urduspeech,3.899,ur
 UrduSpeech/Normal/SPEAKER_0134_FILM_001260.wav,Normal,urduspeech,4.235,urduspeech_SPEAKER_0134,urduspeech_SPEAKER_0134,0.0
 UrduSpeech/Normal/SPEAKER_0134_POETRY_002887.wav,Normal,urduspeech,2.058,urduspeech_SPEAKER_0134,urduspeech_SPEAKER_0134,0.0
 UrduSpeech/Normal/SPEAKER_0135_DRAMA_001063.wav,Normal,urduspeech,4.539,urduspeech_SPEAKER_0135,urduspeech_SPEAKER_0135,0.0
-UrduSpeech/Normal/SPEAKER_0135_DRAMA_001067.wav,Normal,urduspeech,4.185,urduspeech_SPEAKER_0135,urduspeech_SPEAKER_0135,0.0
 UrduSpeech/Normal/SPEAKER_0135_FILM_001352.wav,Normal,urduspeech,2.463,urduspeech_SPEAKER_0135,urduspeech_SPEAKER_0135,0.0
 UrduSpeech/Normal/SPEAKER_0135_NEWS_000870.wav,Normal,urduspeech,29.042,urduspeech_SPEAKER_0135,urduspeech_SPEAKER_0135,0.0
 UrduSpeech/Normal/SPEAKER_0135_POETRY_002898.wav,Normal,urduspeech,5.383,urduspeech_SPEAKER_0135,urduspeech_SPEAKER_0135,0.0
@@ -28666,7 +28629,6 @@ UrduSpeech/Normal/SPEAKER_0156_COMEDY_SHOW_004290.wav,Normal,urduspeech,1.721,ur
 UrduSpeech/Normal/SPEAKER_0156_COMEDY_SHOW_004298.wav,Normal,urduspeech,10.344,urduspeech_SPEAKER_0156,urduspeech_SPEAKER_0156,0.0
 UrduSpeech/Normal/SPEAKER_0156_POETRY_003417.wav,Normal,urduspeech,1.367,urduspeech_SPEAKER_0156,urduspeech_SPEAKER_0156,0.0
 UrduSpeech/Normal/SPEAKER_0156_POETRY_003426.wav,Normal,urduspeech,4.337,urduspeech_SPEAKER_0156,urduspeech_SPEAKER_0156,0.0
-UrduSpeech/Normal/SPEAKER_0157_DRAMA_001211.wav,Normal,urduspeech,2.228,urduspeech_SPEAKER_0157,urduspeech_SPEAKER_0157,0.0
 UrduSpeech/Normal/SPEAKER_0157_INTERVIEW_010083.wav,Normal,urduspeech,13.315,urduspeech_SPEAKER_0157,urduspeech_SPEAKER_0157,0.0
 UrduSpeech/Normal/SPEAKER_0157_INTERVIEW_010157.wav,Normal,urduspeech,13.5,urduspeech_SPEAKER_0157,urduspeech_SPEAKER_0157,0.0
 UrduSpeech/Normal/SPEAKER_0158_COMEDY_SHOW_004089.wav,Normal,urduspeech,3.037,urduspeech_SPEAKER_0158,urduspeech_SPEAKER_0158,0.0
@@ -28677,8 +28639,6 @@ UrduSpeech/Normal/SPEAKER_0158_COMEDY_SHOW_004227.wav,Normal,urduspeech,3.746,ur
 UrduSpeech/Normal/SPEAKER_0158_COMEDY_SHOW_004236.wav,Normal,urduspeech,2.009,urduspeech_SPEAKER_0158,urduspeech_SPEAKER_0158,0.0
 UrduSpeech/Normal/SPEAKER_0158_COMEDY_SHOW_004240.wav,Normal,urduspeech,5.737,urduspeech_SPEAKER_0158,urduspeech_SPEAKER_0158,0.0
 UrduSpeech/Normal/SPEAKER_0158_COMEDY_SHOW_004388.wav,Normal,urduspeech,2.346,urduspeech_SPEAKER_0158,urduspeech_SPEAKER_0158,0.0
-UrduSpeech/Normal/SPEAKER_0158_DRAMA_001210.wav,Normal,urduspeech,2.733,urduspeech_SPEAKER_0158,urduspeech_SPEAKER_0158,0.0
-UrduSpeech/Normal/SPEAKER_0159_DRAMA_001217.wav,Normal,urduspeech,1.62,urduspeech_SPEAKER_0159,urduspeech_SPEAKER_0159,0.0
 UrduSpeech/Normal/SPEAKER_0159_DRAMA_001219.wav,Normal,urduspeech,2.48,urduspeech_SPEAKER_0159,urduspeech_SPEAKER_0159,0.0
 UrduSpeech/Normal/SPEAKER_0159_INTERVIEW_010089.wav,Normal,urduspeech,9.248,urduspeech_SPEAKER_0159,urduspeech_SPEAKER_0159,0.0
 UrduSpeech/Normal/SPEAKER_0159_INTERVIEW_010187.wav,Normal,urduspeech,15.053,urduspeech_SPEAKER_0159,urduspeech_SPEAKER_0159,0.0
@@ -29297,11 +29257,7 @@ UrduSpeech/Normal/SPEAKER_0268_COMEDY_SHOW_008473.wav,Normal,urduspeech,6.818,ur
 UrduSpeech/Normal/SPEAKER_0268_COMEDY_SHOW_008480.wav,Normal,urduspeech,1.789,urduspeech_SPEAKER_0268,urduspeech_SPEAKER_0268,0.0
 UrduSpeech/Normal/SPEAKER_0268_DRAMA_002634.wav,Normal,urduspeech,7.847,urduspeech_SPEAKER_0268,urduspeech_SPEAKER_0268,0.0
 UrduSpeech/Normal/SPEAKER_0268_DRAMA_002662.wav,Normal,urduspeech,2.599,urduspeech_SPEAKER_0268,urduspeech_SPEAKER_0268,0.0
-UrduSpeech/Normal/SPEAKER_0268_DRAMA_002729.wav,Normal,urduspeech,1.603,urduspeech_SPEAKER_0268,urduspeech_SPEAKER_0268,0.0
-UrduSpeech/Normal/SPEAKER_0268_DRAMA_002794.wav,Normal,urduspeech,1.857,urduspeech_SPEAKER_0268,urduspeech_SPEAKER_0268,0.0
 UrduSpeech/Normal/SPEAKER_0269_COMEDY_SHOW_008300.wav,Normal,urduspeech,12.96,urduspeech_SPEAKER_0269,urduspeech_SPEAKER_0269,0.0
-UrduSpeech/Normal/SPEAKER_0269_DRAMA_002681.wav,Normal,urduspeech,4.37,urduspeech_SPEAKER_0269,urduspeech_SPEAKER_0269,0.0
-UrduSpeech/Normal/SPEAKER_0269_DRAMA_002793.wav,Normal,urduspeech,1.587,urduspeech_SPEAKER_0269,urduspeech_SPEAKER_0269,0.0
 UrduSpeech/Normal/SPEAKER_0270_NEWS_001811.wav,Normal,urduspeech,35.0,urduspeech_SPEAKER_0270,urduspeech_SPEAKER_0270,0.0
 UrduSpeech/Normal/SPEAKER_0270_NEWS_001821.wav,Normal,urduspeech,15.07,urduspeech_SPEAKER_0270,urduspeech_SPEAKER_0270,0.0
 UrduSpeech/Normal/SPEAKER_0270_NEWS_001823.wav,Normal,urduspeech,19.136,urduspeech_SPEAKER_0270,urduspeech_SPEAKER_0270,0.0
@@ -29309,13 +29265,11 @@ UrduSpeech/Normal/SPEAKER_0270_NEWS_001830.wav,Normal,urduspeech,16.521,urduspee
 UrduSpeech/Normal/SPEAKER_0270_NEWS_001835.wav,Normal,urduspeech,14.074,urduspeech_SPEAKER_0270,urduspeech_SPEAKER_0270,0.0
 UrduSpeech/Normal/SPEAKER_0271_COMEDY_SHOW_008332.wav,Normal,urduspeech,12.538,urduspeech_SPEAKER_0271,urduspeech_SPEAKER_0271,0.0
 UrduSpeech/Normal/SPEAKER_0271_COMEDY_SHOW_008342.wav,Normal,urduspeech,1.367,urduspeech_SPEAKER_0271,urduspeech_SPEAKER_0271,0.0
-UrduSpeech/Normal/SPEAKER_0271_DRAMA_002760.wav,Normal,urduspeech,3.088,urduspeech_SPEAKER_0271,urduspeech_SPEAKER_0271,0.0
 UrduSpeech/Normal/SPEAKER_0271_NEWS_001824.wav,Normal,urduspeech,31.556,urduspeech_SPEAKER_0271,urduspeech_SPEAKER_0271,0.0
 UrduSpeech/Normal/SPEAKER_0271_ROADSIDE_INTERVIEW_004148.wav,Normal,urduspeech,1.265,urduspeech_SPEAKER_0271,urduspeech_SPEAKER_0271,0.0
 UrduSpeech/Normal/SPEAKER_0272_COMEDY_SHOW_008354.wav,Normal,urduspeech,5.35,urduspeech_SPEAKER_0272,urduspeech_SPEAKER_0272,0.0
 UrduSpeech/Normal/SPEAKER_0273_COMEDY_SHOW_008385.wav,Normal,urduspeech,2.903,urduspeech_SPEAKER_0273,urduspeech_SPEAKER_0273,0.0
 UrduSpeech/Normal/SPEAKER_0274_COMEDY_SHOW_008413.wav,Normal,urduspeech,1.401,urduspeech_SPEAKER_0274,urduspeech_SPEAKER_0274,0.0
-UrduSpeech/Normal/SPEAKER_0274_DRAMA_002647.wav,Normal,urduspeech,2.177,urduspeech_SPEAKER_0274,urduspeech_SPEAKER_0274,0.0
 UrduSpeech/Normal/SPEAKER_0275_NEWS_001842.wav,Normal,urduspeech,12.218,urduspeech_SPEAKER_0275,urduspeech_SPEAKER_0275,0.0
 UrduSpeech/Normal/SPEAKER_0275_ROADSIDE_INTERVIEW_004236.wav,Normal,urduspeech,2.463,urduspeech_SPEAKER_0275,urduspeech_SPEAKER_0275,0.0
 UrduSpeech/Normal/SPEAKER_0276_COMEDY_SHOW_008586.wav,Normal,urduspeech,4.776,urduspeech_SPEAKER_0276,urduspeech_SPEAKER_0276,0.0
@@ -29716,10 +29670,7 @@ UrduSpeech/Normal/SPEAKER_0543_DRAMA_006238.wav,Normal,urduspeech,4.337,urduspee
 UrduSpeech/Normal/SPEAKER_0544_FILM_006046.wav,Normal,urduspeech,1.248,urduspeech_SPEAKER_0544,urduspeech_SPEAKER_0544,0.0
 UrduSpeech/Normal/SPEAKER_0549_DRAMA_006265.wav,Normal,urduspeech,2.886,urduspeech_SPEAKER_0549,urduspeech_SPEAKER_0549,0.0
 UrduSpeech/Normal/SPEAKER_0552_DRAMA_006267.wav,Normal,urduspeech,3.864,urduspeech_SPEAKER_0552,urduspeech_SPEAKER_0552,0.0
-UrduSpeech/Normal/SPEAKER_0553_DRAMA_006344.wav,Normal,urduspeech,3.308,urduspeech_SPEAKER_0553,urduspeech_SPEAKER_0553,0.0
-UrduSpeech/Normal/SPEAKER_0554_DRAMA_006325.wav,Normal,urduspeech,4.337,urduspeech_SPEAKER_0554,urduspeech_SPEAKER_0554,0.0
 UrduSpeech/Normal/SPEAKER_0557_DRAMA_006324.wav,Normal,urduspeech,11.542,urduspeech_SPEAKER_0557,urduspeech_SPEAKER_0557,0.0
-UrduSpeech/Normal/SPEAKER_0560_DRAMA_006352.wav,Normal,urduspeech,2.886,urduspeech_SPEAKER_0560,urduspeech_SPEAKER_0560,0.0
 UrduSpeech/Normal/SPEAKER_0561_DRAMA_006336.wav,Normal,urduspeech,1.502,urduspeech_SPEAKER_0561,urduspeech_SPEAKER_0561,0.0
 UrduSpeech/Normal/SPEAKER_0561_DRAMA_006348.wav,Normal,urduspeech,2.481,urduspeech_SPEAKER_0561,urduspeech_SPEAKER_0561,0.0
 UrduSpeech/Normal/SPEAKER_0564_DRAMA_006372.wav,Normal,urduspeech,1.586,urduspeech_SPEAKER_0564,urduspeech_SPEAKER_0564,0.0
@@ -29767,27 +29718,17 @@ UrduSpeech/Normal/SPEAKER_0608_DRAMA_006805.wav,Normal,urduspeech,2.228,urduspee
 UrduSpeech/Normal/SPEAKER_0610_DRAMA_006734.wav,Normal,urduspeech,2.143,urduspeech_SPEAKER_0610,urduspeech_SPEAKER_0610,0.0
 UrduSpeech/Normal/SPEAKER_0613_DRAMA_006810.wav,Normal,urduspeech,2.16,urduspeech_SPEAKER_0613,urduspeech_SPEAKER_0613,0.0
 UrduSpeech/Normal/SPEAKER_0613_DRAMA_006814.wav,Normal,urduspeech,6.294,urduspeech_SPEAKER_0613,urduspeech_SPEAKER_0613,0.0
-UrduSpeech/Normal/SPEAKER_0615_DRAMA_006834.wav,Normal,urduspeech,1.603,urduspeech_SPEAKER_0615,urduspeech_SPEAKER_0615,0.0
 UrduSpeech/Normal/SPEAKER_0615_DRAMA_006901.wav,Normal,urduspeech,3.847,urduspeech_SPEAKER_0615,urduspeech_SPEAKER_0615,0.0
-UrduSpeech/Normal/SPEAKER_0615_DRAMA_006929.wav,Normal,urduspeech,1.232,urduspeech_SPEAKER_0615,urduspeech_SPEAKER_0615,0.0
-UrduSpeech/Normal/SPEAKER_0615_DRAMA_006962.wav,Normal,urduspeech,1.822,urduspeech_SPEAKER_0615,urduspeech_SPEAKER_0615,0.0
 UrduSpeech/Normal/SPEAKER_0615_DRAMA_006967.wav,Normal,urduspeech,1.755,urduspeech_SPEAKER_0615,urduspeech_SPEAKER_0615,0.0
 UrduSpeech/Normal/SPEAKER_0615_DRAMA_006982.wav,Normal,urduspeech,1.367,urduspeech_SPEAKER_0615,urduspeech_SPEAKER_0615,0.0
 UrduSpeech/Normal/SPEAKER_0616_DRAMA_006857.wav,Normal,urduspeech,2.852,urduspeech_SPEAKER_0616,urduspeech_SPEAKER_0616,0.0
-UrduSpeech/Normal/SPEAKER_0618_DRAMA_006893.wav,Normal,urduspeech,1.941,urduspeech_SPEAKER_0618,urduspeech_SPEAKER_0618,0.0
 UrduSpeech/Normal/SPEAKER_0618_DRAMA_006915.wav,Normal,urduspeech,1.671,urduspeech_SPEAKER_0618,urduspeech_SPEAKER_0618,0.0
 UrduSpeech/Normal/SPEAKER_0621_DRAMA_006849.wav,Normal,urduspeech,1.941,urduspeech_SPEAKER_0621,urduspeech_SPEAKER_0621,0.0
 UrduSpeech/Normal/SPEAKER_0622_DRAMA_006851.wav,Normal,urduspeech,11.425,urduspeech_SPEAKER_0622,urduspeech_SPEAKER_0622,0.0
-UrduSpeech/Normal/SPEAKER_0625_DRAMA_006904.wav,Normal,urduspeech,1.4,urduspeech_SPEAKER_0625,urduspeech_SPEAKER_0625,0.0
-UrduSpeech/Normal/SPEAKER_0625_DRAMA_006923.wav,Normal,urduspeech,2.767,urduspeech_SPEAKER_0625,urduspeech_SPEAKER_0625,0.0
-UrduSpeech/Normal/SPEAKER_0625_DRAMA_006978.wav,Normal,urduspeech,2.228,urduspeech_SPEAKER_0625,urduspeech_SPEAKER_0625,0.0
-UrduSpeech/Normal/SPEAKER_0627_DRAMA_006907.wav,Normal,urduspeech,2.143,urduspeech_SPEAKER_0627,urduspeech_SPEAKER_0627,0.0
-UrduSpeech/Normal/SPEAKER_0630_DRAMA_006983.wav,Normal,urduspeech,2.16,urduspeech_SPEAKER_0630,urduspeech_SPEAKER_0630,0.0
 UrduSpeech/Normal/SPEAKER_0634_DRAMA_007012.wav,Normal,urduspeech,1.232,urduspeech_SPEAKER_0634,urduspeech_SPEAKER_0634,0.0
 UrduSpeech/Normal/SPEAKER_0644_DRAMA_007049.wav,Normal,urduspeech,3.594,urduspeech_SPEAKER_0644,urduspeech_SPEAKER_0644,0.0
 UrduSpeech/Normal/SPEAKER_0655_DRAMA_007113.wav,Normal,urduspeech,1.283,urduspeech_SPEAKER_0655,urduspeech_SPEAKER_0655,0.0
 UrduSpeech/Normal/SPEAKER_0667_DRAMA_007138.wav,Normal,urduspeech,9.922,urduspeech_SPEAKER_0667,urduspeech_SPEAKER_0667,0.0
-UrduSpeech/Normal/SPEAKER_0670_DRAMA_007153.wav,Normal,urduspeech,9.922,urduspeech_SPEAKER_0670,urduspeech_SPEAKER_0670,0.0
 UrduSpeech/Normal/SPEAKER_0673_DRAMA_007174.wav,Normal,urduspeech,1.806,urduspeech_SPEAKER_0673,urduspeech_SPEAKER_0673,0.0
 UrduSpeech/Normal/SPEAKER_0676_DRAMA_007188.wav,Normal,urduspeech,3.915,urduspeech_SPEAKER_0676,urduspeech_SPEAKER_0676,0.0
 UrduSpeech/Normal/SPEAKER_0682_DRAMA_007208.wav,Normal,urduspeech,1.401,urduspeech_SPEAKER_0682,urduspeech_SPEAKER_0682,0.0
@@ -30060,7 +30001,6 @@ UrduSpeech/Normal/SPEAKER_1196_DRAMA_011393.wav,Normal,urduspeech,5.518,urduspee
 UrduSpeech/Normal/SPEAKER_1199_DRAMA_011418.wav,Normal,urduspeech,2.295,urduspeech_SPEAKER_1199,urduspeech_SPEAKER_1199,0.0
 UrduSpeech/Normal/SPEAKER_1202_DRAMA_011427.wav,Normal,urduspeech,16.183,urduspeech_SPEAKER_1202,urduspeech_SPEAKER_1202,0.0
 UrduSpeech/Normal/SPEAKER_1203_DRAMA_011448.wav,Normal,urduspeech,4.033,urduspeech_SPEAKER_1203,urduspeech_SPEAKER_1203,0.0
-UrduSpeech/Normal/SPEAKER_1204_DRAMA_011466.wav,Normal,urduspeech,4.033,urduspeech_SPEAKER_1204,urduspeech_SPEAKER_1204,0.0
 UrduSpeech/Normal/SPEAKER_1214_DRAMA_011493.wav,Normal,urduspeech,3.088,urduspeech_SPEAKER_1214,urduspeech_SPEAKER_1214,0.0
 UrduSpeech/Normal/SPEAKER_1214_DRAMA_011513.wav,Normal,urduspeech,3.256,urduspeech_SPEAKER_1214,urduspeech_SPEAKER_1214,0.0
 UrduSpeech/Normal/SPEAKER_1214_DRAMA_011515.wav,Normal,urduspeech,14.698,urduspeech_SPEAKER_1214,urduspeech_SPEAKER_1214,0.0
@@ -30196,7 +30136,6 @@ UrduSpeech/Normal/SPEAKER_1408_DRAMA_013493.wav,Normal,urduspeech,1.874,urduspee
 UrduSpeech/Normal/SPEAKER_1410_DRAMA_013519.wav,Normal,urduspeech,1.89,urduspeech_SPEAKER_1410,urduspeech_SPEAKER_1410,0.0
 UrduSpeech/Normal/SPEAKER_1412_DRAMA_013541.wav,Normal,urduspeech,3.865,urduspeech_SPEAKER_1412,urduspeech_SPEAKER_1412,0.0
 UrduSpeech/Normal/SPEAKER_1416_DRAMA_013559.wav,Normal,urduspeech,4.304,urduspeech_SPEAKER_1416,urduspeech_SPEAKER_1416,0.0
-UrduSpeech/Normal/SPEAKER_1419_DRAMA_013573.wav,Normal,urduspeech,4.304,urduspeech_SPEAKER_1419,urduspeech_SPEAKER_1419,0.0
 UrduSpeech/Normal/SPEAKER_1425_DRAMA_013643.wav,Normal,urduspeech,3.611,urduspeech_SPEAKER_1425,urduspeech_SPEAKER_1425,0.0
 UrduSpeech/Normal/SPEAKER_1427_DRAMA_013646.wav,Normal,urduspeech,4.422,urduspeech_SPEAKER_1427,urduspeech_SPEAKER_1427,0.0
 UrduSpeech/Normal/SPEAKER_1427_DRAMA_013694.wav,Normal,urduspeech,1.688,urduspeech_SPEAKER_1427,urduspeech_SPEAKER_1427,0.0
@@ -30257,9 +30196,7 @@ UrduSpeech/Normal/SPEAKER_1517_DRAMA_014531.wav,Normal,urduspeech,2.987,urduspee
 UrduSpeech/Normal/SPEAKER_1519_DRAMA_014539.wav,Normal,urduspeech,1.283,urduspeech_SPEAKER_1519,urduspeech_SPEAKER_1519,0.0
 UrduSpeech/Normal/SPEAKER_1519_DRAMA_014542.wav,Normal,urduspeech,2.734,urduspeech_SPEAKER_1519,urduspeech_SPEAKER_1519,0.0
 UrduSpeech/Normal/SPEAKER_1519_DRAMA_014548.wav,Normal,urduspeech,1.367,urduspeech_SPEAKER_1519,urduspeech_SPEAKER_1519,0.0
-UrduSpeech/Normal/SPEAKER_1521_DRAMA_014553.wav,Normal,urduspeech,1.316,urduspeech_SPEAKER_1521,urduspeech_SPEAKER_1521,0.0
 UrduSpeech/Normal/SPEAKER_1521_DRAMA_014575.wav,Normal,urduspeech,1.35,urduspeech_SPEAKER_1521,urduspeech_SPEAKER_1521,0.0
 UrduSpeech/Normal/SPEAKER_1525_DRAMA_014597.wav,Normal,urduspeech,4.016,urduspeech_SPEAKER_1525,urduspeech_SPEAKER_1525,0.0
-UrduSpeech/Normal/SPEAKER_1527_DRAMA_014616.wav,Normal,urduspeech,1.367,urduspeech_SPEAKER_1527,urduspeech_SPEAKER_1527,0.0
 UrduSpeech/Normal/SPEAKER_1532_DRAMA_014643.wav,Normal,urduspeech,2.97,urduspeech_SPEAKER_1532,urduspeech_SPEAKER_1532,0.0
 UrduSpeech/Normal/SPEAKER_1532_DRAMA_014644.wav,Normal,urduspeech,2.346,urduspeech_SPEAKER_1532,urduspeech_SPEAKER_1532,0.0

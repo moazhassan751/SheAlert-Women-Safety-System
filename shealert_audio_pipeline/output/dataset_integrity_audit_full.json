@@ -1,0 +1,221 @@
+{
+  "training_manifest": {
+    "name": "training_manifest",
+    "rows": 22305,
+    "class_counts": {
+      "Normal": 8234,
+      "Distress": 7453,
+      "Aggression": 6618
+    },
+    "source_counts": {
+      "semour": 10435,
+      "urduspeech": 5548,
+      "cremad": 2532,
+      "urduser": 1500,
+      "audioset_scream": 830,
+      "urbansound8k": 640,
+      "ravdess": 384,
+      "urdu_dataset_master": 200,
+      "esc50": 160,
+      "realworld_urdu": 76
+    },
+    "speaker_count": 1120,
+    "group_count": 2611,
+    "invalid_labels": [],
+    "missing_paths": [],
+    "missing_path_count": 0,
+    "unreadable_count": 0,
+    "unreadable": [],
+    "exact_duplicate_groups": [],
+    "exact_duplicate_group_count": 0,
+    "exact_duplicate_extra_rows": 0,
+    "audio_stats": {
+      "duration_min": 0.3050113378684807,
+      "duration_median": 2.107,
+      "duration_max": 35.0,
+      "sample_rates": {
+        "44100": 20315,
+        "48000": 1923,
+        "96000": 49,
+        "24000": 8,
+        "8000": 2,
+        "32000": 1,
+        "22050": 1,
+        "16000": 1,
+        "11025": 1,
+        "192000": 4
+      },
+      "silent_count": 0,
+      "clipped_count": 688
+    }
+  },
+  "unified_manifest": {
+    "name": "unified_manifest",
+    "rows": 30201,
+    "class_counts": {
+      "Normal": 16130,
+      "Distress": 7453,
+      "Aggression": 6618
+    },
+    "source_counts": {
+      "semour": 10435,
+      "urbansound8k": 6960,
+      "urduspeech": 5548,
+      "cremad": 2532,
+      "esc50": 1736,
+      "urduser": 1500,
+      "audioset_scream": 830,
+      "ravdess": 384,
+      "urdu_dataset_master": 200,
+      "realworld_urdu": 76
+    },
+    "speaker_count": 1120,
+    "group_count": 4494,
+    "invalid_labels": [],
+    "missing_paths": [],
+    "missing_path_count": 0,
+    "unreadable_count": 0,
+    "unreadable": [],
+    "exact_duplicate_groups": [],
+    "exact_duplicate_group_count": 0,
+    "exact_duplicate_extra_rows": 0,
+    "audio_stats": {
+      "duration_min": 0.3,
+      "duration_median": 2.626371882086168,
+      "duration_max": 35.0,
+      "sample_rates": {
+        "44100": 25785,
+        "48000": 3707,
+        "96000": 529,
+        "11025": 29,
+        "24000": 71,
+        "8000": 9,
+        "16000": 29,
+        "22050": 21,
+        "32000": 4,
+        "192000": 16,
+        "11024": 1
+      },
+      "silent_count": 0,
+      "clipped_count": 688
+    }
+  },
+  "splits": {
+    "fold_counts": {
+      "0": {
+        "rows": 4446,
+        "groups": 507,
+        "class_counts": {
+          "Normal": 1662,
+          "Distress": 1491,
+          "Aggression": 1293
+        }
+      },
+      "1": {
+        "rows": 4446,
+        "groups": 507,
+        "class_counts": {
+          "Normal": 1618,
+          "Distress": 1488,
+          "Aggression": 1340
+        }
+      },
+      "2": {
+        "rows": 4445,
+        "groups": 507,
+        "class_counts": {
+          "Normal": 1662,
+          "Distress": 1488,
+          "Aggression": 1295
+        }
+      },
+      "3": {
+        "rows": 4446,
+        "groups": 508,
+        "class_counts": {
+          "Normal": 1619,
+          "Distress": 1514,
+          "Aggression": 1313
+        }
+      },
+      "4": {
+        "rows": 4446,
+        "groups": 506,
+        "class_counts": {
+          "Normal": 1634,
+          "Distress": 1472,
+          "Aggression": 1340
+        }
+      }
+    },
+    "cross_fold_overlap_pairs": [],
+    "nested_group_overlap": [
+      {
+        "test_fold": "0",
+        "val_fold": "1",
+        "train_folds": [
+          "2",
+          "3",
+          "4"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      },
+      {
+        "test_fold": "1",
+        "val_fold": "2",
+        "train_folds": [
+          "0",
+          "3",
+          "4"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      },
+      {
+        "test_fold": "2",
+        "val_fold": "3",
+        "train_folds": [
+          "0",
+          "1",
+          "4"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      },
+      {
+        "test_fold": "3",
+        "val_fold": "4",
+        "train_folds": [
+          "0",
+          "1",
+          "2"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      },
+      {
+        "test_fold": "4",
+        "val_fold": "0",
+        "train_folds": [
+          "1",
+          "2",
+          "3"
+        ],
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0
+      }
+    ]
+  },
+  "ood_independence": {
+    "ood_rows": 76,
+    "overlap_with_five_fold_cv_paths": 0,
+    "overlap_examples": []
+  },
+  "exact_duplicate_cross_fold_hits": []
+}
