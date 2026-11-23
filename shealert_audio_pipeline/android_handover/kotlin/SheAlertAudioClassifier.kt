@@ -17,7 +17,7 @@ import java.nio.channels.FileChannel
  *
  * Executes YAMNet backbone + Dual Pooling + Safety Head in a single native call with XNNPACK.
  */
-class SheAlertAudioClassifier(context: Context, modelFileName: String = "shealert_e2e_audio_fp16.tflite") {
+class SheAlertAudioClassifier(context: Context, modelFileName: String = "shealert_verified_ridge_fp16.tflite") {
 
     private val interpreter: Interpreter
 

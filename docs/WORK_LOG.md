@@ -4,6 +4,62 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-11-23 — Repository Audit, Verified Ridge Promotion, Calibration, and Test Discovery Fix
+* **Repository audit:** Inventoried 337 project files outside the raw/public dataset directory. No files were moved or deleted. Added `docs/REPOSITORY_AUDIT.md` with an essential/useful/historical/redundant/uncertain classification, proposed future structure, duplicate findings, and future-removal candidates.
+* **Safe organization fixes:** Added root `pytest.ini` restricting pytest to `shealert_audio_pipeline/tests/`, so upstream ESC-50 dataset tests are no longer accidentally collected. Updated `.gitignore` for nested pytest caches and expanded `shealert_audio_pipeline/requirements.txt` with TensorFlow, scikit-learn, SciPy, tqdm, WebRTC VAD, and Kaggle Hub dependencies.
+* **Canonical model documentation:** Added `docs/CURRENT_MODEL_STATUS.md`. Updated root README, Android integration guide, handover README, module specification, documentation index, and panel cheatsheet to identify the ridge candidate as current and legacy 75.97%, 75.79%, 87.52%, and 8.46 MB claims as historical or superseded. Historical reports remain preserved for audit/research context.
+* **Verified ridge head:** Promoted the frozen-YAMNet plus StandardScaler/ridge candidate after three-seed nested-CV verification. Pooled macro-F1: **73.2984%**, an improvement of **+1.6553 percentage points** over the verified frozen MLP baseline (**71.6431%**).
+* **Ridge OOD and deployment:** RealWorld-Urdu accuracy improved from 40.79% to **43.42%**; the 76-clip OOD set remains without Distress examples. Exported 6.18 MB FP16 TFLite with 100% FP32/FP16 class agreement on 100 real held-out clips and 13.73 ms host mean latency.
+* **Calibration and matched FAR:** Added validation-fitted temperature scaling and test-measured threshold sweeps. Mean temperature: **0.5592**. Distress ROC-AUC: **0.8356 ±0.0121**. PR-AUC: **0.7398 ±0.0183**. Normal FAR/Distress recall: 1%/19.14%, 5%/42.87%, 10%/55.65%, 20%/70.53%.
+* **Fine-tuning correction:** Patched mini-batch training, `training=False` BatchNorm behavior, distress weight 1.0, checkpoint selection with Normal-FAR penalty, YAMNet `map_fn` batching, and name-based YAMNet weight restoration.
+* **Experimental smoke:** Corrected 64/63-clip one-epoch smoke showed 71.73% frozen/fine-tuned macro-F1 and no Normal-FAR change. It validated the training/export path but did not prove full generalization. Full corrected fine-tuning remains incomplete and unpromoted.
+* **Verification:** Python source compilation passed. Complete project test suite: **82/82 tests passing**. `pip check` exposed unrelated environment-wide package conflicts outside SheAlert; no organization-related import break was found.
+* **Stage 2 guardrail:** No custom Urdu dataset or Stage 2 training code was changed.
+
+---
+
+## Log Entry: 2026-11-22 — Dataset Integrity Re-Audit and Corrected Frozen-Baseline Re-measurement (78/78 Tests Passing)
+* **Data correction:** Reworked consolidation to deduplicate identical file-content groups, not only resolved paths. This removed 63 duplicate rows across the public corpus and rebuilt 30,201 retained unified clips and 22,305 public/OOD training-manifest rows.
+* **Leakage correction:** Exact duplicate content groups in the rebuilt manifest: 0. Cross-fold duplicate hits: 0. Speaker/group overlaps across folds: 0. RealWorld-Urdu CV-path overlap: 0.
+* **Corrected five-fold split:** Fold 0 4,446, Fold 1 4,446, Fold 2 4,445, Fold 3 4,446, Fold 4 4,446 public CV clips; OOD 76 RealWorld-Urdu clips.
+* **Corrected authoritative E0b:** Re-cached 3-second center-crop YAMNet embeddings and reran 3-way nested CV with seeds 11, 29, and 43. Pooled macro-F1: **70.61%**; accuracy: **71.02%**; weighted-F1: **70.70%**.
+* **Fine-tuning parity:** A fresh 100-real-clip rerun found FP32 TFLite class agreement 100.00% with near-zero probability difference, but FP16 TFLite class agreement fell to **68.00%** with maximum absolute probability difference **0.9999950528**. The fine-tuned artifact remains rejected.
+* **Five-crop status:** Corrected five-crop cache was started but stopped after the CPU-bound run proved impractical on this i3 laptop; the previous 72.74% E1 number is not applied to the rebuilt, deduplicated split and is marked stale/superseded.
+* **Verification:** Added the corrected corpus integrity report and pytest assertions. Full suite: **78 / 78 tests passing**.
+
+---
+
+## Log Entry: 2026-11-22 — Stage 1 Improvement Infrastructure (74/74 Tests Passing)
+* **Scope:** Added a 3-way train/validation/test nested rotation over the existing 5 speaker-grouped folds, 3-seed support, hash-keyed cache configuration hooks, and a JSON/CSV experiment logger.
+* **Streaming baseline:** Added deployment-matched 3-second center-crop YAMNet embedding caching while retaining full-clip caching for E0a comparison.
+* **E0 driver:** Added `run_stage1_improvement.py` for honest nested-CV frozen-YAMNet head evaluation; thresholds are chosen from validation data only and test folds are evaluated once per final configuration.
+* **Cascade:** Updated the Tier 2 default RMS threshold from 8,000 to 1,500 16-bit units and retained 2-of-3 pitch/ZCR/RMS voting.
+* **Public-data guardrail:** No custom Urdu field dataset path or Stage 2 script was changed. Assault-specific Urdu phrases remain uncovered. Stage 2 remains a synthetic-dry-run-only workflow.
+* **Verification:** Added leak-safe protocol tests. Test suite: **74 / 74 tests passing**.
+
+* **Follow-up:** Corrected E0 alert evaluation so validation-only distress thresholds are applied to each corresponding test fold, and added speaker-cluster bootstrap confidence intervals. Added E1 multi-crop cache/runner infrastructure using five deterministic random 3-second crops per public clip. Current test suite: **76 / 76 tests passing**.
+* **E1 result:** Five-crop validation-selected aggregation produced **72.74% pooled macro-F1** versus **71.60%** for corrected deployment-matched E0b (+1.13 percentage points). Validation-selected alert thresholds gave **87.54% distress recall / 40.06% Normal FAR** for E1, versus **86.67% / 41.99%** for E0b.
+* **E2-E5 results:** UrduSpeech relabel/drop cleaning did not beat E0b. Public-noise augmentation fell to 48.46% pooled macro-F1. Focal loss and weight decay did not beat baseline; inverse-frequency source balancing also degraded performance. These are recorded as negative experiments.
+* **E6-E7:** Partial fine-tuning remained rejected from prior evidence and no deployable stronger teacher artifact was validated.
+* **E8:** Temperature-scaling and k-of-n utility functions plus tests were added; no false alarms-per-hour result is claimed without sequential held-out monitoring audio.
+* **Final validation:** 77/77 tests passing, OOD frozen-head RealWorld-Urdu reached 42.86% accuracy, and the deployment TFLite remains 8.46 MB with 13.06 ms mean / 14.21 ms p95 host latency.
+
+---
+
+## Log Entry: 2026-10-16 — Creation of Universal AI Master Context Document (`SHEALERT_MASTER_CONTEXT.md`) (71/71 Tests Passing)
+* **Author:** Moaz Hassan Khan Manj (231168)
+* **Purpose:** Single-source-of-truth master document designed to transfer full project context to any external AI assistant (Claude, ChatGPT, Cursor, Codex) with zero manual prompting needed.
+* **Scope Documented:**
+  1. Complete system architecture, multi-modal pipeline, and requirements (FR-1.1 through FR-9.6).
+  2. Verified Stage 1 status: 22,291 clips, zero-leakage 5-fold CV (75.79% F1, 87.52% distress recall), and delivered mobile binaries (`shealert_e2e_audio_fp16.tflite`).
+  3. Authoritative Stage 1 technical audit findings (Step 1B fine-tuning failure, single-speaker UrduSER artifact, and RMS threshold recalibration).
+  4. Motion subsystem strategy: 6-axis IMU resolution (UCI HAR 50 Hz Accel+Gyro + MobiAct Accel+Gyro + Custom Volunteer Accel+Gyro) and UniMiB SHAR 3-axis handling.
+  5. Delivered Kotlin handover package (`android_handover/`).
+  6. Detailed remaining work checklist and December 14 FYP 60% presentation & live demo blueprint.
+  7. Test suite verified passing with **71 / 71 tests passing (100% pass rate)**.
+
+---
+
 ## Log Entry: 2026-10-07 — Execution of Full System Handover, E2E Raw Audio TFLite, Stage 2 Protocol & Defense Slide Deck (71/71 Tests Passing)
 * **Author:** Moaz Hassan Khan Manj (231168)
 * **Components Delivered:**

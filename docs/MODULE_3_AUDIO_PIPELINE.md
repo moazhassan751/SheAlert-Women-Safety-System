@@ -1,9 +1,23 @@
 # SheAlert — Module 3 & 4 Audio Pipeline Specification
 
 **Owner:** Moaz Hassan Khan Manj (Reg. 231168)  
-**Status:** Stage 1 Manifest, QC Filtering, Subsampling, 5-Fold Stratification, Cascade & Fusion Engine Complete & Verified (67/67 Pytest suites passing). Step 1B Technical Audit Complete: Fine-Tuning Failed Acceptance Criteria; Frozen Baseline Retained; TFLite Handover Blocked.
+**Status:** Dataset consolidation, QC, split correction, ridge candidate verification, cascade, and fusion components are implemented. Historical fine-tuning failed acceptance criteria and is rejected. Physical Android and real-world battery validation remain pending.
 
 ---
+
+## Current Canonical Model Status
+
+The latest validated decision head is the frozen-YAMNet plus StandardScaler/ridge candidate. It must be distinguished from older MLP and fine-tuning experiments.
+
+- Verified public-CV macro-F1: 73.2984%
+- Verified public-CV accuracy: 73.5529%
+- Distress recall at 5% Normal FAR: 42.87%
+- FP16 ridge TFLite size: 6.178 MB
+- Host mean latency: 13.73 ms
+- FP32/FP16 real-clip class agreement: 100%
+- Physical Android latency: NOT MEASURED
+
+The exact canonical metrics and artifact paths are maintained in `../docs/CURRENT_MODEL_STATUS.md`.
 
 ## 1. Pipeline Purpose & Scope
 
@@ -168,7 +182,7 @@ pytest shealert_audio_pipeline/tests -v
 Stage 1 baseline was evaluated using **frozen YAMNet embeddings (2048-d, mean and max pooled) with an MLP head** (Dense 256 -> BatchNorm -> Dropout 0.3 -> Dense 64 -> BatchNorm -> Dropout 0.2 -> Dense 3).
 
 ### 9.1 5-Fold Cross-Validation Metrics (`splits.csv`)
-Trained on 22,291 clips across 5 frozen folds with dual-pooled embeddings (2048-dim) and safety-weighted loss ($w_{\text{Distress}} = 1.2$):
+Historical LayerNorm MLP result on the older 22,291-clip split is retained only as historical evidence:
 
 | Metric | Documented (Original Run) | Reproduced (Seed 42) |
 |---|:---:|:---:|

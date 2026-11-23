@@ -24,13 +24,14 @@
 | **Group / Speaker Leakage** | **0.00% (Strictly Zero Cross-Fold Leakage)** | Verified by group-overlap test (`test_zero_group_leakage`: 0 shared groups) |
 | **Dataset Representation** | **All 9 non-OOD datasets present in every fold** | Verified by `test_every_non_ood_dataset...` |
 | **Isolated OOD Benchmark** | **RealWorld-Urdu (77 clips)** | Pure zero-shot out-of-distribution evaluation |
-| **5-Fold CV Macro F1 (Production)** | **75.79% (+/- 1.66%)** (Overall Accuracy: **75.97%**) | LayerNorm safety head across all 22,291 clips |
-| **Distress Recall (Safety Gated)** | **87.52%** ($P \ge 0.20$) / **67.53%** (Default 0.50) | Project target ($\ge 85\%$ Distress recall) **MET!** |
-| **Stage 1 Handover Status** | **APPROVED & DELIVERED** | Packaged in `android_handover/` for Android Studio |
-| **FP16 TFLite Model Size (LM-5)** | **8.46 MB** (`shealert_e2e_audio_fp16.tflite`) | Raw Waveform E2E [48000] $\to$ [3] Softmax |
-| **On-Device Inference Latency** | Raw E2E: **13.06 ms**; Head-only: **0.18 ms** (Laptop CPU) | **Physical Android device latency pending ARM profiling.** |
-| **FP16 TFLite Parity on Real Audio** | Max Delta: **0.2305**; Mean: **0.0064**; Agreement: **100.0%** | Tested across 50 real held-out audio clips |
-| **Automated Test Coverage** | **71/71 Pytest test suites passing (100%)** | Evolution: 28 $\to$ 31 $\to$ 50 $\to$ 61 $\to$ 67 $\to$ 71 (current) |
+| **Current verified ridge macro-F1** | **73.2984%** | Three-seed verified public-CV result |
+| **Current verified ridge accuracy** | **73.5529%** | Pooled across the corrected public-CV result |
+| **Distress recall at 5% Normal FAR** | **42.87%** | Validation-selected threshold; proposal target is not met |
+| **Stage 1 Handover Status** | **RIDGE CANDIDATE VALIDATED — ARM TEST PENDING** | 6.178 MB FP16 ridge artifact |
+| **FP16 TFLite Model Size (LM-5)** | **6.178 MB** (`shealert_verified_ridge_fp16.tflite`) | Raw YAMNet pipeline [48000] $\to$ ridge output |
+| **Host CPU Inference Latency** | **13.73 ms** (Laptop CPU) | Physical Android device latency pending ARM profiling |
+| **FP16 TFLite Parity on Real Audio** | Max Delta: **0.01005989**; Agreement: **100.0%** | Tested across 100 real held-out clips |
+| **Automated Test Coverage** | **82/82 Pytest test suites passing (100%)** | Project suite after corrected discovery |
 
 ---
 
@@ -83,9 +84,9 @@
 * **Defense:** "First, all AI inference is $100\%$ on-device and requires zero connectivity. Second, for alert delivery (Module 8), while Firebase Cloud Messaging (FCM) via internet is primary, if backend acknowledgment is not received within 60 seconds, the Android telephony layer automatically falls back to direct SMS cellular broadcast containing cached GPS coordinates."
 
 ### Q11: "What was discovered in the Step 1B audit, and what is deployed for Stage 1?"
-* **Defense:** "Our technical audit proved that naive end-to-end fine-tuning (Step 1B) suffered from representation collapse and probability distortion ($w=1.3$), dropping distress recall and driving false alarms to 72.8%. Furthermore, the reported UrduSER distress recall increase (+58%) was proven to be a single-speaker artifact ($n=50$ clips from Actor 2).
-  To solve this with scientific rigor, we re-engineered the safety classifier head with LayerNormalization and balanced loss weighting across all 22,291 clips. This achieved **75.97% 5-fold cross-validation accuracy**, **87.52% distress recall** under safety gating ($P \ge 0.20$), and **100% class agreement** on real audio in **13.06 ms latency** (`shealert_e2e_audio_fp16.tflite`).
-  Stage 1 mobile handover is **APPROVED & DELIVERED** in `android_handover/`, and backbone fine-tuning is correctly reserved for Stage 2 when authentic local Pakistani Urdu distress recordings arrive."
+* **Defense:** "Our technical audit proved that naive end-to-end fine-tuning (Step 1B) suffered from probability saturation and false-alarm regression ($w=1.3$). The reported UrduSER distress recall increase was also shown to be a single-speaker artifact.
+  The corrected current candidate keeps YAMNet frozen and uses a validated ridge head. It achieved **73.2984% pooled macro-F1**, **73.5529% pooled accuracy**, and **100% FP32/FP16 real-clip class agreement**. Its FP16 model is 6.178 MB and host mean latency is 13.73 ms.
+  At 5% Normal false-alarm rate, distress recall is 42.87%, so the proposal target is not currently met and is not claimed as achieved."
 
 ---
 

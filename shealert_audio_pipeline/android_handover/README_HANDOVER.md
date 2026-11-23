@@ -1,10 +1,11 @@
 # SheAlert — Mobile Engineering Handover & Integration Package
 
-**Deliverable:** Android AI Core Subsystem (Modules 3, 4, 5, 6, 8)  
+**Deliverable:** Android AI Core Subsystem handover package (Modules 3, 4, 5, 6, 8)  
 **Lead AI Engineer:** Moaz Hassan Khan Manj (Registration No. 231168)  
 **Recipients:** Hunain Ahmed (Reg. 231156, App Lead), Mahad Jokhio (Reg. 231242, Motion Lead)  
 **TFLite Binaries:**
-- `models/shealert_e2e_audio_fp16.tflite` (8.46 MB, Raw PCM [48000] $\to$ [3] Softmax)
+- `models/shealert_e2e_audio_fp16.tflite` (legacy 8.46 MB raw-end-to-end artifact)
+- `../../../output/models/shealert_verified_ridge_fp16.tflite` (6.178 MB canonical current ridge candidate)
 - `models/stage1_head_fp16.tflite` (2.30 MB, 2048-d Embedding $\to$ [3] Softmax)
 
 ---
@@ -12,9 +13,9 @@
 ## 1. Quick Integration Steps for Android Studio
 
 ### Step 1: Copy TFLite Model to Assets
-Copy `models/shealert_e2e_audio_fp16.tflite` into your Android Studio project at:
+Copy the canonical candidate `output/models/shealert_verified_ridge_fp16.tflite` into your Android Studio project at:
 ```
-app/src/main/assets/shealert_e2e_audio_fp16.tflite
+app/src/main/assets/shealert_verified_ridge_fp16.tflite
 ```
 
 ### Step 2: Add TensorFlow Lite Dependencies (`app/build.gradle.kts`)

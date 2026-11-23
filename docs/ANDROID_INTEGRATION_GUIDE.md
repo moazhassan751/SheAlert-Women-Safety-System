@@ -2,7 +2,8 @@
 
 **Author:** Moaz Hassan Khan Manj (Reg. No. 231168)  
 **Target Audience:** Mobile Engineering Team (Hunain - Android App/UI/Dispatch, Mahad - Motion Sensors)  
-**Artifact:** `stage1_e2e_raw_fp16.tflite` (Standalone Raw-Waveform Audio Classifier)  
+**Current candidate:** `shealert_verified_ridge_fp16.tflite` (YAMNet embeddings + StandardScaler/ridge head)  
+**Legacy artifact:** `stage1_e2e_raw_fp16.tflite` (historical end-to-end frozen/fine-tuned experiment)
 **Compliance Standards:** FR-3.0 to FR-3.5, FR-4.0 to FR-4.4, FR-5.1 to FR-5.4, LM-5 (Latency $\le 50$ ms, Size $\le 15$ MB).
 
 ---
@@ -10,23 +11,23 @@
 ## 1. Executive Summary & Model Specifications
 
 > [!NOTE]
-> **DEPLOYMENT STATUS: APPROVED & READY FOR MOBILE INTEGRATION**  
-> The production End-to-End model (`shealert_e2e_audio_fp16.tflite`, 8.46 MB) has been packaged and verified in `android_handover/`. It integrates the frozen YAMNet backbone with the LayerNorm safety head, achieving **75.97% 5-fold cross-validation accuracy**, **87.52% distress recall** under safety gating, and **100.0% class agreement** against Keras across real audio files in **13.06 ms** latency on CPU. Physical Android phone latency will be benchmarked on ARM hardware during integration.
+> **CURRENT MODEL STATUS: VALIDATED CANDIDATE — ARM DEVICE VALIDATION PENDING**
+> The ridge candidate uses frozen YAMNet features and a StandardScaler/ridge decision head. It achieved **73.2984% pooled macro-F1**, **73.5529% pooled accuracy**, and **100% FP32/FP16 real-clip class agreement** on 100 held-out clips. FP16 size is **6.178 MB** and host mean latency is **13.73 ms**. Physical Android device latency is not yet measured.
 
-The exported TFLite binary (`shealert_e2e_audio_fp16.tflite`) embeds the YAMNet acoustic backbone, dual pooling, and safety head into a single standalone binary. **The Android client does not need to compute STFTs or Log-Mel Spectrograms in Java/Kotlin; raw 16 kHz PCM audio is passed directly into the model.**
+The canonical ridge TFLite binary (`shealert_verified_ridge_fp16.tflite`) embeds frozen YAMNet, dual pooling, and the validated ridge-derived softmax head into a standalone binary. **The Android client does not need to compute STFTs or Log-Mel Spectrograms in Java/Kotlin; raw 16 kHz PCM audio is passed directly into the model.**
 
 | Specification | Metric / Value | Requirement Reference |
 |---|---|---|
-| **Binary Path** | `shealert_audio_pipeline/android_handover/models/shealert_e2e_audio_fp16.tflite` | Local handover artifact |
-| **Model Size** | **8.46 MB** (FP16 Quantized) | Budget $\le 15.0$ MB (**PASS** - 44% headroom) |
+| **Binary Path** | `shealert_audio_pipeline/output/models/shealert_verified_ridge_fp16.tflite` | Canonical current candidate |
+| **Model Size** | **6.178 MB** (FP16 Quantized) | Budget $\le 15.0$ MB (**PASS**) |
 | **Input Signature** | `waveform: [48000]`, `float32` (16 kHz, 3.0s mono PCM) | Raw time-domain samples in range `[-1.0, 1.0]` |
 | **Output Signature** | `probabilities: [3]`, `float32` probabilities | Softmax distribution: `[Distress, Aggression, Normal]` |
-| **Host CPU Latency** | **13.06 ms** (Intel Core i3-10110U, XNNPACK) | Measured on host laptop CPU (Budget $\le 50.0$ ms) |
+| **Host CPU Latency** | **13.73 ms** (Intel Core i3-10110U, XNNPACK) | Measured on host laptop CPU |
 | **Physical Phone Latency** | **Pending ARM Profiler Run** | Physical Android device latency has not yet been measured |
-| **Numerical Parity (FP16)** | Max Delta = **0.2305**, Mean Delta = **0.0064** | Verified across 50 real audio clips (100.0% class agreement) |
-| **5-Fold Accuracy** | **75.97%** pooled across all 22,291 clips | 5-Fold Group-Stratified Zero Leakage |
-| **Safety Distress Recall** | **87.52%** ($P \ge 0.20$) / **67.53%** (Default) | Exceeds proposal target ($\ge 85\%$) |
-| **Handover Status** | **APPROVED & DELIVERED** | Ready for Android Studio in `android_handover/` |
+| **Numerical Parity (FP16)** | Max Delta = **0.01005989**, Mean Delta = **0.00143269** | Verified across 100 real Fold 2 clips (100.0% class agreement) |
+| **Pooled Macro-F1** | **73.2984%** | Three-seed, 5-fold verified public-CV candidate |
+| **Distress recall at 5% Normal FAR** | **42.87%** | Validation-selected threshold; do not present as proposal target achievement |
+| **Handover Status** | **CANONICAL CANDIDATE — ARM TEST REQUIRED** | Android integration has not been physically verified |
 
 ---
 
@@ -62,7 +63,7 @@ flowchart TD
 
 ## 3. Production Kotlin Implementation
 
-Place `stage1_e2e_raw_fp16.tflite` in your Android project under `app/src/main/assets/models/`.
+Place `shealert_verified_ridge_fp16.tflite` in your Android project under `app/src/main/assets/models/`.
 
 ### 3.1 Build Dependencies (`app/build.gradle.kts`)
 
@@ -102,7 +103,7 @@ class SheAlertAudioClassifier(context: Context) {
     private val outputBuffer: FloatBuffer
 
     companion object {
-        const val MODEL_PATH = "models/stage1_e2e_raw_fp16.tflite"
+        const val MODEL_PATH = "models/shealert_verified_ridge_fp16.tflite"
         const val SAMPLE_RATE = 16000
         const val WINDOW_SECONDS = 3.0f
         const val INPUT_SIZE = (SAMPLE_RATE * WINDOW_SECONDS).toInt() // 48,000 floats
@@ -398,7 +399,7 @@ class LateFusionEngine(
 
 ## 5. Acceptance Checklist for Mobile Team
 
-- [ ] **[BLOCKED]** Standalone binary deployment: `stage1_e2e_raw_fp16.tflite` handover is BLOCKED pending model recalibration/retraining (Fine-tuning regressed ROC-AUC from 0.758 to 0.603 and produced 72.8% normal speech false alarms).
+- [ ] Physical Android deployment: `shealert_verified_ridge_fp16.tflite` is the canonical candidate; ARM latency and mobile integration remain unmeasured.
 - [x] Preprocessing Parity: Canonical peak normalization verified (`scale = 1.0f / maxAmp if maxAmp > 1e-6f`).
 - [x] Input Specification: 48,000 float32 samples (16 kHz, 3.0s mono PCM, range `[-1.0, 1.0]`).
 - [x] Cascade Safety Gate: Configurable `AudioCascadeManager` with bypass / calibrated energy thresholds to prevent discarding distress emergencies.
