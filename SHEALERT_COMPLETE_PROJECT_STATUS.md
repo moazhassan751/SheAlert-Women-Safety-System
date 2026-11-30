@@ -74,10 +74,19 @@ The implemented repository demonstrates many component-level ideas. It does not 
 - Corrected fine-tuning code for batch size, BatchNorm, weight=1.0, threshold penalization, and named checkpoint restoration.
 - Added root pytest configuration and corrected test discovery.
 
+### 2026-11-25 to 2026-11-26 - Head experiments benchmark & fair Kaggle Step 1B rerun
+
+- Benchmarked 8 frozen-feature head variants in `shealert_audio_pipeline/head_experiments.py` (15 fold-seed runs each): `E2` (calibrated `Ridge R0 + MLP M0`) reached **75.05% pooled macro-F1** (48.16% recall @ 5% FAR); `E3` (`L1 + M0`) reached **74.70%**.
+- Executed a fair 5-fold Kaggle T4 rerun of Step 1B (`kaggle_step1b_retry/step1b_retry.ipynb`, results in `result_kaggle/`): `66.96 ± 2.56%` macro-F1 vs Ridge `73.31 ± 1.04%` (`KEEP RIDGE`).
+
 ## 4. Repository Inventory
 
 | Area | Exact path | Purpose | Status | Importance |
 |---|---|---|---|---|
+| Head experiments | `shealert_audio_pipeline/head_experiments.py` | 15-run benchmark of R0, R1, L1, M0, M1, E1, E2, E3 | IMPLEMENTED AND VERIFIED | High |
+| Head results | `shealert_audio_pipeline/output/head_experiments/` | Benchmark CSV/MD tables and calibrated probability cache | VERIFIED | High |
+| Kaggle Step 1B retry | `kaggle_step1b_retry/` | Export, verification, and fair 5-fold GPU notebook | IMPLEMENTED AND VERIFIED | High |
+| Kaggle Step 1B outputs | `result_kaggle/` | 5-fold logs, metrics, comparison table, and fold checkpoints | VERIFIED (`KEEP RIDGE`) | High |
 | Dataset config | `shealert_audio_pipeline/config.py` | Paths, labels, dataset roots, QC and split settings | IMPLEMENTED AND VERIFIED for local manifest operations | Critical |
 | Consolidation | `shealert_audio_pipeline/consolidate.py` | Collect, QC, deduplicate, subsample, and split data | IMPLEMENTED AND VERIFIED | Critical |
 | Audio QC | `shealert_audio_pipeline/utils.py` | Duration, SNR, clipping and decoding | IMPLEMENTED AND VERIFIED by unit tests | Critical |

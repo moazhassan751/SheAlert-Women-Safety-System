@@ -1,6 +1,6 @@
 # SheAlert Current Model Status
 
-**Status date:** 2026-11-23
+**Status date:** 2026-11-30
 
 This document is the canonical source for current Stage 1 audio-model claims. Historical and rejected experiment values remain in archived audit reports and must not be presented as current.
 
@@ -127,6 +127,35 @@ Do not use these as current model claims:
 
 These values describe older datasets, splitting protocols, full-clip pooling, or rejected fine-tuned artifacts.
 
-## 9. Current limitation
+## 9. Follow-up benchmarks (2026-11-25 to 2026-11-26)
+
+### 9.1 Head experiments & calibrated ensembles (`shealert_audio_pipeline/head_experiments.py`)
+
+Evaluated across the exact same 5-fold nested 3-way rotation and 3 seeds (`11, 29, 43`, 15 runs per experiment) on verified 2048-d center-crop embeddings (`shealert_audio_pipeline/output/head_experiments/results_table.md`):
+
+| Experiment | Description | Pooled Macro-F1 | Recall @ 5% FAR | Recall @ 10% FAR | OOD Accuracy |
+|---|---|---:|---:|---:|---:|
+| `R0` | Ridge baseline (`alpha` in `[0.1, 1, 10]`) | 73.30% | 43.54% | 56.39% | 43.42% |
+| `L1` | Logistic Regression (`C` tuned on val) | 73.70% | 45.39% | 58.06% | 46.05% |
+| `M0` | Frozen MLP (`2048-256-64-3`, scaled) | 74.51% | 46.92% | 60.43% | **47.37%** |
+| `E1` | Calibrated average (`R0` + `M1`) | 73.82% | 47.95% | 60.38% | **47.37%** |
+| **`E2`** | **Calibrated average (`R0` + `M0`)** | **75.05%** | 48.16% | 60.35% | 44.74% |
+| `E3` | Calibrated average (`L1` + `M0`) | 74.70% | **48.32%** | **60.40%** | **47.37%** |
+
+`R0` remains the exported single-head TFLite candidate (`shealert_verified_ridge_fp16.tflite`); `E2` is the strongest offline calibrated ensemble on the verified frozen embeddings.
+
+### 9.2 Fair Kaggle Step 1B fine-tuning rerun (`kaggle_step1b_retry/`, `result_kaggle/`)
+
+Reran Step 1B (`layer13` + `layer14` fine-tuning, batch size 32, differential LR `1e-5`/`1e-4`, Stage 1 BN `training=True` → Stage 2 BN frozen `training=False`, source-balanced sampling, training-fold-only noise mixing) across all 5 folds on Kaggle T4 GPU (seed 11, `result_kaggle/comparison_summary.csv`):
+
+| Model (5-fold mean ± std, seed 11) | Macro-F1 | Recall @ 5% FAR | Recall @ 10% FAR | UrduSER | UrduSpeech | AudioSet | OOD Accuracy |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Ridge (Verified)** | **73.31 ± 1.04%** | **43.48 ± 5.27%** | **56.44 ± 4.88%** | 35.33% | 42.32% | 77.02% | 43.42% |
+| Frozen MLP (Notebook) | 71.11 ± 1.98% | 41.09 ± 8.76% | 54.66 ± 8.29% | **37.80%** | **44.51%** | 78.27% | 45.00% |
+| Step 1B Fine-tuned | 66.96 ± 2.56% | 37.29 ± 5.80% | 52.21 ± 5.14% | 25.80% | 35.67% | **79.06%** | **49.73%** |
+
+**Decision: `KEEP RIDGE`.** Even under fair training conditions (with all 54 YAMNet BN and 2 head BN stats verified bit-identical), Step 1B trailed Ridge on Macro-F1 (`-6.35 pts`), 5%/10% FAR recall, UrduSER, and UrduSpeech, despite higher OOD (`+6.31 pts`) and AudioSet (`+2.04 pts`) recall.
+
+## 10. Current limitation
 
 The current model does not cover custom assault-specific Urdu phrases such as bachao, madad karo, and choro mujhe. Those phrases are not in the public-corpus model and remain outside public-data Stage 1.

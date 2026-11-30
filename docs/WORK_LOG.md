@@ -4,6 +4,26 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-11-26 — Fair 5-Fold Kaggle Step 1B Fine-Tuning Rerun (`KEEP RIDGE`)
+* **Dataset export & verification (`kaggle_step1b_retry/`):** Exported all 21,889 verified CV clips + 76 OOD clips (`2.280 GB`) as full-clip peak-normalized 16 kHz mono `PCM_16` WAVs matching `cache_embeddings.py`, with 0 cross-fold group leakage (`verify_export.py`: 200/200 clips > 0.999 cosine similarity, 500-clip min 0.9973 > 0.995).
+* **Fair training protocol (`step1b_retry.ipynb`):** Fixed all prior Step 1B weaknesses: batch size 32, fresh M0 head per fold (removed leaky `stage1_head_best.keras` warm start), Stage 1 head BN `training=True` → Stage 2 head BN frozen `training=False`, differential LR (`1e-5` backbone / `1e-4` head) with warmup + cosine decay + grad clip `1.0`, source-balanced sampling, training-fold-only ambient noise mixing (5–15 dB SNR), and composite validation early stopping.
+* **5-fold Kaggle T4 result (`result_kaggle/`):** Completed all 5 folds in ~92 minutes with all 54 YAMNet BN and 2 head BN moving stats verified bit-identical. Step 1B achieved **66.96 ± 2.56%** macro-F1 (OOD **49.73%**, AudioSet **79.06%**) vs verified Ridge **73.31 ± 1.04%** (5% FAR recall: 37.29% vs 43.48%; 10% FAR recall: 52.21% vs 56.44%; UrduSER: 25.80% vs 35.33%; UrduSpeech: 35.67% vs 42.32%).
+* **Decision:** **`KEEP RIDGE`** — even under fair training conditions, top-block YAMNet fine-tuning did not outperform frozen-feature Ridge on matched-FAR or Urdu distress recall.
+
+---
+
+## Log Entry: 2026-11-25 — Head Experiments Benchmark & Calibrated Ensembles (`E2 = 75.05%` Macro-F1)
+* **Benchmark engine (`shealert_audio_pipeline/head_experiments.py`):** Evaluated 8 head variants (`R0`, `R1`, `L1`, `M0`, `M1`, `E1`, `E2`, `E3`) across the 5-fold nested 3-way rotation and 3 seeds (`11, 29, 43`, 15 runs each) on verified 2048-d center-crop embeddings (`output/head_experiments/`).
+* **Results (`output/head_experiments/results_table.md`):**
+  * `R0` (Ridge): **73.30%** pooled macro-F1 (43.54% @ 5% FAR, 56.39% @ 10% FAR).
+  * `L1` (Logistic Regression): **73.70%** pooled macro-F1 (45.39% @ 5% FAR, 58.06% @ 10% FAR).
+  * `M0` (Frozen MLP, scaled): **74.51%** pooled macro-F1 (46.92% @ 5% FAR, 60.43% @ 10% FAR, OOD 47.37%).
+  * `E2` (Calibrated Ridge `R0` + MLP `M0` ensemble): **75.05%** pooled macro-F1 (48.16% @ 5% FAR, 60.35% @ 10% FAR).
+  * `E3` (Calibrated Logistic `L1` + MLP `M0` ensemble): **74.70%** pooled macro-F1 (**48.32%** @ 5% FAR, **60.40%** @ 10% FAR, OOD **47.37%**).
+* **Zero-retrain probability cache:** Saved `output/head_experiments/calibrated_probabilities.npz` for reproducible ensemble comparisons.
+
+---
+
 ## Log Entry: 2026-11-23 — Repository Audit, Verified Ridge Promotion, Calibration, and Test Discovery Fix
 * **Repository audit:** Inventoried 337 project files outside the raw/public dataset directory. No files were moved or deleted. Added `docs/REPOSITORY_AUDIT.md` with an essential/useful/historical/redundant/uncertain classification, proposed future structure, duplicate findings, and future-removal candidates.
 * **Safe organization fixes:** Added root `pytest.ini` restricting pytest to `shealert_audio_pipeline/tests/`, so upstream ESC-50 dataset tests are no longer accidentally collected. Updated `.gitignore` for nested pytest caches and expanded `shealert_audio_pipeline/requirements.txt` with TensorFlow, scikit-learn, SciPy, tqdm, WebRTC VAD, and Kaggle Hub dependencies.
