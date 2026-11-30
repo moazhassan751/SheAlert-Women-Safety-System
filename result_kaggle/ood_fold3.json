@@ -1,0 +1,8 @@
+{
+  "accuracy": 48.68421052631579,
+  "per_class_recall": {
+    "Distress": null,
+    "Aggression": 8.108108108108109,
+    "Normal": 87.17948717948718
+  }
+}

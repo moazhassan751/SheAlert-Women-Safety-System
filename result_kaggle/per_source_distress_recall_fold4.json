@@ -1,0 +1,26 @@
+{
+  "urduser": {
+    "n": 150,
+    "distress_recall": 21.333333333333336
+  },
+  "urduspeech": {
+    "n": 154,
+    "distress_recall": 28.57142857142857
+  },
+  "audioset_scream": {
+    "n": 164,
+    "distress_recall": 76.21951219512195
+  },
+  "semour": {
+    "n": 669,
+    "distress_recall": 22.27204783258595
+  },
+  "cremad": {
+    "n": 250,
+    "distress_recall": 79.60000000000001
+  },
+  "ravdess": {
+    "n": 40,
+    "distress_recall": 55.00000000000001
+  }
+}

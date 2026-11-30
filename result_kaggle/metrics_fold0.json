@@ -1,0 +1,80 @@
+{
+  "macro_f1": 67.74021763579692,
+  "accuracy": 69.7191139529573,
+  "per_class": {
+    "Distress": {
+      "precision": 72.78250303766707,
+      "recall": 41.42461964038728,
+      "f1": 52.798589687086825
+    },
+    "Aggression": {
+      "precision": 63.46863468634686,
+      "recall": 81.19590873328089,
+      "f1": 71.24611667241975
+    },
+    "Normal": {
+      "precision": 73.67875647668394,
+      "recall": 85.5595667870036,
+      "f1": 79.1759465478842
+    }
+  },
+  "distress_roc_auc": 80.12002967142155,
+  "far_operating_points": {
+    "far_1pct": {
+      "distress_recall": 24.273858921161825,
+      "normal_far": 1.0228640192539111,
+      "threshold": 0.6283448934555054
+    },
+    "far_5pct": {
+      "distress_recall": 34.439834024896264,
+      "normal_far": 2.9482551143200966,
+      "threshold": 0.4554271101951599
+    },
+    "far_10pct": {
+      "distress_recall": 48.61687413554633,
+      "normal_far": 6.558363417569193,
+      "threshold": 0.38764244318008423
+    },
+    "far_20pct": {
+      "distress_recall": 62.171507607192254,
+      "normal_far": 13.477737665463296,
+      "threshold": 0.3384527266025543
+    }
+  },
+  "per_source_distress_recall": {
+    "urduser": {
+      "n": 100,
+      "distress_recall": 13.0
+    },
+    "urduspeech": {
+      "n": 213,
+      "distress_recall": 37.08920187793427
+    },
+    "audioset_scream": {
+      "n": 158,
+      "distress_recall": 75.31645569620254
+    },
+    "semour": {
+      "n": 670,
+      "distress_recall": 33.43283582089553
+    },
+    "cremad": {
+      "n": 265,
+      "distress_recall": 54.71698113207547
+    },
+    "ravdess": {
+      "n": 40,
+      "distress_recall": 47.5
+    }
+  },
+  "ood": {
+    "accuracy": 48.68421052631579,
+    "per_class_recall": {
+      "Distress": null,
+      "Aggression": 8.108108108108109,
+      "Normal": 87.17948717948718
+    }
+  },
+  "best_stage2_epoch": 3,
+  "temperature": 0.7753647286949817
+}

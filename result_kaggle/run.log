@@ -1,0 +1,88 @@
+2026-11-25 20:45:48 | Started Step 1B Retry | SMOKE_TEST=False | SEED=11 | FOLD_ORDER=[2, 0, 1, 3, 4]
+2026-11-25 20:58:57 | [Fold 2] Train=13136 | Val=4377 | Test=4376 | AmbientPool=461
+2026-11-25 21:00:15 | [Fold 2 | S1 Ep 1] loss=1.1239 val_f1=48.99% far=67.94% (75.7s)
+2026-11-25 21:01:16 | [Fold 2 | S1 Ep 2] loss=0.9810 val_f1=45.84% far=7.41% (60.6s)
+2026-11-25 21:02:16 | [Fold 2 | S1 Ep 3] loss=0.9388 val_f1=48.80% far=53.12% (60.4s)
+2026-11-25 21:03:16 | [Fold 2 | S1 Ep 4] loss=0.9147 val_f1=42.86% far=16.86% (59.8s)
+2026-11-25 21:03:16 | [Fold 2] Head BN frozen after Stage 1. head.trainable_variables: 6 (excludes BN gamma/beta).
+2026-11-25 21:04:44 | [Fold 2 | S2 Ep 1] loss=0.8563 val_f1=55.08% rec5=25.84% far=46.45% comp=0.3186 (87.4s)
+2026-11-25 21:05:59 | [Fold 2 | S2 Ep 2] loss=0.8162 val_f1=58.91% rec5=26.60% far=19.15% comp=0.4934 (75.0s)
+2026-11-25 21:07:14 | [Fold 2 | S2 Ep 3] loss=0.7874 val_f1=59.61% rec5=24.19% far=29.15% comp=0.4504 (75.1s)
+2026-11-25 21:08:29 | [Fold 2 | S2 Ep 4] loss=0.7612 val_f1=63.37% rec5=30.45% far=16.31% comp=0.5521 (75.1s)
+2026-11-25 21:09:44 | [Fold 2 | S2 Ep 5] loss=0.7480 val_f1=67.73% rec5=37.25% far=18.41% comp=0.5853 (75.3s)
+2026-11-25 21:11:00 | [Fold 2 | S2 Ep 6] loss=0.7481 val_f1=63.06% rec5=29.76% far=22.92% comp=0.5160 (75.3s)
+2026-11-25 21:12:16 | [Fold 2 | S2 Ep 7] loss=0.7212 val_f1=64.00% rec5=36.29% far=16.06% comp=0.5597 (76.1s)
+2026-11-25 21:13:31 | [Fold 2 | S2 Ep 8] loss=0.7286 val_f1=66.65% rec5=31.89% far=20.44% comp=0.5643 (75.0s)
+2026-11-25 21:13:31 | [Fold 2] Early stopping triggered at epoch 8 (best_epoch=5).
+2026-11-25 21:13:31 | [Fold 2] Restored best weights from Stage 2 epoch 5.
+2026-11-25 21:13:31 | [PASS] All 54 YAMNet BN stats and 2 Head BN stats are bit-identical after training.
+2026-11-25 21:14:13 | [Fold 0] Train=13136 | Val=4374 | Test=4379 | AmbientPool=502
+2026-11-25 21:15:27 | [Fold 0 | S1 Ep 1] loss=1.1145 val_f1=46.34% far=23.49% (71.0s)
+2026-11-25 21:16:25 | [Fold 0 | S1 Ep 2] loss=0.9714 val_f1=44.42% far=67.86% (57.9s)
+2026-11-25 21:17:23 | [Fold 0 | S1 Ep 3] loss=0.9194 val_f1=42.72% far=78.92% (58.8s)
+2026-11-25 21:18:22 | [Fold 0 | S1 Ep 4] loss=0.9017 val_f1=52.84% far=13.10% (58.6s)
+2026-11-25 21:18:22 | [Fold 0] Head BN frozen after Stage 1. head.trainable_variables: 6 (excludes BN gamma/beta).
+2026-11-25 21:19:47 | [Fold 0 | S2 Ep 1] loss=0.8024 val_f1=55.97% rec5=31.41% far=24.60% comp=0.4367 (85.2s)
+2026-11-25 21:21:00 | [Fold 0 | S2 Ep 2] loss=0.7833 val_f1=57.01% rec5=27.10% far=27.13% comp=0.4344 (73.2s)
+2026-11-25 21:22:13 | [Fold 0 | S2 Ep 3] loss=0.7463 val_f1=62.17% rec5=28.14% far=27.19% comp=0.4858 (72.7s)
+2026-11-25 21:23:27 | [Fold 0 | S2 Ep 4] loss=0.7334 val_f1=60.30% rec5=29.74% far=32.82% comp=0.4389 (73.4s)
+2026-11-25 21:24:40 | [Fold 0 | S2 Ep 5] loss=0.7214 val_f1=61.79% rec5=32.04% far=26.76% comp=0.4841 (73.4s)
+2026-11-25 21:25:53 | [Fold 0 | S2 Ep 6] loss=0.7054 val_f1=61.38% rec5=31.69% far=31.09% comp=0.4583 (73.4s)
+2026-11-25 21:25:53 | [Fold 0] Early stopping triggered at epoch 6 (best_epoch=3).
+2026-11-25 21:25:53 | [Fold 0] Restored best weights from Stage 2 epoch 3.
+2026-11-25 21:25:53 | [PASS] All 54 YAMNet BN stats and 2 Head BN stats are bit-identical after training.
+2026-11-25 21:26:36 | [Fold 1] Train=13139 | Val=4376 | Test=4374 | AmbientPool=521
+2026-11-25 21:27:51 | [Fold 1 | S1 Ep 1] loss=1.0863 val_f1=46.47% far=53.85% (72.1s)
+2026-11-25 21:28:50 | [Fold 1 | S1 Ep 2] loss=0.9608 val_f1=50.90% far=40.25% (58.4s)
+2026-11-25 21:29:48 | [Fold 1 | S1 Ep 3] loss=0.9207 val_f1=42.34% far=72.32% (58.4s)
+2026-11-25 21:30:47 | [Fold 1 | S1 Ep 4] loss=0.8820 val_f1=52.58% far=24.61% (58.6s)
+2026-11-25 21:30:47 | [Fold 1] Head BN frozen after Stage 1. head.trainable_variables: 6 (excludes BN gamma/beta).
+2026-11-25 21:32:13 | [Fold 1 | S2 Ep 1] loss=0.8091 val_f1=56.48% rec5=25.94% far=32.37% comp=0.4029 (86.2s)
+2026-11-25 21:33:26 | [Fold 1 | S2 Ep 2] loss=0.7987 val_f1=59.68% rec5=26.22% far=20.64% comp=0.4936 (73.5s)
+2026-11-25 21:34:40 | [Fold 1 | S2 Ep 3] loss=0.7608 val_f1=53.30% rec5=26.50% far=45.61% comp=0.3050 (73.5s)
+2026-11-25 21:35:53 | [Fold 1 | S2 Ep 4] loss=0.7353 val_f1=63.13% rec5=35.22% far=13.06% comp=0.5661 (73.1s)
+2026-11-25 21:37:06 | [Fold 1 | S2 Ep 5] loss=0.7203 val_f1=64.47% rec5=36.54% far=12.21% comp=0.5836 (72.7s)
+2026-11-25 21:38:19 | [Fold 1 | S2 Ep 6] loss=0.7021 val_f1=65.75% rec5=33.68% far=14.26% comp=0.5862 (73.6s)
+2026-11-25 21:39:32 | [Fold 1 | S2 Ep 7] loss=0.7039 val_f1=67.35% rec5=33.82% far=14.20% comp=0.6025 (72.5s)
+2026-11-25 21:40:45 | [Fold 1 | S2 Ep 8] loss=0.6980 val_f1=67.50% rec5=35.15% far=14.68% comp=0.6016 (73.5s)
+2026-11-25 21:41:59 | [Fold 1 | S2 Ep 9] loss=0.6849 val_f1=68.21% rec5=34.59% far=16.67% comp=0.5988 (73.4s)
+2026-11-25 21:43:12 | [Fold 1 | S2 Ep 10] loss=0.6890 val_f1=67.94% rec5=34.17% far=18.59% comp=0.5864 (73.5s)
+2026-11-25 21:43:12 | [Fold 1] Early stopping triggered at epoch 10 (best_epoch=7).
+2026-11-25 21:43:12 | [Fold 1] Restored best weights from Stage 2 epoch 7.
+2026-11-25 21:43:12 | [PASS] All 54 YAMNet BN stats and 2 Head BN stats are bit-identical after training.
+2026-11-25 21:43:55 | [Fold 3] Train=13129 | Val=4383 | Test=4377 | AmbientPool=442
+2026-11-25 21:45:09 | [Fold 3 | S1 Ep 1] loss=1.1283 val_f1=46.13% far=59.36% (71.2s)
+2026-11-25 21:46:08 | [Fold 3 | S1 Ep 2] loss=0.9748 val_f1=49.04% far=9.61% (59.1s)
+2026-11-25 21:47:08 | [Fold 3 | S1 Ep 3] loss=0.9454 val_f1=53.90% far=39.29% (59.2s)
+2026-11-25 21:48:07 | [Fold 3 | S1 Ep 4] loss=0.9127 val_f1=60.03% far=15.91% (59.2s)
+2026-11-25 21:48:07 | [Fold 3] Head BN frozen after Stage 1. head.trainable_variables: 6 (excludes BN gamma/beta).
+2026-11-25 21:49:34 | [Fold 3 | S2 Ep 1] loss=0.8290 val_f1=59.35% rec5=31.11% far=12.42% comp=0.5314 (86.9s)
+2026-11-25 21:50:47 | [Fold 3 | S2 Ep 2] loss=0.7879 val_f1=60.32% rec5=30.69% far=18.18% comp=0.5124 (73.3s)
+2026-11-25 21:52:01 | [Fold 3 | S2 Ep 3] loss=0.7694 val_f1=64.04% rec5=34.83% far=19.16% comp=0.5447 (73.9s)
+2026-11-25 21:53:13 | [Fold 3 | S2 Ep 4] loss=0.7466 val_f1=64.51% rec5=37.49% far=13.53% comp=0.5775 (72.5s)
+2026-11-25 21:54:27 | [Fold 3 | S2 Ep 5] loss=0.7348 val_f1=63.56% rec5=38.19% far=10.22% comp=0.5845 (73.7s)
+2026-11-25 21:55:41 | [Fold 3 | S2 Ep 6] loss=0.7191 val_f1=64.38% rec5=33.64% far=16.40% comp=0.5618 (73.9s)
+2026-11-25 21:56:54 | [Fold 3 | S2 Ep 7] loss=0.7163 val_f1=65.92% rec5=36.86% far=15.24% comp=0.5830 (73.3s)
+2026-11-25 21:58:07 | [Fold 3 | S2 Ep 8] loss=0.7028 val_f1=67.56% rec5=37.21% far=13.71% comp=0.6071 (73.2s)
+2026-11-25 21:59:20 | [Fold 3 | S2 Ep 9] loss=0.7056 val_f1=66.53% rec5=35.39% far=15.67% comp=0.5869 (72.8s)
+2026-11-25 22:00:33 | [Fold 3 | S2 Ep 10] loss=0.6939 val_f1=66.79% rec5=35.88% far=14.81% comp=0.5938 (72.7s)
+2026-11-25 22:00:33 | [Fold 3] Restored best weights from Stage 2 epoch 8.
+2026-11-25 22:00:33 | [PASS] All 54 YAMNet BN stats and 2 Head BN stats are bit-identical after training.
+2026-11-25 22:01:16 | [Fold 4] Train=13127 | Val=4379 | Test=4383 | AmbientPool=474
+2026-11-25 22:02:28 | [Fold 4 | S1 Ep 1] loss=1.0940 val_f1=46.06% far=55.66% (70.1s)
+2026-11-25 22:03:26 | [Fold 4 | S1 Ep 2] loss=0.9706 val_f1=39.52% far=71.96% (57.9s)
+2026-11-25 22:04:25 | [Fold 4 | S1 Ep 3] loss=0.9357 val_f1=60.51% far=30.14% (58.4s)
+2026-11-25 22:05:23 | [Fold 4 | S1 Ep 4] loss=0.8998 val_f1=50.20% far=58.48% (57.9s)
+2026-11-25 22:05:23 | [Fold 4] Head BN frozen after Stage 1. head.trainable_variables: 6 (excludes BN gamma/beta).
+2026-11-25 22:06:47 | [Fold 4 | S2 Ep 1] loss=0.8251 val_f1=64.31% rec5=45.44% far=18.35% comp=0.5513 (84.3s)
+2026-11-25 22:08:00 | [Fold 4 | S2 Ep 2] loss=0.7979 val_f1=62.38% rec5=46.54% far=8.54% comp=0.5810 (72.7s)
+2026-11-25 22:09:12 | [Fold 4 | S2 Ep 3] loss=0.7567 val_f1=62.02% rec5=49.72% far=8.54% comp=0.5775 (72.6s)
+2026-11-25 22:10:25 | [Fold 4 | S2 Ep 4] loss=0.7536 val_f1=70.07% rec5=56.50% far=7.70% comp=0.6622 (72.6s)
+2026-11-25 22:11:37 | [Fold 4 | S2 Ep 5] loss=0.7264 val_f1=68.70% rec5=49.45% far=14.02% comp=0.6169 (72.5s)
+2026-11-25 22:12:50 | [Fold 4 | S2 Ep 6] loss=0.7149 val_f1=72.53% rec5=52.63% far=16.73% comp=0.6416 (72.8s)
+2026-11-25 22:14:03 | [Fold 4 | S2 Ep 7] loss=0.6942 val_f1=71.33% rec5=56.15% far=8.72% comp=0.6697 (73.0s)
+2026-11-25 22:15:16 | [Fold 4 | S2 Ep 8] loss=0.6964 val_f1=72.69% rec5=57.75% far=8.97% comp=0.6821 (73.2s)
+2026-11-25 22:16:29 | [Fold 4 | S2 Ep 9] loss=0.7003 val_f1=72.60% rec5=56.78% far=11.61% comp=0.6680 (72.5s)
+2026-11-25 22:17:41 | [Fold 4 | S2 Ep 10] loss=0.7066 val_f1=73.13% rec5=57.26% far=12.03% comp=0.6712 (71.8s)
+2026-11-25 22:17:41 | [Fold 4] Restored best weights from Stage 2 epoch 8.
+2026-11-25 22:17:41 | [PASS] All 54 YAMNet BN stats and 2 Head BN stats are bit-identical after training.
