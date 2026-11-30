@@ -8,6 +8,11 @@ audio data set fyp/
 shealert_audio_pipeline/output/audio_16k/
 shealert_audio_pipeline/output/cached_embeddings/
 
+# Kaggle Step 1B Retry large dataset export & zip (~4.5 GB)
+kaggle_step1b_retry/kaggle_dataset/
+kaggle_step1b_retry/shealert-step1b.zip
+kaggle_step1b_retry/dry_run_tmp/
+
 # Local pipeline backup snapshots
 shealert_audio_pipeline/output_backup_*/
 shealert_audio_pipeline/output_frozen_split_v1/
