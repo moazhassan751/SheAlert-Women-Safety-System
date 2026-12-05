@@ -28,7 +28,6 @@ from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize_scalar
 from sklearn.linear_model import LogisticRegression, RidgeClassifier
 from sklearn.metrics import classification_report, confusion_matrix, f1_score, precision_score, recall_score
 from sklearn.preprocessing import StandardScaler
@@ -38,7 +37,8 @@ PIPELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PIPELINE_ROOT))
 
 import config
-from experiment_protocol import SEEDS, nested_splits
+from provenance import load_cached_npz, run_identity
+from experiment_protocol import SEEDS, nested_splits, softmax, fit_temperature, threshold_at_far  # single shared implementation
 
 SOURCES_FOR_DISTRESS_RECALL = [
     ("urduser", "UrduSER"),
@@ -56,48 +56,6 @@ INDEX_TO_LABEL = {0: "Distress", 1: "Aggression", 2: "Normal"}
 # -----------------------------------------------------------------------------
 # Calibration and Threshold Utilities
 # -----------------------------------------------------------------------------
-
-def softmax(logits: np.ndarray) -> np.ndarray:
-    """Compute row-wise softmax stably."""
-    logits = np.asarray(logits, dtype=np.float64)
-    logits -= np.max(logits, axis=1, keepdims=True)
-    exp = np.exp(logits)
-    return exp / np.sum(exp, axis=1, keepdims=True)
-
-
-def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
-    """Fit temperature parameter via NLL minimization on validation logits."""
-    logits = np.asarray(logits, dtype=np.float64)
-    labels = np.asarray(labels, dtype=np.int32)
-
-    def objective(temperature: float) -> float:
-        probabilities = softmax(logits / temperature)
-        rows = np.clip(probabilities[np.arange(len(labels)), labels], 1e-12, 1.0)
-        return float(-np.mean(np.log(rows)))
-
-    result = minimize_scalar(objective, bounds=(0.05, 20.0), method="bounded")
-    return float(result.x)
-
-
-def threshold_at_far(validation_probs: np.ndarray, validation_labels: np.ndarray, far_target: float) -> tuple[float, float]:
-    """Find lowest threshold where validation Normal False Alarm Rate <= far_target."""
-    normal = validation_labels == 2
-    distress = validation_labels == 0
-    order = np.argsort(validation_probs)[::-1]
-    s_probs = validation_probs[order]
-    s_norm = normal[order]
-    s_dist = distress[order]
-    cum_norm = np.cumsum(s_norm)
-    cum_dist = np.cumsum(s_dist)
-    total_norm = np.sum(s_norm)
-    total_dist = np.sum(s_dist)
-    fars = cum_norm / max(total_norm, 1)
-    recalls = cum_dist / max(total_dist, 1)
-    valid = fars <= far_target
-    if np.any(valid):
-        idx = np.where(valid)[0][-1]
-        return float(s_probs[idx]), float(recalls[idx])
-    return 1.0, 0.0
 
 
 def compute_source_class_weights(labels: np.ndarray, sources: np.ndarray) -> np.ndarray:
@@ -211,7 +169,7 @@ def load_verified_data(
         if not npz_path.exists():
             raise FileNotFoundError(f"Missing cached fold file: {npz_path}")
 
-        data = np.load(npz_path, allow_pickle=True)
+        data = load_cached_npz(npz_path)  # refuses a cache whose pinned SHA / config hash does not match
         f_df = splits_df[splits_df["fold"].astype(str) == str(fold)].copy()
 
         npz_paths = [str(p).replace("\\", "/") for p in data["filepaths"]]
@@ -247,7 +205,7 @@ def load_verified_data(
     if not ood_npz_path.exists():
         raise FileNotFoundError(f"Missing cached OOD file: {ood_npz_path}")
 
-    ood_data = np.load(ood_npz_path, allow_pickle=True)
+    ood_data = load_cached_npz(ood_npz_path)
     ood_df = splits_df[splits_df["fold"].astype(str) == "ood"].copy()
     npz_ood_paths = [str(p).replace("\\", "/") for p in ood_data["filepaths"]]
     csv_ood_paths = [str(p).replace("\\", "/") for p in ood_df["filepath"]]
@@ -1183,6 +1141,9 @@ def main() -> int:
     # Save detailed JSON
     json_path = args.output_dir / "head_experiments_results.json"
     json_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    identity = run_identity(splits_file=args.splits_file, audit_csv=args.audit_csv, cache_dir=args.cached_dir,
+                            cache_hash="legacy-center3s-1992a35e6218", seeds=SEEDS)
+    (args.output_dir / "run_identity.json").write_text(json.dumps(identity, indent=2), encoding="utf-8")
     print(f"Saved detailed JSON: {json_path}")
 
     # Save calibrated probabilities for fast zero-retrain ensemble reuse

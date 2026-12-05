@@ -20,20 +20,13 @@ def temperature_scale(probabilities: np.ndarray, temperature: float) -> np.ndarr
 
 
 def fit_temperature(log_probs: np.ndarray, labels: np.ndarray) -> float:
-    temperature = tf.Variable(1.0, dtype=tf.float32)
-    logits = tf.constant(np.log(np.clip(log_probs, 1e-7, 1.0)), dtype=tf.float32)
-    labels_tf = tf.constant(labels, dtype=tf.int32)
-    optimizer = tf.keras.optimizers.Adam(1e-2)
-    for _ in range(300):
-        with tf.GradientTape() as tape:
-            scaled = logits / tf.maximum(temperature, 1e-3)
-            loss = tf.keras.losses.sparse_categorical_crossentropy(labels_tf, tf.nn.softmax(scaled))
-            loss = tf.reduce_mean(loss)
-        grads = tape.gradient(loss, [temperature])
-        if grads[0] is None:
-            break
-        optimizer.apply_gradients(zip(grads, [temperature]))
-    return float(max(temperature.numpy(), 1e-3))
+    """Fit a temperature on VALIDATION probabilities (argument holds probabilities, as before).
+
+    Delegates to the single shared NLL fit in experiment_protocol (was a separate TF/Adam loop).
+    """
+    from experiment_protocol import fit_temperature as _shared_fit_temperature
+
+    return _shared_fit_temperature(np.log(np.clip(np.asarray(log_probs, dtype=np.float64), 1e-7, 1.0)), labels)
 
 
 def k_of_n_alert(alert_probabilities: np.ndarray, threshold: float, k: int, n: int) -> np.ndarray:

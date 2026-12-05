@@ -1,0 +1,38 @@
+{
+  "cached_embeddings/center_3s/fold_0.npz": {
+    "sha256": "5b3d1e24631af0c0aaa4f25140a295c6e2d5f7951d56e15eb28135ea63ab8d2f",
+    "cache_config_hash": "legacy-center3s-1992a35e6218",
+    "note": "Frozen official center_3s cache (whole-clip peak norm, centre 3 s crop, zero pad). Pinned 2026-12-05; do not modify.",
+    "splits_sha256": "3cb37ae7f615c9231b306365b4a9f3cc83b615199ebd70af32b2f2e3003c26f0"
+  },
+  "cached_embeddings/center_3s/fold_1.npz": {
+    "sha256": "6e0280f47ad6487cc298847478947d459f47ca08dde6821f522e692e47a03cbf",
+    "cache_config_hash": "legacy-center3s-1992a35e6218",
+    "note": "Frozen official center_3s cache (whole-clip peak norm, centre 3 s crop, zero pad). Pinned 2026-12-05; do not modify.",
+    "splits_sha256": "3cb37ae7f615c9231b306365b4a9f3cc83b615199ebd70af32b2f2e3003c26f0"
+  },
+  "cached_embeddings/center_3s/fold_2.npz": {
+    "sha256": "76e7fd4cf7ce9518284b2a6568da0d44ab811106eeb23d584259a7de26b25792",
+    "cache_config_hash": "legacy-center3s-1992a35e6218",
+    "note": "Frozen official center_3s cache (whole-clip peak norm, centre 3 s crop, zero pad). Pinned 2026-12-05; do not modify.",
+    "splits_sha256": "3cb37ae7f615c9231b306365b4a9f3cc83b615199ebd70af32b2f2e3003c26f0"
+  },
+  "cached_embeddings/center_3s/fold_3.npz": {
+    "sha256": "0d6479eedc1f75ff59a6b8e9ecc905a9b1ea2e7b5d4bccb5c0c4cb2c1fe73d15",
+    "cache_config_hash": "legacy-center3s-1992a35e6218",
+    "note": "Frozen official center_3s cache (whole-clip peak norm, centre 3 s crop, zero pad). Pinned 2026-12-05; do not modify.",
+    "splits_sha256": "3cb37ae7f615c9231b306365b4a9f3cc83b615199ebd70af32b2f2e3003c26f0"
+  },
+  "cached_embeddings/center_3s/fold_4.npz": {
+    "sha256": "ad65f5ea8e15ab514ae172e470cb2088260cde0c526c29c428b4956e01f2d613",
+    "cache_config_hash": "legacy-center3s-1992a35e6218",
+    "note": "Frozen official center_3s cache (whole-clip peak norm, centre 3 s crop, zero pad). Pinned 2026-12-05; do not modify.",
+    "splits_sha256": "3cb37ae7f615c9231b306365b4a9f3cc83b615199ebd70af32b2f2e3003c26f0"
+  },
+  "cached_embeddings/center_3s/fold_ood.npz": {
+    "sha256": "289ae82d347782680cc9762e6c87b7daf93e5eaecaa698a74f7e5c440bbc41bf",
+    "cache_config_hash": "legacy-center3s-1992a35e6218",
+    "note": "Frozen official center_3s cache (whole-clip peak norm, centre 3 s crop, zero pad). Pinned 2026-12-05; do not modify.",
+    "splits_sha256": "3cb37ae7f615c9231b306365b4a9f3cc83b615199ebd70af32b2f2e3003c26f0"
+  }
+}

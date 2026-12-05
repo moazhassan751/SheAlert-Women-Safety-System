@@ -107,6 +107,79 @@ def binary_alert_metrics(labels: np.ndarray, probs: np.ndarray, threshold: float
     }
 
 
+def softmax(logits: np.ndarray) -> np.ndarray:
+    """Row-wise numerically stable softmax (float64)."""
+    logits = np.asarray(logits, dtype=np.float64)
+    logits = logits - np.max(logits, axis=1, keepdims=True)
+    exp = np.exp(logits)
+    return exp / np.sum(exp, axis=1, keepdims=True)
+
+
+def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
+    """Fit one temperature by NLL on VALIDATION logits only (bounded scalar search).
+
+    Single shared implementation (previously duplicated in head_experiments.py,
+    evaluate_ridge_operating_points.py and calibration_and_smoothing.py).
+    For probabilities instead of logits, pass np.log(np.clip(p, 1e-12, 1)).
+    """
+    from scipy.optimize import minimize_scalar
+
+    logits = np.asarray(logits, dtype=np.float64)
+    labels = np.asarray(labels, dtype=np.int64)
+
+    def objective(temperature: float) -> float:
+        probabilities = softmax(logits / temperature)
+        rows = np.clip(probabilities[np.arange(len(labels)), labels], 1e-12, 1.0)
+        return float(-np.mean(np.log(rows)))
+
+    return float(minimize_scalar(objective, bounds=(0.05, 20.0), method="bounded").x)
+
+
+def apply_temperature(probabilities: np.ndarray, temperature: float) -> np.ndarray:
+    """softmax(log(p) / T): the form the phone can apply to the shipped model output."""
+    return softmax(np.log(np.clip(np.asarray(probabilities, dtype=np.float64), 1e-12, 1.0)) / float(temperature))
+
+
+def threshold_at_far(validation_probs: np.ndarray, validation_labels: np.ndarray, far_target: float) -> Tuple[float, float]:
+    """Lowest threshold t achieving the best validation Distress recall with Normal FAR <= far_target.
+
+    Alerts are ``probs >= t``; FAR = alerts among Normal (label 2) clips; recall = alerts among
+    Distress (label 0) clips. Exact under ties (evaluates the real ``>=`` rule at every unique
+    candidate), vectorised. Returns (threshold, validation_recall). Fit on VALIDATION only.
+    """
+    probs = np.asarray(validation_probs, dtype=np.float64)
+    labels = np.asarray(validation_labels)
+    candidates = np.unique(np.concatenate(([0.0], probs, [1.0])))
+    normal_sorted = np.sort(probs[labels == 2])
+    distress_sorted = np.sort(probs[labels == 0])
+    if len(normal_sorted):
+        far = (len(normal_sorted) - np.searchsorted(normal_sorted, candidates, side="left")) / len(normal_sorted)
+    else:
+        far = np.ones_like(candidates)
+    if len(distress_sorted):
+        recall = (len(distress_sorted) - np.searchsorted(distress_sorted, candidates, side="left")) / len(distress_sorted)
+    else:
+        recall = np.zeros_like(candidates)
+    valid = far <= far_target
+    if not np.any(valid):
+        return 1.0, -1.0
+    best = np.max(recall[valid])
+    index = int(np.flatnonzero(valid & (recall == best))[0])
+    return float(candidates[index]), float(recall[index])
+
+
+def alert_metrics_at_threshold(labels: np.ndarray, distress_probs: np.ndarray, threshold: float) -> Dict[str, float]:
+    """Distress recall, Normal FAR and Distress precision for one fixed threshold (test-time use)."""
+    labels = np.asarray(labels)
+    alerts = np.asarray(distress_probs) >= threshold
+    distress, normal = labels == 0, labels == 2
+    return {
+        "distress_recall": float(np.mean(alerts[distress])) if np.any(distress) else 0.0,
+        "normal_far": float(np.mean(alerts[normal])) if np.any(normal) else 0.0,
+        "distress_precision": float(np.sum(alerts & distress) / max(int(np.sum(alerts)), 1)),
+    }
+
+
 def bootstrap_speaker_ci(values: np.ndarray, groups: np.ndarray, seed: int = 11, n_boot: int = 2000) -> Tuple[float, float]:
     """Speaker-cluster bootstrap confidence interval for a mean metric."""
     rng = np.random.default_rng(seed)

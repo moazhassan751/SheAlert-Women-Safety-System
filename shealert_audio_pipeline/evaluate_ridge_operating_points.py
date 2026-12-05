@@ -9,7 +9,6 @@ import sys
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize_scalar
 from sklearn.linear_model import RidgeClassifier
 from sklearn.metrics import (
     average_precision_score,
@@ -22,43 +21,8 @@ from sklearn.preprocessing import StandardScaler
 PIPELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PIPELINE_ROOT))
 
-from experiment_protocol import SEEDS, nested_splits
-
-
-def softmax(logits: np.ndarray) -> np.ndarray:
-    logits = np.asarray(logits, dtype=np.float64)
-    logits -= np.max(logits, axis=1, keepdims=True)
-    exp = np.exp(logits)
-    return exp / np.sum(exp, axis=1, keepdims=True)
-
-
-def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
-    logits = np.asarray(logits, dtype=np.float64)
-    labels = np.asarray(labels, dtype=np.int32)
-
-    def objective(temperature: float) -> float:
-        probabilities = softmax(logits / temperature)
-        rows = np.clip(probabilities[np.arange(len(labels)), labels], 1e-12, 1.0)
-        return float(-np.mean(np.log(rows)))
-
-    result = minimize_scalar(objective, bounds=(0.05, 20.0), method="bounded")
-    return float(result.x)
-
-
-def threshold_at_far(validation_probs: np.ndarray, validation_labels: np.ndarray, far_target: float) -> tuple[float, float]:
-    normal = validation_labels == 2
-    candidates = np.unique(np.concatenate(([0.0], validation_probs, [1.0])))
-    best_threshold = 1.0
-    best_recall = -1.0
-    for threshold in candidates:
-        alerts = validation_probs >= threshold
-        far = float(np.mean(alerts[normal])) if np.any(normal) else 1.0
-        distress = validation_labels == 0
-        recall = float(np.mean(alerts[distress])) if np.any(distress) else 0.0
-        if far <= far_target and recall > best_recall:
-            best_recall = recall
-            best_threshold = float(threshold)
-    return best_threshold, best_recall
+from provenance import load_cached_npz, run_identity
+from experiment_protocol import SEEDS, nested_splits, softmax, fit_temperature, threshold_at_far  # single shared implementation
 
 
 def main() -> int:
@@ -76,7 +40,7 @@ def main() -> int:
 
     folds = {}
     for fold in range(5):
-        data = np.load(args.cached_dir / f"fold_{fold}.npz", allow_pickle=True)
+        data = load_cached_npz(args.cached_dir / f"fold_{fold}.npz")
         paths = data["filepaths"].astype(str)
         keep = np.array([path not in excluded for path in paths], dtype=bool)
         features = np.concatenate([data["mean_embeddings"], data["max_embeddings"]], axis=1)[keep]
@@ -180,6 +144,8 @@ def main() -> int:
             "mean_distress_precision": float(np.mean(pooled[target]["distress_precision"])),
         }
 
+    summary["identity"] = run_identity(splits_file=args.splits_file, audit_csv=args.audit_csv, cache_dir=args.cached_dir,
+                                       cache_hash="legacy-center3s-1992a35e6218", seeds=SEEDS)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))

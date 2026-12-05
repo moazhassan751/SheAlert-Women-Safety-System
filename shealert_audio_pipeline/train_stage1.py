@@ -91,7 +91,9 @@ def load_fold_data(npz_path: Path, feature_type: str = "concat") -> Tuple[np.nda
     if not npz_path.exists():
         raise FileNotFoundError(f"Cached fold file not found: {npz_path}")
 
-    data = np.load(npz_path, allow_pickle=True)
+    from provenance import load_cached_npz  # checks pinned SHA-256 / embedded cache_config hash
+
+    data = load_cached_npz(npz_path)
     mean_embs = data["mean_embeddings"]
     max_embs = data["max_embeddings"]
     labels = data["labels"]
