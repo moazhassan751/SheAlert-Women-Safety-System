@@ -47,6 +47,8 @@ Thumbs.db
 # package/ and the zip contain copies of the custom Urdu voice recordings: never commit them
 kaggle_custom/package/
 kaggle_custom/*.zip
+kaggle_custom/public_audio_zips/
+_handoff/
 kaggle_custom/dry_run_*/
 # duplicate copy of results_phase4 (byte-identical)
 kaggle_custom/results/
