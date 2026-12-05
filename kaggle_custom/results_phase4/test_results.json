@@ -1,0 +1,656 @@
+{
+  "identity": {
+    "splits_file": "/kaggle/input/datasets/moazhassankhanmanj/shealert-custom-v1/audio data set fyp/custom dataset/dataset_fyp/dataset_splits.csv",
+    "splits_sha256": "cd7d12c8365a82d151f37b1f1e131ce8bee3a9b12a80a77dadae7d4b1d984ac3",
+    "audit_csv": "/kaggle/input/datasets/moazhassankhanmanj/shealert-custom-v1/shealert_audio_pipeline/output/label_assignment_audit.csv",
+    "audit_sha256": "bad82edb0f9aee99b91a7784deb73b02a3bc18e3d6b109120290bd6f27f12b47",
+    "cache_dir": "/kaggle/input/notebooks/moazhassankhanmanj/notebook05bc3bf140/cache_custom_v1",
+    "cache_config_hash": "fd02244f15ca",
+    "seeds": [
+      11,
+      29,
+      43
+    ],
+    "versions": {
+      "python": "3.13.16",
+      "numpy": "2.1.3",
+      "scipy": "1.16.3",
+      "sklearn": "1.6.1",
+      "pandas": "2.3.3",
+      "tensorflow": "2.21.0",
+      "librosa": "0.11.0",
+      "soundfile": "0.14.0"
+    },
+    "public_splits_sha256": "3cb37ae7f615c9231b306365b4a9f3cc83b615199ebd70af32b2f2e3003c26f0",
+    "public_cache_dir": "/kaggle/input/datasets/moazhassankhanmanj/shealert-custom-v1/shealert_audio_pipeline/output/cached_embeddings/center_3s",
+    "selection_score": "0.5*clean + 0.25*moderate + 0.25*hard (val macro-F1)"
+  },
+  "results": {
+    "public_only": {
+      "config": "public_only|L0.0|ridge|hp1.0|none|w1.0|zero",
+      "temperature": 1.7244,
+      "val_threshold_5pct_far": 0.4957156988188692,
+      "val_distress_recall_at_5pct_far": 19.63,
+      "head_params": 6147,
+      "head_size_kb_fp16": 12.0,
+      "head_latency_ms_host_cpu": 0.023,
+      "n_models_averaged": 1,
+      "sets": {
+        "clean_test": {
+          "n": 255,
+          "n_speakers": 14,
+          "accuracy": 48.24,
+          "macro_f1": 43.39,
+          "recall_distress": 58.93,
+          "recall_aggression": 12.0,
+          "recall_normal": 70.59,
+          "normal_predicted_distress_pct": 27.94,
+          "confusion_rows_true_DAN": [
+            [
+              66,
+              28,
+              18
+            ],
+            [
+              23,
+              9,
+              43
+            ],
+            [
+              19,
+              1,
+              48
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 25.0,
+            "normal_far": 2.941176470588235,
+            "distress_precision": 80.0
+          },
+          "macro_f1_ci95": [
+            39.8,
+            47.3
+          ],
+          "accuracy_ci95": [
+            44.7,
+            53.3
+          ],
+          "recall_distress_ci95": [
+            44.8,
+            75.0
+          ]
+        },
+        "noisy_test_moderate": {
+          "n": 255,
+          "n_speakers": 14,
+          "accuracy": 41.18,
+          "macro_f1": 35.96,
+          "recall_distress": 51.79,
+          "recall_aggression": 8.0,
+          "recall_normal": 60.29,
+          "normal_predicted_distress_pct": 33.82,
+          "confusion_rows_true_DAN": [
+            [
+              58,
+              14,
+              40
+            ],
+            [
+              38,
+              6,
+              31
+            ],
+            [
+              23,
+              4,
+              41
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 18.75,
+            "normal_far": 7.352941176470589,
+            "distress_precision": 58.333333333333336
+          },
+          "macro_f1_ci95": [
+            28.6,
+            43.0
+          ],
+          "accuracy_ci95": [
+            32.5,
+            49.3
+          ],
+          "recall_distress_ci95": [
+            39.7,
+            62.9
+          ]
+        },
+        "noisy_test_hard": {
+          "n": 255,
+          "n_speakers": 14,
+          "accuracy": 37.65,
+          "macro_f1": 33.37,
+          "recall_distress": 52.68,
+          "recall_aggression": 12.0,
+          "recall_normal": 41.18,
+          "normal_predicted_distress_pct": 51.47,
+          "confusion_rows_true_DAN": [
+            [
+              59,
+              11,
+              42
+            ],
+            [
+              38,
+              9,
+              28
+            ],
+            [
+              35,
+              5,
+              28
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 20.535714285714285,
+            "normal_far": 14.705882352941178,
+            "distress_precision": 47.91666666666667
+          },
+          "macro_f1_ci95": [
+            27.9,
+            37.5
+          ],
+          "accuracy_ci95": [
+            32.7,
+            42.7
+          ],
+          "recall_distress_ci95": [
+            46.3,
+            59.6
+          ]
+        },
+        "realworld_urdu_ood": {
+          "n": 76,
+          "n_speakers": 76,
+          "accuracy": 43.42,
+          "macro_f1": 25.62,
+          "recall_distress": 0.0,
+          "recall_aggression": 8.11,
+          "recall_normal": 76.92,
+          "normal_predicted_distress_pct": 23.08,
+          "confusion_rows_true_DAN": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              3,
+              28
+            ],
+            [
+              9,
+              0,
+              30
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 0.0,
+            "normal_far": 5.128205128205128,
+            "distress_precision": 0.0
+          },
+          "macro_f1_ci95": [
+            19.2,
+            32.6
+          ],
+          "accuracy_ci95": [
+            32.9,
+            55.3
+          ],
+          "recall_distress_ci95": null
+        }
+      },
+      "note": "Full on-device model = YAMNet backbone (shipped FP16 TFLite with ridge head: 6.18 MB) + this head; host CPU latency is not phone latency."
+    },
+    "custom_only": {
+      "config": "custom_only|L1.0|ridge|hp1000.0|balanced|w1.0|zero",
+      "temperature": 0.5293,
+      "val_threshold_5pct_far": 0.5011278471746295,
+      "val_distress_recall_at_5pct_far": 59.82,
+      "head_params": 6147,
+      "head_size_kb_fp16": 12.0,
+      "head_latency_ms_host_cpu": 0.023,
+      "n_models_averaged": 1,
+      "sets": {
+        "clean_test": {
+          "n": 255,
+          "n_speakers": 14,
+          "accuracy": 64.71,
+          "macro_f1": 63.12,
+          "recall_distress": 71.43,
+          "recall_aggression": 62.67,
+          "recall_normal": 55.88,
+          "normal_predicted_distress_pct": 5.88,
+          "confusion_rows_true_DAN": [
+            [
+              80,
+              17,
+              15
+            ],
+            [
+              12,
+              47,
+              16
+            ],
+            [
+              4,
+              26,
+              38
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 61.60714285714286,
+            "normal_far": 2.941176470588235,
+            "distress_precision": 86.25
+          },
+          "macro_f1_ci95": [
+            55.9,
+            69.8
+          ],
+          "accuracy_ci95": [
+            57.2,
+            72.0
+          ],
+          "recall_distress_ci95": [
+            55.8,
+            85.5
+          ]
+        },
+        "noisy_test_moderate": {
+          "n": 255,
+          "n_speakers": 14,
+          "accuracy": 60.0,
+          "macro_f1": 58.58,
+          "recall_distress": 66.07,
+          "recall_aggression": 56.0,
+          "recall_normal": 54.41,
+          "normal_predicted_distress_pct": 8.82,
+          "confusion_rows_true_DAN": [
+            [
+              74,
+              18,
+              20
+            ],
+            [
+              15,
+              42,
+              18
+            ],
+            [
+              6,
+              25,
+              37
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 56.25,
+            "normal_far": 2.941176470588235,
+            "distress_precision": 81.81818181818183
+          },
+          "macro_f1_ci95": [
+            50.8,
+            65.5
+          ],
+          "accuracy_ci95": [
+            52.8,
+            66.9
+          ],
+          "recall_distress_ci95": [
+            54.3,
+            77.8
+          ]
+        },
+        "noisy_test_hard": {
+          "n": 255,
+          "n_speakers": 14,
+          "accuracy": 53.33,
+          "macro_f1": 50.24,
+          "recall_distress": 67.86,
+          "recall_aggression": 29.33,
+          "recall_normal": 55.88,
+          "normal_predicted_distress_pct": 11.76,
+          "confusion_rows_true_DAN": [
+            [
+              76,
+              16,
+              20
+            ],
+            [
+              22,
+              22,
+              31
+            ],
+            [
+              8,
+              22,
+              38
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 61.60714285714286,
+            "normal_far": 11.76470588235294,
+            "distress_precision": 74.19354838709677
+          },
+          "macro_f1_ci95": [
+            43.4,
+            56.2
+          ],
+          "accuracy_ci95": [
+            46.0,
+            59.6
+          ],
+          "recall_distress_ci95": [
+            55.3,
+            78.2
+          ]
+        },
+        "realworld_urdu_ood": {
+          "n": 76,
+          "n_speakers": 76,
+          "accuracy": 57.89,
+          "macro_f1": 37.53,
+          "recall_distress": 0.0,
+          "recall_aggression": 37.84,
+          "recall_normal": 76.92,
+          "normal_predicted_distress_pct": 0.0,
+          "confusion_rows_true_DAN": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              14,
+              22
+            ],
+            [
+              0,
+              9,
+              30
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 0.0,
+            "normal_far": 0.0,
+            "distress_precision": 0.0
+          },
+          "macro_f1_ci95": [
+            29.4,
+            44.9
+          ],
+          "accuracy_ci95": [
+            46.1,
+            68.4
+          ],
+          "recall_distress_ci95": null
+        }
+      },
+      "note": "Full on-device model = YAMNet backbone (shipped FP16 TFLite with ridge head: 6.18 MB) + this head; host CPU latency is not phone latency.",
+      "vs_public_only": {
+        "clean_test": {
+          "diff_pct_points": 19.73,
+          "ci95": [
+            13.02,
+            26.23
+          ],
+          "verdict": "clear difference"
+        },
+        "noisy_test_moderate": {
+          "diff_pct_points": 22.62,
+          "ci95": [
+            12.48,
+            31.23
+          ],
+          "verdict": "clear difference"
+        },
+        "noisy_test_hard": {
+          "diff_pct_points": 16.88,
+          "ci95": [
+            8.26,
+            25.48
+          ],
+          "verdict": "clear difference"
+        },
+        "realworld_urdu_ood": {
+          "diff_pct_points": 11.92,
+          "ci95": [
+            2.89,
+            21.05
+          ],
+          "verdict": "clear difference"
+        }
+      }
+    },
+    "public_plus_custom": {
+      "config": "public_plus_custom|L0.5|mlp|hp0.0|balanced|w20.0|zero",
+      "temperature": 0.9571,
+      "val_threshold_5pct_far": 0.5761503690354598,
+      "val_distress_recall_at_5pct_far": 59.13,
+      "head_params": 542467,
+      "head_size_kb_fp16": 1059.5,
+      "head_latency_ms_host_cpu": 88.775,
+      "n_models_averaged": 3,
+      "sets": {
+        "clean_test": {
+          "n": 255,
+          "n_speakers": 14,
+          "accuracy": 62.75,
+          "macro_f1": 60.41,
+          "recall_distress": 71.43,
+          "recall_aggression": 40.0,
+          "recall_normal": 73.53,
+          "normal_predicted_distress_pct": 4.41,
+          "confusion_rows_true_DAN": [
+            [
+              80,
+              13,
+              19
+            ],
+            [
+              12,
+              30,
+              33
+            ],
+            [
+              3,
+              15,
+              50
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 50.89285714285714,
+            "normal_far": 1.4705882352941175,
+            "distress_precision": 90.47619047619048
+          },
+          "macro_f1_ci95": [
+            52.0,
+            68.3
+          ],
+          "accuracy_ci95": [
+            54.1,
+            70.9
+          ],
+          "recall_distress_ci95": [
+            58.3,
+            84.0
+          ]
+        },
+        "noisy_test_moderate": {
+          "n": 255,
+          "n_speakers": 14,
+          "accuracy": 54.12,
+          "macro_f1": 50.79,
+          "recall_distress": 66.07,
+          "recall_aggression": 26.67,
+          "recall_normal": 64.71,
+          "normal_predicted_distress_pct": 16.18,
+          "confusion_rows_true_DAN": [
+            [
+              74,
+              9,
+              29
+            ],
+            [
+              21,
+              20,
+              34
+            ],
+            [
+              11,
+              13,
+              44
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 49.107142857142854,
+            "normal_far": 5.88235294117647,
+            "distress_precision": 82.08955223880598
+          },
+          "macro_f1_ci95": [
+            43.6,
+            57.2
+          ],
+          "accuracy_ci95": [
+            47.2,
+            60.9
+          ],
+          "recall_distress_ci95": [
+            50.9,
+            81.1
+          ]
+        },
+        "noisy_test_hard": {
+          "n": 255,
+          "n_speakers": 14,
+          "accuracy": 48.63,
+          "macro_f1": 44.38,
+          "recall_distress": 61.61,
+          "recall_aggression": 17.33,
+          "recall_normal": 61.76,
+          "normal_predicted_distress_pct": 19.12,
+          "confusion_rows_true_DAN": [
+            [
+              69,
+              9,
+              34
+            ],
+            [
+              23,
+              13,
+              39
+            ],
+            [
+              13,
+              13,
+              42
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 44.642857142857146,
+            "normal_far": 2.941176470588235,
+            "distress_precision": 84.7457627118644
+          },
+          "macro_f1_ci95": [
+            38.6,
+            48.9
+          ],
+          "accuracy_ci95": [
+            43.7,
+            53.0
+          ],
+          "recall_distress_ci95": [
+            50.0,
+            71.7
+          ]
+        },
+        "realworld_urdu_ood": {
+          "n": 76,
+          "n_speakers": 76,
+          "accuracy": 57.89,
+          "macro_f1": 34.55,
+          "recall_distress": 0.0,
+          "recall_aggression": 18.92,
+          "recall_normal": 94.87,
+          "normal_predicted_distress_pct": 5.13,
+          "confusion_rows_true_DAN": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              7,
+              27
+            ],
+            [
+              2,
+              0,
+              37
+            ]
+          ],
+          "alert_at_val_threshold": {
+            "distress_recall": 0.0,
+            "normal_far": 0.0,
+            "distress_precision": 0.0
+          },
+          "macro_f1_ci95": [
+            26.4,
+            41.5
+          ],
+          "accuracy_ci95": [
+            46.1,
+            68.4
+          ],
+          "recall_distress_ci95": null
+        }
+      },
+      "note": "Full on-device model = YAMNet backbone (shipped FP16 TFLite with ridge head: 6.18 MB) + this head; host CPU latency is not phone latency.",
+      "vs_public_only": {
+        "clean_test": {
+          "diff_pct_points": 17.02,
+          "ci95": [
+            7.99,
+            24.89
+          ],
+          "verdict": "clear difference"
+        },
+        "noisy_test_moderate": {
+          "diff_pct_points": 14.82,
+          "ci95": [
+            5.1,
+            21.92
+          ],
+          "verdict": "clear difference"
+        },
+        "noisy_test_hard": {
+          "diff_pct_points": 11.01,
+          "ci95": [
+            3.4,
+            17.66
+          ],
+          "verdict": "clear difference"
+        },
+        "realworld_urdu_ood": {
+          "diff_pct_points": 8.94,
+          "ci95": [
+            0.39,
+            17.38
+          ],
+          "verdict": "clear difference"
+        }
+      }
+    }
+  }
+}

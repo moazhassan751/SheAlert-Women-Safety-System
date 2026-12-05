@@ -1,0 +1,13 @@
+regime,level,head,hp,cw,pub_weight,pad,n_seeds,val_f1_clean,val_f1_moderate,val_f1_hard,val_score,val_recall_distress
+custom_only,0.0,ridge,1.0,none,1.0,zero,,46.03,40.36,37.05,42.37,55.7
+custom_only,0.0,ridge,10.0,none,1.0,zero,,52.07,43.34,38.88,46.59,66.0
+custom_only,0.0,ridge,100.0,none,1.0,zero,,60.92,45.89,39.72,51.86,75.1
+custom_only,0.0,ridge,1000.0,none,1.0,zero,,63.47,42.98,39.69,52.4,80.8
+custom_only,0.0,ridge,1.0,none,1.0,native,,46.12,41.0,36.26,42.38,53.9
+custom_only,0.0,ridge,10.0,none,1.0,native,,49.68,42.03,38.03,44.85,60.0
+custom_only,0.0,ridge,100.0,none,1.0,native,,56.3,46.27,41.03,49.98,70.1
+custom_only,0.0,ridge,1000.0,none,1.0,native,,60.31,45.61,40.42,51.66,79.2
+custom_only,0.0,ridge,1.0,none,1.0,noise,,47.93,39.62,36.82,43.08,52.1
+custom_only,0.0,ridge,10.0,none,1.0,noise,,51.81,43.39,38.15,46.29,59.6
+custom_only,0.0,ridge,100.0,none,1.0,noise,,56.55,45.57,38.53,49.3,69.4
+custom_only,0.0,ridge,1000.0,none,1.0,noise,,57.62,44.4,37.64,49.32,76.9

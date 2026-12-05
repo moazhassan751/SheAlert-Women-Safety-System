@@ -1,0 +1,176 @@
+{
+  "config_from_val_grid": {
+    "regime": "custom_only",
+    "level": 1.0,
+    "head": "ridge",
+    "hp": 1000.0,
+    "cw": "balanced",
+    "pub_weight": 1.0,
+    "pad": "zero",
+    "n_seeds": NaN,
+    "val_f1_clean": 62.08,
+    "val_f1_moderate": 51.93,
+    "val_f1_hard": 47.78,
+    "val_score": 55.97,
+    "val_recall_distress": 68.3,
+    "mlp_best_epochs": NaN
+  },
+  "background_train_windows": 1388,
+  "label": "SIMULATED streams; separate experiment, shipped label set unchanged",
+  "results": [
+    {
+      "head": "3class",
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.9998856764729451,
+      "k": 2,
+      "n": 2,
+      "distress_events": 19,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.167,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        22.13
+      ]
+    },
+    {
+      "head": "3class",
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.9998856764729451,
+      "k": 2,
+      "n": 2,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 0.5,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        7.38
+      ]
+    },
+    {
+      "head": "3class",
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.9998856764729451,
+      "k": 2,
+      "n": 2,
+      "distress_events": 20,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.167,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        22.13
+      ]
+    },
+    {
+      "head": "3class",
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.9998856764729451,
+      "k": 2,
+      "n": 2,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 0.5,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        7.38
+      ]
+    },
+    {
+      "head": "4class_background",
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.9655946850823298,
+      "k": 2,
+      "n": 2,
+      "distress_events": 19,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.167,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        22.13
+      ]
+    },
+    {
+      "head": "4class_background",
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.9655946850823298,
+      "k": 2,
+      "n": 2,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 0.5,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        7.38
+      ]
+    },
+    {
+      "head": "4class_background",
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.9655946850823298,
+      "k": 2,
+      "n": 2,
+      "distress_events": 20,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 1,
+      "hours": 0.167,
+      "false_alarms_per_hour": 6.0,
+      "fa_per_hour_ci95": [
+        0.15,
+        33.43
+      ]
+    },
+    {
+      "head": "4class_background",
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.9655946850823298,
+      "k": 2,
+      "n": 2,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 0.5,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        7.38
+      ]
+    }
+  ],
+  "fitted_on_validation": {
+    "3class": {
+      "temperature": 0.38916277281203376,
+      "threshold": 0.9998856764729451,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.0,
+      "val_fa_per_hour": 0.0
+    },
+    "4class_background": {
+      "temperature": 0.2898309501870472,
+      "threshold": 0.9655946850823298,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.0,
+      "val_fa_per_hour": 0.0
+    }
+  }
+}

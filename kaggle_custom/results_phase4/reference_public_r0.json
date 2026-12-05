@@ -1,0 +1,6 @@
+{
+  "pooled_macro_f1": 73.31,
+  "official": 73.3,
+  "abs_diff": 0.01,
+  "note": "Ridge is deterministic: one run equals the official 15-run mean when the environment matches."
+}

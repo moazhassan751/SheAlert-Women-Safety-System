@@ -1,0 +1,13 @@
+candidate,set,n,n_speakers,accuracy,macro_f1,recall_distress,recall_aggression,recall_normal,normal_predicted_distress_pct,recall_distress_ci95
+public_only,clean_test,255,14,48.24,43.39,58.93,12.0,70.59,27.94,
+public_only,noisy_test_moderate,255,14,41.18,35.96,51.79,8.0,60.29,33.82,
+public_only,noisy_test_hard,255,14,37.65,33.37,52.68,12.0,41.18,51.47,
+public_only,realworld_urdu_ood,76,76,43.42,25.62,0.0,8.11,76.92,23.08,
+custom_only,clean_test,255,14,64.71,63.12,71.43,62.67,55.88,5.88,
+custom_only,noisy_test_moderate,255,14,60.0,58.58,66.07,56.0,54.41,8.82,
+custom_only,noisy_test_hard,255,14,53.33,50.24,67.86,29.33,55.88,11.76,
+custom_only,realworld_urdu_ood,76,76,57.89,37.53,0.0,37.84,76.92,0.0,
+public_plus_custom,clean_test,255,14,62.75,60.41,71.43,40.0,73.53,4.41,
+public_plus_custom,noisy_test_moderate,255,14,54.12,50.79,66.07,26.67,64.71,16.18,
+public_plus_custom,noisy_test_hard,255,14,48.63,44.38,61.61,17.33,61.76,19.12,
+public_plus_custom,realworld_urdu_ood,76,76,57.89,34.55,0.0,18.92,94.87,5.13,

@@ -1,0 +1,1587 @@
+{
+  "identity": {
+    "splits_file": "/kaggle/input/datasets/moazhassankhanmanj/shealert-custom-v1/audio data set fyp/custom dataset/dataset_fyp/dataset_splits.csv",
+    "splits_sha256": "cd7d12c8365a82d151f37b1f1e131ce8bee3a9b12a80a77dadae7d4b1d984ac3",
+    "audit_csv": null,
+    "audit_sha256": null,
+    "cache_dir": "/kaggle/input/notebooks/moazhassankhanmanj/notebook05bc3bf140/cache_custom_v1",
+    "cache_config_hash": "fd02244f15ca",
+    "seeds": [],
+    "versions": {
+      "python": "3.13.16",
+      "numpy": "2.1.3",
+      "scipy": "1.16.3",
+      "sklearn": "1.6.1",
+      "pandas": "2.3.3",
+      "tensorflow": "2.21.0",
+      "librosa": "0.11.0",
+      "soundfile": "0.14.0"
+    },
+    "hard_negative_amounts": [
+      0,
+      250,
+      750,
+      1500,
+      3000
+    ],
+    "head": {
+      "level": 1.0,
+      "regime": "custom_only",
+      "cw": "balanced",
+      "hp": 1000.0,
+      "pad": "zero"
+    },
+    "temperature": 1.0,
+    "tier1": "webrtcvad Tier1VAD",
+    "level_dbfs_range": [
+      -55.0,
+      -22.0
+    ],
+    "fa_budgets": [
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      30.0
+    ],
+    "val_minutes": [
+      40.0,
+      80.0
+    ],
+    "test_minutes": [
+      20.0,
+      60.0
+    ]
+  },
+  "label": "SIMULATED streams; hard-negative experiment; not a live-device test; Tier 2 off",
+  "chosen_on_validation": 0,
+  "validation_table": [
+    {
+      "amount": 0,
+      "val_clip_f1_clean": 65.51,
+      "val_clip_f1_moderate": 54.13,
+      "val_clip_f1_hard": 51.51,
+      "n_distress_windows": 828,
+      "n_noise_windows": 8957,
+      "median_p_distress_windows": 0.496,
+      "median_p_noise_only_windows": 0.583,
+      "p90_noise_only": 0.82,
+      "auc_distress_vs_noise": 0.368,
+      "hop0.5_val_recall_pct": 1.2,
+      "hop0.5_val_fa_per_hour": 0.75,
+      "hop0.5_threshold": 0.9594,
+      "hop0.5_k_of_n": "2/3",
+      "hop1.0_val_recall_pct": 0.6,
+      "hop1.0_val_fa_per_hour": 0.0,
+      "hop1.0_threshold": 0.9594,
+      "hop1.0_k_of_n": "2/2",
+      "val_recall_at_0.5_fa_per_h": 0.0,
+      "val_recall_at_1.0_fa_per_h": 1.2,
+      "val_recall_at_2.0_fa_per_h": 1.2,
+      "val_recall_at_5.0_fa_per_h": 1.2,
+      "val_recall_at_10.0_fa_per_h": 1.2,
+      "val_recall_at_30.0_fa_per_h": 8.4
+    },
+    {
+      "amount": 250,
+      "val_clip_f1_clean": 61.9,
+      "val_clip_f1_moderate": 50.3,
+      "val_clip_f1_hard": 43.7,
+      "n_distress_windows": 828,
+      "n_noise_windows": 8957,
+      "median_p_distress_windows": 0.307,
+      "median_p_noise_only_windows": 0.194,
+      "p90_noise_only": 0.377,
+      "auc_distress_vs_noise": 0.73,
+      "hop0.5_val_recall_pct": 3.2,
+      "hop0.5_val_fa_per_hour": 0.5,
+      "hop0.5_threshold": 0.5817,
+      "hop0.5_k_of_n": "4/4",
+      "hop1.0_val_recall_pct": 5.1,
+      "hop1.0_val_fa_per_hour": 0.75,
+      "hop1.0_threshold": 0.5843,
+      "hop1.0_k_of_n": "2/3",
+      "val_recall_at_0.5_fa_per_h": 3.2,
+      "val_recall_at_1.0_fa_per_h": 3.2,
+      "val_recall_at_2.0_fa_per_h": 4.4,
+      "val_recall_at_5.0_fa_per_h": 5.7,
+      "val_recall_at_10.0_fa_per_h": 10.3,
+      "val_recall_at_30.0_fa_per_h": 28.8
+    },
+    {
+      "amount": 750,
+      "val_clip_f1_clean": 61.72,
+      "val_clip_f1_moderate": 50.32,
+      "val_clip_f1_hard": 40.7,
+      "n_distress_windows": 828,
+      "n_noise_windows": 8957,
+      "median_p_distress_windows": 0.274,
+      "median_p_noise_only_windows": 0.149,
+      "p90_noise_only": 0.293,
+      "auc_distress_vs_noise": 0.804,
+      "hop0.5_val_recall_pct": 3.2,
+      "hop0.5_val_fa_per_hour": 0.0,
+      "hop0.5_threshold": 0.6326,
+      "hop0.5_k_of_n": "2/2",
+      "hop1.0_val_recall_pct": 3.2,
+      "hop1.0_val_fa_per_hour": 0.75,
+      "hop1.0_threshold": 0.6367,
+      "hop1.0_k_of_n": "1/1",
+      "val_recall_at_0.5_fa_per_h": 3.2,
+      "val_recall_at_1.0_fa_per_h": 3.2,
+      "val_recall_at_2.0_fa_per_h": 3.8,
+      "val_recall_at_5.0_fa_per_h": 6.4,
+      "val_recall_at_10.0_fa_per_h": 10.9,
+      "val_recall_at_30.0_fa_per_h": 30.1
+    },
+    {
+      "amount": 1500,
+      "val_clip_f1_clean": 60.17,
+      "val_clip_f1_moderate": 48.01,
+      "val_clip_f1_hard": 39.63,
+      "n_distress_windows": 828,
+      "n_noise_windows": 8957,
+      "median_p_distress_windows": 0.255,
+      "median_p_noise_only_windows": 0.135,
+      "p90_noise_only": 0.256,
+      "auc_distress_vs_noise": 0.829,
+      "hop0.5_val_recall_pct": 4.4,
+      "hop0.5_val_fa_per_hour": 0.25,
+      "hop0.5_threshold": 0.4624,
+      "hop0.5_k_of_n": "4/4",
+      "hop1.0_val_recall_pct": 3.2,
+      "hop1.0_val_fa_per_hour": 0.75,
+      "hop1.0_threshold": 0.5913,
+      "hop1.0_k_of_n": "1/1",
+      "val_recall_at_0.5_fa_per_h": 4.4,
+      "val_recall_at_1.0_fa_per_h": 4.4,
+      "val_recall_at_2.0_fa_per_h": 4.4,
+      "val_recall_at_5.0_fa_per_h": 5.1,
+      "val_recall_at_10.0_fa_per_h": 9.7,
+      "val_recall_at_30.0_fa_per_h": 26.3
+    },
+    {
+      "amount": 3000,
+      "val_clip_f1_clean": 60.47,
+      "val_clip_f1_moderate": 46.28,
+      "val_clip_f1_hard": 35.33,
+      "n_distress_windows": 828,
+      "n_noise_windows": 8957,
+      "median_p_distress_windows": 0.238,
+      "median_p_noise_only_windows": 0.126,
+      "p90_noise_only": 0.227,
+      "auc_distress_vs_noise": 0.847,
+      "hop0.5_val_recall_pct": 4.4,
+      "hop0.5_val_fa_per_hour": 0.75,
+      "hop0.5_threshold": 0.427,
+      "hop0.5_k_of_n": "4/4",
+      "hop1.0_val_recall_pct": 3.2,
+      "hop1.0_val_fa_per_hour": 1.0,
+      "hop1.0_threshold": 0.5342,
+      "hop1.0_k_of_n": "1/1",
+      "val_recall_at_0.5_fa_per_h": 2.6,
+      "val_recall_at_1.0_fa_per_h": 4.4,
+      "val_recall_at_2.0_fa_per_h": 4.4,
+      "val_recall_at_5.0_fa_per_h": 4.4,
+      "val_recall_at_10.0_fa_per_h": 9.7,
+      "val_recall_at_30.0_fa_per_h": 24.4
+    }
+  ],
+  "test": [
+    {
+      "hard_negatives": 0,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.959397023391493,
+      "k": 2,
+      "n": 3,
+      "val_recall": 0.012487179487179487,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 35,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.4
+    },
+    {
+      "hard_negatives": 0,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.959397023391493,
+      "k": 2,
+      "n": 3,
+      "val_recall": 0.012487179487179487,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 0,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.959397023391493,
+      "k": 2,
+      "n": 3,
+      "val_recall": 0.012487179487179487,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 37,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 79.4
+    },
+    {
+      "hard_negatives": 0,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.959397023391493,
+      "k": 2,
+      "n": 3,
+      "val_recall": 0.012487179487179487,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 76.0
+    },
+    {
+      "hard_negatives": 0,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.9593512154258541,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.006153846153846154,
+      "val_fa_per_hour": 0.0,
+      "distress_events": 35,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.3
+    },
+    {
+      "hard_negatives": 0,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.9593512154258541,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.006153846153846154,
+      "val_fa_per_hour": 0.0,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 0,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.9593512154258541,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.006153846153846154,
+      "val_fa_per_hour": 0.0,
+      "distress_events": 37,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 79.2
+    },
+    {
+      "hard_negatives": 0,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.9593512154258541,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.006153846153846154,
+      "val_fa_per_hour": 0.0,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 75.6
+    },
+    {
+      "hard_negatives": 250,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.5816965442734062,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.5,
+      "distress_events": 35,
+      "distress_event_recall_pct": 2.9,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.4
+    },
+    {
+      "hard_negatives": 250,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.5816965442734062,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.5,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 250,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.5816965442734062,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.5,
+      "distress_events": 37,
+      "distress_event_recall_pct": 2.7,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 79.4
+    },
+    {
+      "hard_negatives": 250,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.5816965442734062,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.5,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 3,
+      "hours": 1.0,
+      "false_alarms_per_hour": 3.0,
+      "fa_per_hour_ci95": [
+        0.62,
+        8.77
+      ],
+      "tier1_pass_pct": 76.0
+    },
+    {
+      "hard_negatives": 250,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.5843224158188619,
+      "k": 2,
+      "n": 3,
+      "val_recall": 0.05112820512820513,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 35,
+      "distress_event_recall_pct": 2.9,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.3
+    },
+    {
+      "hard_negatives": 250,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.5843224158188619,
+      "k": 2,
+      "n": 3,
+      "val_recall": 0.05112820512820513,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 1,
+      "hours": 1.0,
+      "false_alarms_per_hour": 1.0,
+      "fa_per_hour_ci95": [
+        0.03,
+        5.57
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 250,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.5843224158188619,
+      "k": 2,
+      "n": 3,
+      "val_recall": 0.05112820512820513,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 37,
+      "distress_event_recall_pct": 2.7,
+      "false_alarms": 2,
+      "hours": 0.333,
+      "false_alarms_per_hour": 6.0,
+      "fa_per_hour_ci95": [
+        0.73,
+        21.67
+      ],
+      "tier1_pass_pct": 79.2
+    },
+    {
+      "hard_negatives": 250,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.5843224158188619,
+      "k": 2,
+      "n": 3,
+      "val_recall": 0.05112820512820513,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 4,
+      "hours": 1.0,
+      "false_alarms_per_hour": 4.0,
+      "fa_per_hour_ci95": [
+        1.09,
+        10.24
+      ],
+      "tier1_pass_pct": 75.6
+    },
+    {
+      "hard_negatives": 750,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.6325528406189862,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.0,
+      "distress_events": 35,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.4
+    },
+    {
+      "hard_negatives": 750,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.6325528406189862,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.0,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 750,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.6325528406189862,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.0,
+      "distress_events": 37,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 79.4
+    },
+    {
+      "hard_negatives": 750,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.6325528406189862,
+      "k": 2,
+      "n": 2,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.0,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 76.0
+    },
+    {
+      "hard_negatives": 750,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.6366986051751607,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 35,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.3
+    },
+    {
+      "hard_negatives": 750,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.6366986051751607,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 1,
+      "hours": 1.0,
+      "false_alarms_per_hour": 1.0,
+      "fa_per_hour_ci95": [
+        0.03,
+        5.57
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 750,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.6366986051751607,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 37,
+      "distress_event_recall_pct": 2.7,
+      "false_alarms": 1,
+      "hours": 0.333,
+      "false_alarms_per_hour": 3.0,
+      "fa_per_hour_ci95": [
+        0.08,
+        16.71
+      ],
+      "tier1_pass_pct": 79.2
+    },
+    {
+      "hard_negatives": 750,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.6366986051751607,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03215384615384615,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 1,
+      "hours": 1.0,
+      "false_alarms_per_hour": 1.0,
+      "fa_per_hour_ci95": [
+        0.03,
+        5.57
+      ],
+      "tier1_pass_pct": 75.6
+    },
+    {
+      "hard_negatives": 1500,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.4623575997115305,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.04446153846153846,
+      "val_fa_per_hour": 0.25,
+      "distress_events": 35,
+      "distress_event_recall_pct": 2.9,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.4
+    },
+    {
+      "hard_negatives": 1500,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.4623575997115305,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.04446153846153846,
+      "val_fa_per_hour": 0.25,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 1500,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.4623575997115305,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.04446153846153846,
+      "val_fa_per_hour": 0.25,
+      "distress_events": 37,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 1,
+      "hours": 0.333,
+      "false_alarms_per_hour": 3.0,
+      "fa_per_hour_ci95": [
+        0.08,
+        16.71
+      ],
+      "tier1_pass_pct": 79.4
+    },
+    {
+      "hard_negatives": 1500,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.4623575997115305,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.04446153846153846,
+      "val_fa_per_hour": 0.25,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 76.0
+    },
+    {
+      "hard_negatives": 1500,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.5913457161807018,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03197435897435898,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 35,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.3
+    },
+    {
+      "hard_negatives": 1500,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.5913457161807018,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03197435897435898,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 1,
+      "hours": 1.0,
+      "false_alarms_per_hour": 1.0,
+      "fa_per_hour_ci95": [
+        0.03,
+        5.57
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 1500,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.5913457161807018,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03197435897435898,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 37,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 1,
+      "hours": 0.333,
+      "false_alarms_per_hour": 3.0,
+      "fa_per_hour_ci95": [
+        0.08,
+        16.71
+      ],
+      "tier1_pass_pct": 79.2
+    },
+    {
+      "hard_negatives": 1500,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.5913457161807018,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03197435897435898,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 1,
+      "hours": 1.0,
+      "false_alarms_per_hour": 1.0,
+      "fa_per_hour_ci95": [
+        0.03,
+        5.57
+      ],
+      "tier1_pass_pct": 75.6
+    },
+    {
+      "hard_negatives": 3000,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.42699301234451903,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.04446153846153846,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 35,
+      "distress_event_recall_pct": 2.9,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.4
+    },
+    {
+      "hard_negatives": 3000,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.42699301234451903,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.04446153846153846,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 3000,
+      "hop": 0.5,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.42699301234451903,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.04446153846153846,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 37,
+      "distress_event_recall_pct": 0.0,
+      "false_alarms": 1,
+      "hours": 0.333,
+      "false_alarms_per_hour": 3.0,
+      "fa_per_hour_ci95": [
+        0.08,
+        16.71
+      ],
+      "tier1_pass_pct": 79.4
+    },
+    {
+      "hard_negatives": 3000,
+      "hop": 0.5,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.42699301234451903,
+      "k": 4,
+      "n": 4,
+      "val_recall": 0.04446153846153846,
+      "val_fa_per_hour": 0.75,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 76.0
+    },
+    {
+      "hard_negatives": 3000,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -45.0,
+      "threshold": 0.5342388320902621,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03197435897435898,
+      "val_fa_per_hour": 1.0,
+      "distress_events": 35,
+      "distress_event_recall_pct": 2.9,
+      "false_alarms": 0,
+      "hours": 0.333,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        11.07
+      ],
+      "tier1_pass_pct": 47.3
+    },
+    {
+      "hard_negatives": 3000,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -45.0,
+      "threshold": 0.5342388320902621,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03197435897435898,
+      "val_fa_per_hour": 1.0,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 45.6
+    },
+    {
+      "hard_negatives": 3000,
+      "hop": 1.0,
+      "stream": "mixed",
+      "bed_dbfs": -30.0,
+      "threshold": 0.5342388320902621,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03197435897435898,
+      "val_fa_per_hour": 1.0,
+      "distress_events": 37,
+      "distress_event_recall_pct": 2.7,
+      "false_alarms": 1,
+      "hours": 0.333,
+      "false_alarms_per_hour": 3.0,
+      "fa_per_hour_ci95": [
+        0.08,
+        16.71
+      ],
+      "tier1_pass_pct": 79.2
+    },
+    {
+      "hard_negatives": 3000,
+      "hop": 1.0,
+      "stream": "normal_only",
+      "bed_dbfs": -30.0,
+      "threshold": 0.5342388320902621,
+      "k": 1,
+      "n": 1,
+      "val_recall": 0.03197435897435898,
+      "val_fa_per_hour": 1.0,
+      "distress_events": 0,
+      "distress_event_recall_pct": null,
+      "false_alarms": 0,
+      "hours": 1.0,
+      "false_alarms_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        3.69
+      ],
+      "tier1_pass_pct": 75.6
+    }
+  ],
+  "test_curve": [
+    {
+      "hard_negatives": 0,
+      "budget_fa_per_h": 0.5,
+      "threshold": 0.9594,
+      "k_of_n": "3/3",
+      "val_recall_pct": 0.0,
+      "distress_events": 72,
+      "distress_hits": 0,
+      "event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 2.67,
+      "fa_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        1.38
+      ]
+    },
+    {
+      "hard_negatives": 0,
+      "budget_fa_per_h": 1.0,
+      "threshold": 0.9594,
+      "k_of_n": "2/3",
+      "val_recall_pct": 1.2,
+      "distress_events": 72,
+      "distress_hits": 0,
+      "event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 2.67,
+      "fa_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        1.38
+      ]
+    },
+    {
+      "hard_negatives": 0,
+      "budget_fa_per_h": 2.0,
+      "threshold": 0.9594,
+      "k_of_n": "2/3",
+      "val_recall_pct": 1.2,
+      "distress_events": 72,
+      "distress_hits": 0,
+      "event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 2.67,
+      "fa_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        1.38
+      ]
+    },
+    {
+      "hard_negatives": 0,
+      "budget_fa_per_h": 5.0,
+      "threshold": 0.9594,
+      "k_of_n": "2/3",
+      "val_recall_pct": 1.2,
+      "distress_events": 72,
+      "distress_hits": 0,
+      "event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 2.67,
+      "fa_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        1.38
+      ]
+    },
+    {
+      "hard_negatives": 0,
+      "budget_fa_per_h": 10.0,
+      "threshold": 0.9594,
+      "k_of_n": "2/3",
+      "val_recall_pct": 1.2,
+      "distress_events": 72,
+      "distress_hits": 0,
+      "event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 2.67,
+      "fa_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        1.38
+      ]
+    },
+    {
+      "hard_negatives": 0,
+      "budget_fa_per_h": 30.0,
+      "threshold": 0.7938,
+      "k_of_n": "4/4",
+      "val_recall_pct": 8.4,
+      "distress_events": 72,
+      "distress_hits": 3,
+      "event_recall_pct": 4.2,
+      "false_alarms": 64,
+      "hours": 2.67,
+      "fa_per_hour": 24.0,
+      "fa_per_hour_ci95": [
+        18.48,
+        30.65
+      ]
+    },
+    {
+      "hard_negatives": 250,
+      "budget_fa_per_h": 0.5,
+      "threshold": 0.5817,
+      "k_of_n": "4/4",
+      "val_recall_pct": 3.2,
+      "distress_events": 72,
+      "distress_hits": 2,
+      "event_recall_pct": 2.8,
+      "false_alarms": 3,
+      "hours": 2.67,
+      "fa_per_hour": 1.12,
+      "fa_per_hour_ci95": [
+        0.23,
+        3.29
+      ]
+    },
+    {
+      "hard_negatives": 250,
+      "budget_fa_per_h": 1.0,
+      "threshold": 0.5817,
+      "k_of_n": "4/4",
+      "val_recall_pct": 3.2,
+      "distress_events": 72,
+      "distress_hits": 2,
+      "event_recall_pct": 2.8,
+      "false_alarms": 3,
+      "hours": 2.67,
+      "fa_per_hour": 1.12,
+      "fa_per_hour_ci95": [
+        0.23,
+        3.29
+      ]
+    },
+    {
+      "hard_negatives": 250,
+      "budget_fa_per_h": 2.0,
+      "threshold": 0.5343,
+      "k_of_n": "4/4",
+      "val_recall_pct": 4.4,
+      "distress_events": 72,
+      "distress_hits": 3,
+      "event_recall_pct": 4.2,
+      "false_alarms": 6,
+      "hours": 2.67,
+      "fa_per_hour": 2.25,
+      "fa_per_hour_ci95": [
+        0.83,
+        4.9
+      ]
+    },
+    {
+      "hard_negatives": 250,
+      "budget_fa_per_h": 5.0,
+      "threshold": 0.5343,
+      "k_of_n": "3/3",
+      "val_recall_pct": 5.7,
+      "distress_events": 72,
+      "distress_hits": 5,
+      "event_recall_pct": 6.9,
+      "false_alarms": 14,
+      "hours": 2.67,
+      "fa_per_hour": 5.25,
+      "fa_per_hour_ci95": [
+        2.87,
+        8.81
+      ]
+    },
+    {
+      "hard_negatives": 250,
+      "budget_fa_per_h": 10.0,
+      "threshold": 0.5049,
+      "k_of_n": "3/4",
+      "val_recall_pct": 10.3,
+      "distress_events": 72,
+      "distress_hits": 11,
+      "event_recall_pct": 15.3,
+      "false_alarms": 26,
+      "hours": 2.67,
+      "fa_per_hour": 9.75,
+      "fa_per_hour_ci95": [
+        6.37,
+        14.29
+      ]
+    },
+    {
+      "hard_negatives": 250,
+      "budget_fa_per_h": 30.0,
+      "threshold": 0.409,
+      "k_of_n": "3/3",
+      "val_recall_pct": 28.8,
+      "distress_events": 72,
+      "distress_hits": 28,
+      "event_recall_pct": 38.9,
+      "false_alarms": 69,
+      "hours": 2.67,
+      "fa_per_hour": 25.88,
+      "fa_per_hour_ci95": [
+        20.13,
+        32.75
+      ]
+    },
+    {
+      "hard_negatives": 750,
+      "budget_fa_per_h": 0.5,
+      "threshold": 0.6326,
+      "k_of_n": "2/2",
+      "val_recall_pct": 3.2,
+      "distress_events": 72,
+      "distress_hits": 0,
+      "event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 2.67,
+      "fa_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        1.38
+      ]
+    },
+    {
+      "hard_negatives": 750,
+      "budget_fa_per_h": 1.0,
+      "threshold": 0.6326,
+      "k_of_n": "2/2",
+      "val_recall_pct": 3.2,
+      "distress_events": 72,
+      "distress_hits": 0,
+      "event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 2.67,
+      "fa_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        1.38
+      ]
+    },
+    {
+      "hard_negatives": 750,
+      "budget_fa_per_h": 2.0,
+      "threshold": 0.6326,
+      "k_of_n": "1/1",
+      "val_recall_pct": 3.8,
+      "distress_events": 72,
+      "distress_hits": 3,
+      "event_recall_pct": 4.2,
+      "false_alarms": 6,
+      "hours": 2.67,
+      "fa_per_hour": 2.25,
+      "fa_per_hour_ci95": [
+        0.83,
+        4.9
+      ]
+    },
+    {
+      "hard_negatives": 750,
+      "budget_fa_per_h": 5.0,
+      "threshold": 0.4269,
+      "k_of_n": "4/4",
+      "val_recall_pct": 6.4,
+      "distress_events": 72,
+      "distress_hits": 6,
+      "event_recall_pct": 8.3,
+      "false_alarms": 4,
+      "hours": 2.67,
+      "fa_per_hour": 1.5,
+      "fa_per_hour_ci95": [
+        0.41,
+        3.84
+      ]
+    },
+    {
+      "hard_negatives": 750,
+      "budget_fa_per_h": 10.0,
+      "threshold": 0.3926,
+      "k_of_n": "4/4",
+      "val_recall_pct": 10.9,
+      "distress_events": 72,
+      "distress_hits": 11,
+      "event_recall_pct": 15.3,
+      "false_alarms": 8,
+      "hours": 2.67,
+      "fa_per_hour": 3.0,
+      "fa_per_hour_ci95": [
+        1.3,
+        5.91
+      ]
+    },
+    {
+      "hard_negatives": 750,
+      "budget_fa_per_h": 30.0,
+      "threshold": 0.347,
+      "k_of_n": "3/3",
+      "val_recall_pct": 30.1,
+      "distress_events": 72,
+      "distress_hits": 26,
+      "event_recall_pct": 36.1,
+      "false_alarms": 61,
+      "hours": 2.67,
+      "fa_per_hour": 22.88,
+      "fa_per_hour_ci95": [
+        17.5,
+        29.38
+      ]
+    },
+    {
+      "hard_negatives": 1500,
+      "budget_fa_per_h": 0.5,
+      "threshold": 0.4624,
+      "k_of_n": "4/4",
+      "val_recall_pct": 4.4,
+      "distress_events": 72,
+      "distress_hits": 1,
+      "event_recall_pct": 1.4,
+      "false_alarms": 1,
+      "hours": 2.67,
+      "fa_per_hour": 0.38,
+      "fa_per_hour_ci95": [
+        0.01,
+        2.09
+      ]
+    },
+    {
+      "hard_negatives": 1500,
+      "budget_fa_per_h": 1.0,
+      "threshold": 0.4624,
+      "k_of_n": "4/4",
+      "val_recall_pct": 4.4,
+      "distress_events": 72,
+      "distress_hits": 1,
+      "event_recall_pct": 1.4,
+      "false_alarms": 1,
+      "hours": 2.67,
+      "fa_per_hour": 0.38,
+      "fa_per_hour_ci95": [
+        0.01,
+        2.09
+      ]
+    },
+    {
+      "hard_negatives": 1500,
+      "budget_fa_per_h": 2.0,
+      "threshold": 0.4624,
+      "k_of_n": "4/4",
+      "val_recall_pct": 4.4,
+      "distress_events": 72,
+      "distress_hits": 1,
+      "event_recall_pct": 1.4,
+      "false_alarms": 1,
+      "hours": 2.67,
+      "fa_per_hour": 0.38,
+      "fa_per_hour_ci95": [
+        0.01,
+        2.09
+      ]
+    },
+    {
+      "hard_negatives": 1500,
+      "budget_fa_per_h": 5.0,
+      "threshold": 0.4624,
+      "k_of_n": "3/3",
+      "val_recall_pct": 5.1,
+      "distress_events": 72,
+      "distress_hits": 2,
+      "event_recall_pct": 2.8,
+      "false_alarms": 2,
+      "hours": 2.67,
+      "fa_per_hour": 0.75,
+      "fa_per_hour_ci95": [
+        0.09,
+        2.71
+      ]
+    },
+    {
+      "hard_negatives": 1500,
+      "budget_fa_per_h": 10.0,
+      "threshold": 0.3926,
+      "k_of_n": "3/3",
+      "val_recall_pct": 9.7,
+      "distress_events": 72,
+      "distress_hits": 8,
+      "event_recall_pct": 11.1,
+      "false_alarms": 11,
+      "hours": 2.67,
+      "fa_per_hour": 4.12,
+      "fa_per_hour_ci95": [
+        2.06,
+        7.38
+      ]
+    },
+    {
+      "hard_negatives": 1500,
+      "budget_fa_per_h": 30.0,
+      "threshold": 0.3014,
+      "k_of_n": "4/4",
+      "val_recall_pct": 26.3,
+      "distress_events": 72,
+      "distress_hits": 27,
+      "event_recall_pct": 37.5,
+      "false_alarms": 49,
+      "hours": 2.67,
+      "fa_per_hour": 18.38,
+      "fa_per_hour_ci95": [
+        13.59,
+        24.29
+      ]
+    },
+    {
+      "hard_negatives": 3000,
+      "budget_fa_per_h": 0.5,
+      "threshold": 0.5294,
+      "k_of_n": "2/2",
+      "val_recall_pct": 2.6,
+      "distress_events": 72,
+      "distress_hits": 0,
+      "event_recall_pct": 0.0,
+      "false_alarms": 0,
+      "hours": 2.67,
+      "fa_per_hour": 0.0,
+      "fa_per_hour_ci95": [
+        0.0,
+        1.38
+      ]
+    },
+    {
+      "hard_negatives": 3000,
+      "budget_fa_per_h": 1.0,
+      "threshold": 0.427,
+      "k_of_n": "4/4",
+      "val_recall_pct": 4.4,
+      "distress_events": 72,
+      "distress_hits": 1,
+      "event_recall_pct": 1.4,
+      "false_alarms": 1,
+      "hours": 2.67,
+      "fa_per_hour": 0.38,
+      "fa_per_hour_ci95": [
+        0.01,
+        2.09
+      ]
+    },
+    {
+      "hard_negatives": 3000,
+      "budget_fa_per_h": 2.0,
+      "threshold": 0.427,
+      "k_of_n": "4/4",
+      "val_recall_pct": 4.4,
+      "distress_events": 72,
+      "distress_hits": 1,
+      "event_recall_pct": 1.4,
+      "false_alarms": 1,
+      "hours": 2.67,
+      "fa_per_hour": 0.38,
+      "fa_per_hour_ci95": [
+        0.01,
+        2.09
+      ]
+    },
+    {
+      "hard_negatives": 3000,
+      "budget_fa_per_h": 5.0,
+      "threshold": 0.427,
+      "k_of_n": "4/4",
+      "val_recall_pct": 4.4,
+      "distress_events": 72,
+      "distress_hits": 1,
+      "event_recall_pct": 1.4,
+      "false_alarms": 1,
+      "hours": 2.67,
+      "fa_per_hour": 0.38,
+      "fa_per_hour_ci95": [
+        0.01,
+        2.09
+      ]
+    },
+    {
+      "hard_negatives": 3000,
+      "budget_fa_per_h": 10.0,
+      "threshold": 0.3482,
+      "k_of_n": "4/4",
+      "val_recall_pct": 9.7,
+      "distress_events": 72,
+      "distress_hits": 8,
+      "event_recall_pct": 11.1,
+      "false_alarms": 9,
+      "hours": 2.67,
+      "fa_per_hour": 3.38,
+      "fa_per_hour_ci95": [
+        1.54,
+        6.41
+      ]
+    },
+    {
+      "hard_negatives": 3000,
+      "budget_fa_per_h": 30.0,
+      "threshold": 0.3345,
+      "k_of_n": "2/2",
+      "val_recall_pct": 24.4,
+      "distress_events": 72,
+      "distress_hits": 23,
+      "event_recall_pct": 31.9,
+      "false_alarms": 75,
+      "hours": 2.67,
+      "fa_per_hour": 28.12,
+      "fa_per_hour_ci95": [
+        22.12,
+        35.25
+      ]
+    }
+  ],
+  "test_separation": {
+    "0": {
+      "n_distress_windows": 405,
+      "n_noise_windows": 5724,
+      "median_p_distress_windows": 0.467,
+      "median_p_noise_only_windows": 0.577,
+      "p90_noise_only": 0.816,
+      "auc_distress_vs_noise": 0.333
+    },
+    "250": {
+      "n_distress_windows": 405,
+      "n_noise_windows": 5724,
+      "median_p_distress_windows": 0.29,
+      "median_p_noise_only_windows": 0.21,
+      "p90_noise_only": 0.41,
+      "auc_distress_vs_noise": 0.658
+    },
+    "750": {
+      "n_distress_windows": 405,
+      "n_noise_windows": 5724,
+      "median_p_distress_windows": 0.267,
+      "median_p_noise_only_windows": 0.164,
+      "p90_noise_only": 0.32,
+      "auc_distress_vs_noise": 0.737
+    },
+    "1500": {
+      "n_distress_windows": 405,
+      "n_noise_windows": 5724,
+      "median_p_distress_windows": 0.258,
+      "median_p_noise_only_windows": 0.145,
+      "p90_noise_only": 0.288,
+      "auc_distress_vs_noise": 0.771
+    },
+    "3000": {
+      "n_distress_windows": 405,
+      "n_noise_windows": 5724,
+      "median_p_distress_windows": 0.247,
+      "median_p_noise_only_windows": 0.132,
+      "p90_noise_only": 0.26,
+      "auc_distress_vs_noise": 0.793
+    }
+  }
+}

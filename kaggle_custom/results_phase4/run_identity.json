@@ -1,0 +1,26 @@
+{
+  "splits_file": "/kaggle/input/datasets/moazhassankhanmanj/shealert-custom-v1/audio data set fyp/custom dataset/dataset_fyp/dataset_splits.csv",
+  "splits_sha256": "cd7d12c8365a82d151f37b1f1e131ce8bee3a9b12a80a77dadae7d4b1d984ac3",
+  "audit_csv": "/kaggle/input/datasets/moazhassankhanmanj/shealert-custom-v1/shealert_audio_pipeline/output/label_assignment_audit.csv",
+  "audit_sha256": "bad82edb0f9aee99b91a7784deb73b02a3bc18e3d6b109120290bd6f27f12b47",
+  "cache_dir": "/kaggle/input/notebooks/moazhassankhanmanj/notebook05bc3bf140/cache_custom_v1",
+  "cache_config_hash": "fd02244f15ca",
+  "seeds": [
+    11,
+    29,
+    43
+  ],
+  "versions": {
+    "python": "3.13.16",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "tensorflow": "2.21.0",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0"
+  },
+  "public_splits_sha256": "3cb37ae7f615c9231b306365b4a9f3cc83b615199ebd70af32b2f2e3003c26f0",
+  "public_cache_dir": "/kaggle/input/datasets/moazhassankhanmanj/shealert-custom-v1/shealert_audio_pipeline/output/cached_embeddings/center_3s",
+  "selection_score": "0.5*clean + 0.25*moderate + 0.25*hard (val macro-F1)"
+}
