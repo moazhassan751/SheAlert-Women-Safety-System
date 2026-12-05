@@ -14,6 +14,7 @@ import tensorflow as tf
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
 
 import config
+from provenance import load_cached_npz, run_identity, sha256_file
 from train_stage1 import load_fold_data
 from models.yamnet_classifier import INDEX_TO_LABEL
 
@@ -23,14 +24,14 @@ def parse_args():
     parser.add_argument(
         "--model-path",
         type=Path,
-        default=config.OUTPUT_DIR / "models" / "stage1_head_best.keras",
-        help="Path to trained Keras safety head model.",
+        default=config.PIPELINE_ROOT / "stage1_verification" / "verified_ridge" / "verified_ridge_head.keras",
+        help="Path to trained Keras safety head model (default: the shipped verified Ridge head).",
     )
     parser.add_argument(
         "--ood-file",
         type=Path,
-        default=config.OUTPUT_DIR / "cached_embeddings" / "fold_ood.npz",
-        help="Path to cached fold_ood.npz file.",
+        default=config.OUTPUT_DIR / "cached_embeddings" / "center_3s" / "fold_ood.npz",
+        help="Path to cached fold_ood.npz file (default: deployment-matched centre-3 s cache).",
     )
     parser.add_argument(
         "--output-dir",
@@ -115,6 +116,19 @@ Analysis & Domain Shift Observations:
     with open(out_file, "w", encoding="utf-8") as f:
         f.write(report_text)
     print(f"Saved OOD report to {out_file}")
+
+    # Record every argument and the identity of the model and data used (CODE_REVIEW issue 13).
+    record = {
+        "arguments": {k: str(v) for k, v in vars(args).items()},
+        "model_sha256": sha256_file(args.model_path),
+        "ood_file_sha256": sha256_file(args.ood_file),
+        "num_clips": int(len(y_ood)),
+        "accuracy": float(acc),
+        "confusion_matrix_rows_true_cols_pred_DAN": conf_mat,
+        "predicted_distress_count": int(np.sum(preds == 0)),
+        "identity": run_identity(cache_dir=args.ood_file.parent),
+    }
+    (args.output_dir / "ood_evaluation.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

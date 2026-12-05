@@ -44,6 +44,19 @@ def load_folds(cached_dir: Path):
     return folds
 
 
+def source_balanced_weights(sources) -> np.ndarray:
+    """Inverse source-frequency weights rescaled to mean 1.
+
+    Bug fix (CODE_REVIEW issue 3): the old map len(counts)/count gave a mean weight of 0.006,
+    so Keras effectively trained E5 with a ~160x smaller learning signal. Old E5 results are invalid.
+    """
+    sources = np.asarray(sources)
+    names, counts = np.unique(sources, return_counts=True)
+    per_source = {name: 1.0 / count for name, count in zip(names, counts)}
+    weights = np.asarray([per_source[s] for s in sources], dtype=np.float64)
+    return (weights / weights.mean()).astype(np.float32)
+
+
 def build_head(feature_dim: int, loss_name: str = "sparse", l2: float = 1e-4):
     inputs = tf.keras.Input(shape=(feature_dim,),)
     x = tf.keras.layers.Dense(256, activation="relu", kernel_regularizer=tf.keras.regularizers.l2(l2))(inputs)
@@ -105,9 +118,7 @@ def run_variant(df: pd.DataFrame, folds, variant: str, seed: int, epochs: int, c
             sample_weight = np.ones(len(y_train), dtype=np.float32)
             sample_weight[y_train == 0] = 1.0
         if source_weights:
-            source_counts = pd.Series(sources_train).value_counts()
-            source_weight_map = {source: len(source_counts) / (source_counts[source] + 1e-6) for source in source_counts.index}
-            sample_weight = np.asarray([source_weight_map[s] for s in sources_train], dtype=np.float32)
+            sample_weight = source_balanced_weights(sources_train)
 
         fit_args = dict(validation_data=(X_val, y_val), epochs=epochs, batch_size=64, callbacks=[tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=3, restore_best_weights=True)], verbose=0)
         if source_weights:

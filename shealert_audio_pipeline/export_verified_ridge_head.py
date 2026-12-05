@@ -18,6 +18,20 @@ PIPELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PIPELINE_ROOT))
 
 
+def fold_scaler_ridge(scaler, classifier):
+    """Fold StandardScaler + RidgeClassifier into one Dense layer: x @ kernel + bias == decision_function.
+
+    Covered by tests/test_custom_pipeline.py::test_ridge_dense_folding_matches_decision_function.
+    """
+    coef = classifier.coef_.astype(np.float32)
+    intercept = classifier.intercept_.astype(np.float32)
+    scale = scaler.scale_.astype(np.float32)
+    mean = scaler.mean_.astype(np.float32)
+    kernel = (coef.T / scale[:, None]).astype(np.float32)
+    bias = (intercept - (mean / scale) @ coef.T).astype(np.float32)
+    return coef, intercept, mean, scale, kernel, bias
+
+
 def load_verified_features(cached_dir: Path, splits: pd.DataFrame, excluded: set[str]):
     features = []
     labels = []
@@ -58,12 +72,7 @@ def main() -> int:
     classifier.fit(X_scaled, y)
 
     # Convert scaler + ridge coefficients into one deployable Keras Dense softmax head.
-    coef = classifier.coef_.astype(np.float32)
-    intercept = classifier.intercept_.astype(np.float32)
-    scale = scaler.scale_.astype(np.float32)
-    mean = scaler.mean_.astype(np.float32)
-    kernel = (coef.T / scale[:, None]).astype(np.float32)
-    bias = (intercept - (mean / scale) @ coef.T).astype(np.float32)
+    coef, intercept, mean, scale, kernel, bias = fold_scaler_ridge(scaler, classifier)
 
     inputs = tf.keras.Input(shape=(2048,), name="embedding_input")
     logits = tf.keras.layers.Dense(

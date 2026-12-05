@@ -40,6 +40,16 @@ def load_noise_files():
     return files
 
 
+NOISE_FAILURES: list[str] = []
+
+
+def load_noise_16k(path) -> np.ndarray:
+    """Noise as mono float32 at 16 kHz (shared loader: polyphase resampling when needed)."""
+    from custom.preprocessing import load_audio
+
+    return load_audio(path, 16000)
+
+
 def augment(waveform: np.ndarray, noise_files: list[Path], rng: np.random.Generator) -> np.ndarray:
     target = np.zeros(48000, dtype=np.float32)
     length = min(len(waveform), 48000)
@@ -54,9 +64,7 @@ def augment(waveform: np.ndarray, noise_files: list[Path], rng: np.random.Genera
     if noise_files:
         noise_path = noise_files[int(rng.integers(0, len(noise_files)))]
         try:
-            noise, sr = sf.read(str(noise_path), dtype="float32")
-            if noise.ndim > 1:
-                noise = np.mean(noise, axis=1)
+            noise = load_noise_16k(noise_path)  # bug fix: the file's own rate was ignored (44.1 kHz ESC-50 mixed as 16 kHz)
             if len(noise) < 48000:
                 noise = np.resize(noise, 48000)
             else:
@@ -67,8 +75,8 @@ def augment(waveform: np.ndarray, noise_files: list[Path], rng: np.random.Genera
             noise_rms = np.sqrt(np.mean(np.square(noise))) + 1e-8
             desired_noise_rms = signal_rms / (10 ** (snr_db / 20.0))
             target = target + (noise * (desired_noise_rms / noise_rms)).astype(np.float32)
-        except Exception:
-            pass
+        except Exception as exc:  # bug fix: never skip silently; the clip stays clean and the failure is counted
+            NOISE_FAILURES.append(f"{noise_path}: {type(exc).__name__}: {exc}")
     peak = np.max(np.abs(target))
     if peak > 1.0:
         target /= peak
@@ -110,6 +118,10 @@ def main():
             paths.append(str(row["filepath"]))
         np.savez_compressed(out, mean_embeddings=np.asarray(means), max_embeddings=np.asarray(maxima), labels=np.asarray(labels), group_ids=np.asarray(groups), filepaths=np.asarray(paths))
         print(f"Saved {out} ({len(labels)} augmented clips)")
+        if NOISE_FAILURES:
+            (out.parent / f"{out.stem}_noise_failures.txt").write_text(chr(10).join(NOISE_FAILURES), encoding="utf-8")
+            print(f"WARNING: {len(NOISE_FAILURES)} noise mixes failed (clips left clean); see {out.stem}_noise_failures.txt")
+            NOISE_FAILURES.clear()
 
 
 if __name__ == "__main__":
