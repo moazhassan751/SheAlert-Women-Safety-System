@@ -1,0 +1,508 @@
+{
+ "val_folds_1_4": {
+  "A_train_clipnorm_zeropad": {
+   "n": 983,
+   "macro_f1": 40.86,
+   "acc": 45.17,
+   "recall_D": 52.3,
+   "recall_A": 13.8,
+   "recall_N": 68.6,
+   "normal_to_distress_pct": 29.0,
+   "cm": [
+    [
+     229,
+     53,
+     156
+    ],
+    [
+     106,
+     40,
+     144
+    ],
+    [
+     74,
+     6,
+     175
+    ]
+   ]
+  },
+  "B_phone_windownorm_zeropad": {
+   "n": 983,
+   "macro_f1": 40.44,
+   "acc": 44.76,
+   "recall_D": 52.1,
+   "recall_A": 13.4,
+   "recall_N": 67.8,
+   "normal_to_distress_pct": 29.8,
+   "cm": [
+    [
+     228,
+     56,
+     154
+    ],
+    [
+     106,
+     39,
+     145
+    ],
+    [
+     76,
+     6,
+     173
+    ]
+   ]
+  },
+  "C_windownorm_looppad": {
+   "n": 983,
+   "macro_f1": 40.34,
+   "acc": 45.78,
+   "recall_D": 57.8,
+   "recall_A": 11.0,
+   "recall_N": 64.7,
+   "normal_to_distress_pct": 34.1,
+   "cm": [
+    [
+     253,
+     50,
+     135
+    ],
+    [
+     115,
+     32,
+     143
+    ],
+    [
+     87,
+     3,
+     165
+    ]
+   ]
+  },
+  "D_windownorm_roomtonepad": {
+   "n": 983,
+   "macro_f1": 35.4,
+   "acc": 39.06,
+   "recall_D": 40.6,
+   "recall_A": 11.7,
+   "recall_N": 67.5,
+   "normal_to_distress_pct": 29.8,
+   "cm": [
+    [
+     178,
+     52,
+     208
+    ],
+    [
+     103,
+     34,
+     153
+    ],
+    [
+     76,
+     7,
+     172
+    ]
+   ]
+  },
+  "E_windownorm_nopad_native": {
+   "n": 983,
+   "macro_f1": 42.45,
+   "acc": 47.0,
+   "recall_D": 54.8,
+   "recall_A": 14.1,
+   "recall_N": 71.0,
+   "normal_to_distress_pct": 27.1,
+   "cm": [
+    [
+     240,
+     53,
+     145
+    ],
+    [
+     95,
+     41,
+     154
+    ],
+    [
+     69,
+     5,
+     181
+    ]
+   ]
+  }
+ },
+ "test_fold_0": {
+  "A_train_clipnorm_zeropad": {
+   "n": 255,
+   "macro_f1": 41.27,
+   "acc": 46.67,
+   "recall_D": 53.6,
+   "recall_A": 9.3,
+   "recall_N": 76.5,
+   "normal_to_distress_pct": 23.5,
+   "cm": [
+    [
+     60,
+     23,
+     29
+    ],
+    [
+     23,
+     7,
+     45
+    ],
+    [
+     16,
+     0,
+     52
+    ]
+   ],
+   "macro_f1_ci95": [
+    36.9,
+    45.7
+   ]
+  },
+  "B_phone_windownorm_zeropad": {
+   "n": 255,
+   "macro_f1": 40.68,
+   "acc": 45.88,
+   "recall_D": 51.8,
+   "recall_A": 9.3,
+   "recall_N": 76.5,
+   "normal_to_distress_pct": 23.5,
+   "cm": [
+    [
+     58,
+     24,
+     30
+    ],
+    [
+     21,
+     7,
+     47
+    ],
+    [
+     16,
+     0,
+     52
+    ]
+   ],
+   "macro_f1_ci95": [
+    36.0,
+    45.4
+   ]
+  }
+ },
+ "agreement_vs_A_val": {
+  "A_train_clipnorm_zeropad": {
+   "pred_agree_pct": 100.0,
+   "mean_cos": 1.0,
+   "min_cos": 1.0
+  },
+  "B_phone_windownorm_zeropad": {
+   "pred_agree_pct": 99.4,
+   "mean_cos": 0.9984,
+   "min_cos": 0.6841
+  },
+  "C_windownorm_looppad": {
+   "pred_agree_pct": 86.0,
+   "mean_cos": 0.7495,
+   "min_cos": 0.1374
+  },
+  "D_windownorm_roomtonepad": {
+   "pred_agree_pct": 83.8,
+   "mean_cos": 0.7582,
+   "min_cos": 0.1078
+  },
+  "E_windownorm_nopad_native": {
+   "pred_agree_pct": 89.3,
+   "mean_cos": 0.7442,
+   "min_cos": 0.1277
+  }
+ },
+ "short_vs_long_val": {
+  "A_train_clipnorm_zeropad": {
+   "lt3s": {
+    "n": 512,
+    "macro_f1": 40.7,
+    "acc": 44.34,
+    "recall_D": 53.3,
+    "recall_A": 18.9,
+    "recall_N": 67.0,
+    "normal_to_distress_pct": 28.4,
+    "cm": [
+     [
+      136,
+      33,
+      86
+     ],
+     [
+      57,
+      32,
+      80
+     ],
+     [
+      25,
+      4,
+      59
+     ]
+    ]
+   },
+   "ge3s": {
+    "n": 471,
+    "macro_f1": 38.65,
+    "acc": 46.07,
+    "recall_D": 50.8,
+    "recall_A": 6.6,
+    "recall_N": 69.5,
+    "normal_to_distress_pct": 29.3,
+    "cm": [
+     [
+      93,
+      20,
+      70
+     ],
+     [
+      49,
+      8,
+      64
+     ],
+     [
+      49,
+      2,
+      116
+     ]
+    ]
+   }
+  },
+  "B_phone_windownorm_zeropad": {
+   "lt3s": {
+    "n": 512,
+    "macro_f1": 40.7,
+    "acc": 44.34,
+    "recall_D": 53.3,
+    "recall_A": 18.9,
+    "recall_N": 67.0,
+    "normal_to_distress_pct": 28.4,
+    "cm": [
+     [
+      136,
+      33,
+      86
+     ],
+     [
+      57,
+      32,
+      80
+     ],
+     [
+      25,
+      4,
+      59
+     ]
+    ]
+   },
+   "ge3s": {
+    "n": 471,
+    "macro_f1": 37.76,
+    "acc": 45.22,
+    "recall_D": 50.3,
+    "recall_A": 5.8,
+    "recall_N": 68.3,
+    "normal_to_distress_pct": 30.5,
+    "cm": [
+     [
+      92,
+      23,
+      68
+     ],
+     [
+      49,
+      7,
+      65
+     ],
+     [
+      51,
+      2,
+      114
+     ]
+    ]
+   }
+  },
+  "C_windownorm_looppad": {
+   "lt3s": {
+    "n": 512,
+    "macro_f1": 40.2,
+    "acc": 46.29,
+    "recall_D": 63.1,
+    "recall_A": 14.8,
+    "recall_N": 58.0,
+    "normal_to_distress_pct": 40.9,
+    "cm": [
+     [
+      161,
+      27,
+      67
+     ],
+     [
+      66,
+      25,
+      78
+     ],
+     [
+      36,
+      1,
+      51
+     ]
+    ]
+   },
+   "ge3s": {
+    "n": 471,
+    "macro_f1": 37.76,
+    "acc": 45.22,
+    "recall_D": 50.3,
+    "recall_A": 5.8,
+    "recall_N": 68.3,
+    "normal_to_distress_pct": 30.5,
+    "cm": [
+     [
+      92,
+      23,
+      68
+     ],
+     [
+      49,
+      7,
+      65
+     ],
+     [
+      51,
+      2,
+      114
+     ]
+    ]
+   }
+  },
+  "D_windownorm_roomtonepad": {
+   "lt3s": {
+    "n": 512,
+    "macro_f1": 31.82,
+    "acc": 33.4,
+    "recall_D": 33.7,
+    "recall_A": 16.0,
+    "recall_N": 65.9,
+    "normal_to_distress_pct": 28.4,
+    "cm": [
+     [
+      86,
+      29,
+      140
+     ],
+     [
+      54,
+      27,
+      88
+     ],
+     [
+      25,
+      5,
+      58
+     ]
+    ]
+   },
+   "ge3s": {
+    "n": 471,
+    "macro_f1": 37.76,
+    "acc": 45.22,
+    "recall_D": 50.3,
+    "recall_A": 5.8,
+    "recall_N": 68.3,
+    "normal_to_distress_pct": 30.5,
+    "cm": [
+     [
+      92,
+      23,
+      68
+     ],
+     [
+      49,
+      7,
+      65
+     ],
+     [
+      51,
+      2,
+      114
+     ]
+    ]
+   }
+  },
+  "E_windownorm_nopad_native": {
+   "lt3s": {
+    "n": 512,
+    "macro_f1": 44.65,
+    "acc": 48.63,
+    "recall_D": 58.0,
+    "recall_A": 20.1,
+    "recall_N": 76.1,
+    "normal_to_distress_pct": 20.5,
+    "cm": [
+     [
+      148,
+      30,
+      77
+     ],
+     [
+      46,
+      34,
+      89
+     ],
+     [
+      18,
+      3,
+      67
+     ]
+    ]
+   },
+   "ge3s": {
+    "n": 471,
+    "macro_f1": 37.76,
+    "acc": 45.22,
+    "recall_D": 50.3,
+    "recall_A": 5.8,
+    "recall_N": 68.3,
+    "normal_to_distress_pct": 30.5,
+    "cm": [
+     [
+      92,
+      23,
+      68
+     ],
+     [
+      49,
+      7,
+      65
+     ],
+     [
+      51,
+      2,
+      114
+     ]
+    ]
+   }
+  }
+ },
+ "identity": {
+  "head": "stage1_verification\\verified_ridge\\verified_ridge_head.keras",
+  "head_sha256": "638d00e27f68abe7a502c02f04eaa729540114055f7fdf0afa1b467ff4772ff3",
+  "splits_sha256": "cd7d12c8365a82d151f37b1f1e131ce8bee3a9b12a80a77dadae7d4b1d984ac3",
+  "manifest_sha256": "42a34864c441139f72618a2d00362b928b51cf67159eacd9ffbcb94817055cb3",
+  "python": "3.12.4",
+  "tensorflow": "2.20.0",
+  "numpy": "2.2.6",
+  "sklearn": "1.7.1",
+  "yamnet": "kagglehub google/yamnet/tensorFlow2/yamnet v1",
+  "median_yamnet_cpu_ms": 24.1,
+  "note": "Variants chosen on folds 1-4 only; fold 0 scored with A (official) and B (phone) to report the gap, not to select."
+ }
+}

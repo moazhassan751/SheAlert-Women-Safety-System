@@ -1,0 +1,16 @@
+{
+  "label": "SIMULATED streams; offline alert-rule study on notebook-04 v2 window scores; not a live-device test",
+  "source": "..\\kaggle_custom\\results_hardneg_latest",
+  "rules": [
+    "raw",
+    "mean3",
+    "contrast",
+    "contrast3"
+  ],
+  "selection": "mean val recall at (1.0, 2.0, 5.0, 10.0) FA/h",
+  "chosen_on_validation": {
+    "hard_negatives": 250,
+    "rule": "contrast",
+    "val_selection_score": 6.4
+  }
+}

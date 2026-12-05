@@ -1,0 +1,27 @@
+{
+  "windows": 360,
+  "new_kotlin_decision_agreement_pct": 100.0,
+  "new_kotlin_max_abs_pitch_diff_hz": 0.0,
+  "new_kotlin_max_abs_zcr_diff": 0.0,
+  "new_kotlin_max_rel_rms_diff": 0.0,
+  "old_kotlin_decision_agreement_pct": 92.78,
+  "pass_rate_pct": {
+    "noise": {
+      "python": 10.0,
+      "old_kotlin": 18.3
+    },
+    "speech_Aggression": {
+      "python": 8.8,
+      "old_kotlin": 5.0
+    },
+    "speech_Distress": {
+      "python": 7.5,
+      "old_kotlin": 7.5
+    },
+    "speech_Normal": {
+      "python": 8.8,
+      "old_kotlin": 2.5
+    }
+  },
+  "limit": "Python transcription of the Kotlin, not the compiled app; on-device behaviour is untested."
+}

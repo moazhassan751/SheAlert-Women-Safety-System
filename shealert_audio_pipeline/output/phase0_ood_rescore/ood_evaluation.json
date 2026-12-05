@@ -1,0 +1,49 @@
+{
+  "arguments": {
+    "model_path": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\stage1_verification\\verified_ridge\\verified_ridge_head.keras",
+    "ood_file": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\output\\cached_embeddings\\center_3s\\fold_ood.npz",
+    "output_dir": "output\\phase0_ood_rescore",
+    "feature_type": "concat"
+  },
+  "model_sha256": "638d00e27f68abe7a502c02f04eaa729540114055f7fdf0afa1b467ff4772ff3",
+  "ood_file_sha256": "289ae82d347782680cc9762e6c87b7daf93e5eaecaa698a74f7e5c440bbc41bf",
+  "num_clips": 76,
+  "accuracy": 0.4342105263157895,
+  "confusion_matrix_rows_true_cols_pred_DAN": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      6,
+      4,
+      27
+    ],
+    [
+      9,
+      1,
+      29
+    ]
+  ],
+  "predicted_distress_count": 15,
+  "identity": {
+    "splits_file": null,
+    "splits_sha256": null,
+    "audit_csv": null,
+    "audit_sha256": null,
+    "cache_dir": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\output\\cached_embeddings\\center_3s",
+    "cache_config_hash": null,
+    "seeds": [],
+    "versions": {
+      "python": "3.12.4",
+      "numpy": "2.2.6",
+      "scipy": "1.16.3",
+      "sklearn": "1.7.1",
+      "pandas": "2.3.3",
+      "tensorflow": "2.20.0",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1"
+    }
+  }
+}

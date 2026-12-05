@@ -1,0 +1,26 @@
+SheAlert Stage 1 — Out-Of-Distribution (OOD) Benchmark Report
+========================================================================
+Evaluation Dataset    : RealWorld-Urdu (Held-out Field Recordings)
+Evaluated Model       : verified_ridge_head.keras
+Total OOD Samples     : 76 clips
+Accuracy              : 43.42%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+  Aggression       0.80      0.11      0.19        37
+      Normal       0.52      0.74      0.61        39
+
+   micro avg       0.54      0.43      0.48        76
+   macro avg       0.66      0.43      0.40        76
+weighted avg       0.66      0.43      0.41        76
+
+
+Full 3x3 Confusion Matrix (Rows=True, Cols=Pred: [0=Distress, 1=Aggression, 2=Normal]):
+  Distress (0)   : [0, 0, 0]  (Note: RealWorld-Urdu contains 0 distress clips)
+  Aggression (1) : [6, 4, 27]
+  Normal (2)     : [9, 1, 29]
+
+Analysis & Domain Shift Observations:
+- RealWorld-Urdu represents unconstrained smartphone field recordings from prior student work.
+- It tests zero-shot robustness against acoustic room reverberation, differing phone mic frequency responses, and ambient hiss without prior exposure.

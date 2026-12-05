@@ -1,0 +1,1212 @@
+{
+  "far_targets": {
+    "0.01": {
+      "R0": {
+        "mean_distress_recall_pct": 19.43,
+        "mean_normal_far_pct": 0.99,
+        "mean_distress_precision_pct": 91.21,
+        "runs": [
+          {
+            "seed": 11,
+            "test_fold": 0,
+            "threshold": 0.8303093370189168,
+            "distress_recall": 0.25587828492392806,
+            "normal_far": 0.017448856799037304,
+            "distress_precision": 0.8980582524271845
+          },
+          {
+            "seed": 11,
+            "test_fold": 1,
+            "threshold": 0.8833546056020816,
+            "distress_recall": 0.1646977067407922,
+            "normal_far": 0.005562422744128554,
+            "distress_precision": 0.9045801526717557
+          },
+          {
+            "seed": 11,
+            "test_fold": 2,
+            "threshold": 0.8905803916946989,
+            "distress_recall": 0.16596931659693165,
+            "normal_far": 0.005415162454873646,
+            "distress_precision": 0.937007874015748
+          },
+          {
+            "seed": 11,
+            "test_fold": 3,
+            "threshold": 0.8538533883711297,
+            "distress_recall": 0.23917525773195877,
+            "normal_far": 0.01173563928350834,
+            "distress_precision": 0.9206349206349206
+          },
+          {
+            "seed": 11,
+            "test_fold": 4,
+            "threshold": 0.8975271112673893,
+            "distress_recall": 0.14576033637000702,
+            "normal_far": 0.009179926560587515,
+            "distress_precision": 0.9004329004329005
+          },
+          {
+            "seed": 29,
+            "test_fold": 0,
+            "threshold": 0.8303093370189168,
+            "distress_recall": 0.25587828492392806,
+            "normal_far": 0.017448856799037304,
+            "distress_precision": 0.8980582524271845
+          },
+          {
+            "seed": 29,
+            "test_fold": 1,
+            "threshold": 0.8833546056020816,
+            "distress_recall": 0.1646977067407922,
+            "normal_far": 0.005562422744128554,
+            "distress_precision": 0.9045801526717557
+          },
+          {
+            "seed": 29,
+            "test_fold": 2,
+            "threshold": 0.8905803916946989,
+            "distress_recall": 0.16596931659693165,
+            "normal_far": 0.005415162454873646,
+            "distress_precision": 0.937007874015748
+          },
+          {
+            "seed": 29,
+            "test_fold": 3,
+            "threshold": 0.8538533883711297,
+            "distress_recall": 0.23917525773195877,
+            "normal_far": 0.01173563928350834,
+            "distress_precision": 0.9206349206349206
+          },
+          {
+            "seed": 29,
+            "test_fold": 4,
+            "threshold": 0.8975271112673893,
+            "distress_recall": 0.14576033637000702,
+            "normal_far": 0.009179926560587515,
+            "distress_precision": 0.9004329004329005
+          },
+          {
+            "seed": 43,
+            "test_fold": 0,
+            "threshold": 0.8303093370189168,
+            "distress_recall": 0.25587828492392806,
+            "normal_far": 0.017448856799037304,
+            "distress_precision": 0.8980582524271845
+          },
+          {
+            "seed": 43,
+            "test_fold": 1,
+            "threshold": 0.8833546056020816,
+            "distress_recall": 0.1646977067407922,
+            "normal_far": 0.005562422744128554,
+            "distress_precision": 0.9045801526717557
+          },
+          {
+            "seed": 43,
+            "test_fold": 2,
+            "threshold": 0.8905803916946989,
+            "distress_recall": 0.16596931659693165,
+            "normal_far": 0.005415162454873646,
+            "distress_precision": 0.937007874015748
+          },
+          {
+            "seed": 43,
+            "test_fold": 3,
+            "threshold": 0.8538533883711297,
+            "distress_recall": 0.23917525773195877,
+            "normal_far": 0.01173563928350834,
+            "distress_precision": 0.9206349206349206
+          },
+          {
+            "seed": 43,
+            "test_fold": 4,
+            "threshold": 0.8975271112673893,
+            "distress_recall": 0.14576033637000702,
+            "normal_far": 0.009179926560587515,
+            "distress_precision": 0.9004329004329005
+          }
+        ]
+      },
+      "M0": {
+        "mean_distress_recall_pct": 23.26,
+        "mean_normal_far_pct": 1.12,
+        "mean_distress_precision_pct": 92.2,
+        "runs": [
+          {
+            "seed": 11,
+            "test_fold": 0,
+            "threshold": 0.8417025586202522,
+            "distress_recall": 0.28284923928077454,
+            "normal_far": 0.015042117930204572,
+            "distress_precision": 0.9129464285714286
+          },
+          {
+            "seed": 11,
+            "test_fold": 1,
+            "threshold": 0.8939851614024608,
+            "distress_recall": 0.2453092425295344,
+            "normal_far": 0.006798516687268232,
+            "distress_precision": 0.9192708333333334
+          },
+          {
+            "seed": 11,
+            "test_fold": 2,
+            "threshold": 0.910574424546553,
+            "distress_recall": 0.17294281729428174,
+            "normal_far": 0.007220216606498195,
+            "distress_precision": 0.9465648854961832
+          },
+          {
+            "seed": 11,
+            "test_fold": 3,
+            "threshold": 0.8511736341495767,
+            "distress_recall": 0.23711340206185566,
+            "normal_far": 0.014206300185299567,
+            "distress_precision": 0.92
+          },
+          {
+            "seed": 11,
+            "test_fold": 4,
+            "threshold": 0.9274452741383653,
+            "distress_recall": 0.15767344078486334,
+            "normal_far": 0.0073439412484700125,
+            "distress_precision": 0.9336099585062241
+          },
+          {
+            "seed": 29,
+            "test_fold": 0,
+            "threshold": 0.8290067935777903,
+            "distress_recall": 0.3188105117565698,
+            "normal_far": 0.022262334536702767,
+            "distress_precision": 0.8916827852998066
+          },
+          {
+            "seed": 29,
+            "test_fold": 1,
+            "threshold": 0.9042280785740987,
+            "distress_recall": 0.24183460736622656,
+            "normal_far": 0.007416563658838072,
+            "distress_precision": 0.9182058047493403
+          },
+          {
+            "seed": 29,
+            "test_fold": 2,
+            "threshold": 0.876706728563415,
+            "distress_recall": 0.18619246861924685,
+            "normal_far": 0.007821901323706379,
+            "distress_precision": 0.9270833333333334
+          },
+          {
+            "seed": 29,
+            "test_fold": 3,
+            "threshold": 0.846805722334572,
+            "distress_recall": 0.29621993127147767,
+            "normal_far": 0.014823965410747375,
+            "distress_precision": 0.9150743099787686
+          },
+          {
+            "seed": 29,
+            "test_fold": 4,
+            "threshold": 0.9421703849069943,
+            "distress_recall": 0.14716187806587247,
+            "normal_far": 0.006731946144430845,
+            "distress_precision": 0.9417040358744395
+          },
+          {
+            "seed": 43,
+            "test_fold": 0,
+            "threshold": 0.8070644426569282,
+            "distress_recall": 0.26832641770401106,
+            "normal_far": 0.016245487364620937,
+            "distress_precision": 0.9023255813953488
+          },
+          {
+            "seed": 43,
+            "test_fold": 1,
+            "threshold": 0.9218283986629933,
+            "distress_recall": 0.226546212647672,
+            "normal_far": 0.005562422744128554,
+            "distress_precision": 0.9235127478753541
+          },
+          {
+            "seed": 43,
+            "test_fold": 2,
+            "threshold": 0.914780119820774,
+            "distress_recall": 0.16596931659693165,
+            "normal_far": 0.005415162454873646,
+            "distress_precision": 0.9444444444444444
+          },
+          {
+            "seed": 43,
+            "test_fold": 3,
+            "threshold": 0.8438144679723609,
+            "distress_recall": 0.3415807560137457,
+            "normal_far": 0.022235948116121063,
+            "distress_precision": 0.9085923217550275
+          },
+          {
+            "seed": 43,
+            "test_fold": 4,
+            "threshold": 0.9157147344943026,
+            "distress_recall": 0.20042046250875964,
+            "normal_far": 0.009179926560587515,
+            "distress_precision": 0.9255663430420712
+          }
+        ]
+      },
+      "E2": {
+        "mean_distress_recall_pct": 26.05,
+        "mean_normal_far_pct": 1.11,
+        "mean_distress_precision_pct": 92.44,
+        "runs": [
+          {
+            "seed": 11,
+            "test_fold": 0,
+            "threshold": 0.7571899558964341,
+            "distress_recall": 0.334716459197787,
+            "normal_far": 0.019855595667870037,
+            "distress_precision": 0.9029850746268657
+          },
+          {
+            "seed": 11,
+            "test_fold": 1,
+            "threshold": 0.8242400954534266,
+            "distress_recall": 0.2564280750521195,
+            "normal_far": 0.005562422744128554,
+            "distress_precision": 0.917910447761194
+          },
+          {
+            "seed": 11,
+            "test_fold": 2,
+            "threshold": 0.8527123510997308,
+            "distress_recall": 0.21827057182705717,
+            "normal_far": 0.006618531889290012,
+            "distress_precision": 0.9513677811550152
+          },
+          {
+            "seed": 11,
+            "test_fold": 3,
+            "threshold": 0.8071817396769627,
+            "distress_recall": 0.2721649484536082,
+            "normal_far": 0.013588634959851761,
+            "distress_precision": 0.9252336448598131
+          },
+          {
+            "seed": 11,
+            "test_fold": 4,
+            "threshold": 0.8566825349563318,
+            "distress_recall": 0.20812894183601963,
+            "normal_far": 0.009179926560587515,
+            "distress_precision": 0.9339622641509434
+          },
+          {
+            "seed": 29,
+            "test_fold": 0,
+            "threshold": 0.7965327006012766,
+            "distress_recall": 0.3084370677731674,
+            "normal_far": 0.015042117930204572,
+            "distress_precision": 0.9195876288659793
+          },
+          {
+            "seed": 29,
+            "test_fold": 1,
+            "threshold": 0.8373044104922052,
+            "distress_recall": 0.250868658790827,
+            "normal_far": 0.006798516687268232,
+            "distress_precision": 0.9139240506329114
+          },
+          {
+            "seed": 29,
+            "test_fold": 2,
+            "threshold": 0.8332183987067743,
+            "distress_recall": 0.21896792189679218,
+            "normal_far": 0.00842358604091456,
+            "distress_precision": 0.9345238095238095
+          },
+          {
+            "seed": 29,
+            "test_fold": 3,
+            "threshold": 0.7785379779279562,
+            "distress_recall": 0.3457044673539519,
+            "normal_far": 0.01605929586164299,
+            "distress_precision": 0.9178832116788321
+          },
+          {
+            "seed": 29,
+            "test_fold": 4,
+            "threshold": 0.8655964084876618,
+            "distress_recall": 0.1997196916608269,
+            "normal_far": 0.012239902080783354,
+            "distress_precision": 0.9047619047619048
+          },
+          {
+            "seed": 43,
+            "test_fold": 0,
+            "threshold": 0.7798174941507526,
+            "distress_recall": 0.29045643153526973,
+            "normal_far": 0.01444043321299639,
+            "distress_precision": 0.9190371991247265
+          },
+          {
+            "seed": 43,
+            "test_fold": 1,
+            "threshold": 0.848460365539949,
+            "distress_recall": 0.23766504517025713,
+            "normal_far": 0.004944375772558714,
+            "distress_precision": 0.9318801089918256
+          },
+          {
+            "seed": 43,
+            "test_fold": 2,
+            "threshold": 0.8586425614228956,
+            "distress_recall": 0.20502092050209206,
+            "normal_far": 0.006016847172081829,
+            "distress_precision": 0.9483870967741935
+          },
+          {
+            "seed": 43,
+            "test_fold": 3,
+            "threshold": 0.781060047943511,
+            "distress_recall": 0.3615120274914089,
+            "normal_far": 0.017912291537986413,
+            "distress_precision": 0.9195804195804196
+          },
+          {
+            "seed": 43,
+            "test_fold": 4,
+            "threshold": 0.8658501983439106,
+            "distress_recall": 0.19901892081289418,
+            "normal_far": 0.009791921664626682,
+            "distress_precision": 0.9250814332247557
+          }
+        ]
+      },
+      "E2_minus_R0": {
+        "mean_pct_points": 6.62,
+        "per_fold_pct_points": [
+          5.53,
+          8.36,
+          4.81,
+          8.73,
+          5.65
+        ],
+        "folds_where_E2_better": 5
+      }
+    },
+    "0.05": {
+      "R0": {
+        "mean_distress_recall_pct": 43.54,
+        "mean_normal_far_pct": 4.9,
+        "mean_distress_precision_pct": 82.19,
+        "runs": [
+          {
+            "seed": 11,
+            "test_fold": 0,
+            "threshold": 0.6040497396171942,
+            "distress_recall": 0.48824343015214383,
+            "normal_far": 0.060770156438026475,
+            "distress_precision": 0.8247663551401869
+          },
+          {
+            "seed": 11,
+            "test_fold": 1,
+            "threshold": 0.6319085116886974,
+            "distress_recall": 0.4440583738707436,
+            "normal_far": 0.03955500618046971,
+            "distress_precision": 0.8068181818181818
+          },
+          {
+            "seed": 11,
+            "test_fold": 2,
+            "threshold": 0.6995977301500405,
+            "distress_recall": 0.3633193863319386,
+            "normal_far": 0.03910950661853189,
+            "distress_precision": 0.8336
+          },
+          {
+            "seed": 11,
+            "test_fold": 3,
+            "threshold": 0.6331222907512326,
+            "distress_recall": 0.48041237113402063,
+            "normal_far": 0.054354539839407044,
+            "distress_precision": 0.833134684147795
+          },
+          {
+            "seed": 11,
+            "test_fold": 4,
+            "threshold": 0.6695197817456413,
+            "distress_recall": 0.4008409250175193,
+            "normal_far": 0.051407588739290085,
+            "distress_precision": 0.8113475177304964
+          },
+          {
+            "seed": 29,
+            "test_fold": 0,
+            "threshold": 0.6040497396171942,
+            "distress_recall": 0.48824343015214383,
+            "normal_far": 0.060770156438026475,
+            "distress_precision": 0.8247663551401869
+          },
+          {
+            "seed": 29,
+            "test_fold": 1,
+            "threshold": 0.6319085116886974,
+            "distress_recall": 0.4440583738707436,
+            "normal_far": 0.03955500618046971,
+            "distress_precision": 0.8068181818181818
+          },
+          {
+            "seed": 29,
+            "test_fold": 2,
+            "threshold": 0.6995977301500405,
+            "distress_recall": 0.3633193863319386,
+            "normal_far": 0.03910950661853189,
+            "distress_precision": 0.8336
+          },
+          {
+            "seed": 29,
+            "test_fold": 3,
+            "threshold": 0.6331222907512326,
+            "distress_recall": 0.48041237113402063,
+            "normal_far": 0.054354539839407044,
+            "distress_precision": 0.833134684147795
+          },
+          {
+            "seed": 29,
+            "test_fold": 4,
+            "threshold": 0.6695197817456413,
+            "distress_recall": 0.4008409250175193,
+            "normal_far": 0.051407588739290085,
+            "distress_precision": 0.8113475177304964
+          },
+          {
+            "seed": 43,
+            "test_fold": 0,
+            "threshold": 0.6040497396171942,
+            "distress_recall": 0.48824343015214383,
+            "normal_far": 0.060770156438026475,
+            "distress_precision": 0.8247663551401869
+          },
+          {
+            "seed": 43,
+            "test_fold": 1,
+            "threshold": 0.6319085116886974,
+            "distress_recall": 0.4440583738707436,
+            "normal_far": 0.03955500618046971,
+            "distress_precision": 0.8068181818181818
+          },
+          {
+            "seed": 43,
+            "test_fold": 2,
+            "threshold": 0.6995977301500405,
+            "distress_recall": 0.3633193863319386,
+            "normal_far": 0.03910950661853189,
+            "distress_precision": 0.8336
+          },
+          {
+            "seed": 43,
+            "test_fold": 3,
+            "threshold": 0.6331222907512326,
+            "distress_recall": 0.48041237113402063,
+            "normal_far": 0.054354539839407044,
+            "distress_precision": 0.833134684147795
+          },
+          {
+            "seed": 43,
+            "test_fold": 4,
+            "threshold": 0.6695197817456413,
+            "distress_recall": 0.4008409250175193,
+            "normal_far": 0.051407588739290085,
+            "distress_precision": 0.8113475177304964
+          }
+        ]
+      },
+      "M0": {
+        "mean_distress_recall_pct": 46.92,
+        "mean_normal_far_pct": 4.97,
+        "mean_distress_precision_pct": 82.76,
+        "runs": [
+          {
+            "seed": 11,
+            "test_fold": 0,
+            "threshold": 0.6957485764556848,
+            "distress_recall": 0.4336099585062241,
+            "normal_far": 0.05475330926594465,
+            "distress_precision": 0.8315649867374005
+          },
+          {
+            "seed": 11,
+            "test_fold": 1,
+            "threshold": 0.6417615639962665,
+            "distress_recall": 0.5072967338429465,
+            "normal_far": 0.04388133498145859,
+            "distress_precision": 0.8147321428571429
+          },
+          {
+            "seed": 11,
+            "test_fold": 2,
+            "threshold": 0.7067291111713929,
+            "distress_recall": 0.45467224546722457,
+            "normal_far": 0.03790613718411552,
+            "distress_precision": 0.8478543563068921
+          },
+          {
+            "seed": 11,
+            "test_fold": 3,
+            "threshold": 0.6156563550482002,
+            "distress_recall": 0.5079037800687285,
+            "normal_far": 0.06176652254478073,
+            "distress_precision": 0.82847533632287
+          },
+          {
+            "seed": 11,
+            "test_fold": 4,
+            "threshold": 0.6970513385011162,
+            "distress_recall": 0.4232655921513665,
+            "normal_far": 0.05446756425948592,
+            "distress_precision": 0.8118279569892473
+          },
+          {
+            "seed": 29,
+            "test_fold": 0,
+            "threshold": 0.6059253981556705,
+            "distress_recall": 0.5069156293222683,
+            "normal_far": 0.05415162454873646,
+            "distress_precision": 0.8358038768529077
+          },
+          {
+            "seed": 29,
+            "test_fold": 1,
+            "threshold": 0.7153329558332887,
+            "distress_recall": 0.47116052814454484,
+            "normal_far": 0.042027194066749075,
+            "distress_precision": 0.8208232445520581
+          },
+          {
+            "seed": 29,
+            "test_fold": 2,
+            "threshold": 0.6622659924612215,
+            "distress_recall": 0.43654114365411434,
+            "normal_far": 0.039711191335740074,
+            "distress_precision": 0.845945945945946
+          },
+          {
+            "seed": 29,
+            "test_fold": 3,
+            "threshold": 0.598893461965489,
+            "distress_recall": 0.5738831615120275,
+            "normal_far": 0.06114885731933292,
+            "distress_precision": 0.8114674441205053
+          },
+          {
+            "seed": 29,
+            "test_fold": 4,
+            "threshold": 0.6964501767621728,
+            "distress_recall": 0.4470918009810792,
+            "normal_far": 0.056915544675642596,
+            "distress_precision": 0.7896039603960396
+          },
+          {
+            "seed": 43,
+            "test_fold": 0,
+            "threshold": 0.6253224427103905,
+            "distress_recall": 0.4536652835408022,
+            "normal_far": 0.05595667870036101,
+            "distress_precision": 0.8399487836107554
+          },
+          {
+            "seed": 43,
+            "test_fold": 1,
+            "threshold": 0.7474036873776275,
+            "distress_recall": 0.4405837387074357,
+            "normal_far": 0.03584672435105068,
+            "distress_precision": 0.8309305373525557
+          },
+          {
+            "seed": 43,
+            "test_fold": 2,
+            "threshold": 0.7406282094264388,
+            "distress_recall": 0.42747559274755925,
+            "normal_far": 0.043922984356197355,
+            "distress_precision": 0.8466850828729282
+          },
+          {
+            "seed": 43,
+            "test_fold": 3,
+            "threshold": 0.6780899873683197,
+            "distress_recall": 0.5264604810996564,
+            "normal_far": 0.05744286596664608,
+            "distress_precision": 0.838074398249453
+          },
+          {
+            "seed": 43,
+            "test_fold": 4,
+            "threshold": 0.6989692812352352,
+            "distress_recall": 0.42676944639103015,
+            "normal_far": 0.04589963280293757,
+            "distress_precision": 0.819650067294751
+          }
+        ]
+      },
+      "E2": {
+        "mean_distress_recall_pct": 48.16,
+        "mean_normal_far_pct": 4.92,
+        "mean_distress_precision_pct": 83.14,
+        "runs": [
+          {
+            "seed": 11,
+            "test_fold": 0,
+            "threshold": 0.6028116811780724,
+            "distress_recall": 0.4930843706777317,
+            "normal_far": 0.060770156438026475,
+            "distress_precision": 0.8290697674418605
+          },
+          {
+            "seed": 11,
+            "test_fold": 1,
+            "threshold": 0.6069882423035657,
+            "distress_recall": 0.5066018068102849,
+            "normal_far": 0.042027194066749075,
+            "distress_precision": 0.82559456398641
+          },
+          {
+            "seed": 11,
+            "test_fold": 2,
+            "threshold": 0.666770547338505,
+            "distress_recall": 0.42887029288702927,
+            "normal_far": 0.03369434416365824,
+            "distress_precision": 0.8565459610027855
+          },
+          {
+            "seed": 11,
+            "test_fold": 3,
+            "threshold": 0.5955189487552033,
+            "distress_recall": 0.5223367697594502,
+            "normal_far": 0.05867819641754169,
+            "distress_precision": 0.8351648351648352
+          },
+          {
+            "seed": 11,
+            "test_fold": 4,
+            "threshold": 0.6528168183233953,
+            "distress_recall": 0.43587946741415556,
+            "normal_far": 0.04773561811505508,
+            "distress_precision": 0.8315508021390374
+          },
+          {
+            "seed": 29,
+            "test_fold": 0,
+            "threshold": 0.571159625049324,
+            "distress_recall": 0.5297372060857538,
+            "normal_far": 0.06016847172081829,
+            "distress_precision": 0.8389923329682366
+          },
+          {
+            "seed": 29,
+            "test_fold": 1,
+            "threshold": 0.6135177821954253,
+            "distress_recall": 0.5142460041695622,
+            "normal_far": 0.04388133498145859,
+            "distress_precision": 0.8087431693989071
+          },
+          {
+            "seed": 29,
+            "test_fold": 2,
+            "threshold": 0.6409475105903049,
+            "distress_recall": 0.42538354253835425,
+            "normal_far": 0.04091456077015644,
+            "distress_precision": 0.8448753462603878
+          },
+          {
+            "seed": 29,
+            "test_fold": 3,
+            "threshold": 0.5917901191769829,
+            "distress_recall": 0.5518900343642612,
+            "normal_far": 0.05806053119209389,
+            "distress_precision": 0.8210633946830266
+          },
+          {
+            "seed": 29,
+            "test_fold": 4,
+            "threshold": 0.64441707546666,
+            "distress_recall": 0.4428871758934828,
+            "normal_far": 0.052019583843329255,
+            "distress_precision": 0.8081841432225064
+          },
+          {
+            "seed": 43,
+            "test_fold": 0,
+            "threshold": 0.5739117567710997,
+            "distress_recall": 0.5103734439834025,
+            "normal_far": 0.06197352587244284,
+            "distress_precision": 0.8338983050847457
+          },
+          {
+            "seed": 43,
+            "test_fold": 1,
+            "threshold": 0.6419327561873187,
+            "distress_recall": 0.4850590687977762,
+            "normal_far": 0.03893695920889988,
+            "distress_precision": 0.8240850059031877
+          },
+          {
+            "seed": 43,
+            "test_fold": 2,
+            "threshold": 0.6696265650791644,
+            "distress_recall": 0.4295676429567643,
+            "normal_far": 0.04271961492178099,
+            "distress_precision": 0.8426812585499316
+          },
+          {
+            "seed": 43,
+            "test_fold": 3,
+            "threshold": 0.6364045675416607,
+            "distress_recall": 0.5099656357388316,
+            "normal_far": 0.05188387893761581,
+            "distress_precision": 0.8431818181818181
+          },
+          {
+            "seed": 43,
+            "test_fold": 4,
+            "threshold": 0.6425584576693698,
+            "distress_recall": 0.43798177995795373,
+            "normal_far": 0.04467564259485924,
+            "distress_precision": 0.8267195767195767
+          }
+        ]
+      },
+      "E2_minus_R0": {
+        "mean_pct_points": 4.62,
+        "per_fold_pct_points": [
+          2.28,
+          5.79,
+          6.46,
+          4.77,
+          3.81
+        ],
+        "folds_where_E2_better": 5
+      }
+    },
+    "0.1": {
+      "R0": {
+        "mean_distress_recall_pct": 56.39,
+        "mean_normal_far_pct": 9.91,
+        "mean_distress_precision_pct": 74.69,
+        "runs": [
+          {
+            "seed": 11,
+            "test_fold": 0,
+            "threshold": 0.49278040689120245,
+            "distress_recall": 0.5892116182572614,
+            "normal_far": 0.12033694344163658,
+            "distress_precision": 0.7467134092900964
+          },
+          {
+            "seed": 11,
+            "test_fold": 1,
+            "threshold": 0.4655821841380717,
+            "distress_recall": 0.5851285615010424,
+            "normal_far": 0.09147095179233622,
+            "distress_precision": 0.7328111401218451
+          },
+          {
+            "seed": 11,
+            "test_fold": 2,
+            "threshold": 0.5578637789484677,
+            "distress_recall": 0.48675034867503486,
+            "normal_far": 0.07701564380264742,
+            "distress_precision": 0.7704194260485652
+          },
+          {
+            "seed": 11,
+            "test_fold": 3,
+            "threshold": 0.4876679679199259,
+            "distress_recall": 0.6116838487972509,
+            "normal_far": 0.10376775787523163,
+            "distress_precision": 0.7523245984784447
+          },
+          {
+            "seed": 11,
+            "test_fold": 4,
+            "threshold": 0.4990612734288447,
+            "distress_recall": 0.5466012613875263,
+            "normal_far": 0.10281517747858017,
+            "distress_precision": 0.7323943661971831
+          },
+          {
+            "seed": 29,
+            "test_fold": 0,
+            "threshold": 0.49278040689120245,
+            "distress_recall": 0.5892116182572614,
+            "normal_far": 0.12033694344163658,
+            "distress_precision": 0.7467134092900964
+          },
+          {
+            "seed": 29,
+            "test_fold": 1,
+            "threshold": 0.4655821841380717,
+            "distress_recall": 0.5851285615010424,
+            "normal_far": 0.09147095179233622,
+            "distress_precision": 0.7328111401218451
+          },
+          {
+            "seed": 29,
+            "test_fold": 2,
+            "threshold": 0.5578637789484677,
+            "distress_recall": 0.48675034867503486,
+            "normal_far": 0.07701564380264742,
+            "distress_precision": 0.7704194260485652
+          },
+          {
+            "seed": 29,
+            "test_fold": 3,
+            "threshold": 0.4876679679199259,
+            "distress_recall": 0.6116838487972509,
+            "normal_far": 0.10376775787523163,
+            "distress_precision": 0.7523245984784447
+          },
+          {
+            "seed": 29,
+            "test_fold": 4,
+            "threshold": 0.4990612734288447,
+            "distress_recall": 0.5466012613875263,
+            "normal_far": 0.10281517747858017,
+            "distress_precision": 0.7323943661971831
+          },
+          {
+            "seed": 43,
+            "test_fold": 0,
+            "threshold": 0.49278040689120245,
+            "distress_recall": 0.5892116182572614,
+            "normal_far": 0.12033694344163658,
+            "distress_precision": 0.7467134092900964
+          },
+          {
+            "seed": 43,
+            "test_fold": 1,
+            "threshold": 0.4655821841380717,
+            "distress_recall": 0.5851285615010424,
+            "normal_far": 0.09147095179233622,
+            "distress_precision": 0.7328111401218451
+          },
+          {
+            "seed": 43,
+            "test_fold": 2,
+            "threshold": 0.5578637789484677,
+            "distress_recall": 0.48675034867503486,
+            "normal_far": 0.07701564380264742,
+            "distress_precision": 0.7704194260485652
+          },
+          {
+            "seed": 43,
+            "test_fold": 3,
+            "threshold": 0.4876679679199259,
+            "distress_recall": 0.6116838487972509,
+            "normal_far": 0.10376775787523163,
+            "distress_precision": 0.7523245984784447
+          },
+          {
+            "seed": 43,
+            "test_fold": 4,
+            "threshold": 0.4990612734288447,
+            "distress_recall": 0.5466012613875263,
+            "normal_far": 0.10281517747858017,
+            "distress_precision": 0.7323943661971831
+          }
+        ]
+      },
+      "M0": {
+        "mean_distress_recall_pct": 60.43,
+        "mean_normal_far_pct": 10.02,
+        "mean_distress_precision_pct": 74.38,
+        "runs": [
+          {
+            "seed": 11,
+            "test_fold": 0,
+            "threshold": 0.5401063805243008,
+            "distress_recall": 0.5712309820193637,
+            "normal_far": 0.1125150421179302,
+            "distress_precision": 0.7488667271078876
+          },
+          {
+            "seed": 11,
+            "test_fold": 1,
+            "threshold": 0.49494045291784067,
+            "distress_recall": 0.6247394023627519,
+            "normal_far": 0.09394313967861558,
+            "distress_precision": 0.7338775510204082
+          },
+          {
+            "seed": 11,
+            "test_fold": 2,
+            "threshold": 0.5659249751628876,
+            "distress_recall": 0.5718270571827058,
+            "normal_far": 0.07641395908543923,
+            "distress_precision": 0.7757805108798487
+          },
+          {
+            "seed": 11,
+            "test_fold": 3,
+            "threshold": 0.4972435639271437,
+            "distress_recall": 0.6350515463917525,
+            "normal_far": 0.10809141445336627,
+            "distress_precision": 0.7674418604651163
+          },
+          {
+            "seed": 11,
+            "test_fold": 4,
+            "threshold": 0.5204080547310038,
+            "distress_recall": 0.5669236159775753,
+            "normal_far": 0.10403916768665851,
+            "distress_precision": 0.7294860234445446
+          },
+          {
+            "seed": 29,
+            "test_fold": 0,
+            "threshold": 0.4441156347008589,
+            "distress_recall": 0.6313969571230982,
+            "normal_far": 0.1095066185318893,
+            "distress_precision": 0.7570480928689884
+          },
+          {
+            "seed": 29,
+            "test_fold": 1,
+            "threshold": 0.5288169907930718,
+            "distress_recall": 0.6344683808200139,
+            "normal_far": 0.09394313967861558,
+            "distress_precision": 0.7205998421468035
+          },
+          {
+            "seed": 29,
+            "test_fold": 2,
+            "threshold": 0.4913156848469167,
+            "distress_recall": 0.5711297071129707,
+            "normal_far": 0.09025270758122744,
+            "distress_precision": 0.7398373983739838
+          },
+          {
+            "seed": 29,
+            "test_fold": 3,
+            "threshold": 0.47798947178720147,
+            "distress_recall": 0.6852233676975945,
+            "normal_far": 0.11056207535515751,
+            "distress_precision": 0.7298682284040996
+          },
+          {
+            "seed": 29,
+            "test_fold": 4,
+            "threshold": 0.5302367294669114,
+            "distress_recall": 0.5676243868255081,
+            "normal_far": 0.102203182374541,
+            "distress_precision": 0.6994818652849741
+          },
+          {
+            "seed": 43,
+            "test_fold": 0,
+            "threshold": 0.49656092956442704,
+            "distress_recall": 0.5809128630705395,
+            "normal_far": 0.10348977135980746,
+            "distress_precision": 0.7770582793709528
+          },
+          {
+            "seed": 43,
+            "test_fold": 1,
+            "threshold": 0.5775347261113133,
+            "distress_recall": 0.5976372480889507,
+            "normal_far": 0.0865265760197775,
+            "distress_precision": 0.7401032702237521
+          },
+          {
+            "seed": 43,
+            "test_fold": 2,
+            "threshold": 0.5749916284920463,
+            "distress_recall": 0.5739191073919108,
+            "normal_far": 0.0950661853188929,
+            "distress_precision": 0.7606284658040665
+          },
+          {
+            "seed": 43,
+            "test_fold": 3,
+            "threshold": 0.5229197347062204,
+            "distress_recall": 0.6604810996563574,
+            "normal_far": 0.10685608400247067,
+            "distress_precision": 0.7608867775138559
+          },
+          {
+            "seed": 43,
+            "test_fold": 4,
+            "threshold": 0.5001159510147559,
+            "distress_recall": 0.5921513665031535,
+            "normal_far": 0.10954712362301101,
+            "distress_precision": 0.7161016949152542
+          }
+        ]
+      },
+      "E2": {
+        "mean_distress_recall_pct": 60.35,
+        "mean_normal_far_pct": 9.93,
+        "mean_distress_precision_pct": 74.98,
+        "runs": [
+          {
+            "seed": 11,
+            "test_fold": 0,
+            "threshold": 0.49941049440459145,
+            "distress_recall": 0.5995850622406639,
+            "normal_far": 0.11371841155234658,
+            "distress_precision": 0.7638766519823789
+          },
+          {
+            "seed": 11,
+            "test_fold": 1,
+            "threshold": 0.45524970256291347,
+            "distress_recall": 0.6393328700486449,
+            "normal_far": 0.09394313967861558,
+            "distress_precision": 0.7290015847860539
+          },
+          {
+            "seed": 11,
+            "test_fold": 2,
+            "threshold": 0.5225423918923249,
+            "distress_recall": 0.5599721059972106,
+            "normal_far": 0.0812274368231047,
+            "distress_precision": 0.776595744680851
+          },
+          {
+            "seed": 11,
+            "test_fold": 3,
+            "threshold": 0.4694261477664761,
+            "distress_recall": 0.6439862542955327,
+            "normal_far": 0.11241507103150093,
+            "distress_precision": 0.7532154340836013
+          },
+          {
+            "seed": 11,
+            "test_fold": 4,
+            "threshold": 0.49704140962768284,
+            "distress_recall": 0.5676243868255081,
+            "normal_far": 0.10709914320685435,
+            "distress_precision": 0.7323688969258589
+          },
+          {
+            "seed": 29,
+            "test_fold": 0,
+            "threshold": 0.45570520086562305,
+            "distress_recall": 0.632088520055325,
+            "normal_far": 0.11191335740072202,
+            "distress_precision": 0.7616666666666667
+          },
+          {
+            "seed": 29,
+            "test_fold": 1,
+            "threshold": 0.49296617657667846,
+            "distress_recall": 0.6143154968728284,
+            "normal_far": 0.08714462299134734,
+            "distress_precision": 0.7317880794701986
+          },
+          {
+            "seed": 29,
+            "test_fold": 2,
+            "threshold": 0.5010910999963406,
+            "distress_recall": 0.5439330543933054,
+            "normal_far": 0.08062575210589651,
+            "distress_precision": 0.7639569049951028
+          },
+          {
+            "seed": 29,
+            "test_fold": 3,
+            "threshold": 0.46911722970654923,
+            "distress_recall": 0.6625429553264605,
+            "normal_far": 0.10809141445336627,
+            "distress_precision": 0.7472868217054264
+          },
+          {
+            "seed": 29,
+            "test_fold": 4,
+            "threshold": 0.4986728756673592,
+            "distress_recall": 0.5683251576734408,
+            "normal_far": 0.10648714810281518,
+            "distress_precision": 0.7164310954063604
+          },
+          {
+            "seed": 43,
+            "test_fold": 0,
+            "threshold": 0.4822475547571713,
+            "distress_recall": 0.5961272475795297,
+            "normal_far": 0.10529482551143202,
+            "distress_precision": 0.7765765765765765
+          },
+          {
+            "seed": 43,
+            "test_fold": 1,
+            "threshold": 0.49889871871522273,
+            "distress_recall": 0.6136205698401668,
+            "normal_far": 0.09085290482076638,
+            "distress_precision": 0.7321724709784412
+          },
+          {
+            "seed": 43,
+            "test_fold": 2,
+            "threshold": 0.5409243850248034,
+            "distress_recall": 0.5481171548117155,
+            "normal_far": 0.08243080625752106,
+            "distress_precision": 0.7759131293188549
+          },
+          {
+            "seed": 43,
+            "test_fold": 3,
+            "threshold": 0.4900663288563599,
+            "distress_recall": 0.6639175257731958,
+            "normal_far": 0.10067943174799258,
+            "distress_precision": 0.7636363636363637
+          },
+          {
+            "seed": 43,
+            "test_fold": 4,
+            "threshold": 0.47426983056078703,
+            "distress_recall": 0.5991590749824808,
+            "normal_far": 0.10771113831089352,
+            "distress_precision": 0.7227387996618766
+          }
+        ]
+      },
+      "E2_minus_R0": {
+        "mean_pct_points": 3.96,
+        "per_fold_pct_points": [
+          2.01,
+          3.73,
+          6.39,
+          4.51,
+          3.18
+        ],
+        "folds_where_E2_better": 5
+      }
+    }
+  },
+  "note": "Mean over 15 fold-seed runs; R0 is deterministic so its 3 seeds are repeats (5 independent folds).",
+  "identity": {
+    "splits_file": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\output\\splits.csv",
+    "splits_sha256": "3cb37ae7f615c9231b306365b4a9f3cc83b615199ebd70af32b2f2e3003c26f0",
+    "audit_csv": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\output\\label_assignment_audit.csv",
+    "audit_sha256": "bad82edb0f9aee99b91a7784deb73b02a3bc18e3d6b109120290bd6f27f12b47",
+    "cache_dir": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\output\\cached_embeddings\\center_3s",
+    "cache_config_hash": "legacy-center3s-1992a35e6218",
+    "seeds": [
+      11,
+      29,
+      43
+    ],
+    "versions": {
+      "python": "3.12.4",
+      "numpy": "2.2.6",
+      "scipy": "1.16.3",
+      "sklearn": "1.7.1",
+      "pandas": "2.3.3",
+      "tensorflow": "2.20.0",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1"
+    },
+    "probabilities_file": "F:\\SheAlert-Women-Safety-System\\shealert_audio_pipeline\\output\\head_experiments\\calibrated_probabilities.npz",
+    "probabilities_sha256": "b76dcdd8ea7592e3a474c8e5180ad69e95ceeb139da39da59ea60bb18bdedb76"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-04T20:01:25.716134",
+  "command": [
+    "evaluate_ood.py",
+    "--model-path",
+    "stage1_verification/verified_ridge/verified_ridge_head.keras",
+    "--ood-file",
+    "output/cached_embeddings/center_3s/fold_ood.npz",
+    "--output-dir",
+    "output/phase0_ood_rescore",
+    "--feature-type",
+    "concat"
+  ],
+  "model_path": "stage1_verification/verified_ridge/verified_ridge_head.keras",
+  "model_sha256": "638d00e27f68abe7a502c02f04eaa729540114055f7fdf0afa1b467ff4772ff3",
+  "ood_file": "output/cached_embeddings/center_3s/fold_ood.npz",
+  "ood_sha256": "289ae82d347782680cc9762e6c87b7daf93e5eaecaa698a74f7e5c440bbc41bf",
+  "python": "3.12.4",
+  "tensorflow": "2.20.0",
+  "numpy": "2.2.6",
+  "sklearn": "1.7.1"
+}
