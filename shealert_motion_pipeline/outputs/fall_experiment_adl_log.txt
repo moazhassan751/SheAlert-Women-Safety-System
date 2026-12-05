@@ -1,0 +1,109 @@
+Kept windows per class: {'Struggle': 901, 'Forced': 907, 'Normal': 1116, 'Fall': 1880}   (own people: 8, MobiAct people: 64)
+Loading MobiAct everyday activities for the dataset check ...
+  24410 ADL windows from 61 MobiAct people
+  ADL windows per activity: {'JUM': 5120, 'JOG': 5112, 'STU': 2698, 'STN': 2520, 'WAL': 2440, 'STD': 2400, 'CSO': 1232, 'CSI': 1185, 'SIT': 760, 'SCH': 738, 'CHU': 205}
+  invariant adl_train=0 seed 0 done
+  invariant adl_train=0 seed 1 done
+  invariant adl_train=0 seed 2 done
+  invariant adl_train=1000 seed 0 done
+  invariant adl_train=1000 seed 1 done
+  invariant adl_train=1000 seed 2 done
+  invariant adl_train=3000 seed 0 done
+  invariant adl_train=3000 seed 1 done
+  invariant adl_train=3000 seed 2 done
+
+=== Mean over 6 folds x 3 seeds ===
+features        invariant              
+adl_train            0      1000   3000
+macro_f1_4class     0.675  0.663  0.638
+macro_f1_own3       0.577  0.569  0.543
+binary_macro_f1     0.789  0.787  0.766
+recall_Struggle     0.535  0.469  0.423
+recall_Forced       0.618  0.545  0.480
+recall_Normal       0.638  0.733  0.764
+recall_Fall         0.995  0.958  0.927
+
+4-class macro-F1 per fold (mean over seeds):
+features     invariant              
+adl_train         0      1000   3000
+test_subject                        
+S01              0.724  0.681  0.648
+S02              0.678  0.743  0.736
+S03              0.784  0.772  0.755
+S04              0.679  0.754  0.766
+S05              0.585  0.539  0.467
+S06              0.601  0.490  0.456
+
+=== Shortcut check 1: orientation ===
+                     fall_recall_plus_y  fall_recall_other  normal_to_fall  struggle_to_fall  forced_to_fall
+features  adl_train                                                                                         
+invariant 0                       0.995              0.999           0.008             0.071           0.008
+          1000                    0.959              0.971           0.005             0.055           0.007
+          3000                    0.928              0.944           0.006             0.054           0.007
+
+=== Shortcut check 2: gravity-only probe (Fall vs rest, balanced accuracy, 0.5 = chance) ===
+  mean 0.882  per fold [0.869, 0.928, 0.869, 0.91, 0.866, 0.853]
+
+=== Shortcut check 3: MobiAct everyday activities of held-out people (share predicted as each class) ===
+                              pred_Struggle  pred_Forced  pred_Normal  pred_Fall
+features  adl_train activity                                                    
+invariant 0         CHU               0.010        0.006        0.000      0.984
+                    CSI               0.131        0.051        0.001      0.818
+                    CSO               0.155        0.117        0.004      0.724
+                    JOG               0.356        0.290        0.332      0.022
+                    JUM               0.218        0.199        0.567      0.016
+                    SCH               0.022        0.000        0.005      0.972
+                    SIT               0.497        0.000        0.469      0.034
+                    STD               0.266        0.000        0.725      0.009
+                    STN               0.122        0.457        0.246      0.176
+                    STU               0.079        0.405        0.188      0.328
+                    WAL               0.182        0.640        0.154      0.024
+          1000      CHU               0.002        0.001        0.972      0.025
+                    CSI               0.031        0.012        0.757      0.201
+                    CSO               0.030        0.037        0.852      0.080
+                    JOG               0.002        0.001        0.989      0.009
+                    JUM               0.000        0.000        0.998      0.002
+                    SCH               0.000        0.000        0.935      0.065
+                    SIT               0.000        0.000        1.000      0.000
+                    STD               0.000        0.000        0.999      0.000
+                    STN               0.009        0.015        0.894      0.082
+                    STU               0.006        0.022        0.924      0.048
+                    WAL               0.029        0.061        0.905      0.006
+          3000      CHU               0.000        0.000        1.000      0.000
+                    CSI               0.005        0.003        0.907      0.085
+                    CSO               0.004        0.013        0.955      0.027
+                    JOG               0.000        0.000        0.996      0.004
+                    JUM               0.000        0.000        1.000      0.000
+                    SCH               0.000        0.000        0.989      0.011
+                    SIT               0.000        0.000        1.000      0.000
+                    STD               0.000        0.000        1.000      0.000
+                    STN               0.003        0.005        0.963      0.030
+                    STU               0.001        0.002        0.986      0.011
+                    WAL               0.004        0.005        0.990      0.001
+
+MobiAct everyday activities, all together (share predicted Normal / Fall):
+                     pred_Normal  pred_Fall
+features  adl_train                        
+invariant 0                0.325      0.181
+          1000             0.947      0.032
+          3000             0.986      0.011
+
+Confusion matrices (seed 0, summed over folds; rows = true):
+[features=invariant, adl_train=0]
+           Struggle  Forced  Normal  Fall
+Struggle       474     233     127    67
+Forced         203     558     138     8
+Normal         434     405    1519    18
+Fall            11       0       0  1869
+[features=invariant, adl_train=1000]
+           Struggle  Forced  Normal  Fall
+Struggle       428     190     236    47
+Forced         149     494     258     6
+Normal         403     217    1743    13
+Fall             4       0      74  1802
+[features=invariant, adl_train=3000]
+           Struggle  Forced  Normal  Fall
+Struggle       383     167     303    48
+Forced         133     433     335     6
+Normal         383     165    1815    13
+Fall             0       0     138  1742

@@ -1,0 +1,11 @@
+numpy
+pandas
+openpyxl
+scipy
+scikit-learn
+matplotlib
+pyyaml
+pyarrow
+pytest
+tabulate
+tensorflow-cpu

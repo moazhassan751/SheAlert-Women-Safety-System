@@ -1,0 +1,146 @@
+{
+  "name": "motion_lstm_v1",
+  "trained_on": "2026-12-05",
+  "model": "Keras LSTM(64) -> Dropout(0.3) -> Dense(4, softmax)",
+  "tensorflow_version": "2.22.0",
+  "epochs": 25,
+  "batch_size": 64,
+  "seed": 0,
+  "class_weight": "balanced",
+  "classes": [
+    "Struggle",
+    "Forced",
+    "Normal",
+    "Fall"
+  ],
+  "tflite": {
+    "file": "motion_lstm.tflite",
+    "size_kb": 322.9,
+    "conversion": "from_keras_model, batch 1, unrolled LSTM, built-in ops only",
+    "failed_attempts": {
+      "from_concrete_functions, trained model": "converts, but fails at run time: READ_VARIABLE inside WHILE",
+      "from_concrete_functions, unrolled": "runs, but outputs NaN (weights not embedded)"
+    },
+    "ops": [
+      "ADD",
+      "DELEGATE",
+      "DIV",
+      "FULLY_CONNECTED",
+      "LOGISTIC",
+      "MEAN",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SOFTMAX",
+      "SPLIT",
+      "SQRT",
+      "STRIDED_SLICE",
+      "SUB",
+      "SUM",
+      "TANH",
+      "UNPACK"
+    ],
+    "input": {
+      "name": "serving_default_raw_window:0",
+      "shape": [
+        1,
+        100,
+        6
+      ],
+      "dtype": "float32"
+    },
+    "output": {
+      "name": "StatefulPartitionedCall_1:0",
+      "shape": [
+        1,
+        4
+      ],
+      "meaning": "probabilities in the order ['Struggle', 'Forced', 'Normal', 'Fall']"
+    },
+    "check": {
+      "windows": 800,
+      "all_finite": true,
+      "predicted_class_agreement_with_python": 1.0,
+      "max_probability_difference": 1.1414289474487305e-05
+    }
+  },
+  "app_must_provide": {
+    "window": "100 samples x 6 channels [ax, ay, az, gx, gy, gz], float32, one window per call",
+    "rate": "50 Hz, evenly spaced (resample if the phone delivers another rate)",
+    "units": "accelerometer m/s^2 INCLUDING gravity (Sensor.TYPE_ACCELEROMETER, not linear acceleration); gyroscope rad/s (Sensor.TYPE_GYROSCOPE)",
+    "filtering_used_in_training": "zero-phase Butterworth low-pass 20.0 Hz order 4 before resampling; a causal low-pass is the on-phone approximation",
+    "stride": "50 samples (a new window every 1.0 s, 50 % overlap)",
+    "inside_the_model": "rotation-invariant channels (gravity estimated as the window mean) and standardisation with training statistics"
+  },
+  "standardisation": {
+    "mean": [
+      -0.0,
+      3.568787097930908,
+      -0.07434400171041489,
+      1.3533049821853638,
+      10.512356758117676,
+      1.9260480403900146
+    ],
+    "std": [
+      4.558832168579102,
+      3.870889902114868,
+      2.755181074142456,
+      2.2506680488586426,
+      4.579989910125732,
+      3.28375506401062
+    ],
+    "channels": [
+      "acc_vertical",
+      "acc_horizontal",
+      "gyro_about_gravity",
+      "gyro_across_gravity",
+      "acc_magnitude",
+      "gyro_magnitude"
+    ]
+  },
+  "training_windows": {
+    "Struggle": {
+      "MobiAct everyday activities": 0,
+      "MobiAct falls": 0,
+      "own recordings": 901
+    },
+    "Forced": {
+      "MobiAct everyday activities": 0,
+      "MobiAct falls": 0,
+      "own recordings": 907
+    },
+    "Normal": {
+      "MobiAct everyday activities": 1000,
+      "MobiAct falls": 0,
+      "own recordings": 1116
+    },
+    "Fall": {
+      "MobiAct everyday activities": 0,
+      "MobiAct falls": 1880,
+      "own recordings": 0
+    }
+  },
+  "cross_validated_scores": {
+    "source": "outputs/nn_final_log.txt (LSTM, setup D, LOSO, 3 seeds)",
+    "macro_f1_4class": 0.687,
+    "macro_f1_own_3class": 0.615,
+    "normal_vs_threat_macro_f1": 0.808,
+    "std_over_seeds_4class": 0.018,
+    "recall": {
+      "Struggle": 0.518,
+      "Forced": 0.637,
+      "Normal": 0.743,
+      "Fall": 0.901
+    },
+    "false_threat_on_mobiact_everyday": 0.085,
+    "false_threat_on_mobiact_walking": 0.23,
+    "false_fall_on_sitting_down": 0.151
+  },
+  "known_limitations": [
+    "Own Normal recorded in a loose shalwar-kameez pocket; Struggle/Forced in a trouser pocket (placement mismatch).",
+    "Struggle/Forced from only 6 people (S01-S06); S05 and S06 are detected worse than the others.",
+    "Fall and part of Normal come from MobiAct (different phone and people).",
+    "Motion alone flags about 23 % of ordinary MobiAct walking as a threat and 15 % of sitting down as a fall; relies on audio fusion and the confirmation window.",
+    "This single trained model is one draw; cross-validated scores vary by about +/-0.018 between training seeds."
+  ]
+}
