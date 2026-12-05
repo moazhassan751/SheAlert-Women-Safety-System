@@ -42,3 +42,19 @@ env/
 Thumbs.db
 *.swp
 
+
+# Kaggle custom-data runs (2026-12-05)
+# package/ and the zip contain copies of the custom Urdu voice recordings: never commit them
+kaggle_custom/package/
+kaggle_custom/*.zip
+kaggle_custom/dry_run_*/
+# duplicate copy of results_phase4 (byte-identical)
+kaggle_custom/results/
+# large binaries: re-download from Kaggle if needed (small JSON/CSV results are kept)
+kaggle_custom/**/*.keras
+kaggle_custom/**/hard_negatives_train.npz
+kaggle_custom/**/*_scaler.npz
+kaggle_custom/**/train_stream_windows_fold*.npz
+
+# Private per-user Claude Code instructions
+CLAUDE.local.md
