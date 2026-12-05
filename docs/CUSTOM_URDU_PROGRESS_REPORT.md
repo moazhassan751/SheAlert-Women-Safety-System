@@ -1,0 +1,251 @@
+# SheAlert audio module: progress report on the custom Urdu data (December 2026)
+
+**Status date:** 2026-12-05
+**Scope:** Module 3, audio distress detection. It covers everything done since the Stage 1 public-data model (`docs/CURRENT_MODEL_STATUS.md`): an audit and code review, bug fixes, a pipeline for our own Urdu recordings, four Kaggle runs and a real-time (stream) evaluation.
+**Rule used throughout:** every number below comes from a saved result file listed in section 9. Bad numbers are reported, not hidden.
+
+---
+
+## 1. Summary
+
+| Question | Answer |
+|---|---|
+| Does the old public-data model work on our own Urdu recordings? | **No.** 43.4 % Macro-F1 on our frozen test set. It almost never recognises Aggression (12 %). |
+| Does training on our own recordings fix that? | **Yes, for single clips:** **63.1 %** Macro-F1 [95 % CI 55.9–69.8] on the clean test and 50.2 % in hard noise. The model is tiny: 12 KB head, 0.02 ms. |
+| Can it listen continuously on a phone and raise alarms? | **Not yet.** In simulated continuous audio it catches almost no distress at an acceptable false-alarm rate (≤ 1 per hour). We know why (section 5) and have a plan (section 7). |
+| Has anything been changed in the Android app? | The Kotlin files had two crash/parity bugs, now fixed. **Nothing has been compiled or tested on a phone.** No new model has been shipped; that needs team approval (section 6). |
+
+What we can honestly claim for the 60 % evaluation:
+
+- A working clip classifier on our own Urdu data, with a +20 point gain over the public model.
+- A measured, explained limitation for continuous listening.
+- Live-device testing is the **next phase**.
+
+---
+
+## 2. Where we started
+
+- **Stage 1 model (public data only):** frozen YAMNet embeddings (2048-d, 3 s at 16 kHz) feeding a Ridge classifier, with 3 classes: Distress, Aggression, Normal. Public cross-validation score: **73.30 %** Macro-F1. It is shipped as a 6.18 MB FP16 TFLite model.
+- **Our custom dataset:**
+  - 1,238 clips from 72 speakers, recorded by the team in Urdu ("bachao", "madad karo", "choro mujhe", shouting, normal talk);
+  - split by speaker into 5 folds in `dataset_splits.csv`;
+  - **fold 0 is the frozen test set:** 14 speakers, 255 clips (112 Distress, 75 Aggression, 68 Normal). It is never trained on, tuned on or augmented, and it is scored once per final candidate.
+- **RealWorld-Urdu:** 76 clips from the internet, with no Distress clips, used only as an out-of-distribution check.
+
+---
+
+## 3. What we did, in order
+
+### 3.1 Audit and code review (`AUDIT_REPORT.md`, `CODE_REVIEW.md`)
+
+We read the whole pipeline against its documentation and saved results.
+
+- **Android Kotlin bugs (fixed):**
+  - `SheAlertAudioClassifier.kt` read the model output in the wrong shape and would have **crashed on the first inference**;
+  - `AudioCascadeManager.kt`'s Tier 2 rules (RMS / zero-crossing / pitch) did not match the Python version.
+
+  Both are fixed and checked against the Python by `analysis/tier2_kotlin_parity.py`. They are not yet compiled or run on a phone.
+- **Duplicated maths (fixed):** two different copies of the "threshold at a given false-alarm rate" and temperature-scaling code existed. Both now live in one place (`experiment_protocol.py`).
+- **Reproducibility (added):** every result file now records the data split SHA-256, the cache hash, the seeds and the library versions (`provenance.py`). The code refuses to use a cache whose hash doesn't match.
+- **Old results declared invalid:** the earlier E3 (noise augmentation) and E5 (source weighting) experiments had bugs. Noise was not resampled, and the weights did not average to 1. Do not cite them.
+- **The old augmentation script has a test-leakage trap:** with `--fold`, the "training" set can include the test fold. The old run happened not to use it (0 test copies, verified). It also used no real background noise. It is left untouched; the new pipeline replaces it.
+
+### 3.2 Checks before training (Phase 0)
+
+- **Dataset integrity:** the manifest and splits match exactly (1,238 clips). No speaker is in two folds, and every file exists.
+  - All 255 test clips were recorded in the quiet room, so the clean test says nothing about noise. That is why noisy test sets and streams were added.
+- **Zero-shot public model on our test set:** 41.3 % Macro-F1, 9.3 % Aggression recall, 23.5 % of Normal clips called Distress. **Custom training is necessary.**
+- **Preprocessing:**
+  - Normalising each window separately (as the phone does) instead of the whole clip changes almost nothing: 99.4 % of predictions are identical. It is adopted everywhere.
+  - Padding short clips matters a lot, so it was chosen on validation: zero padding won (52.4 vs 51.7 native, 49.3 noise; this difference is within noise).
+- **Tier 2 rule filter:** on real recordings it passes **only 7.5 % of Distress windows**. Placed in front of the classifier, it would block most real distress.
+
+### 3.3 New custom-data pipeline (`shealert_audio_pipeline/custom/`)
+
+| File | What it does |
+|---|---|
+| `custom_data.py` | Loads our dataset and checks the frozen test fold by SHA-256 and speaker list. Fails loudly on any test-speaker leakage. |
+| `preprocessing.py` | The **single** audio contract shared by training and the phone: centre 3 s, then pad, then peak-normalise per window. |
+| `noise_pool.py` | Real background noise (ESC-50 + UrbanSound8K, vocal and threat sounds excluded), split by file into train 470 / val 94 / test 94. Test noise is never heard in training. |
+| `augment_v2.py` | Real noise at 0–20 dB SNR, room echo, phone-mic band (300–3400 Hz), clipping and dropouts, at levels 0/20/30/50/100 %. It cannot augment the test fold. |
+| `extract.py` | Resumable YAMNet embedding extraction (runs on Kaggle). |
+| `heads.py` | Ridge (`FastRidgePath`: identical to scikit-learn but 7.4× faster), logistic regression, MLP. |
+| `experiments.py` | The Phase 4 grid: training data × augmentation level × head. Chosen on **validation only**; the test is scored once, with speaker-bootstrap confidence intervals. |
+| `stream_sim.py` | Simulated continuous audio: phrases + background noise, scored every 0.5 s like the phone. Reports Distress event recall and false alarms per hour. |
+| `background_class.py` | Experiment: a 4th "Background" class. |
+| `hard_negatives.py` | Experiment: add noise-only windows to training, labelled Normal. |
+| `rerecord_score.py` | Scores the "re-recorded test" (clips played through a speaker and recorded by the phone; protocol in `SPEAKER_RERECORD_PROTOCOL.md`). |
+| `verify_augmentation_v2.py` | Checks leakage, per-level counts, class balance and noise separation. |
+
+Tests: `shealert_audio_pipeline/tests/test_custom_pipeline.py`. **The full suite passes: 110 tests.**
+
+### 3.4 Kaggle runs (`kaggle_custom/`)
+
+All training ran on Kaggle (Python 3.13, TensorFlow 2.21, scikit-learn 1.6.1). Each notebook first checks every package file against a SHA-256 manifest.
+
+| Notebook | What it did | Result folder |
+|---|---|---|
+| 01 | Embeddings for clean, augmented, noisy-validation, noisy-test and RealWorld-Urdu clips | Kaggle output (`cache_custom_v1`) |
+| 02 | Public reference, padding choice, full model grid, one test scoring | `kaggle_custom/results_phase4/` |
+| 03 | Simulated streams, Tier 2 on/off, Background-class experiment | `kaggle_custom/results_phase5/` |
+| 04 (twice) | Hard-negative experiment; the second run saved per-window scores and the full recall-vs-false-alarm curve | `results_hardneg/`, `results_hardneg_latest/` |
+
+Sanity check: the public Ridge reference reproduced at **73.31 %** on Kaggle against the official 73.30 %, so the Kaggle environment is trustworthy.
+
+---
+
+## 4. Results on single clips (notebook 02)
+
+Frozen test set fold 0, scored once. Macro-F1 % with a 95 % speaker-bootstrap CI.
+
+| Model | Clean test | Moderate noise | Hard noise | RealWorld-Urdu |
+|---|---|---|---|---|
+| Public data only (old) | 43.4 [39.8–47.3] | 36.0 [28.6–43.0] | 33.4 [27.9–37.5] | 25.6 [19.2–32.6] |
+| **Custom only, Ridge (chosen)** | **63.1 [55.9–69.8]** | **58.6 [50.8–65.5]** | **50.2 [43.4–56.2]** | **37.5 [29.4–44.9]** |
+| Public + custom, MLP ×3 | 60.4 [52.0–68.3] | 50.8 [43.6–57.2] | 44.4 [38.6–48.9] | 34.6 [26.4–41.5] |
+
+- **Custom training gives about +20 points** over the public model (CIs don't overlap).
+- **Custom only vs public + custom: no clear difference** (CIs overlap). The rule is to prefer the simplest model within noise:
+
+  | | Custom only (Ridge) | Public + custom (MLP ×3) |
+  |---|---|---|
+  | Parameters | 6,147 | 542,467 |
+  | FP16 size | 12 KB | 1,060 KB |
+  | Head latency (laptop CPU, not a phone) | 0.02 ms | 89 ms |
+
+- **Chosen model:** custom data only, Ridge (alpha 1000, class-balanced), trained with 100 % augmentation, zero padding.
+- **Augmentation:** adds about 2–5 points on noisy validation sets (CI above 0). Clean scores are unchanged.
+- **As an alarm on clips:** with the threshold set on validation for 5 % false alarms, it catches **61.6 %** of Distress clips, with **2.9 %** of Normal test clips falsely alarmed and 86 % precision.
+- **Weak spots:**
+  - Aggression in hard noise: 29 % recall.
+  - Normal is often called Aggression: 26 of 68 Normal clips.
+  - RealWorld-Urdu has no Distress clips, so it can't measure distress detection.
+
+---
+
+## 5. Results on continuous audio (notebooks 03–05)
+
+**Setup:**
+- Simulated streams: our phrases at random times and volumes over real background noise. The noise comes from the validation or test noise files, never the training ones.
+- Scoring matches the phone: a 3 s window every 0.5 s, the Tier 1 voice detector, an alert when k of the last n windows pass a threshold, then 10 s of silence.
+- The threshold is fitted on **validation** streams and then applied to the test streams.
+- Labelled **"SIMULATED, not a live-device test"** in every file.
+
+### 5.1 Notebook 03: the chosen clip model fails in streams
+- Distress event recall was **0 %**. The validation fit ended at a threshold of 0.998, meaning the model never fires, so the "0 false alarms per hour" values are **not** a success.
+- **Cause:** windows containing **only background noise scored higher for Distress than real distress speech** (median 0.58 vs 0.50). The phone boosts every window to full volume, and the model had only ever seen speech. Window-level separation AUC was **0.36**, worse than chance.
+- **Tier 2 on** (0.4–2.5 % of windows pass): at most 4.8 % recall, at 4–12 false alarms per hour. Tier 2 does not help.
+- **Background class (4 labels):** validation recall 0. It does not help, and the label set was not changed.
+
+### 5.2 Notebook 04: hard negatives (noise-only windows labelled Normal)
+
+Validation:
+
+| Noise windows added | 0 | 250 | 750 | 1500 | 3000 |
+|---|---|---|---|---|---|
+| AUC, Distress vs noise windows (0.5 = chance) | **0.37** | 0.73 | 0.80 | 0.83 | **0.85** |
+| Clip Macro-F1, clean (validation) | 65.5 | 61.9 | 61.7 | 60.2 | 60.5 |
+| Clip Macro-F1, hard noise (validation) | 51.5 | 43.7 | 40.7 | 39.6 | 35.3 |
+
+Frozen test streams: 2.7 h, 72 Distress events. Each operating point is fitted on validation; all amounts are reported and none was picked from test.
+
+| False alarms allowed per hour | 0 added | 250 added | 750 added |
+|---|---|---|---|
+| 1 | 0 % caught | 2.8 % | 0 % |
+| 5 | 0 % | 6.9 % (5.3 FA/h) | 8.3 % (1.5 FA/h) |
+| 10 | 0 % | 15.3 % (9.8 FA/h) | 15.3 % (3.0 FA/h) |
+| 30 | 4.2 % (24 FA/h) | 38.9 % (25.9 FA/h) | 36.1 % (22.9 FA/h) |
+
+- **Fixed:** the noise confusion (AUC 0.37 → 0.85).
+- **Not fixed:** usable alarms. At most about 3 % of Distress is caught at ≤ 1 false alarm per hour, and about 15 % at 3–10 per hour.
+- **Cost:** clip accuracy drops by 4–16 points, so **hard negatives were not adopted.** The pre-declared validation guard (clip F1 may drop at most 1.5 points) rejected every amount.
+
+### 5.3 Why streaming is hard: offline analysis of the saved window scores
+- After hard negatives, the remaining false alarms come mostly from **normal speech** (102 of the 200 most Distress-like windows), then noise (68) and aggression (30).
+- Real distress phrases look weak inside a stream: only about 20 % of Distress events produce even one window in the top 1 % of non-distress windows.
+- **It is not the voice detector:** Tier 1 passes 97–98 % of Distress windows.
+- **It is not mainly the noise level:** with quiet background (−45 dBFS), the figure is still only 22.5 %.
+- **The core limit:** one hour has about 7,200 windows. One false alarm per hour means the model may be wrong on only about **1 window in 10,000**. A 3-class clip classifier at about 63 % accuracy cannot do that, and no threshold or smoothing rule can get around it.
+
+### 5.4 Notebook 05: stream-style training (the first real gain in streams)
+We trained the Ridge head on windows cut from simulated **training** streams (folds 1–4 only), where phrases sit at random positions among talk and noise, instead of on neat centred clips. The candidate was chosen on validation streams. Test streams: 72 Distress events over 2.67 h.
+
+| Test streams | Old clip model | Stream-trained model |
+|---|---|---|
+| Distress events caught at about 0–1 false alarms/h | 0 % | **7–10 %** (CI up to 19 %) |
+| Distress events caught at about 16–24 false alarms/h | 4.2 % | **38.9 %** [27.6, 51.1] |
+| Distress vs noise separation (AUC) | 0.33 | 0.79 |
+| Clip Macro-F1 (clean test) | **63.1 %** | 33.4 % |
+
+- **The good news:** the train/use mismatch was real. Fixing it multiplies stream recall several times over.
+- **The catch:** the stream model loses the ability to tell Normal speech from Aggression; Normal recall falls to 3 %. It has turned into a "something vocal is happening" detector.
+- **What follows:** use both models together. The stream model listens continuously as a cheap first stage, and the 63.1 % clip model decides whether it was really Distress. This is experiment 3 (section 7). Neither model is changed in the app yet.
+
+---
+
+## 6. Decisions
+
+**Taken:**
+
+| Decision | Evidence |
+|---|---|
+| Use **custom-only Ridge** as the clip-model candidate | Best validation score; no clear difference from the MLP; 90× smaller |
+| Per-window peak normalisation everywhere (the phone rule) | 99.4 % identical predictions |
+| Zero padding | Chosen on validation |
+| Do **not** use Tier 2 as a hard gate in front of the classifier | Passes 7.5 % of distress; no stream benefit |
+| Do **not** add a 4th Background class | No validation benefit |
+| Do **not** adopt hard negatives | Clip accuracy drops; still no usable stream recall |
+| Do **not** use the stream-trained model alone | Big stream gain (38.9 % vs 4.2 %) but clip F1 33.4 %: candidate first stage only |
+
+**Pending, need the team:**
+1. **Ship custom-only Ridge to the app (Phase 6)?** This means a TFLite export with FP32/FP16 parity checks, a validation threshold, softmax temperature, and removing the old uncalibrated "Distress + Aggression ≥ 0.50" rule. It needs explicit approval.
+2. **"Confirm before sending" in the app** (recommended): on an audio trigger the phone vibrates and asks "Are you safe?" with a 10–15 s countdown, and the SOS is sent only if not cancelled. A false alarm then costs one tap. This makes a few checks per hour acceptable, which is the range where recall becomes meaningful (about 15 %+).
+3. **Remove or redesign Tier 2 in `AudioCascadeManager.kt`.**
+
+---
+
+## 7. Next steps (ranked)
+
+1. **Re-recorded test.** Play 60 frozen test clips through a speaker and record them on the demo phone at 0.5 m and 2.5 m, quiet and noisy. The playlist generator and scorer are ready; see `SPEAKER_RERECORD_PROTOCOL.md`.
+2. **Two-stage detector (experiment 3).** The stream-trained model raises a candidate and the clip model confirms Distress. Everything is chosen on validation streams. Notebook 05 showed that each stage fixes the other's weakness. **Done:** stream-style training alone (section 5.4).
+3. **Keyword spotting** for the actual alarm phrases. Detectors built for fixed phrases reach much lower false-alarm rates than general sound classifiers. This is an architecture change for after the 60 % demo, and it needs more phrase recordings (`docs/STAGE2_FIELD_COLLECTION_PROTOCOL.md`).
+4. **Live-device recording** for the final submission (`RECORDING_PROTOCOL.md`): consented normal-life audio for false alarms per hour, plus phrases from speakers not in the dataset.
+5. **Android:** compile the fixed Kotlin, run the TFLite model on the phone, and measure real latency and battery.
+
+---
+
+## 8. Rules we followed (please keep them)
+
+- **Never tune on the frozen test fold 0.** Choose everything (model, threshold, temperature, amounts) on validation.
+- **Score the test once per final candidate,** and report every scored candidate.
+- **Report confidence intervals.** If they overlap, say "no clear difference", not "better".
+- **Report accuracy, size, latency and false alarms per hour together.**
+- **Prefer the simplest model** within noise.
+- **Never modify the original audio,** `splits.csv`, `verified_splits.csv` or the official `center_3s` caches.
+- **Superseded numbers must not be cited:** 75.97 %, 75.79 %, 87.52 %, 44.67 %, 8.46 MB, and the old E3/E5 results.
+
+---
+
+## 9. Where everything is
+
+| What | Path |
+|---|---|
+| This report | `docs/CUSTOM_URDU_PROGRESS_REPORT.md` |
+| Detailed change log, all numbers | `CHANGELOG.md` |
+| Phase 0 findings and ranked improvements | `CUSTOM_PIPELINE_STATUS.md` |
+| Audit, code review | `AUDIT_REPORT.md`, `CODE_REVIEW.md` |
+| Custom pipeline code | `shealert_audio_pipeline/custom/` |
+| Tests | `shealert_audio_pipeline/tests/test_custom_pipeline.py` (run `pytest` from the repo root) |
+| Kaggle package builder, notebooks, how-to | `kaggle_custom/build_package.py`, `kaggle_custom/notebooks/`, `kaggle_custom/README.md` |
+| Clip results (notebook 02) | `kaggle_custom/results_phase4/` (`test_results.json`, `selection.json`, `val_grid.csv`, `level_curve.png`) |
+| Chosen model weights (Ridge folded into one dense layer) | `kaggle_custom/results_phase4/models/custom_only_ridge_dense.npz` |
+| Stream results (notebook 03) | `kaggle_custom/results_phase5/` |
+| Hard-negative results and window scores (notebook 04) | `kaggle_custom/results_hardneg_latest/` (first run: `results_hardneg/`) |
+| Re-recording and live-recording protocols | `SPEAKER_RERECORD_PROTOCOL.md`, `RECORDING_PROTOCOL.md` |
+| Kotlin (fixed, not yet compiled) | `shealert_audio_pipeline/android_handover/kotlin/` |
+
+**Not in git (too large or private):**
+- the Kaggle package and zip, which contain copies of the voice recordings;
+- MLP `.keras` files and the hard-negative feature file.
+
+Rebuild the package with `py -3.12 kaggle_custom/build_package.py --with-yamnet`. Re-download the large files from the Kaggle notebook outputs.

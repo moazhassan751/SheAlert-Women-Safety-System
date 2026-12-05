@@ -1,6 +1,6 @@
 # SheAlert Current Model Status
 
-**Status date:** 2026-11-30
+**Status date:** 2026-11-30 (section 11 added 2026-12-05)
 
 This document is the canonical source for current Stage 1 audio-model claims. Historical and rejected experiment values remain in archived audit reports and must not be presented as current.
 
@@ -159,3 +159,24 @@ Reran Step 1B (`layer13` + `layer14` fine-tuning, batch size 32, differential LR
 ## 10. Current limitation
 
 The current model does not cover custom assault-specific Urdu phrases such as bachao, madad karo, and choro mujhe. Those phrases are not in the public-corpus model and remain outside public-data Stage 1.
+
+## 11. Custom Urdu data results (2026-12-05)
+
+Full details: `docs/CUSTOM_URDU_PROGRESS_REPORT.md`. Source files: `kaggle_custom/results_phase4/`, `results_phase5/` and `results_hardneg_latest/`.
+
+- **Data:**
+  - 1,238 clips, 72 speakers;
+  - frozen test set = fold 0 of `dataset_splits.csv` (14 speakers, 255 clips, all recorded in the quiet room), SHA-256 `cd7d12c8…`.
+- **Environment:** Kaggle. The public R0 reference reproduced at 73.31 % (official 73.30).
+- **Clip results, frozen test, scored once** (Macro-F1 %, 95 % speaker-bootstrap CI):
+
+| Model | Clean | Moderate noise | Hard noise | RealWorld-Urdu |
+|---|---|---|---|---|
+| Public only (Ridge) | 43.4 [39.8, 47.3] | 36.0 [28.6, 43.0] | 33.4 [27.9, 37.5] | 25.6 [19.2, 32.6] |
+| **Custom only (Ridge, alpha 1000, balanced, 100 % aug v2)** | **63.1 [55.9, 69.8]** | **58.6 [50.8, 65.5]** | **50.2 [43.4, 56.2]** | **37.5 [29.4, 44.9]** |
+| Public + custom (MLP × 3) | 60.4 [52.0, 68.3] | 50.8 [43.6, 57.2] | 44.4 [38.6, 48.9] | 34.6 [26.4, 41.5] |
+
+- **Custom only vs public + custom:** no clear difference (CIs overlap). Custom only is chosen as the simplest: a 12 KB FP16 head.
+- **Alerting on clips:** at the validation 5 %-FAR threshold, Distress recall is 61.6 %, with Normal false alarms 2.9 % and precision 86 %.
+- **Simulated continuous streams:** at most about 3 % of Distress events are caught at ≤ 1 false alarm/hour, and about 15 % at 3–10 FA/h. Continuous listening is **not yet usable**. Tier 2, a 4th Background class and hard negatives were all tested; none was adopted.
+- **Not shipped:** the custom-only head is a candidate only. A TFLite export and app integration need explicit approval. The shipped Stage 1 model is unchanged (sections 1–5).

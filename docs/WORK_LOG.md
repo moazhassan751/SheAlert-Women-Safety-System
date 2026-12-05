@@ -4,6 +4,30 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-12-05 — Custom Urdu Data Pipeline, Kaggle Runs 01–04 & Stream Evaluation
+* **Audit and fixes:** `AUDIT_REPORT.md`, `CODE_REVIEW.md`.
+  * Kotlin output-shape crash and Tier 2 parity fixed (not yet compiled on a phone).
+  * The threshold and temperature code now has a single implementation.
+  * Provenance and cache-hash checks added (`provenance.py`).
+  * Old E3/E5 results declared invalid.
+* **Custom pipeline (`shealert_audio_pipeline/custom/`):**
+  * frozen test-fold guard;
+  * shared preprocessing contract;
+  * file-split real-noise pool (train 470 / val 94 / test 94);
+  * augmentation v2;
+  * `FastRidgePath` (7.4× faster than scikit-learn);
+  * a validation-only experiment grid;
+  * stream simulation, Background-class and hard-negative experiments, re-record scorer.
+
+  The suite has 110 passing tests.
+* **Kaggle results** (`kaggle_custom/`): custom-only Ridge scores **63.1 %** Macro-F1 [55.9–69.8] on the frozen custom test against 43.4 % for the public model, and 50.2 % in hard noise.
+* **Streams:** at most about 3 % of Distress events caught at ≤ 1 FA/h.
+  * Noise-only windows outscored distress (AUC 0.37). Hard negatives fixed that (AUC 0.85) but cost 4–16 points of clip F1 and still gave no usable stream recall.
+  * Not adopted. Root cause and next steps are in `docs/CUSTOM_URDU_PROGRESS_REPORT.md`.
+* **Decisions pending:** ship custom-only Ridge (Phase 6); "confirm before sending" alert design; remove Tier 2 as a hard gate.
+
+---
+
 ## Log Entry: 2026-11-26 — Fair 5-Fold Kaggle Step 1B Fine-Tuning Rerun (`KEEP RIDGE`)
 * **Dataset export & verification (`kaggle_step1b_retry/`):** Exported all 21,889 verified CV clips + 76 OOD clips (`2.280 GB`) as full-clip peak-normalized 16 kHz mono `PCM_16` WAVs matching `cache_embeddings.py`, with 0 cross-fold group leakage (`verify_export.py`: 200/200 clips > 0.999 cosine similarity, 500-clip min 0.9973 > 0.995).
 * **Fair training protocol (`step1b_retry.ipynb`):** Fixed all prior Step 1B weaknesses: batch size 32, fresh M0 head per fold (removed leaky `stage1_head_best.keras` warm start), Stage 1 head BN `training=True` → Stage 2 head BN frozen `training=False`, differential LR (`1e-5` backbone / `1e-4` head) with warmup + cosine decay + grad clip `1.0`, source-balanced sampling, training-fold-only ambient noise mixing (5–15 dB SNR), and composite validation early stopping.

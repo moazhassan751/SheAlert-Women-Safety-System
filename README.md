@@ -129,7 +129,8 @@ SheAlert-Women-Safety-System/
 * **Stage 1 Technical Audit & Step 1B Status:** Rigorous re-evaluation and a fair 5-fold Kaggle T4 Step 1B rerun (`kaggle_step1b_retry/`, `result_kaggle/`) confirmed Step 1B fine-tuning (`66.96%` macro-F1) still trails frozen-feature Ridge (`73.31%` on seed 11) on matched-FAR and Urdu distress recall (`KEEP RIDGE`).
 * **Isolated OOD Partition:** RealWorld-Urdu remains held out as an independent out-of-distribution benchmark. The corrected set contains 76 clips and no Distress labels.
 * **Current verified ridge candidate & head benchmarks:** Verified Ridge achieves 73.30% pooled macro-F1 (73.55% accuracy, 6.18 MB FP16 TFLite, 100% real-clip FP16 class agreement). In `shealert_audio_pipeline/head_experiments.py`, calibrated ensemble **E2** (`R0 + M0`) reaches **75.05% pooled macro-F1** (48.16% recall @ 5% FAR). Full details are in `docs/CURRENT_MODEL_STATUS.md`.
-* **Automated Verification:** 82 automated tests cover QC filtering, cross-fold zero leakage, 3-tier cascade early-exits, context-adaptive late fusion, ROC optimization, Stage 1/2 pipeline guards, and verified ridge exports.
+* **Custom Urdu data (2026-12-05):** Trained on our own 1,238-clip / 72-speaker Urdu recordings on Kaggle. On the frozen custom test set (14 speakers, scored once), custom-only Ridge reaches **63.1% Macro-F1** [95% CI 55.9–69.8] vs **43.4%** for the public-data model; 50.2% in hard noise. Simulated continuous listening is **not yet usable** (≤ 3% of distress caught at ≤ 1 false alarm/hour); cause and next steps in [docs/CUSTOM_URDU_PROGRESS_REPORT.md](docs/CUSTOM_URDU_PROGRESS_REPORT.md).
+* **Automated Verification:** 110 automated tests (`pytest`) cover QC filtering, cross-fold zero leakage, 3-tier cascade early-exits, context-adaptive late fusion, ROC optimization, Stage 1/2 pipeline guards, and verified ridge exports.
 
 ---
 
@@ -167,4 +168,5 @@ This inspects all datasets, applies QC filtering, generates `output/unified_mani
 * [Android Integration Guide](file:///f:/SheAlert-Women-Safety-System/docs/ANDROID_INTEGRATION_GUIDE.md)
 * [Team Collaboration & Workflow Guide](file:///f:/SheAlert-Women-Safety-System/docs/CONTRIBUTING_AND_WORKFLOW.md)
 * [Engineering Work Log](file:///f:/SheAlert-Women-Safety-System/docs/WORK_LOG.md)
+* [Custom Urdu Data Progress Report (Dec 2026)](docs/CUSTOM_URDU_PROGRESS_REPORT.md)
 
