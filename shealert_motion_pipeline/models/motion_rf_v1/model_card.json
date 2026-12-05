@@ -1,0 +1,95 @@
+{
+  "name": "motion_rf_v1",
+  "trained_on": "2026-12-05",
+  "model": "RandomForestClassifier",
+  "sklearn_version": "1.9.1",
+  "settings": {
+    "n_estimators": 300,
+    "min_samples_leaf": 2,
+    "n_jobs": 4,
+    "class_weight": "balanced"
+  },
+  "seed": 0,
+  "classes": [
+    "Struggle",
+    "Forced",
+    "Normal",
+    "Fall"
+  ],
+  "output": "predict_proba columns follow `classes`",
+  "input": {
+    "window_samples": 100,
+    "sample_rate_hz": 50,
+    "window_seconds": 2.0,
+    "stride_samples": 50,
+    "channels": [
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz"
+    ],
+    "units": "accelerometer m/s^2 INCLUDING gravity; gyroscope rad/s",
+    "preprocessing": "zero-phase Butterworth low-pass 20.0 Hz (order 4) on the native stream, then linear interpolation to a 50 Hz grid",
+    "features": "invariant (src/baseline.py window_features, 68 values per window)"
+  },
+  "training_windows": {
+    "Struggle": {
+      "MobiAct everyday activities": 0,
+      "MobiAct falls": 0,
+      "own recordings": 901
+    },
+    "Forced": {
+      "MobiAct everyday activities": 0,
+      "MobiAct falls": 0,
+      "own recordings": 907
+    },
+    "Normal": {
+      "MobiAct everyday activities": 1000,
+      "MobiAct falls": 0,
+      "own recordings": 1116
+    },
+    "Fall": {
+      "MobiAct everyday activities": 0,
+      "MobiAct falls": 1880,
+      "own recordings": 0
+    }
+  },
+  "training_people": {
+    "own": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08"
+    ],
+    "mobiact_falls": 64,
+    "mobiact_everyday": 61
+  },
+  "cross_validated_scores": {
+    "source": "outputs/placement_experiment_classweight_log.txt (setup D_balanced, LOSO, 3 seeds)",
+    "macro_f1_4class": 0.678,
+    "macro_f1_own_3class": 0.587,
+    "normal_vs_threat_macro_f1": 0.792,
+    "recall": {
+      "Struggle": 0.528,
+      "Forced": 0.593,
+      "Normal": 0.688,
+      "Fall": 0.961
+    },
+    "false_threat_on_mobiact_everyday": 0.041,
+    "false_threat_on_mobiact_walking": 0.168,
+    "false_fall_on_mobiact_everyday": 0.035
+  },
+  "known_limitations": [
+    "Own Normal recorded in a loose shalwar-kameez pocket; Struggle/Forced in a trouser pocket (placement mismatch).",
+    "Struggle/Forced from only 6 people (S01-S06); S05 and S06 are detected much worse than the others.",
+    "Fall and the extra Normal come from MobiAct (different phone and people).",
+    "Motion alone false-alarms on ordinary walking in about 17% of MobiAct walking windows; relies on audio fusion and the confirmation window.",
+    "Random forest: TFLite cannot convert it directly; on-device use needs a port (e.g. feature code + tree export) or a neural-network replacement."
+  ]
+}

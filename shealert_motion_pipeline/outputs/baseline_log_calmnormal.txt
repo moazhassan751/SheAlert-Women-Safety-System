@@ -1,0 +1,20 @@
+seed 0 done
+seed 1 done
+seed 2 done
+
+Mean over 6 folds (std over seeds for 3-class macro-F1):
+            macroF1_3class  std_over_seeds  binary_macro_f1  threat_recall  normal_recall  normal_recall_recorded  normal_recall_calm
+condition                                                                                                                           
+aug_x2              0.538           0.004            0.699          0.777          0.681                   0.697               0.499
+aug_x3              0.536           0.004            0.698          0.781          0.676                   0.692               0.493
+none                0.537           0.002            0.699          0.764          0.696                   0.712               0.503
+
+3-class macro-F1 per fold (fold name = held-out threat subject; mean over seeds):
+ condition     aug_x2  aug_x3   none
+test_subject                       
+S01            0.644   0.635  0.642
+S02            0.449   0.462  0.458
+S03            0.724   0.727  0.741
+S04            0.594   0.577  0.593
+S05            0.319   0.310  0.297
+S06            0.499   0.502  0.493

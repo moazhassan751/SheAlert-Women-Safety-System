@@ -1,0 +1,13 @@
+features,adl_train,,pred_Struggle,pred_Forced,pred_Normal,pred_Fall
+invariant,0,true_Struggle,474,233,127,67
+invariant,0,true_Forced,203,558,138,8
+invariant,0,true_Normal,434,405,1519,18
+invariant,0,true_Fall,11,0,0,1869
+invariant,1000,true_Struggle,428,190,236,47
+invariant,1000,true_Forced,149,494,258,6
+invariant,1000,true_Normal,403,217,1743,13
+invariant,1000,true_Fall,4,0,74,1802
+invariant,3000,true_Struggle,383,167,303,48
+invariant,3000,true_Forced,133,433,335,6
+invariant,3000,true_Normal,383,165,1815,13
+invariant,3000,true_Fall,0,0,138,1742

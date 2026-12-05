@@ -1,0 +1,78 @@
+Kept windows per class: {'Struggle': 901, 'Forced': 907, 'Normal': 1116, 'Fall': 1880}   (own people: 8, MobiAct people: 64)
+Loading MobiAct everyday activities for the dataset check ...
+  15296 ADL windows from 61 MobiAct people
+  invariant seed 0 done
+  invariant seed 1 done
+  invariant seed 2 done
+  full seed 0 done
+  full seed 1 done
+  full seed 2 done
+
+=== Mean over 6 folds x 3 seeds ===
+features          full  invariant
+macro_f1_4class  0.647      0.675
+macro_f1_own3    0.536      0.577
+binary_macro_f1  0.793      0.789
+recall_Struggle  0.558      0.535
+recall_Forced    0.451      0.618
+recall_Normal    0.695      0.638
+recall_Fall      0.997      0.995
+
+4-class macro-F1 per fold (mean over seeds):
+features       full  invariant
+test_subject                  
+S01           0.737      0.724
+S02           0.600      0.678
+S03           0.803      0.784
+S04           0.697      0.679
+S05           0.460      0.585
+S06           0.583      0.601
+
+=== Shortcut check 1: orientation ===
+           fall_recall_plus_y  fall_recall_other  normal_to_fall  struggle_to_fall  forced_to_fall
+features                                                                                          
+full                    0.998              0.999           0.007             0.051           0.014
+invariant               0.995              0.999           0.008             0.071           0.008
+
+=== Shortcut check 2: gravity-only probe (Fall vs rest, balanced accuracy, 0.5 = chance) ===
+  mean 0.882  per fold [0.869, 0.928, 0.869, 0.91, 0.866, 0.853]
+
+=== Shortcut check 3: MobiAct everyday activities of held-out people (share predicted as each class) ===
+                    pred_Struggle  pred_Forced  pred_Normal  pred_Fall
+features  activity                                                    
+full      CHU               0.018        0.000        0.000      0.982
+          CSI               0.069        0.019        0.000      0.912
+          CSO               0.172        0.070        0.000      0.758
+          JOG               0.702        0.195        0.082      0.021
+          JUM               0.679        0.213        0.053      0.056
+          SCH               0.000        0.000        0.004      0.996
+          SIT               0.197        0.000        0.764      0.039
+          STD               0.923        0.000        0.074      0.004
+          STN               0.332        0.449        0.074      0.145
+          STU               0.221        0.437        0.016      0.326
+          WAL               0.514        0.429        0.022      0.035
+invariant CHU               0.012        0.003        0.000      0.985
+          CSI               0.133        0.059        0.002      0.806
+          CSO               0.176        0.138        0.002      0.684
+          JOG               0.350        0.288        0.341      0.022
+          JUM               0.224        0.186        0.575      0.016
+          SCH               0.027        0.000        0.004      0.969
+          SIT               0.497        0.000        0.469      0.034
+          STD               0.266        0.000        0.725      0.009
+          STN               0.120        0.468        0.235      0.177
+          STU               0.085        0.417        0.180      0.318
+          WAL               0.182        0.640        0.154      0.024
+
+Confusion matrices (seed 0, summed over folds; rows = true):
+[invariant]
+           Struggle  Forced  Normal  Fall
+Struggle       474     233     127    67
+Forced         203     558     138     8
+Normal         434     405    1519    18
+Fall            11       0       0  1869
+[full]
+           Struggle  Forced  Normal  Fall
+Struggle       501     172     181    47
+Forced         280     400     217    10
+Normal         411     320    1633    12
+Fall             4       1       0  1875

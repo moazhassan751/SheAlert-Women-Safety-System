@@ -1,0 +1,58 @@
+UCI HAR: 8355 windows, 30 subjects, activities [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]; accel range -16.1..21.6 m/s^2
+/home/user/Documents/shealert_motion/src/external_har.py:58: RuntimeWarning: Mean of empty slice
+  acc.append(((p[y[te] == 0] == 0).mean() + (p[y[te] == 1] == 1).mean()) / 2)
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/user/Documents/shealert_motion/src/external_har.py:58: RuntimeWarning: Mean of empty slice
+  acc.append(((p[y[te] == 0] == 0).mean() + (p[y[te] == 1] == 1).mean()) / 2)
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[full] dataset-fingerprint check (balanced accuracy telling UCI HAR from our Normal, subject-grouped): nan  (0.5 = indistinguishable)
+  done full n=0
+  done full n=500
+  done full n=1500
+  done full n=3000
+/home/user/Documents/shealert_motion/src/external_har.py:58: RuntimeWarning: Mean of empty slice
+  acc.append(((p[y[te] == 0] == 0).mean() + (p[y[te] == 1] == 1).mean()) / 2)
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/user/Documents/shealert_motion/src/external_har.py:58: RuntimeWarning: Mean of empty slice
+  acc.append(((p[y[te] == 0] == 0).mean() + (p[y[te] == 1] == 1).mean()) / 2)
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[dynamic] dataset-fingerprint check (balanced accuracy telling UCI HAR from our Normal, subject-grouped): nan  (0.5 = indistinguishable)
+  done dynamic n=0
+  done dynamic n=500
+  done dynamic n=1500
+  done dynamic n=3000
+
+Mean over 6 folds (our own held-out data only):
+                       threat_recall  normal_recall  binary_macro_f1  macro_f1_3class
+features uci_windows                                                                
+dynamic  0                    0.829          0.639            0.709            0.570
+         500                  0.799          0.671            0.713            0.574
+         1500                 0.783          0.697            0.721            0.577
+         3000                 0.766          0.712            0.721            0.575
+full     0                    0.791          0.688            0.712            0.546
+         500                  0.782          0.710            0.713            0.546
+         1500                 0.784          0.710            0.713            0.548
+         3000                 0.782          0.706            0.711            0.546
+
+Per fold, features=full:
+ uci_windows  0     500   1500  3000
+fold                               
+S01          1.00  1.00  0.99  0.98
+S02          1.00  1.00  1.00  1.00
+S03          1.00  1.00  1.00  1.00
+S04          1.00  1.00  1.00  1.00
+S05          0.23  0.19  0.20  0.20
+S06          0.51  0.51  0.52  0.51 
+(threat recall above; Normal recall below)
+ uci_windows  0     500   1500  3000
+fold                               
+S01          0.72  0.74  0.71  0.74
+S02          0.53  0.52  0.52  0.52
+S03          0.75  0.74  0.73  0.72
+S04          0.54  0.52  0.52  0.53
+S05          0.75  0.91  0.94  0.90
+S06          0.84  0.83  0.83  0.83

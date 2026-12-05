@@ -1,0 +1,115 @@
+# SheAlert motion pipeline configuration
+paths:
+  raw_root: data/raw/own_motion_dataset      # read-only; never modified by this code
+  metadata: data/raw/own_motion_dataset/metadata.csv
+  processed_dir: data/processed/recordings   # one .npy per recording (N x 6, 50 Hz)
+  qc_table: outputs/qc_table.csv
+  windows_dir: data/processed/windows
+  output_dir: outputs
+
+classes: [Struggle, Forced, Normal]   # label order; add Fall here once collected
+channels: [ax, ay, az, gx, gy, gz]
+
+data:
+  normal_placements: [Pocket]   # Normal recordings used for training/testing (Struggle/Forced are all Pocket). Hand files are held aside.
+
+
+preprocess:
+  target_hz: 50
+  flag_rate_tolerance: 0.10      # flag a sensor stream if its native rate differs >10% from target
+  antialias: true                # low-pass before downsampling streams that are well above target_hz
+  antialias_all: true            # low-pass EVERY stream (also native ~50 Hz) so all phones share the same bandwidth
+  antialias_ratio: 1.5           # (used only if antialias_all is false) apply when native_rate > ratio * target_hz
+  antialias_cutoff_hz: 20.0      # < Nyquist (25 Hz) of the target grid
+  antialias_order: 4
+  # files you listed as known problems (used only to cross-check automatic detection)
+  expected_flagged:
+    - {subject: S05, scenario: WristGrab,       trials: [1, 2, 3, 4, 5]}
+    - {subject: S05, scenario: DirectionChange, trials: [4, 5]}
+    - {subject: S01, scenario: WristGrab,       trials: [1, 2, 3, 4]}
+
+windowing:
+  size: 100                      # 2 s at 50 Hz
+  stride: 50                     # 50 % overlap
+  calm_start_s: 2.0              # nominal calm segment at start of each recording
+  calm_end_s: 2.0                # nominal calm segment at end
+  min_event_fraction: 0.5        # keep window only if >= 50 % of its samples lie in the event segment
+  calm_policy: drop              # drop | normal: "normal" relabels pure-calm windows of Struggle/Forced recordings as Normal (tested: unreliable, see outputs/findings.md)
+  calm_normal_max_event_fraction: 0.1   # a window counts as pure calm if <= 10 % of it lies in the event segment (other low-event windows are dropped)
+  max_windows_per_recording: 40  # cap so one long session cannot outweigh the rest (evenly spaced windows kept)
+
+augment:
+  seed: 42
+  p_each: 0.5                    # probability each enabled transform is applied to a given copy
+  jitter:        {enabled: true,  sigma_frac: 0.05}        # noise std = 5 % of channel std
+  scaling:       {enabled: true,  low: 0.9, high: 1.1, around_mean: true}   # accel and gyro scaled independently
+  rotation:      {enabled: true,  max_deg: 15.0}           # SAME rotation applied to accel and gyro
+  time_warp:     {enabled: true,  sigma: 0.15, knots: 4}
+  magnitude_warp: {enabled: true, sigma: 0.15, knots: 4, around_mean: true}
+  time_shift:    {enabled: true,  max_samples: 15}         # re-crops from parent recording; label kept only if still inside event
+  window_slice:  {enabled: false, min_ratio: 0.85}         # optional: crop then stretch back to 100 samples
+
+balance:
+  target_multiplier: 2.0         # every class is topped up to (majority_count * multiplier) with augmented copies
+  max_copies_per_window: 4       # hard cap: no window is used as source more than this many times
+
+baseline:
+  features: invariant          # full | dynamic | invariant (rotation-invariant: see outputs/findings.md section 8)
+  n_seeds: 3
+  rf: {n_estimators: 300, min_samples_leaf: 2, n_jobs: 4}
+  multipliers: [2.0, 3.0]        # augmentation levels compared with "no augmentation"
+
+export_50hz:
+  out_dir: data/resampled_50hz         # one CSV per usable recording: time_s, ax, ay, az, gx, gy, gz
+  min_native_hz: 45.0                  # a stream below this would need real upsampling -> not usable
+  max_gap_s: 0.20                      # longest allowed hole in the timestamps (>10 samples at 50 Hz)
+  min_overlap_frac: 0.95               # accel/gyro time overlap must cover >=95% of the shorter stream
+  min_duration_s: 5.0
+
+folds:
+  # LOSO over subjects that have threat (Struggle/Forced) data. A fold's Normal test subject is the same person if
+  # they have Normal data, otherwise a Normal-only person chosen round-robin. Test subjects never appear in training.
+  normal_holdout: auto
+
+external:
+  uci_har_dir: data/external/uci_har/inner/UCI HAR Dataset
+  activities: [1, 2, 3, 4, 5]       # walking, upstairs, downstairs, sitting, standing (6 = laying excluded)
+  crop: [14, 114]                   # 128-sample (2.56 s) windows -> centre 100 samples (2 s)
+  sizes: [0, 500, 1500, 3000]       # number of UCI HAR windows added to each fold's TRAINING set in the experiment
+
+mobiact:
+  # External Fall data (read-only). Annotated CSVs: accel + gyro on one timestamp axis, ~200 Hz, a label per row.
+  annotated_dir: data/external/mobiact/MobiAct_Dataset_v2.0/Annotated Data
+  fall_codes: [FOL, FKL, BSC, SDL]    # forward-lying, front-knees-lying, back-sitting-chair, sideward-lying
+  processed_dir: data/processed/mobiact_falls   # one (N, 6) float32 .npy per recording, 50 Hz, same filter as own data
+  qc_table: outputs/mobiact_falls_qc.csv        # per recording: subject, fall type, fall start/end (s), rates, gravity axis
+  subject_prefix: M                  # MobiAct subject 7 -> M07, so it can never clash with own S01-S08
+
+final_model:
+  # Chosen setup "D" (see outputs/placement_experiment_classweight_log.txt): 4 classes, invariant features,
+  # random forest with class_weight balanced, own data + MobiAct falls + MobiAct everyday activities as Normal.
+  # Cross-validated (LOSO): 4-class macro-F1 0.678, own 3-class 0.587, Normal-vs-threat 0.792.
+  classes: [Struggle, Forced, Normal, Fall]
+  features: invariant
+  rf: {n_estimators: 300, min_samples_leaf: 2, n_jobs: 4, class_weight: balanced}
+  mobiact_adl_as_normal: 1000        # everyday-activity windows, spread evenly over activities (all MobiAct people)
+  seed: 0
+  out_dir: models/motion_rf_v1       # model.joblib + model_card.json
+
+final_lstm:
+  # Chosen deployment model (see outputs/findings.md section 16): same training data as final_model (setup D),
+  # input = rotation-invariant channels, LSTM(64) as in src/nn_baseline.py, balanced class weights, fixed epochs.
+  # The exported TFLite model takes RAW 50 Hz windows (1 x 100 x 6: ax, ay, az m/s^2 with gravity; gx, gy, gz rad/s)
+  # and does the invariant-channel transform and standardisation inside, so the app only feeds sensor windows.
+  epochs: 25
+  batch_size: 64
+  seed: 0
+  out_dir: models/motion_lstm_v1
+
+nn:
+  models: [cnn, lstm]
+  epochs: 25                  # fixed; nothing is tuned on the held-out subjects
+  batch_size: 64
+  n_seeds: 1
+  multipliers: [2.0]          # augmentation level compared with "none"
+  class_weight: balanced      # Normal has fewer windows than the two threat classes together
