@@ -1,0 +1,9 @@
+features,,pred_Struggle,pred_Forced,pred_Normal,pred_Fall
+invariant,true_Struggle,474,233,127,67
+invariant,true_Forced,203,558,138,8
+invariant,true_Normal,434,405,1519,18
+invariant,true_Fall,11,0,0,1869
+full,true_Struggle,501,172,181,47
+full,true_Forced,280,400,217,10
+full,true_Normal,411,320,1633,12
+full,true_Fall,4,1,0,1875

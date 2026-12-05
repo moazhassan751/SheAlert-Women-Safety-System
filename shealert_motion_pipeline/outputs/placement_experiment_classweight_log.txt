@@ -1,0 +1,88 @@
+Own Normal windows: 1116;  spinning (mean |gyro| > 5.0 rad/s): 262
+  spinning windows by person x activity:
+ act         Mixed  Running  Stairs  Standing  Walking
+subject_id                                           
+S05            10        0      38         0        4
+S07             0       59      83         4        7
+S08             0       55       2         0        0
+  A_accel+gyro seed 0 done
+  A_accel+gyro seed 1 done
+  A_accel+gyro seed 2 done
+  D_balanced seed 0 done
+  D_balanced seed 1 done
+  D_balanced seed 2 done
+  E_balanced_subsample seed 0 done
+  E_balanced_subsample seed 1 done
+  E_balanced_subsample seed 2 done
+
+=== Mean over 6 folds x 3 seeds (test set identical for every setup) ===
+setup                   A_accel+gyro  D_balanced  E_balanced_subsample
+macro_f1_4class                0.663       0.678                 0.667
+macro_f1_own3                  0.569       0.587                 0.573
+binary_macro_f1                0.787       0.792                 0.787
+recall_Struggle                0.469       0.528                 0.487
+recall_Forced                  0.545       0.593                 0.559
+recall_Normal                  0.733       0.688                 0.716
+recall_Fall                    0.958       0.961                 0.959
+normal_recall_calm             0.690       0.647                 0.671
+normal_recall_spinning         0.873       0.844                 0.867
+own_threat_to_fall             0.031       0.025                 0.031
+
+Std over seeds of 4-class macro-F1: {'A_accel+gyro': 0.002, 'D_balanced': 0.001, 'E_balanced_subsample': 0.002}
+
+4-class macro-F1 per fold:
+setup         A_accel+gyro  D_balanced  E_balanced_subsample
+test_subject                                                
+S01                  0.681       0.702                 0.696
+S02                  0.743       0.722                 0.731
+S03                  0.772       0.766                 0.773
+S04                  0.754       0.735                 0.739
+S05                  0.539       0.593                 0.552
+S06                  0.490       0.552                 0.508
+
+Own 3-class macro-F1 per fold:
+setup         A_accel+gyro  D_balanced  E_balanced_subsample
+test_subject                                                
+S01                  0.601       0.625                 0.622
+S02                  0.682       0.653                 0.665
+S03                  0.708       0.700                 0.710
+S04                  0.695       0.667                 0.676
+S05                  0.393       0.466                 0.411
+S06                  0.331       0.414                 0.355
+
+=== MobiAct everyday activities of held-out people (false alarms) ===
+                      pred_Normal  pred_Fall  pred_threat
+setup                                                    
+A_accel+gyro                0.947      0.032        0.021
+D_balanced                  0.924      0.035        0.041
+E_balanced_subsample        0.939      0.033        0.027
+
+Per activity, share predicted Fall:
+setup     A_accel+gyro  D_balanced  E_balanced_subsample
+activity                                                
+CHU              0.025       0.026                 0.020
+CSI              0.201       0.222                 0.212
+CSO              0.080       0.085                 0.080
+JOG              0.009       0.010                 0.010
+JUM              0.002       0.002                 0.002
+SCH              0.065       0.073                 0.063
+SIT              0.000       0.000                 0.000
+STD              0.000       0.000                 0.000
+STN              0.082       0.085                 0.082
+STU              0.048       0.053                 0.051
+WAL              0.006       0.004                 0.005
+
+Per activity, share predicted Struggle/Forced:
+setup     A_accel+gyro  D_balanced  E_balanced_subsample
+activity                                                
+CHU              0.003       0.006                 0.002
+CSI              0.043       0.087                 0.055
+CSO              0.067       0.120                 0.087
+JOG              0.002       0.006                 0.003
+JUM              0.000       0.000                 0.000
+SCH              0.000       0.000                 0.000
+SIT              0.000       0.000                 0.000
+STD              0.000       0.001                 0.001
+STN              0.024       0.051                 0.034
+STU              0.028       0.061                 0.037
+WAL              0.089       0.168                 0.115

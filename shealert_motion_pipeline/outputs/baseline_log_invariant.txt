@@ -1,0 +1,21 @@
+seed 0 done
+seed 1 done
+seed 2 done
+
+Mean over 6 folds (std over seeds for 3-class macro-F1):
+            macroF1_3class  std_over_seeds  binary_macro_f1  threat_recall  normal_recall  normal_recall_recorded  normal_recall_calm
+condition                                                                                                                           
+aug_x2              0.591           0.003            0.724          0.853          0.640                   0.640                 NaN
+aug_x3              0.592           0.005            0.725          0.854          0.640                   0.640                 NaN
+none                0.591           0.002            0.723          0.851          0.639                   0.639                 NaN
+
+3-class macro-F1 per fold (fold name = held-out threat subject; mean over seeds):
+ condition     aug_x2  aug_x3   none
+test_subject                       
+S01            0.663   0.666  0.661
+S02            0.589   0.588  0.591
+S03            0.732   0.728  0.730
+S04            0.597   0.596  0.596
+S05            0.476   0.478  0.467
+S06            0.487   0.495  0.503
+Report written to /home/user/Documents/shealert_motion/outputs/report.md

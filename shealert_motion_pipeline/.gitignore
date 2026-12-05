@@ -1,0 +1,13 @@
+# raw data contains identifying files (rename_log.csv, PRIVATE_do_not_share/) - never commit
+data/raw/
+data/processed/
+__pycache__/
+.pytest_cache/
+data/normal_subject_map.csv
+data/normal_manifest.csv
+data/raw_normal/
+data/resampled_50hz/
+.venv/
+data/external/
+CLAUDE.md
+*.pdf
