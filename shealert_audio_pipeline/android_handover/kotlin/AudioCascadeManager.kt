@@ -50,11 +50,11 @@ class AudioCascadeManager(
         val pitchHz = estimatePitchAutocorrelation(samples, sampleRate = 16000)
         val zcr = calculateZeroCrossingRate(samples)
 
-        // 2-of-3 Voting Logic (FR-3.3)
+        // 2-of-3 Voting Logic (FR-3.3). Strict '>' exactly as cascade/tier2_rules.py.
         var passedRules = 0
-        if (rmsInt16 >= rmsThresholdInt16) passedRules++
-        if (pitchHz >= pitchThresholdHz) passedRules++
-        if (zcr >= zcrThreshold) passedRules++
+        if (rmsInt16 > rmsThresholdInt16) passedRules++
+        if (pitchHz > pitchThresholdHz) passedRules++
+        if (zcr > zcrThreshold) passedRules++
 
         return if (passedRules >= 2) {
             CascadeEvaluationResult(
@@ -77,46 +77,94 @@ class AudioCascadeManager(
         }
     }
 
+    // ---------------------------------------------------------------------------------------
+    // Tier 2 DSP features: a line-for-line port of cascade/tier2_rules.py (Tier2RuleFilter).
+    // Parity is checked by analysis/tier2_kotlin_parity.py on real WAVs (Python mirror of
+    // this exact code). Keep both files in step: any change here must change the Python too.
+    // ---------------------------------------------------------------------------------------
+
     private fun calculateRmsInt16(samples: FloatArray): Float {
+        if (samples.isEmpty()) return 0.0f
         var sumSquares = 0.0
         for (s in samples) {
-            val int16Val = s * 32768.0f
-            sumSquares += int16Val * int16Val
+            val v = s.toDouble()
+            sumSquares += v * v
         }
-        return Math.sqrt(sumSquares / samples.size).toFloat()
+        return (Math.sqrt(sumSquares / samples.size) * 32768.0).toFloat()
     }
 
+    /** Python: sign with 0 -> +1, count sign changes, divide by 2*(N-1). */
     private fun calculateZeroCrossingRate(samples: FloatArray): Float {
+        if (samples.size < 2) return 0.0f
         var crossings = 0
         for (i in 1 until samples.size) {
-            if ((samples[i] >= 0 && samples[i - 1] < 0) || (samples[i] < 0 && samples[i - 1] >= 0)) {
-                crossings++
-            }
+            val prevPositive = samples[i - 1] >= 0.0f
+            val currPositive = samples[i] >= 0.0f
+            if (prevPositive != currPositive) crossings++
         }
-        return crossings.toFloat() / (samples.size - 1)
+        return (crossings.toDouble() / (2.0 * (samples.size - 1))).toFloat()
     }
 
+    /**
+     * Python estimate_pitch: highest-energy 1024-sample frame (hop 512), mean removal, Hann window,
+     * normalised autocorrelation (lag 0 = 1), local peaks above 0.30 between 80 and 1200 Hz,
+     * highest peak wins; 0 when unvoiced. Direct autocorrelation equals the Python FFT version
+     * because n_fft = 2048 >= 2 * 1024 - 1 (no circular wrap).
+     */
     private fun estimatePitchAutocorrelation(samples: FloatArray, sampleRate: Int): Float {
-        // Analyze center 0.5s (8,000 samples)
-        val windowLen = Math.min(8000, samples.size)
-        val start = (samples.size - windowLen) / 2
-        val minLag = sampleRate / 600 // 600 Hz -> lag ~26
-        val maxLag = sampleRate / 50  // 50 Hz -> lag ~320
-
-        var bestLag = -1
-        var maxCorr = 0.0f
-
-        for (lag in minLag..maxLag) {
-            var corr = 0.0f
-            for (i in 0 until (windowLen - lag)) {
-                corr += samples[start + i] * samples[start + i + lag]
+        if (samples.size < 256) return 0.0f
+        val minF0 = 80.0
+        val maxF0 = 1200.0
+        val frameLen = Math.min(samples.size, 1024)
+        var bestStart = 0
+        if (samples.size > frameLen) {
+            val hop = frameLen / 2
+            val numHops = (samples.size - frameLen) / hop + 1
+            var bestEnergy = -1.0
+            for (h in 0 until numHops) {
+                val start = h * hop
+                var energy = 0.0
+                for (i in start until start + frameLen) {
+                    val v = samples[i].toDouble()
+                    energy += v * v
+                }
+                if (energy > bestEnergy) {
+                    bestEnergy = energy
+                    bestStart = start
+                }
             }
-            if (corr > maxCorr) {
-                maxCorr = corr
+        }
+        var mean = 0.0
+        for (i in 0 until frameLen) mean += samples[bestStart + i].toDouble()
+        mean /= frameLen
+        val frame = DoubleArray(frameLen)
+        for (i in 0 until frameLen) {
+            // numpy.hanning(M): 0.5 - 0.5 * cos(2*pi*n / (M - 1))
+            val w = if (frameLen > 1) 0.5 - 0.5 * Math.cos(2.0 * Math.PI * i / (frameLen - 1)) else 1.0
+            frame[i] = (samples[bestStart + i].toDouble() - mean) * w
+        }
+        val minLag = (sampleRate / maxF0).toInt()
+        val maxLag = (sampleRate / minF0).toInt()
+        val lagCount = Math.min(maxLag + 2, frameLen)
+        val acorr = DoubleArray(lagCount)
+        for (lag in 0 until lagCount) {
+            var sum = 0.0
+            for (i in 0 until frameLen - lag) sum += frame[i] * frame[i + lag]
+            acorr[lag] = sum
+        }
+        if (acorr[0] <= 1e-9) return 0.0f
+        var bestLag = -1
+        var bestValue = -1.0
+        val upper = Math.min(maxLag, lagCount - 1)
+        for (lag in minLag until upper) {
+            val c = acorr[lag] / acorr[0]
+            val prev = acorr[lag - 1] / acorr[0]
+            val next = acorr[lag + 1] / acorr[0]
+            if (c > prev && c > next && c > 0.30 && c > bestValue) {
+                bestValue = c
                 bestLag = lag
             }
         }
-
-        return if (bestLag > 0) sampleRate.toFloat() / bestLag else 0.0f
+        return if (bestLag > 0) (sampleRate.toDouble() / bestLag).toFloat() else 0.0f
     }
 }

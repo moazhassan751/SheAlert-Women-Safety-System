@@ -12,8 +12,8 @@ import java.nio.channels.FileChannel
  * SheAlert Unified End-to-End Audio Safety Classifier (LM-5, FR-4.5).
  *
  * Direct Raw-Waveform Input:
- * - Input: [1, 48000] float32 array (3.0 seconds of audio at 16,000 Hz, normalized [-1.0, 1.0]).
- * - Output: [1, 3] float32 array ([p_distress, p_aggression, p_normal]).
+ * - Input: [48000] float32 tensor (3.0 seconds of audio at 16,000 Hz, peak-normalized per window).
+ * - Output: [3] float32 tensor ([p_distress, p_aggression, p_normal]); read via a flat buffer.
  *
  * Executes YAMNet backbone + Dual Pooling + Safety Head in a single native call with XNNPACK.
  */
@@ -94,12 +94,23 @@ class SheAlertAudioClassifier(context: Context, modelFileName: String = "shealer
             asFloatBuffer().put(normalized)
         }
 
-        val outputArray = Array(1) { FloatArray(NUM_CLASSES) }
-        interpreter.run(inputBuffer, outputArray)
+        // The exported model's output tensor is shape [3] (export_end_to_end_tflite.py returns probs[0];
+        // verified on shealert_verified_ridge_fp16.tflite: input [48000], output [3]). A Kotlin
+        // Array(1){FloatArray(3)} ([1,3]) does not match and makes Interpreter.run throw. Read the
+        // output through a flat direct buffer sized from the tensor itself so [3] and [1,3] both work.
+        val outputTensor = interpreter.getOutputTensor(0)
+        require(outputTensor.numElements() == NUM_CLASSES) {
+            "Model output must hold $NUM_CLASSES values (shape ${outputTensor.shape().contentToString()})"
+        }
+        val outputBuffer = ByteBuffer.allocateDirect(NUM_CLASSES * 4).order(ByteOrder.nativeOrder())
+        interpreter.run(inputBuffer, outputBuffer)
+        outputBuffer.rewind()
+        val probs = FloatArray(NUM_CLASSES)
+        outputBuffer.asFloatBuffer().get(probs)
 
-        val distress = outputArray[0][IDX_DISTRESS]
-        val aggression = outputArray[0][IDX_AGGRESSION]
-        val normal = outputArray[0][IDX_NORMAL]
+        val distress = probs[IDX_DISTRESS]
+        val aggression = probs[IDX_AGGRESSION]
+        val normal = probs[IDX_NORMAL]
 
         val audioThreat = distress + aggression
         val isThreat = distress >= operatingThreshold || audioThreat >= 0.50f
