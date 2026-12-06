@@ -40,7 +40,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Dict, List
+from typing import Callable, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -99,29 +99,36 @@ def encode_short(model, windows: List[np.ndarray]) -> np.ndarray:
         return pool_frames(encoder_forward(model.encoder, mels).numpy())
 
 
-def encode_starts(model, audio: np.ndarray, starts: np.ndarray, batch: int = 32) -> np.ndarray:
-    """Short-window Whisper features of the 3 s windows of `audio` starting at `starts` (samples)."""
+def encode_starts(model, audio: np.ndarray, starts: np.ndarray, batch: int = 32, log: Optional[str] = None) -> np.ndarray:
+    """Short-window Whisper features of the 3 s windows of `audio` starting at `starts` (samples).
+    With `log`, prints a progress line every 40 batches."""
     out = np.empty((len(starts), 2 * model.dims.n_audio_state), np.float32)
+    n_batches = (len(starts) + batch - 1) // batch
     for j in range(0, len(starts), batch):
         out[j:j + batch] = encode_short(model, [make_window(audio[s:s + WIN], pad="zero") for s in starts[j:j + batch]])
+        if log and ((j // batch + 1) % 40 == 0 or j // batch + 1 == n_batches):
+            print(f"    {log}: Whisper batch {j // batch + 1}/{n_batches} ({min(j + batch, len(starts))} windows)", flush=True)
     return out
 
 
 # ----------------------------------------------------------------------------- data
 def train_windows(clips: pd.DataFrame, pool, seed_key: str, yamnet, tier1, wmodel,
-                  minutes: float = TRAIN_MINUTES, n_streams: int = TRAIN_STREAMS) -> Dict[str, np.ndarray]:
-    """stream_training.build_train_windows (same builder, seeds, hop 1 s, labels) plus short-window Whisper features."""
+                  minutes: float = TRAIN_MINUTES, n_streams: int = TRAIN_STREAMS,
+                  builder: Callable = build_stream, bed_range=TRAIN_BED_DBFS, log: Optional[str] = None) -> Dict[str, np.ndarray]:
+    """stream_training.build_train_windows (same builder, seeds, hop 1 s, labels) plus short-window Whisper features.
+    `builder` and `bed_range` default to notebook 05's; experiment 5 passes a harder builder."""
     assert not (clips["fold"] == TEST_FOLD).any(), "test-fold clips must never enter training streams"
     rng = np.random.default_rng(A.stable_seed(seed_key, "stream-train"))
     xs, ws, ys = [], [], []
-    for _ in range(n_streams):
-        bed = float(rng.uniform(*TRAIN_BED_DBFS))
-        audio, events = build_stream(clips, pool, minutes / n_streams, rng, bed)
+    for k in range(n_streams):
+        bed = float(rng.uniform(*bed_range))
+        audio, events = builder(clips, pool, minutes / n_streams, rng, bed)
         frame, f = stream_features(audio, yamnet, tier1, 1.0)
         lab = train_window_labels(frame, events)
         keep = (frame["feat_idx"] >= 0).to_numpy() & (lab >= 0)
         starts = np.round(frame.loc[keep, "t_s"].to_numpy() * SR).astype(np.int64)
-        xs.append(f[frame.loc[keep, "feat_idx"].to_numpy()]); ys.append(lab[keep]); ws.append(encode_starts(wmodel, audio, starts))
+        xs.append(f[frame.loc[keep, "feat_idx"].to_numpy()]); ys.append(lab[keep])
+        ws.append(encode_starts(wmodel, audio, starts, log=f"{log} stream {k + 1}/{n_streams} (bed {bed:.1f} dBFS)" if log else None))
     return {"x": np.concatenate(xs).astype(np.float32), "w": np.concatenate(ws), "y": np.concatenate(ys).astype(int)}
 
 

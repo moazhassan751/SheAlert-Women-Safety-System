@@ -3,6 +3,67 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-07: experiment 5, harder training audio + Ridge/MLP ensemble + smoothing (adopted; frozen test streams scored once)
+
+**New files:**
+- `custom/stream_boost.py` and `tests/test_stream_boost.py` (+3 tests).
+- `custom/stream_stats.py` and `tests/test_stream_stats.py` (+2 tests): full alarm-level and window-level statistics, reporting only.
+
+**Changed:**
+- `custom/stream_whisper.py`: optional `builder` / `bed_range` / progress log (defaults unchanged).
+- `demo/live_listen.py`: `--detector boost` is the default (+1 test: live smoothing equals the offline smoothing).
+- `build_package.py`.
+
+**Design** (declared in the module docstring before any result):
+- Data: experiment 4's data, or plus `hard` (120 min per dev fold):
+  - louder background, −36 to −24 dBFS;
+  - voice augmentation on half the clips of every class alike: pitch +0.5 to +3 semitones, speed 1.00–1.15×.
+- Judges:
+  - Ridge, alpha {300, 1000, 3000};
+  - M0 MLP (2816 → 256 → 64 → 3, batch 64), read at epochs {5, 10, 20, 30};
+  - ensemble = mean of the Ridge (alpha 1000) and MLP probabilities.
+- Smoothing: mean p(Distress) over the last m ∈ {1, 2, 3} windows.
+- 66 candidates, chosen on validation; adopt only if more than 2 points above experiment 4.
+- Check: experiment 4 reproduced inside the grid (68.75 = 68.75).
+
+**Training:**
+- MLP, nb05+extra, folds 1–3: 19,665 windows; training loss 0.62 → 0.25 over 30 epochs.
+- With `hard`: 32,473 windows; loss reached 0.32.
+
+**Validation:**
+- Best 72.42 (`nb05+extra+hard | ens | e30 | m3`). Within 1 point, the simpler `… | e10 | m3` (**71.47**) was chosen.
+- Adopted: 71.47 > 68.75 + 2.
+- Best without the hard data: 71.30.
+
+**Frozen test streams** (2.67 h, 72 Distress events; operating point = validation choice; scored once).
+Precision = true alarms / all alarms. Both models' event counts reproduce their saved runs exactly.
+
+| Validation point | Experiment 4: recall, alarms (false), precision, F1 | **Experiment 5: recall [CI], alarms (false), precision, F1** |
+|---|---|---|
+| 1 FA/h (strict) | 50.0 %, 37 (1), 97.3 %, 66.1 % | **62.5 % [50.3, 73.6], 46 (0), 100 %, 76.9 %** |
+| 5 FA/h | 62.5 %, 47 (1), 97.9 %, 76.3 % | **76.4 % [64.9, 85.6], 60 (4), 93.3 %, 84.0 %** |
+| 10 FA/h (medium) | 75.0 %, 57 (2), 96.5 %, 84.4 % | **80.6 % [69.5, 88.9], 65 (5), 92.3 %, 86.0 %** |
+| 30 FA/h (loose) | 90.3 %, 76 (10), 86.8 %, 88.5 % | 88.9 % [79.3, 95.1], 83 (16), 80.7 %, 84.6 % |
+
+**Loud background (−30 dBFS), strict point:** 51.4 % [34.4, 68.1] against 32.4 % for experiment 4.
+
+**Where the false alarms happened** (experiment 5, 10/h point): 2 during Normal speech, 3 on background only, none during Aggression.
+
+**Window level** (every 3 s window, 10/h point):
+- Accuracy 98.4 % (mostly background windows).
+- Distress precision 70.0 %, recall 46.9 % (experiment 4: 68.2 / 55.9). Alarms need only one confident window out of 4, so window recall is lower than event recall.
+- 3-class on speech windows (n = 6,110): accuracy 83.6 %, macro-F1 74.0 % (experiment 4: 82.8 / 72.9).
+
+**Reading:**
+- Better recall at the strict, 5/h and medium points: +12.5, +13.9 and +5.6 points.
+- It pays with a few more false alarms at 5/h and above.
+- Slightly worse at the loose point.
+- The differences are within the CIs; 72 events is a small test.
+
+**Demo:** functional check, 1 alarm at the right moment.
+
+**Not changed:** the app and the shipped model.
+
 ## 2026-12-07: experiment 4, one stream-trained YAMNet + Whisper model on every Tier-1 window (adopted; frozen test streams scored once)
 
 **New files:** `custom/stream_whisper.py` and `tests/test_stream_whisper.py` (+6 tests).

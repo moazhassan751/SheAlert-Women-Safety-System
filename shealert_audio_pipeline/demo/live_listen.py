@@ -49,6 +49,8 @@ STAGE2_NPZ = {"clip_concat": OUT / "whisper_compare_tiny" / "models" / "concat_r
               "clip_yamnet": OUT / "whisper_compare_tiny" / "models" / "yamnet_ridge_dense.npz"}
 STREAM_SETTINGS = OUT / "stream_whisper" / "stream_whisper_validation.json"
 STREAM_NPZ = OUT / "stream_whisper" / "models" / "stream_concat_ridge_dense.npz"
+BOOST_SETTINGS = OUT / "stream_boost" / "stream_boost_validation.json"
+BOOST_DIR = OUT / "stream_boost" / "models"
 
 
 class Dense:
@@ -105,6 +107,51 @@ def load_stream_settings(path: Path, budget: float) -> Dict:
             "val_fa_per_hour": round(op["val_fa_per_hour"], 2), "unreachable": "note" in op}
 
 
+def load_boost_settings(path: Path, budget: float) -> Dict:
+    """Experiment 5's validation choice (judge, smoothing) and its operating point for `budget`."""
+    if not path.exists():
+        raise SystemExit(f"{path} not found: run shealert_audio_pipeline/custom/stream_boost.py first")
+    v = json.loads(path.read_text())
+    c, op = v["chosen"], v["operating_points"][v["chosen_on_validation"]][f"{budget:g}"]
+    return {"key": f"stream_boost|{v['chosen_on_validation']}", "confirmer": "boost", "head": c["head"], "smooth": int(c["smooth"]),
+            "gate": None, "threshold": float(op["threshold"]), "k": int(op["k"]), "n": int(op["n"]), "budget": budget,
+            "val_recall_pct": round(100 * op["val_recall"], 1), "val_fa_per_hour": round(op["val_fa_per_hour"], 2),
+            "unreachable": "note" in op}
+
+
+class BoostJudge:
+    """Experiment 5's judge: Ridge, MLP, or their mean ('ens'), on YAMNet + short-window Whisper features."""
+
+    def __init__(self, head: str, folder: Path = BOOST_DIR):
+        self.ridge = self.mlp = None
+        if head in ("ridge", "ens"):
+            self.ridge = Dense(folder / "boost_ridge_dense.npz")
+        if head in ("mlp", "ens"):
+            import tensorflow as tf
+            self.mlp = tf.keras.models.load_model(folder / "boost_mlp.keras")
+            sc = np.load(folder / "boost_mlp_scaler.npz")
+            self.mean, self.scale = sc["mean"], sc["scale"]
+
+    def proba(self, x: np.ndarray) -> np.ndarray:
+        ps = []
+        if self.ridge is not None:
+            ps.append(self.ridge.proba(x))
+        if self.mlp is not None:
+            ps.append(np.asarray(self.mlp((np.asarray(x) - self.mean) / self.scale, training=False), np.float64))
+        return np.mean(ps, axis=0)
+
+
+class Smoother:
+    """custom.stream_boost.smooth, one window at a time: mean p of the last m windows (non-voice windows count 0)."""
+
+    def __init__(self, m: int):
+        self.recent = deque(maxlen=m)
+
+    def update(self, p: Optional[float]) -> Optional[float]:
+        self.recent.append(0.0 if p is None else p)
+        return None if p is None else float(sum(self.recent) / self.recent.maxlen)
+
+
 class Detector:
     """Tier 1 -> YAMNet -> stage 1 -> (gate) -> stage 2 -> k-of-n alarm, for one 3 s window at a time."""
 
@@ -116,7 +163,10 @@ class Detector:
         self.tf, self.s = tf, s
         self.tier1 = Tier1VAD()
         self.yamnet = load_yamnet_backbone(yamnet_path)
-        if s["confirmer"] == "stream_concat":
+        self.smoother = Smoother(s.get("smooth", 1))
+        if s["confirmer"] == "boost":
+            self.stage1, self.stage2 = None, BoostJudge(s["head"])
+        elif s["confirmer"] == "stream_concat":
             if not STREAM_NPZ.exists():
                 raise SystemExit(f"{STREAM_NPZ} not found: run shealert_audio_pipeline/custom/stream_whisper.py --score-test first")
             self.stage1, self.stage2 = None, Dense(STREAM_NPZ)
@@ -124,7 +174,7 @@ class Detector:
             self.stage1 = Dense(STAGE1_NPZ)
             self.stage2 = None if s["confirmer"] == "stage1_only" else Dense(STAGE2_NPZ[s["confirmer"]])
         self.whisper = None
-        if s["confirmer"] in ("clip_concat", "stream_concat"):
+        if s["confirmer"] in ("clip_concat", "stream_concat", "boost"):
             import whisper
             self.whisper = whisper.load_model("tiny", device="cpu")
         self.rule = AlarmRule(s["k"], s["n"])
@@ -137,10 +187,11 @@ class Detector:
             _, e, _ = self.yamnet(self.tf.constant(w, self.tf.float32))
             e = e.numpy()
             yf = np.concatenate([e.mean(0), e.max(0)])[None, :]
-            if self.stage1 is None:  # experiment 4: one model on every voice window
+            if self.stage1 is None:  # experiments 4/5: one model on every voice window (+ smoothing in 5)
                 from custom.stream_whisper import encode_short
                 r["probs"] = self.stage2.proba(np.hstack([yf, encode_short(self.whisper, [w])]))[0]
-                r["pass"] = bool(r["probs"][0] >= self.s["threshold"])
+                r["p_smoothed"] = self.smoother.update(float(r["probs"][0]))
+                r["pass"] = bool(r["p_smoothed"] >= self.s["threshold"])
                 r["alarm"] = self.rule.update(r["pass"], t_end)
                 return r
             r["p1"] = float(self.stage1.proba(yf)[0, 0])
@@ -153,6 +204,8 @@ class Detector:
                     x = np.hstack([yf, encode(self.whisper, [w])])
                 r["probs"] = self.stage2.proba(x)[0]
                 r["pass"] = bool(r["probs"][0] >= self.s["threshold"])
+        else:
+            self.smoother.update(None)  # a non-voice window counts 0 in the smoothing (as in stream_boost.smooth)
         r["alarm"] = self.rule.update(r["pass"], t_end)
         return r
 
@@ -243,8 +296,9 @@ def main() -> int:
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--mic", action="store_true", help="listen to the laptop microphone (Ctrl+C to stop)")
     src.add_argument("--wav", type=Path, help="run a recording (wav, mp3, m4a, ...) through the detector")
-    ap.add_argument("--detector", choices=["stream", "two_stage"], default="stream",
-                    help="stream = experiment 4 (YAMNet + Whisper on every voice window); two_stage = experiment 3")
+    ap.add_argument("--detector", choices=["boost", "stream", "two_stage"], default="boost",
+                    help="boost = experiment 5 (default); stream = experiment 4 (YAMNet + Whisper on every voice window); "
+                         "two_stage = experiment 3")
     ap.add_argument("--budget", type=float, default=10.0, choices=[0.5, 1.0, 2.0, 5.0, 10.0, 30.0],
                     help="false alarms per hour the operating point was fitted for on validation streams")
     ap.add_argument("--candidate", default=None, help="two_stage only: a candidate key from two_stage_validation.json")
@@ -255,7 +309,12 @@ def main() -> int:
     ap.add_argument("--yamnet-path", default=None)
     args = ap.parse_args()
 
-    if args.detector == "stream":
+    if args.detector == "boost":
+        s = load_boost_settings(BOOST_SETTINGS, args.budget)
+        print(f"Detector: {s['key']} (YAMNet + Whisper on every voice window, judge '{s['head']}', smoothing over "
+              f"{s['smooth']} windows) | budget {s['budget']:g} false alarms/h | threshold {s['threshold']:.4f} | "
+              f"alarm when {s['k']} of the last {s['n']} windows pass")
+    elif args.detector == "stream":
         s = load_stream_settings(args.stream_settings, args.budget)
         print(f"Detector: {s['key']} (YAMNet + Whisper on every voice window) | budget {s['budget']:g} false alarms/h | "
               f"threshold {s['threshold']:.4f} | alarm when {s['k']} of the last {s['n']} windows pass")

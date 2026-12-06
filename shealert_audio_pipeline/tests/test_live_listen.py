@@ -63,6 +63,21 @@ def test_settings_follow_the_validation_choice(tmp_path):
         load_settings(path, "no_such_candidate", 10.0)
 
 
+def test_live_smoothing_equals_stream_boost_smooth():
+    from custom.stream_boost import smooth
+    from demo.live_listen import Smoother
+
+    rng = np.random.default_rng(5)
+    for m in (1, 2, 3):
+        p = rng.uniform(size=300)
+        p[rng.uniform(size=300) < 0.2] = np.nan
+        frame = pd.DataFrame({"end_s": np.arange(300) * 0.5 + 3, "p_distress": p})
+        want = smooth(frame, m)["p_distress"].to_numpy()
+        sm = Smoother(m)
+        got = np.array([np.nan if (v := sm.update(None if np.isnan(x) else float(x))) is None else v for x in p])
+        assert np.allclose(got, want, equal_nan=True)
+
+
 def test_stream_settings_follow_experiment_4s_validation_choice(tmp_path):
     from demo.live_listen import load_stream_settings
 

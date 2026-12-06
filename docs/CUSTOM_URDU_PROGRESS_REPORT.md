@@ -13,14 +13,14 @@
 | Does the old public-data model work on our own Urdu recordings? | **No.** 43.4 % Macro-F1 on our frozen test set. It almost never recognises Aggression (12 %). |
 | Does training on our own recordings fix that? | **Yes, for single clips:** **63.1 %** Macro-F1 [95 % CI 55.9–69.8] on the clean test and 50.2 % in hard noise. The model is tiny: 12 KB head, 0.02 ms. |
 | Does adding Whisper (a speech recogniser) help? | **Yes, on our recordings:** **97.2 %** [93.5–99.6] on the clean test and 84.5 % in hard noise, from speakers it never heard. Part of this is recognising our scripted sentences, and on 76 internet clips there is no clear gain. Whisper is about 15× slower than YAMNet, so on a phone it can only double-check (section 4.1). |
-| Can it listen continuously on a phone and raise alarms? | **In simulation, now yes; on a phone, not yet tested.** The YAMNet + Whisper model trained on continuous audio, checking every voice window (section 5.7), catches **50 %** of emergencies [38–62] with 1 false alarm in 2.7 h of test audio. At a looser setting it catches **75 %** [63–85] with 2 false alarms. Before: 4 % and 38 % at the same settings (section 5.6). Louder background noise roughly halves recall at the strict setting. |
+| Can it listen continuously on a phone and raise alarms? | **In simulation, now yes; on a phone, not yet tested.** The best detector (section 5.8) catches **62.5 %** of emergencies [50–74] with **no** false alarm in 2.7 h of test audio. At the medium setting it catches **80.6 %** [70–89], with 5 false alarms and 92 % of alarms real. Before Whisper: 4 % and 38 % (section 5.6). Loud background noise lowers recall. |
 | Has anything been changed in the Android app? | The Kotlin files had two crash/parity bugs, now fixed. **Nothing has been compiled or tested on a phone.** No new model has been shipped; that needs team approval (section 6). |
 
 What we can honestly claim for the 60 % evaluation:
 
 - A working clip classifier on our own Urdu data, with a +20 point gain over the public model.
 - With Whisper features added: 97.2 % on the same test (new speakers, same scripted sentences), with the limits in section 4.1.
-- Continuous listening in simulation: from 4 % to **50 %** of emergencies caught at about the same false-alarm level, chosen on validation and scored once on new speakers (section 5.7).
+- Continuous listening in simulation: from 4 % to **62.5 %** of emergencies caught at the strict setting with no false alarm, and 80.6 % at the medium setting. Chosen on validation and scored once on new speakers (sections 5.7–5.8).
 - Live-device testing is the **next phase**.
 
 ---
@@ -238,6 +238,30 @@ We trained the Ridge head on windows cut from simulated **training** streams (fo
 - **The catch:** the stream model loses the ability to tell Normal speech from Aggression; Normal recall falls to 3 %. It has turned into a "something vocal is happening" detector.
 - **What follows:** use both models together. The stream model listens continuously as a cheap first stage, and the 63.1 % clip model decides whether it was really Distress. This is experiment 3 (section 7). Neither model is changed in the app yet.
 
+### 5.8 Experiment 5: harder practice audio, two judges voting, smoothing (2026-12-07; details in `CHANGELOG.md`)
+
+**What changed** (no new recordings):
+- 8 h more simulated practice audio with louder backgrounds, and pitched-up, faster voices on half the clips of every class.
+- A small neural network and the Ridge model voting together.
+- The Distress % is averaged over the last 1.5 s.
+
+**How it was judged:** chosen on validation (71.47 against 68.75), then scored once on the frozen test streams.
+
+| Frozen test streams (2.67 h, 72 emergencies) | Experiment 4 | **Experiment 5** |
+|---|---|---|
+| **Strict:** emergencies caught | 50.0 % | **62.5 % [50.3–73.6]** |
+| Strict: false alarms / precision | 1 / 97.3 % | **0 / 100 %** |
+| **Medium:** emergencies caught | 75.0 % | **80.6 % [69.5–88.9]** |
+| Medium: false alarms / precision | 2 / 96.5 % | 5 / 92.3 % |
+| **Loose:** emergencies caught | 90.3 % | 88.9 % [79.3–95.1] |
+| Loose: false alarms / precision | 10 / 86.8 % | 16 / 80.7 % |
+| Strict, loud background | 32.4 % | **51.4 %** |
+
+- **Better at the strict and medium settings.** It pays with a few more false alarms at medium.
+- **The differences are within the uncertainty** of a 72-event test.
+- **The laptop demo uses this model by default.**
+- **Not shipped.**
+
 ### 5.7 Experiment 4: one YAMNet + Whisper model on every window, trained on continuous audio (2026-12-07; details in `CHANGELOG.md`)
 
 **What changed from experiment 3:**
@@ -361,6 +385,7 @@ We trained the Ridge head on windows cut from simulated **training** streams (fo
 | Stream results (notebook 03) | `kaggle_custom/results_phase5/` |
 | Hard-negative results and window scores (notebook 04) | `kaggle_custom/results_hardneg_latest/` (first run: `results_hardneg/`) |
 | YAMNet + Whisper code and tests | `custom/whisper_extract.py`, `custom/whisper_compare.py`, `tests/test_whisper_features.py` |
+| Best continuous-listening detector (section 5.8), full statistics | `custom/stream_boost.py`, `custom/stream_stats.py`, `output/stream_boost/` (models not in git) |
 | Continuous-listening model on every window (section 5.7) | `custom/stream_whisper.py`, `output/stream_whisper/` (head weights in `models/`, not in git) |
 | Two-stage detector (section 5.6) and laptop live demo | `custom/two_stage.py`, `output/two_stage/`, `demo/live_listen.py` |
 | Whisper keyword check (section 4.2, rejected) | `custom/whisper_keywords.py`, `output/whisper_keywords_tiny/keyword_results.json` |
