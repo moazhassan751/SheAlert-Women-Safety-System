@@ -3,6 +3,128 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-06: task 2b, Whisper keyword check (rejected on validation; frozen test not used)
+
+**New files:** `custom/whisper_keywords.py` and `tests/test_whisper_keywords.py` (+44 tests).
+
+**Method:**
+- Whisper tiny decodes each 3 s window (greedy, 32 tokens).
+- A regex looks for the alarm words in Latin, Urdu and Devanagari script ("bachao", "madad", "help", "chhodo/choro"). It was checked against all 18 scripted Normal and Aggression sentences, and against "bachcha".
+- Data: dev folds 1–4 only, 983 windows, clean and hard noise.
+- Comparator: the out-of-fold YAMNet + Whisper Ridge from task 2a.
+
+**Rule** (declared before the run):
+- Adopt if:
+  - (A) the keyword check is not clearly worse than the model at the keyword's own false-positive rate, on clean and on hard noise; or
+  - (B) keyword OR model is clearly better than the model alone at 5 % false positives, on clean or on hard noise.
+- CIs come from a paired bootstrap over speakers.
+- The decoding language is chosen on clean data by recall minus false-positive rate.
+
+**Language** (clean): `ur` 20.8 % recall at 0.18 % false positives; `hi` 28.3 % at 0.55 %. Chose `hi`.
+
+**Results:**
+
+| Validation | Keyword recall / FP | Model at the same FP | (A) keyword − model | (B) OR − model at 5 % FP |
+|---|---|---|---|---|
+| Clean | 28.3 % / 0.55 % | 98.0 % | −69.6 [−74.8, −64.6] | −0.2 [−0.7, 0.0] |
+| Hard | 6.2 % / 0.18 % | 51.6 % | −45.4 [−51.8, −39.1] | +0.2 [0.0, 0.7] |
+
+**Decision: rejected.** Neither (A) nor (B) holds.
+
+Keyword hit rate per Distress phrase (clean):
+
+| Phrase | Hit rate |
+|---|---|
+| Bachao | 4 % |
+| Madad karo | 28 % |
+| Choro mujhe | 32 % |
+| Help | 54 % |
+
+- The keyword check also fires on 0–2.7 % of the other sentences.
+- Decoding cost on the laptop CPU: 496 ms per window (`ur`), 686 ms (`hi`, clean), 803 ms (`hi`, hard).
+- The frozen test fold was not scored, because nothing was adopted.
+- Whisper stays as a feature extractor (task 2a, experiment 3).
+- Transcripts are cached locally (`output/whisper_keywords_tiny/transcripts.csv`); they are not in git.
+
+**Tests:** +44. Full suite: 176 passed.
+
+## 2026-12-06: experiment 3, two-stage detector with the YAMNet + Whisper confirmer (frozen test streams scored once)
+
+**New files:**
+- `custom/two_stage.py` and `tests/test_two_stage.py` (+6 tests).
+- `demo/live_listen.py` and `tests/test_live_listen.py` (+3 tests).
+
+**Design** (declared in the module docstring before any result):
+- Streams: the notebook 04/05 builder, seeds and lengths. Validation: fold 4, 4.0 h. Test: fold 0, 2.67 h, 72 Distress events.
+- Stage 1: notebook 05's stream-trained head (`stream|a1000`), refitted from the saved training windows. It runs on every Tier-1 window.
+- Stage 2 confirms only the windows whose stage-1 score lets through a declared share of validation windows (2 / 5 / 10 / 20 / 30 %). Confirmers:
+  - the 63.1 % YAMNet clip Ridge;
+  - the task 2a YAMNet + Whisper Ridge.
+- Threshold and k-of-n per budget are fitted on validation streams (dense grid).
+- Selection: notebook 05's score, the mean validation recall at 1/2/5/10 FA/h; within 1 point, the cheaper candidate wins.
+
+**Reproduction check:** stage 1 alone on the locally rebuilt validation streams, with the old grid, gives notebook 05's saved recalls exactly:
+- 2.6 / 2.6 / 5.7 / 9.0 / 14.7 / 36.5 %;
+- AUC 0.867 against 0.868;
+- 828 Distress windows (identical);
+- 8,957 noise windows against 8,924 (Tier 1 lets through 33 more, probably a webrtcvad build difference).
+
+Refitted heads match the saved weights: maximum absolute difference ≤ 4.4e-7.
+
+**Validation** (Distress event recall % at 0.5 / 1 / 2 / 5 / 10 / 30 FA/h; score):
+
+| Candidate | Recall | Score |
+|---|---|---|
+| Stage 1 alone (notebook 05) | 3.2 / 5.1 / 7.7 / 9.0 / 14.7 / 36.5 | 9.12 |
+| YAMNet clip model alone (no gate) | 1.2 / 1.2 / 1.2 / 1.2 / 3.2 / 8.4 | 1.70 |
+| + YAMNet confirmer, best (5 %) | 5.1 / 5.1 / 6.4 / 9.0 / 14.1 / 32.1 | 8.65 |
+| + YAMNet + Whisper, 2 % | 8.3 / 10.3 / 11.5 / 17.3 / 23.1 / 24.3 | 15.55 |
+| + YAMNet + Whisper, 5 % | 9.0 / 11.5 / 12.2 / 21.8 / 33.3 / 48.7 | 19.70 |
+| + YAMNet + Whisper, 10 % | 13.5 / 17.3 / 18.6 / 30.8 / 45.5 / 55.8 | 28.05 |
+| + YAMNet + Whisper, 20 % | 15.4 / 18.6 / 24.4 / 34.6 / 47.4 / 64.1 | 31.25 |
+| **+ YAMNet + Whisper, 30 % (chosen)** | **16.0 / 18.6 / 29.5 / 39.1 / 50.7 / 73.1** | **34.48** |
+
+- The YAMNet confirmer adds nothing over stage 1 alone. The Whisper confirmer adds a lot.
+- The chosen share is the largest one declared, and the score was still rising. Larger shares were not tried: they cost more Whisper time, and the grid was declared in advance.
+
+**Frozen test streams** (2.67 h, 72 Distress events; scored once for the chosen candidate and two references):
+
+| Validation operating point | Stage 1 alone | + YAMNet confirmer (5 %) | **+ YAMNet + Whisper (30 %)** |
+|---|---|---|---|
+| 1 FA/h | 0.0 % [0.0, 5.0], 0 FA/h | 1.4 % [0.0, 7.5], 1.9 FA/h | 4.2 % [0.9, 11.7], 0 FA/h |
+| 2 FA/h | 2.8 % [0.3, 9.7], 0 FA/h | 2.8 % [0.3, 9.7], 3.0 FA/h | 11.1 % [4.9, 20.7], 0 FA/h |
+| 5 FA/h | 6.9 % [2.3, 15.5], 0 FA/h | 9.7 % [4.0, 19.0], 1.5 FA/h | **26.4 % [16.7, 38.1], 1.1 FA/h [0.2, 3.3]** |
+| 10 FA/h | 9.7 % [4.0, 19.0], 1.1 FA/h | 12.5 % [5.9, 22.4], 3.8 FA/h | **37.5 % [26.4, 49.7], 3.4 FA/h [1.5, 6.4]** |
+| 30 FA/h | 38.9 % [27.6, 51.1], 16.1 FA/h | 37.5 % [26.4, 49.7], 22.5 FA/h | **68.1 % [56.0, 78.6], 15.8 FA/h [11.4, 21.3]** |
+
+Recall CIs are Clopper-Pearson; FA/h CIs are Poisson.
+
+- At about the same false alarms per hour, the Whisper confirmer catches about 3× more Distress events:
+  - 26.4 % against 9.7 % at about 1.1 FA/h;
+  - 68.1 % against 38.9 % at about 16 FA/h, with non-overlapping CIs.
+- At ≤ 1 FA/h it is still weak (4.2 %).
+- Stage-2 load on test:
+  - 26.1 % of Tier-1 windows, 1,168 windows per hour;
+  - Whisper took 393 ms per window on the laptop CPU, about 13 % of one hour of audio.
+  - Not measured on a phone.
+
+**Live laptop demo** (`demo/live_listen.py`; laptop speaker to laptop microphone, one room; 18 clips from 18 test speakers played once at peak −3 dBFS; nothing tuned on it):
+
+| Validation operating point | Distress clips caught | False alarms |
+|---|---|---|
+| 1 or 5 FA/h | 0 / 8 | 0 |
+| 10 FA/h | 2 / 8 | 0 |
+| 30 FA/h | 4 / 8 | 4 (1 Aggression, 1 Normal, 2 between clips) |
+
+What the demo showed:
+- **Most misses are stage-1 misses.** The stage-1 score stayed below the gate, or Whisper scored too low.
+- **Tier 1 never closes on this microphone.** All 589 windows passed it, including room noise between clips.
+- **The raw dataset files peak at about −29 dBFS.** Played without level scaling they are too quiet for Tier 1. The simulator always rescales them.
+
+This is a demo, not a measurement, but it agrees with the simulation: stage 1 is now the bottleneck.
+
+**Not changed:** the app and the shipped model. **Tests:** +9 (132 passed before task 2b).
+
 ## 2026-12-06: task 2a, YAMNet + Whisper features (chosen on validation, frozen test scored once)
 
 **New files only** (the one existing file touched is the package list):

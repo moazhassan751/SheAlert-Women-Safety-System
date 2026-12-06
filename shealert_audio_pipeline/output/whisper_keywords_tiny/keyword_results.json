@@ -1,0 +1,139 @@
+{
+  "label": "VALIDATION ONLY (dev folds 1-4, out-of-fold joined-feature scores); frozen test not used",
+  "model": "openai-whisper tiny",
+  "sample_len": 32,
+  "languages_tried_on_clean": {
+    "ur": {
+      "distress_recall_pct": 20.78,
+      "false_positive_pct": 0.18,
+      "aggression_flagged_pct": 0.0,
+      "normal_flagged_pct": 0.39
+    },
+    "hi": {
+      "distress_recall_pct": 28.31,
+      "false_positive_pct": 0.55,
+      "aggression_flagged_pct": 0.69,
+      "normal_flagged_pct": 0.39
+    }
+  },
+  "language_chosen": "hi",
+  "ms_per_window_decode_laptop_cpu": {
+    "clean|ur": 495.9,
+    "clean|hi": 685.5,
+    "noisyval_hard|hi": 803.2
+  },
+  "results": {
+    "clean": {
+      "keyword": {
+        "distress_recall_pct": 28.31,
+        "false_positive_pct": 0.55,
+        "aggression_flagged_pct": 0.69,
+        "normal_flagged_pct": 0.39
+      },
+      "A_model_at_keyword_fp": {
+        "distress_recall_pct": 97.95,
+        "false_positive_pct": 0.55,
+        "aggression_flagged_pct": 0.0,
+        "normal_flagged_pct": 1.18
+      },
+      "A_keyword_minus_model": {
+        "diff_pct_points": -69.63,
+        "ci95": [
+          -74.76,
+          -64.63
+        ]
+      },
+      "B_model_at_5pct": {
+        "distress_recall_pct": 100.0,
+        "false_positive_pct": 4.95,
+        "aggression_flagged_pct": 2.76,
+        "normal_flagged_pct": 7.45
+      },
+      "B_keyword_or_model": {
+        "distress_recall_pct": 99.77,
+        "false_positive_pct": 4.95,
+        "aggression_flagged_pct": 2.76,
+        "normal_flagged_pct": 7.45
+      },
+      "B_feasible": true,
+      "B_or_minus_model": {
+        "diff_pct_points": -0.23,
+        "ci95": [
+          -0.72,
+          0.0
+        ]
+      }
+    },
+    "hard": {
+      "keyword": {
+        "distress_recall_pct": 6.16,
+        "false_positive_pct": 0.18,
+        "aggression_flagged_pct": 0.34,
+        "normal_flagged_pct": 0.0
+      },
+      "A_model_at_keyword_fp": {
+        "distress_recall_pct": 51.6,
+        "false_positive_pct": 0.18,
+        "aggression_flagged_pct": 0.0,
+        "normal_flagged_pct": 0.39
+      },
+      "A_keyword_minus_model": {
+        "diff_pct_points": -45.43,
+        "ci95": [
+          -51.84,
+          -39.08
+        ]
+      },
+      "B_model_at_5pct": {
+        "distress_recall_pct": 87.44,
+        "false_positive_pct": 4.95,
+        "aggression_flagged_pct": 4.48,
+        "normal_flagged_pct": 5.49
+      },
+      "B_keyword_or_model": {
+        "distress_recall_pct": 87.67,
+        "false_positive_pct": 4.95,
+        "aggression_flagged_pct": 4.83,
+        "normal_flagged_pct": 5.1
+      },
+      "B_feasible": true,
+      "B_or_minus_model": {
+        "diff_pct_points": 0.23,
+        "ci95": [
+          0.0,
+          0.73
+        ]
+      }
+    }
+  },
+  "keyword_hit_pct_by_phrase_clean": {
+    "BCH": 4.0,
+    "CHM": 32.0,
+    "HLP": 54.4,
+    "L01": 0.0,
+    "L02": 2.3,
+    "L03": 0.0,
+    "L04": 2.4,
+    "L05": 0.0,
+    "L06": 0.0,
+    "L07": 0.0,
+    "L08": 0.0,
+    "L09": 0.0,
+    "MAD": 28.0,
+    "Q01": 0.0,
+    "Q02": 2.7,
+    "Q03": 0.0,
+    "Q04": 0.0,
+    "Q05": 0.0,
+    "Q06": 0.0,
+    "Q07": 0.0,
+    "Q08": 0.0,
+    "Q09": 0.0
+  },
+  "decision": {
+    "adopt": false,
+    "A_not_clearly_worse_on_clean_and_hard": false,
+    "B_clearly_better_on_clean_or_hard": false,
+    "rule": "adopt if (A) CI upper >= 0 on clean and hard, or (B) CI lower > 0 on clean or hard"
+  }
+}
