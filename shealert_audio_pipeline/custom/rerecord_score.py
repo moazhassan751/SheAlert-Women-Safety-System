@@ -6,9 +6,11 @@ Two modes:
   (default)         score a folder of phone recordings named  <original_stem>__<distance>_<condition>.wav
                     e.g. SHEA_F018_D_BCH_R01_E01__0.5m_quiet.wav, ...__2.5m_fan.wav
 Scoring runs the full pipeline on each recording: sliding 3 s windows (hop 0.5 s) -> Tier 1 ->
-optional Tier 2 -> shared preprocessing -> YAMNet -> head -> temperature; the clip decision is the
-window with the highest Distress probability among windows that pass the gates (an alert fires if
-it is >= the validation threshold), and the class is the argmax of that window.
+optional Tier 2 -> shared preprocessing -> YAMNet -> head -> temperature. Over the windows that pass
+the gates, the clip CLASS is the argmax of the mean probabilities, and the ALERT fires if any window's
+Distress probability is >= the validation threshold (``clip_decision``). Until 2026-12-06 the class was
+taken from the most Distress-like window, which pushed Normal/Aggression clips towards Distress (no
+re-recorded result had been produced with that rule).
 These recordings are LABELLED "re-recorded test": never train or tune on them.
 """
 
@@ -62,6 +64,18 @@ def make_playlist(custom_root: Path, out: Path, per_class: int = 20, seed: int =
     return pl
 
 
+def clip_decision(window_probs) -> tuple[int, float]:
+    """(class, alert score) of one recording from its gated windows' probabilities.
+
+    Class = argmax of the mean probabilities (unbiased across classes); alert score = highest Distress
+    probability of any window (an alert fires on any window). No window passed the gates -> (Normal, 0.0).
+    """
+    if len(window_probs) == 0:
+        return 2, 0.0
+    p = np.asarray(window_probs, dtype=np.float64)
+    return int(np.argmax(p.mean(axis=0))), float(p[:, 0].max())
+
+
 def load_head(model_dir: Path, candidate: str):
     """Saved final head -> function(features) -> probabilities (ridge dense, logreg or MLP seeds)."""
     from experiment_protocol import softmax
@@ -110,7 +124,7 @@ def score(args) -> dict:
         if not m or m["stem"] not in test_stems:
             rows.append({"file": wav.name, "error": "name does not match <test_stem>__<distance>_<condition>.wav"}); continue
         y = load_audio(wav)
-        best = {False: None, True: None}
+        kept = {False: [], True: []}  # gated window probabilities, without / with Tier 2
         for start in range(0, max(len(y) - 48000, 0) + 1, 8000):
             raw = y[start:start + 48000]
             if len(raw) < 48000:
@@ -123,14 +137,12 @@ def score(args) -> dict:
             for use_t2 in (False, True):
                 if use_t2 and not tier2(raw):
                     continue
-                if best[use_t2] is None or p[0] > best[use_t2][0]:
-                    best[use_t2] = p
+                kept[use_t2].append(p)
         for use_t2 in (False, True):
-            p = best[use_t2]
+            pred, p_max = clip_decision(kept[use_t2])
             rows.append({"file": wav.name, "original": m["stem"], "distance": m["distance"], "condition": m["condition"], "tier2": use_t2,
-                         "label": label_of[m["stem"]], "pred": int(np.argmax(p)) if p is not None else 2,
-                         "p_distress": float(p[0]) if p is not None else 0.0,
-                         "alert": bool(p is not None and p[0] >= threshold)})
+                         "label": label_of[m["stem"]], "pred": pred, "p_distress": p_max, "n_windows": len(kept[use_t2]),
+                         "alert": bool(kept[use_t2]) and p_max >= threshold})
     out = pd.DataFrame(rows)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     out.to_csv(args.out_dir / "rerecorded_test_per_file.csv", index=False)
