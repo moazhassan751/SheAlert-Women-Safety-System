@@ -1,14 +1,17 @@
 """Laptop live test of the SheAlert audio module: the laptop microphone listens while a phone plays audio.
 
-This is NOT the Android app and NOT a validated live-device result. It runs, window by window, the two-stage
-detector that custom/two_stage.py chose on VALIDATION streams, with the same saved models and thresholds
-(temperature 1.0):
-  every 0.5 s, the last 3 s of audio -> Tier 1 (WebRTC VAD + RMS floor) -> per-window peak normalisation -> YAMNet
-  -> stage 1 (stream-trained Ridge) p1 -> only if p1 >= gate: stage 2 (YAMNet + Whisper Ridge, or the YAMNet clip
-  Ridge) -> the window passes if p(Distress) >= t -> ALARM when k of the last n windows pass, then 10 s of quiet.
+This is NOT the Android app and NOT a validated live-device result. It runs, window by window, a detector chosen
+on VALIDATION streams, with the same saved models and thresholds (temperature 1.0). Every 0.5 s, the last 3 s of
+audio -> Tier 1 (WebRTC VAD + RMS floor) -> per-window peak normalisation -> YAMNet, then:
+  --detector stream (default; experiment 4, custom/stream_whisper.py): the stream-trained YAMNet + short-window
+    Whisper Ridge on EVERY voice window;
+  --detector two_stage (experiment 3, custom/two_stage.py): stage 1 (stream-trained YAMNet Ridge) p1 -> only if
+    p1 >= gate: stage 2 (YAMNet + Whisper clip Ridge, or the YAMNet clip Ridge);
+-> the window passes if p(Distress) >= t -> ALARM when k of the last n windows pass, then 10 s of quiet.
 The operating point is the validation choice for one false-alarm budget (default 10 per hour of SIMULATED audio).
 
-Usage, from the repo root (run custom/two_stage.py first; it writes the settings this script reads):
+Usage, from the repo root (run custom/stream_whisper.py --score-test first: it writes the settings and the head
+this script reads; the head .npz is not in git):
   .venv/Scripts/python shealert_audio_pipeline/demo/live_listen.py --mic             # listen to the laptop microphone
   .venv/Scripts/python shealert_audio_pipeline/demo/live_listen.py --wav my_clip.m4a # run a recording through it
 For an honest test, play audio the models were NOT trained on: new voices, or the frozen test speakers (fold 0).
@@ -44,6 +47,8 @@ SETTINGS = OUT / "two_stage" / "two_stage_validation.json"
 STAGE1_NPZ = REPO / "kaggle_custom" / "results_stream_training" / "stream_trained_ridge_dense.npz"
 STAGE2_NPZ = {"clip_concat": OUT / "whisper_compare_tiny" / "models" / "concat_ridge_dense.npz",
               "clip_yamnet": OUT / "whisper_compare_tiny" / "models" / "yamnet_ridge_dense.npz"}
+STREAM_SETTINGS = OUT / "stream_whisper" / "stream_whisper_validation.json"
+STREAM_NPZ = OUT / "stream_whisper" / "models" / "stream_concat_ridge_dense.npz"
 
 
 class Dense:
@@ -88,6 +93,18 @@ def load_settings(path: Path, candidate: Optional[str], budget: float) -> Dict:
             "val_fa_per_hour": round(op["val_fa_per_hour"], 2), "unreachable": "note" in op}
 
 
+def load_stream_settings(path: Path, budget: float) -> Dict:
+    """Experiment 4's validation choice (one YAMNet + short-window Whisper model on every voice window) for `budget`."""
+    if not path.exists():
+        raise SystemExit(f"{path} not found: run shealert_audio_pipeline/custom/stream_whisper.py first")
+    v = json.loads(path.read_text())
+    key = v["chosen_on_validation"]
+    op = v["operating_points"][key][f"{budget:g}"]
+    return {"key": f"stream_whisper|{key}", "confirmer": "stream_concat", "gate": None, "threshold": float(op["threshold"]),
+            "k": int(op["k"]), "n": int(op["n"]), "budget": budget, "val_recall_pct": round(100 * op["val_recall"], 1),
+            "val_fa_per_hour": round(op["val_fa_per_hour"], 2), "unreachable": "note" in op}
+
+
 class Detector:
     """Tier 1 -> YAMNet -> stage 1 -> (gate) -> stage 2 -> k-of-n alarm, for one 3 s window at a time."""
 
@@ -99,10 +116,15 @@ class Detector:
         self.tf, self.s = tf, s
         self.tier1 = Tier1VAD()
         self.yamnet = load_yamnet_backbone(yamnet_path)
-        self.stage1 = Dense(STAGE1_NPZ)
-        self.stage2 = None if s["confirmer"] == "stage1_only" else Dense(STAGE2_NPZ[s["confirmer"]])
+        if s["confirmer"] == "stream_concat":
+            if not STREAM_NPZ.exists():
+                raise SystemExit(f"{STREAM_NPZ} not found: run shealert_audio_pipeline/custom/stream_whisper.py --score-test first")
+            self.stage1, self.stage2 = None, Dense(STREAM_NPZ)
+        else:
+            self.stage1 = Dense(STAGE1_NPZ)
+            self.stage2 = None if s["confirmer"] == "stage1_only" else Dense(STAGE2_NPZ[s["confirmer"]])
         self.whisper = None
-        if s["confirmer"] == "clip_concat":
+        if s["confirmer"] in ("clip_concat", "stream_concat"):
             import whisper
             self.whisper = whisper.load_model("tiny", device="cpu")
         self.rule = AlarmRule(s["k"], s["n"])
@@ -115,6 +137,12 @@ class Detector:
             _, e, _ = self.yamnet(self.tf.constant(w, self.tf.float32))
             e = e.numpy()
             yf = np.concatenate([e.mean(0), e.max(0)])[None, :]
+            if self.stage1 is None:  # experiment 4: one model on every voice window
+                from custom.stream_whisper import encode_short
+                r["probs"] = self.stage2.proba(np.hstack([yf, encode_short(self.whisper, [w])]))[0]
+                r["pass"] = bool(r["probs"][0] >= self.s["threshold"])
+                r["alarm"] = self.rule.update(r["pass"], t_end)
+                return r
             r["p1"] = float(self.stage1.proba(yf)[0, 0])
             if self.stage2 is None:
                 r["pass"] = r["p1"] >= self.s["threshold"]
@@ -198,32 +226,43 @@ def beep() -> None:
 
 
 def describe(r: Dict) -> str:
-    line = f"{r['t']:8.1f} s  {r['dbfs']:6.1f} dBFS  voice  stage1 p={r['p1']:.2f}"
+    line = f"{r['t']:8.1f} s  {r['dbfs']:6.1f} dBFS  voice"
+    if "p1" in r:
+        line += f"  stage1 p={r['p1']:.2f}"
     if "probs" in r:
         p = r["probs"]
-        line += f"  stage2: Distress {p[0]:.2f}  Aggression {p[1]:.2f}  Normal {p[2]:.2f}" + ("  <- distress window" if r["pass"] else "")
+        line += (f"  {'stage2: ' if 'p1' in r else ''}Distress {p[0]:.2f}  Aggression {p[1]:.2f}  Normal {p[2]:.2f}"
+                 + ("  <- distress window" if r["pass"] else ""))
     else:
         line += "  (below the stage-1 gate: stage 2 not run)"
     return line
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Laptop live test of the SheAlert two-stage audio detector.")
+    ap = argparse.ArgumentParser(description="Laptop live test of the SheAlert audio detector.")
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--mic", action="store_true", help="listen to the laptop microphone (Ctrl+C to stop)")
     src.add_argument("--wav", type=Path, help="run a recording (wav, mp3, m4a, ...) through the detector")
+    ap.add_argument("--detector", choices=["stream", "two_stage"], default="stream",
+                    help="stream = experiment 4 (YAMNet + Whisper on every voice window); two_stage = experiment 3")
     ap.add_argument("--budget", type=float, default=10.0, choices=[0.5, 1.0, 2.0, 5.0, 10.0, 30.0],
                     help="false alarms per hour the operating point was fitted for on validation streams")
-    ap.add_argument("--candidate", default=None, help="a candidate key from two_stage_validation.json (default: the chosen one)")
-    ap.add_argument("--settings", type=Path, default=SETTINGS)
+    ap.add_argument("--candidate", default=None, help="two_stage only: a candidate key from two_stage_validation.json")
+    ap.add_argument("--settings", type=Path, default=SETTINGS, help="two_stage only")
+    ap.add_argument("--stream-settings", type=Path, default=STREAM_SETTINGS, help="stream only")
     ap.add_argument("--device", default=None, help="DirectShow microphone name (default: the first one ffmpeg lists)")
     ap.add_argument("--no-sound", action="store_true", help="no beep on an alarm")
     ap.add_argument("--yamnet-path", default=None)
     args = ap.parse_args()
 
-    s = load_settings(args.settings, args.candidate, args.budget)
-    print(f"Detector: {s['key']} | budget {s['budget']:g} false alarms/h | gate p1 >= {s['gate']} | "
-          f"stage-2 threshold {s['threshold']:.4f} | alarm when {s['k']} of the last {s['n']} windows pass")
+    if args.detector == "stream":
+        s = load_stream_settings(args.stream_settings, args.budget)
+        print(f"Detector: {s['key']} (YAMNet + Whisper on every voice window) | budget {s['budget']:g} false alarms/h | "
+              f"threshold {s['threshold']:.4f} | alarm when {s['k']} of the last {s['n']} windows pass")
+    else:
+        s = load_settings(args.settings, args.candidate, args.budget)
+        print(f"Detector: {s['key']} | budget {s['budget']:g} false alarms/h | gate p1 >= {s['gate']} | "
+              f"stage-2 threshold {s['threshold']:.4f} | alarm when {s['k']} of the last {s['n']} windows pass")
     print(f"On validation (simulated streams) this setting caught {s['val_recall_pct']} % of Distress events "
           f"at {s['val_fa_per_hour']} false alarms/h. This laptop run is a demo, not a measurement.")
     if s["unreachable"]:

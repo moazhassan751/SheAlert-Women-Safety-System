@@ -61,3 +61,19 @@ def test_settings_follow_the_validation_choice(tmp_path):
     assert load_settings(path, "stage1_only", 10.0)["gate"] is None
     with pytest.raises(SystemExit):
         load_settings(path, "no_such_candidate", 10.0)
+
+
+def test_stream_settings_follow_experiment_4s_validation_choice(tmp_path):
+    from demo.live_listen import load_stream_settings
+
+    op = {"threshold": 0.7, "k": 3, "n": 4, "val_recall": 0.596, "val_fa_per_hour": 0.75}
+    v = {"chosen_on_validation": "nb05+extra|a1000", "adopted": True,
+         "operating_points": {"nb05+extra|a1000": {"1": op, "10": {**op, "k": 1}}, "nb05|a1000": {"1": {**op, "k": 4}}}}
+    path = tmp_path / "stream_whisper_validation.json"
+    path.write_text(json.dumps(v))
+    s = load_stream_settings(path, 1.0)
+    assert (s["key"], s["confirmer"], s["gate"], s["threshold"], s["k"], s["n"], s["val_recall_pct"], s["unreachable"]) == \
+           ("stream_whisper|nb05+extra|a1000", "stream_concat", None, 0.7, 3, 4, 59.6, False)
+    assert load_stream_settings(path, 10.0)["k"] == 1
+    with pytest.raises(SystemExit):
+        load_stream_settings(tmp_path / "missing.json", 1.0)

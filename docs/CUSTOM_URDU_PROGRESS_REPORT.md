@@ -1,7 +1,7 @@
 # SheAlert audio module: progress report on the custom Urdu data (December 2026)
 
-**Status date:** 2026-12-06
-**Scope:** Module 3, audio distress detection. It covers everything done since the Stage 1 public-data model (`docs/CURRENT_MODEL_STATUS.md`): an audit and code review, bug fixes, a pipeline for our own Urdu recordings, four Kaggle runs, a real-time (stream) evaluation and a local YAMNet + Whisper comparison.
+**Status date:** 2026-12-07
+**Scope:** Module 3, audio distress detection. It covers everything done since the Stage 1 public-data model (`docs/CURRENT_MODEL_STATUS.md`): an audit and code review, bug fixes, a pipeline for our own Urdu recordings, four Kaggle runs, a real-time (stream) evaluation, a local YAMNet + Whisper comparison and a continuous-listening model that checks every window (section 5.7).
 **Rule used throughout:** every number below comes from a saved result file listed in section 9. Bad numbers are reported, not hidden.
 
 ---
@@ -13,14 +13,14 @@
 | Does the old public-data model work on our own Urdu recordings? | **No.** 43.4 % Macro-F1 on our frozen test set. It almost never recognises Aggression (12 %). |
 | Does training on our own recordings fix that? | **Yes, for single clips:** **63.1 %** Macro-F1 [95 % CI 55.9–69.8] on the clean test and 50.2 % in hard noise. The model is tiny: 12 KB head, 0.02 ms. |
 | Does adding Whisper (a speech recogniser) help? | **Yes, on our recordings:** **97.2 %** [93.5–99.6] on the clean test and 84.5 % in hard noise, from speakers it never heard. Part of this is recognising our scripted sentences, and on 76 internet clips there is no clear gain. Whisper is about 15× slower than YAMNet, so on a phone it can only double-check (section 4.1). |
-| Can it listen continuously on a phone and raise alarms? | **Not yet, but much closer.** The clip model alone catches almost no distress in simulated continuous audio. The two-stage detector with Whisper (section 5.6) catches **26 %** of emergencies at about 1 false alarm per hour and **68 %** at about 16 per hour, against 10 % and 39 % before. Not yet tested on a phone. |
+| Can it listen continuously on a phone and raise alarms? | **In simulation, now yes; on a phone, not yet tested.** The YAMNet + Whisper model trained on continuous audio, checking every voice window (section 5.7), catches **50 %** of emergencies [38–62] with 1 false alarm in 2.7 h of test audio. At a looser setting it catches **75 %** [63–85] with 2 false alarms. Before: 4 % and 38 % at the same settings (section 5.6). Louder background noise roughly halves recall at the strict setting. |
 | Has anything been changed in the Android app? | The Kotlin files had two crash/parity bugs, now fixed. **Nothing has been compiled or tested on a phone.** No new model has been shipped; that needs team approval (section 6). |
 
 What we can honestly claim for the 60 % evaluation:
 
 - A working clip classifier on our own Urdu data, with a +20 point gain over the public model.
 - With Whisper features added: 97.2 % on the same test (new speakers, same scripted sentences), with the limits in section 4.1.
-- A measured, explained limitation for continuous listening.
+- Continuous listening in simulation: from 4 % to **50 %** of emergencies caught at about the same false-alarm level, chosen on validation and scored once on new speakers (section 5.7).
 - Live-device testing is the **next phase**.
 
 ---
@@ -238,6 +238,36 @@ We trained the Ridge head on windows cut from simulated **training** streams (fo
 - **The catch:** the stream model loses the ability to tell Normal speech from Aggression; Normal recall falls to 3 %. It has turned into a "something vocal is happening" detector.
 - **What follows:** use both models together. The stream model listens continuously as a cheap first stage, and the 63.1 % clip model decides whether it was really Distress. This is experiment 3 (section 7). Neither model is changed in the app yet.
 
+### 5.7 Experiment 4: one YAMNet + Whisper model on every window, trained on continuous audio (2026-12-07; details in `CHANGELOG.md`)
+
+**What changed from experiment 3:**
+1. **Whisper runs on the 3 s window alone,** without 27 s of padding. That is 13× faster (about 30 ms instead of 330–390 ms per window on the laptop), with almost the same features (cosine similarity 0.97–0.98).
+2. **So it can check every voice window.** Stage 1 no longer throws emergencies away.
+3. **The YAMNet + Whisper model is trained on continuous-style audio.** Phrases sit at random moments among noise and other speech, as in notebook 05: 8 h of simulated audio from dev folds 1–4, plus 8 h more from new seeds. Before, it learned from neat, centred clips.
+
+**How it was judged:**
+- The adoption rule was declared before the run.
+- Validation streams only; the local rebuild reproduced notebook 05's training windows exactly.
+- The model scored **68.75** against **34.48** for experiment 3, so it was adopted.
+- The frozen test streams were then scored once.
+
+| Frozen test streams (2.67 h, 72 Distress events, new speakers) | Experiment 3 (two-stage) | **Experiment 4** |
+|---|---|---|
+| Strict setting (validation 1 false alarm/h) | 4.2 % [0.9–11.7], 0 false alarms | **50.0 % [38.0–62.0]**, 1 false alarm (0.4/h) |
+| Validation 5/h setting | 26.4 % [16.7–38.1], 3 false alarms (1.1/h) | **62.5 % [50.3–73.6]**, 1 false alarm (0.4/h) |
+| Validation 10/h setting | 37.5 % [26.4–49.7], 9 false alarms (3.4/h) | **75.0 % [63.4–84.5]**, 2 false alarms (0.75/h) |
+| Validation 30/h setting | 68.1 % [56.0–78.6], 42 false alarms (15.8/h) | **90.3 % [81.0–96.0]**, 10 false alarms (3.75/h) |
+
+**Limits:**
+- **Background loudness matters.** At the strict setting it catches 69 % [51–83] over the quieter background (−45 dBFS) but 32 % [18–50] over the louder one (−30 dBFS).
+- **The test produced fewer false alarms than validation** (for example 0.75/h against 10/h on validation at the 10/h setting). Real false-alarm rates are uncertain:
+  - the Normal and Aggression sentences are the same scripted sentences in every fold;
+  - the noise comes from a limited pool;
+  - new words and new noises in real life will likely cause more false alarms than measured here.
+- **The streams are simulated,** and the recordings are mostly calm, not screams (about 5 % of Distress clips reach scream-range pitch).
+- **Cost:** YAMNet plus Whisper on every voice window, about 4,500 windows per hour of test audio at about 30 ms each on the laptop. That is less Whisper time than experiment 3 needed, but it has not been measured on a phone.
+- **Not shipped.** The laptop demo (`demo/live_listen.py`) now uses this model by default.
+
 ### 5.6 Experiment 3: two-stage detector with the YAMNet + Whisper confirmer (2026-12-06; details in `CHANGELOG.md`)
 
 **How it works:**
@@ -296,7 +326,7 @@ We trained the Ridge head on windows cut from simulated **training** streams (fo
 ## 7. Next steps (ranked)
 
 1. **Re-recorded test.** Play 60 frozen test clips through a speaker and record them on the demo phone at 0.5 m and 2.5 m, quiet and noisy. The playlist generator and scorer are ready; see `SPEAKER_RERECORD_PROTOCOL.md`.
-2. **Two-stage detector (experiment 3).** The stream-trained model raises a candidate and the clip model confirms Distress. Everything is chosen on validation streams. Notebook 05 showed that each stage fixes the other's weakness. **Done (section 5.6)** with the YAMNet + Whisper confirmer: about 3× the stream recall. **Next:** a better first stage, which is now the bottleneck.
+2. **Two-stage detector (experiment 3).** The stream-trained model raises a candidate and the clip model confirms Distress. Everything is chosen on validation streams. Notebook 05 showed that each stage fixes the other's weakness. **Done (section 5.6)** with the YAMNet + Whisper confirmer: about 3× the stream recall. **Superseded by experiment 4 (section 5.7):** the gate is removed, and one YAMNet + Whisper model trained on continuous audio checks every window (50 % at about 0.4 false alarms per hour on the test streams). **Next:** test on a phone, and real recordings with real background noise and shouting.
 3. **Keyword spotting** for the actual alarm phrases. Detectors built for fixed phrases reach much lower false-alarm rates than general sound classifiers. This is an architecture change for after the 60 % demo, and it needs more phrase recordings (`docs/STAGE2_FIELD_COLLECTION_PROTOCOL.md`).
 4. **Live-device recording** for the final submission (`RECORDING_PROTOCOL.md`): consented normal-life audio for false alarms per hour, plus phrases from speakers not in the dataset.
 5. **Android:** compile the fixed Kotlin, run the TFLite model on the phone, and measure real latency and battery.
@@ -331,6 +361,7 @@ We trained the Ridge head on windows cut from simulated **training** streams (fo
 | Stream results (notebook 03) | `kaggle_custom/results_phase5/` |
 | Hard-negative results and window scores (notebook 04) | `kaggle_custom/results_hardneg_latest/` (first run: `results_hardneg/`) |
 | YAMNet + Whisper code and tests | `custom/whisper_extract.py`, `custom/whisper_compare.py`, `tests/test_whisper_features.py` |
+| Continuous-listening model on every window (section 5.7) | `custom/stream_whisper.py`, `output/stream_whisper/` (head weights in `models/`, not in git) |
 | Two-stage detector (section 5.6) and laptop live demo | `custom/two_stage.py`, `output/two_stage/`, `demo/live_listen.py` |
 | Whisper keyword check (section 4.2, rejected) | `custom/whisper_keywords.py`, `output/whisper_keywords_tiny/keyword_results.json` |
 | YAMNet + Whisper results (local run, section 4.1) | `shealert_audio_pipeline/output/whisper_compare_tiny/` (`val_summary.json`, `test_results.json`, `val_grid.csv`) |

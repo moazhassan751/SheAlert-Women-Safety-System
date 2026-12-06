@@ -3,6 +3,79 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-07: experiment 4, one stream-trained YAMNet + Whisper model on every Tier-1 window (adopted; frozen test streams scored once)
+
+**New files:** `custom/stream_whisper.py` and `tests/test_stream_whisper.py` (+6 tests).
+**Changed:**
+- `demo/live_listen.py`: new `--detector stream` (default); `--detector two_stage` keeps experiment 3. +1 test.
+- `kaggle_custom/build_package.py`: lists the new module.
+
+**Short-window Whisper** (`encoder_forward`, `encode_short`):
+- The tiny encoder runs on the 3 s window alone (300 mel frames, positional embeddings 0–149), not on 30 s of zero padding.
+- A unit test checks it equals Whisper's own encoder on a full 30 s input.
+- Scratch benchmark, 32 dataset clips, laptop CPU:
+  - 330 ms → 25 ms per window (batch 16); 31 ms one at a time;
+  - cosine similarity to the padded task 2a features 0.969–0.982.
+- In the runs: about 29–31 ms per window.
+
+**Design** (declared in the module docstring before any result):
+- Features: YAMNet 2048-d + short-window Whisper 768-d, on every Tier-1 window (no gate).
+- Training windows: notebook 05's training streams rebuilt locally (dev folds 1–4, 120 min per fold, train noise, hop 1 s, notebook 05 labels). Plus `extra`: 120 more minutes per fold from new seeds.
+- Candidates: data {nb05, nb05+extra} × Ridge alpha {100, 1000, 10000}, class-balanced weights.
+- Selection: validation streams of experiment 3 (fold 4, 4.0 h, 18,569 Tier-1 windows); score = mean val recall at 1/2/5/10 FA/h; within 1 point, less data, then larger alpha.
+- Adopt if more than 1 point above experiment 3's chosen detector (34.48).
+
+**Reproduction check:**
+- The rebuilt notebook 05 training windows equal the saved ones on all 4 folds: same windows and labels.
+- YAMNet features differ by at most 0.002 (Kaggle against local TensorFlow).
+
+**Validation** (recall % at 0.5 / 1 / 2 / 5 / 10 / 30 FA/h; score; Distress-vs-noise window AUC):
+
+| Candidate | Recall | Score | AUC |
+|---|---|---|---|
+| nb05, alpha 100 | 51.9 / 51.9 / 58.3 / 69.3 / 74.3 / 85.9 | 63.45 | 0.950 |
+| nb05, alpha 1000 | 50.7 / 59.0 / 64.8 / 70.5 / 73.1 / 85.3 | 66.85 | 0.953 |
+| nb05, alpha 10000 | 52.5 / 55.1 / 59.0 / 67.3 / 71.7 / 81.4 | 63.27 | 0.953 |
+| nb05+extra, alpha 100 | 56.4 / 57.7 / 64.1 / 71.2 / 76.3 / 84.7 | 67.33 | 0.953 |
+| **nb05+extra, alpha 1000 (chosen)** | **59.6 / 59.6 / 63.5 / 73.7 / 78.2 / 87.2** | **68.75** | 0.958 |
+| nb05+extra, alpha 10000 | 58.3 / 59.6 / 59.6 / 67.9 / 76.3 / 85.3 | 65.85 | 0.958 |
+| Experiment 3, chosen (reference) | 16.0 / 18.6 / 29.5 / 39.1 / 50.7 / 73.1 | 34.48 | — |
+
+**Adopted** (68.75 > 34.48 + 1).
+
+**Frozen test streams** (2.67 h, 72 Distress events, 11,923 Tier-1 windows; head trained on folds 1–4; operating points from validation; scored once):
+
+| Validation operating point (k/n) | Validation FA/h | Test recall [CI] | Test false alarms (FA/h [CI]) | Experiment 3 at the same point |
+|---|---|---|---|---|
+| 0.5 or 1 FA/h (3/4) | 0.5 | **50.0 % [38.0, 62.0]** | 1 (0.38 [0.01, 2.09]) | 4.2 %, 0 FA/h |
+| 2 FA/h (4/4) | 1.5 | 50.0 % [38.0, 62.0] | 0 (0 [0, 1.38]) | 11.1 %, 0 FA/h |
+| 5 FA/h (3/4) | 4.5 | **62.5 % [50.3, 73.6]** | 1 (0.38 [0.01, 2.09]) | 26.4 %, 1.12 FA/h |
+| 10 FA/h (2/3) | 10.0 | **75.0 % [63.4, 84.5]** | 2 (0.75 [0.09, 2.71]) | 37.5 %, 3.38 FA/h |
+| 30 FA/h (2/4) | 23.25 | **90.3 % [81.0, 96.0]** | 10 (3.75 [1.8, 6.9]) | 68.1 %, 15.75 FA/h |
+
+- Window AUC on test: 0.927 (Distress vs noise-only windows).
+- Recall by background level (test, Clopper-Pearson CI):
+
+| Validation operating point | Background −45 dBFS (quieter) | Background −30 dBFS (louder) |
+|---|---|---|
+| 1 FA/h | 68.6 % [50.7, 83.1] | 32.4 % [18.0, 49.8] |
+| 10 FA/h | 88.6 % [73.3, 96.8] | 62.2 % [44.8, 77.5] |
+| 30 FA/h | 94.3 % [80.8, 99.3] | 86.5 % [71.2, 95.5] |
+
+**Caveats:**
+- Test false alarms came out far below validation's (for example 0.75 against 10.0 FA/h at the 10/h point), so the false-alarm rate is uncertain:
+  - the same scripted Normal and Aggression sentences recur in every fold;
+  - the noise pool is limited;
+  - real conversations with new words will likely trigger more false alarms.
+- Simulated streams.
+- Distress recordings are mostly calm (an acoustic check found about 5 % of Distress clips at scream-range pitch).
+- Not measured on a phone.
+- Cost: about 4,470 Whisper windows per hour of test audio at about 30 ms each, against 1,168 at 393 ms in experiment 3.
+
+**Demo:** functional check only. A file with one distress phrase gave 1 alarm, at the right moment, with the new detector.
+
+**Not changed:** the app and the shipped model.
+
 ## 2026-12-06: task 2b, Whisper keyword check (rejected on validation; frozen test not used)
 
 **New files:** `custom/whisper_keywords.py` and `tests/test_whisper_keywords.py` (+44 tests).

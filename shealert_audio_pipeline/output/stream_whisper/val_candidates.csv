@@ -1,0 +1,7 @@
+key,data,alpha,n_distress_windows,n_noise_windows,median_p_distress_windows,median_p_noise_only_windows,p90_noise_only,auc_distress_vs_noise,val_recall_at_0.5_fa_per_h,val_recall_at_1_fa_per_h,val_recall_at_2_fa_per_h,val_recall_at_5_fa_per_h,val_recall_at_10_fa_per_h,val_recall_at_30_fa_per_h,val_fa_per_h_at_0.5,val_fa_per_h_at_1,val_fa_per_h_at_2,val_fa_per_h_at_5,val_fa_per_h_at_10,val_fa_per_h_at_30,val_selection_score
+nb05|a100,nb05,100.0,828,8957,0.682,0.169,0.412,0.95,51.9,51.9,58.3,69.3,74.3,85.9,0.0,1.0,2.0,4.75,9.5,29.75,63.45
+nb05|a1000,nb05,1000.0,828,8957,0.677,0.174,0.397,0.953,50.7,59.0,64.8,70.5,73.1,85.3,0.0,1.0,1.5,4.5,8.5,30.0,66.85
+nb05|a10000,nb05,10000.0,828,8957,0.643,0.192,0.39,0.953,52.5,55.1,59.0,67.3,71.7,81.4,0.0,0.75,1.25,4.25,9.5,25.5,63.27
+nb05+extra|a100,nb05+extra,100.0,828,8957,0.692,0.177,0.418,0.953,56.4,57.7,64.1,71.2,76.3,84.7,0.5,1.0,1.5,4.25,9.75,29.5,67.33
+nb05+extra|a1000,nb05+extra,1000.0,828,8957,0.683,0.179,0.399,0.958,59.6,59.6,63.5,73.7,78.2,87.2,0.5,0.5,1.5,4.5,10.0,23.25,68.75
+nb05+extra|a10000,nb05+extra,10000.0,828,8957,0.655,0.187,0.385,0.958,58.3,59.6,59.6,67.9,76.3,85.3,0.5,0.75,0.75,3.5,8.5,27.25,65.85
