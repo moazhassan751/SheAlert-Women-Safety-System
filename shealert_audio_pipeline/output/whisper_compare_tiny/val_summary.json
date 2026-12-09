@@ -1,0 +1,104 @@
+{
+  "identity": {
+    "splits_file": "audio data set fyp\\custom dataset\\dataset_fyp\\dataset_splits.csv",
+    "splits_sha256": "cd7d12c8365a82d151f37b1f1e131ce8bee3a9b12a80a77dadae7d4b1d984ac3",
+    "audit_csv": null,
+    "audit_sha256": null,
+    "cache_dir": "shealert_audio_pipeline\\output\\cached_embeddings\\custom_local_v1_concat_tiny",
+    "cache_config_hash": "4a6579c82f5b",
+    "seeds": [],
+    "versions": {
+      "python": "3.12.9",
+      "numpy": "2.2.6",
+      "scipy": "1.18.1",
+      "sklearn": "1.7.1",
+      "pandas": "2.3.3",
+      "tensorflow": "2.20.0",
+      "librosa": "1.0.1",
+      "soundfile": "0.14.0"
+    },
+    "yamnet_cache": "shealert_audio_pipeline\\output\\cached_embeddings\\custom_local_v1",
+    "yamnet_hash": "d4145cb56003",
+    "whisper_cache": "shealert_audio_pipeline\\output\\cached_embeddings\\custom_local_v1_whisper_tiny",
+    "whisper_hash": "149f79876c6f",
+    "whisper_config": "openai-whisper tiny (multilingual), 3 s window zero-padded to 30 s",
+    "selection_score": "0.5*clean + 0.25*moderate + 0.25*hard (val macro-F1, OOF, folds 1-4)"
+  },
+  "label": "VALIDATION ONLY (custom folds 1-4); frozen test not used for any choice",
+  "best_per_feature_set": {
+    "yamnet": {
+      "level": 1.0,
+      "cw": "balanced",
+      "hp": 1000.0,
+      "val_score": 55.97,
+      "val_f1_clean": 62.08,
+      "val_f1_moderate": 51.93,
+      "val_f1_hard": 47.78
+    },
+    "whisper": {
+      "level": 1.0,
+      "cw": "none",
+      "hp": 1000.0,
+      "val_score": 93.63,
+      "val_f1_clean": 97.65,
+      "val_f1_moderate": 94.1,
+      "val_f1_hard": 85.09
+    },
+    "concat": {
+      "level": 1.0,
+      "cw": "none",
+      "hp": 1000.0,
+      "val_score": 92.64,
+      "val_f1_clean": 97.19,
+      "val_f1_moderate": 93.32,
+      "val_f1_hard": 82.85
+    }
+  },
+  "reference_config_this_environment": {
+    "val_score": 55.97,
+    "val_f1_clean": 62.08,
+    "val_f1_moderate": 51.93,
+    "val_f1_hard": 47.78
+  },
+  "reference_config_kaggle": {
+    "val_score": 55.97,
+    "val_f1_clean": 62.08,
+    "val_f1_moderate": 51.93,
+    "val_f1_hard": 47.78
+  },
+  "decision": {
+    "concat_minus_yamnet_val_score": 36.67,
+    "ci95": [
+      34.02,
+      39.32
+    ],
+    "adopt": "concat",
+    "rule": "adopt concat only if the paired speaker-bootstrap 95 % CI is entirely above 0"
+  },
+  "sentence_heldout_check": {
+    "what": "each Aggression/Normal sentence unseen in training while evaluated (odd/even halves); Distress phrases kept",
+    "yamnet": {
+      "f1_clean": 59.81,
+      "f1_moderate": 50.91,
+      "f1_hard": 46.14,
+      "score": 54.17
+    },
+    "whisper": {
+      "f1_clean": 91.13,
+      "f1_moderate": 84.36,
+      "f1_hard": 71.92,
+      "score": 84.64
+    },
+    "concat": {
+      "f1_clean": 89.95,
+      "f1_moderate": 82.79,
+      "f1_hard": 69.73,
+      "score": 83.1
+    },
+    "concat_minus_yamnet_ci95": [
+      26.63,
+      31.25
+    ]
+  },
+  "test": "scored once: see test_results.json"
+}

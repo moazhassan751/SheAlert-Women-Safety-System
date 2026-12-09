@@ -111,12 +111,22 @@ def alerts_from(scores: pd.DataFrame, threshold: float, k: int, n: int, refracto
 
 
 def evaluate_alerts(alerts: List[float], events: List[Dict], hours: float, tol_s: float = 1.5) -> Dict:
-    distress = [e for e in events if e["label"] == 0]
-    hit = [any(e["start_s"] <= a <= e["end_s"] + 3.0 + tol_s for a in alerts) for e in distress]
-    false = [a for a in alerts if not any(e["label"] == 0 and e["start_s"] <= a <= e["end_s"] + 3.0 + tol_s for e in events)]
-    fa = len(false)
+    """A Distress event is hit when an alert falls in [start, end + 3 s + tol]; an alert outside every such
+    span is a false alarm. Vectorised with searchsorted (2026-12-06): same results as the original
+    per-alert loops (tests/test_custom_pipeline.py compares them), fast enough for the dense threshold grid."""
+    a = np.sort(np.asarray(alerts, dtype=float))
+    spans = sorted((float(e["start_s"]), float(e["end_s"]) + 3.0 + tol_s) for e in events if e["label"] == 0)
+    if spans:
+        s = np.array([x[0] for x in spans]); e = np.array([x[1] for x in spans])
+        hit = (np.searchsorted(a, e, side="right") - np.searchsorted(a, s, side="left")) > 0  # any alert inside the span
+        last = np.searchsorted(s, a, side="right") - 1  # latest span starting at or before each alert
+        reach = np.maximum.accumulate(e)                # furthest span end among spans started so far
+        covered = (last >= 0) & (a <= reach[np.clip(last, 0, None)])
+    else:
+        hit, covered = np.zeros(0, bool), np.zeros(len(a), bool)
+    fa = int(np.sum(~covered))
     lo, hi = poisson_ci(fa)
-    return {"distress_events": len(distress), "distress_event_recall_pct": round(100 * float(np.mean(hit)), 1) if hit else None,
+    return {"distress_events": len(spans), "distress_event_recall_pct": round(100 * float(np.mean(hit)), 1) if len(hit) else None,
             "false_alarms": fa, "hours": round(hours, 3), "false_alarms_per_hour": round(fa / hours, 2),
             "fa_per_hour_ci95": [round(lo / hours, 2), round(hi / hours, 2)]}
 
@@ -127,11 +137,21 @@ def poisson_ci(k: int) -> tuple[float, float]:
     return float(lo), float(chi2.ppf(0.975, 2 * (k + 1)) / 2)
 
 
-def fit_operating_point(scored: List[tuple], budget: float) -> Dict:
-    """Choose (threshold, k, n) on validation streams: max Distress event recall with FA/h <= budget."""
+def fit_operating_point(scored: List[tuple], budget: float, dense_top: bool = True) -> Dict:
+    """Choose (threshold, k, n) on validation streams: max Distress event recall with FA/h <= budget.
+
+    Candidate thresholds: 60 quantiles 0.50-0.999 of the validation window scores, plus (``dense_top``,
+    default) 120 log-spaced quantiles 0.99-0.99999. One false alarm per hour allows about 1 false window
+    in 10,000, which lies above the old grid's top (0.999): on the notebook-04 v2 validation streams the
+    old grid understated recall by up to 4.5 points (CHANGELOG 2026-12-06). ``dense_top=False`` reproduces
+    the published notebook 03-05 operating points exactly.
+    """
     best = None
     all_p = np.concatenate([s["p_distress"].dropna().to_numpy() for s, _, _ in scored])
-    cands = np.unique(np.quantile(all_p, np.linspace(0.5, 0.999, 60))) if len(all_p) else np.array([0.5])
+    qs = np.linspace(0.5, 0.999, 60)
+    if dense_top:
+        qs = np.concatenate([qs, 1.0 - np.logspace(-2, -5, 120)])
+    cands = np.unique(np.quantile(all_p, qs)) if len(all_p) else np.array([0.5])
     for n in (1, 2, 3, 4):
         for k in range(1, n + 1):
             for th in cands:

@@ -3,6 +3,394 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-07: experiment 5, harder training audio + Ridge/MLP ensemble + smoothing (adopted; frozen test streams scored once)
+
+**New files:**
+- `custom/stream_boost.py` and `tests/test_stream_boost.py` (+3 tests).
+- `custom/stream_stats.py` and `tests/test_stream_stats.py` (+2 tests): full alarm-level and window-level statistics, reporting only.
+
+**Changed:**
+- `custom/stream_whisper.py`: optional `builder` / `bed_range` / progress log (defaults unchanged).
+- `demo/live_listen.py`: `--detector boost` is the default (+1 test: live smoothing equals the offline smoothing).
+- `build_package.py`.
+
+**Design** (declared in the module docstring before any result):
+- Data: experiment 4's data, or plus `hard` (120 min per dev fold):
+  - louder background, −36 to −24 dBFS;
+  - voice augmentation on half the clips of every class alike: pitch +0.5 to +3 semitones, speed 1.00–1.15×.
+- Judges:
+  - Ridge, alpha {300, 1000, 3000};
+  - M0 MLP (2816 → 256 → 64 → 3, batch 64), read at epochs {5, 10, 20, 30};
+  - ensemble = mean of the Ridge (alpha 1000) and MLP probabilities.
+- Smoothing: mean p(Distress) over the last m ∈ {1, 2, 3} windows.
+- 66 candidates, chosen on validation; adopt only if more than 2 points above experiment 4.
+- Check: experiment 4 reproduced inside the grid (68.75 = 68.75).
+
+**Training:**
+- MLP, nb05+extra, folds 1–3: 19,665 windows; training loss 0.62 → 0.25 over 30 epochs.
+- With `hard`: 32,473 windows; loss reached 0.32.
+
+**Validation:**
+- Best 72.42 (`nb05+extra+hard | ens | e30 | m3`). Within 1 point, the simpler `… | e10 | m3` (**71.47**) was chosen.
+- Adopted: 71.47 > 68.75 + 2.
+- Best without the hard data: 71.30.
+
+**Frozen test streams** (2.67 h, 72 Distress events; operating point = validation choice; scored once).
+Precision = true alarms / all alarms. Both models' event counts reproduce their saved runs exactly.
+
+| Validation point | Experiment 4: recall, alarms (false), precision, F1 | **Experiment 5: recall [CI], alarms (false), precision, F1** |
+|---|---|---|
+| 1 FA/h (strict) | 50.0 %, 37 (1), 97.3 %, 66.1 % | **62.5 % [50.3, 73.6], 46 (0), 100 %, 76.9 %** |
+| 5 FA/h | 62.5 %, 47 (1), 97.9 %, 76.3 % | **76.4 % [64.9, 85.6], 60 (4), 93.3 %, 84.0 %** |
+| 10 FA/h (medium) | 75.0 %, 57 (2), 96.5 %, 84.4 % | **80.6 % [69.5, 88.9], 65 (5), 92.3 %, 86.0 %** |
+| 30 FA/h (loose) | 90.3 %, 76 (10), 86.8 %, 88.5 % | 88.9 % [79.3, 95.1], 83 (16), 80.7 %, 84.6 % |
+
+**Loud background (−30 dBFS), strict point:** 51.4 % [34.4, 68.1] against 32.4 % for experiment 4.
+
+**Where the false alarms happened** (experiment 5, 10/h point): 2 during Normal speech, 3 on background only, none during Aggression.
+
+**Window level** (every 3 s window, 10/h point):
+- Accuracy 98.4 % (mostly background windows).
+- Distress precision 70.0 %, recall 46.9 % (experiment 4: 68.2 / 55.9). Alarms need only one confident window out of 4, so window recall is lower than event recall.
+- 3-class on speech windows (n = 6,110): accuracy 83.6 %, macro-F1 74.0 % (experiment 4: 82.8 / 72.9).
+
+**Reading:**
+- Better recall at the strict, 5/h and medium points: +12.5, +13.9 and +5.6 points.
+- It pays with a few more false alarms at 5/h and above.
+- Slightly worse at the loose point.
+- The differences are within the CIs; 72 events is a small test.
+
+**Demo:** functional check, 1 alarm at the right moment.
+
+**Not changed:** the app and the shipped model.
+
+## 2026-12-07: experiment 4, one stream-trained YAMNet + Whisper model on every Tier-1 window (adopted; frozen test streams scored once)
+
+**New files:** `custom/stream_whisper.py` and `tests/test_stream_whisper.py` (+6 tests).
+**Changed:**
+- `demo/live_listen.py`: new `--detector stream` (default); `--detector two_stage` keeps experiment 3. +1 test.
+- `kaggle_custom/build_package.py`: lists the new module.
+
+**Short-window Whisper** (`encoder_forward`, `encode_short`):
+- The tiny encoder runs on the 3 s window alone (300 mel frames, positional embeddings 0–149), not on 30 s of zero padding.
+- A unit test checks it equals Whisper's own encoder on a full 30 s input.
+- Scratch benchmark, 32 dataset clips, laptop CPU:
+  - 330 ms → 25 ms per window (batch 16); 31 ms one at a time;
+  - cosine similarity to the padded task 2a features 0.969–0.982.
+- In the runs: about 29–31 ms per window.
+
+**Design** (declared in the module docstring before any result):
+- Features: YAMNet 2048-d + short-window Whisper 768-d, on every Tier-1 window (no gate).
+- Training windows: notebook 05's training streams rebuilt locally (dev folds 1–4, 120 min per fold, train noise, hop 1 s, notebook 05 labels). Plus `extra`: 120 more minutes per fold from new seeds.
+- Candidates: data {nb05, nb05+extra} × Ridge alpha {100, 1000, 10000}, class-balanced weights.
+- Selection: validation streams of experiment 3 (fold 4, 4.0 h, 18,569 Tier-1 windows); score = mean val recall at 1/2/5/10 FA/h; within 1 point, less data, then larger alpha.
+- Adopt if more than 1 point above experiment 3's chosen detector (34.48).
+
+**Reproduction check:**
+- The rebuilt notebook 05 training windows equal the saved ones on all 4 folds: same windows and labels.
+- YAMNet features differ by at most 0.002 (Kaggle against local TensorFlow).
+
+**Validation** (recall % at 0.5 / 1 / 2 / 5 / 10 / 30 FA/h; score; Distress-vs-noise window AUC):
+
+| Candidate | Recall | Score | AUC |
+|---|---|---|---|
+| nb05, alpha 100 | 51.9 / 51.9 / 58.3 / 69.3 / 74.3 / 85.9 | 63.45 | 0.950 |
+| nb05, alpha 1000 | 50.7 / 59.0 / 64.8 / 70.5 / 73.1 / 85.3 | 66.85 | 0.953 |
+| nb05, alpha 10000 | 52.5 / 55.1 / 59.0 / 67.3 / 71.7 / 81.4 | 63.27 | 0.953 |
+| nb05+extra, alpha 100 | 56.4 / 57.7 / 64.1 / 71.2 / 76.3 / 84.7 | 67.33 | 0.953 |
+| **nb05+extra, alpha 1000 (chosen)** | **59.6 / 59.6 / 63.5 / 73.7 / 78.2 / 87.2** | **68.75** | 0.958 |
+| nb05+extra, alpha 10000 | 58.3 / 59.6 / 59.6 / 67.9 / 76.3 / 85.3 | 65.85 | 0.958 |
+| Experiment 3, chosen (reference) | 16.0 / 18.6 / 29.5 / 39.1 / 50.7 / 73.1 | 34.48 | — |
+
+**Adopted** (68.75 > 34.48 + 1).
+
+**Frozen test streams** (2.67 h, 72 Distress events, 11,923 Tier-1 windows; head trained on folds 1–4; operating points from validation; scored once):
+
+| Validation operating point (k/n) | Validation FA/h | Test recall [CI] | Test false alarms (FA/h [CI]) | Experiment 3 at the same point |
+|---|---|---|---|---|
+| 0.5 or 1 FA/h (3/4) | 0.5 | **50.0 % [38.0, 62.0]** | 1 (0.38 [0.01, 2.09]) | 4.2 %, 0 FA/h |
+| 2 FA/h (4/4) | 1.5 | 50.0 % [38.0, 62.0] | 0 (0 [0, 1.38]) | 11.1 %, 0 FA/h |
+| 5 FA/h (3/4) | 4.5 | **62.5 % [50.3, 73.6]** | 1 (0.38 [0.01, 2.09]) | 26.4 %, 1.12 FA/h |
+| 10 FA/h (2/3) | 10.0 | **75.0 % [63.4, 84.5]** | 2 (0.75 [0.09, 2.71]) | 37.5 %, 3.38 FA/h |
+| 30 FA/h (2/4) | 23.25 | **90.3 % [81.0, 96.0]** | 10 (3.75 [1.8, 6.9]) | 68.1 %, 15.75 FA/h |
+
+- Window AUC on test: 0.927 (Distress vs noise-only windows).
+- Recall by background level (test, Clopper-Pearson CI):
+
+| Validation operating point | Background −45 dBFS (quieter) | Background −30 dBFS (louder) |
+|---|---|---|
+| 1 FA/h | 68.6 % [50.7, 83.1] | 32.4 % [18.0, 49.8] |
+| 10 FA/h | 88.6 % [73.3, 96.8] | 62.2 % [44.8, 77.5] |
+| 30 FA/h | 94.3 % [80.8, 99.3] | 86.5 % [71.2, 95.5] |
+
+**Caveats:**
+- Test false alarms came out far below validation's (for example 0.75 against 10.0 FA/h at the 10/h point), so the false-alarm rate is uncertain:
+  - the same scripted Normal and Aggression sentences recur in every fold;
+  - the noise pool is limited;
+  - real conversations with new words will likely trigger more false alarms.
+- Simulated streams.
+- Distress recordings are mostly calm (an acoustic check found about 5 % of Distress clips at scream-range pitch).
+- Not measured on a phone.
+- Cost: about 4,470 Whisper windows per hour of test audio at about 30 ms each, against 1,168 at 393 ms in experiment 3.
+
+**Demo:** functional check only. A file with one distress phrase gave 1 alarm, at the right moment, with the new detector.
+
+**Not changed:** the app and the shipped model.
+
+## 2026-12-06: task 2b, Whisper keyword check (rejected on validation; frozen test not used)
+
+**New files:** `custom/whisper_keywords.py` and `tests/test_whisper_keywords.py` (+44 tests).
+
+**Method:**
+- Whisper tiny decodes each 3 s window (greedy, 32 tokens).
+- A regex looks for the alarm words in Latin, Urdu and Devanagari script ("bachao", "madad", "help", "chhodo/choro"). It was checked against all 18 scripted Normal and Aggression sentences, and against "bachcha".
+- Data: dev folds 1–4 only, 983 windows, clean and hard noise.
+- Comparator: the out-of-fold YAMNet + Whisper Ridge from task 2a.
+
+**Rule** (declared before the run):
+- Adopt if:
+  - (A) the keyword check is not clearly worse than the model at the keyword's own false-positive rate, on clean and on hard noise; or
+  - (B) keyword OR model is clearly better than the model alone at 5 % false positives, on clean or on hard noise.
+- CIs come from a paired bootstrap over speakers.
+- The decoding language is chosen on clean data by recall minus false-positive rate.
+
+**Language** (clean): `ur` 20.8 % recall at 0.18 % false positives; `hi` 28.3 % at 0.55 %. Chose `hi`.
+
+**Results:**
+
+| Validation | Keyword recall / FP | Model at the same FP | (A) keyword − model | (B) OR − model at 5 % FP |
+|---|---|---|---|---|
+| Clean | 28.3 % / 0.55 % | 98.0 % | −69.6 [−74.8, −64.6] | −0.2 [−0.7, 0.0] |
+| Hard | 6.2 % / 0.18 % | 51.6 % | −45.4 [−51.8, −39.1] | +0.2 [0.0, 0.7] |
+
+**Decision: rejected.** Neither (A) nor (B) holds.
+
+Keyword hit rate per Distress phrase (clean):
+
+| Phrase | Hit rate |
+|---|---|
+| Bachao | 4 % |
+| Madad karo | 28 % |
+| Choro mujhe | 32 % |
+| Help | 54 % |
+
+- The keyword check also fires on 0–2.7 % of the other sentences.
+- Decoding cost on the laptop CPU: 496 ms per window (`ur`), 686 ms (`hi`, clean), 803 ms (`hi`, hard).
+- The frozen test fold was not scored, because nothing was adopted.
+- Whisper stays as a feature extractor (task 2a, experiment 3).
+- Transcripts are cached locally (`output/whisper_keywords_tiny/transcripts.csv`); they are not in git.
+
+**Tests:** +44. Full suite: 176 passed.
+
+## 2026-12-06: experiment 3, two-stage detector with the YAMNet + Whisper confirmer (frozen test streams scored once)
+
+**New files:**
+- `custom/two_stage.py` and `tests/test_two_stage.py` (+6 tests).
+- `demo/live_listen.py` and `tests/test_live_listen.py` (+3 tests).
+
+**Design** (declared in the module docstring before any result):
+- Streams: the notebook 04/05 builder, seeds and lengths. Validation: fold 4, 4.0 h. Test: fold 0, 2.67 h, 72 Distress events.
+- Stage 1: notebook 05's stream-trained head (`stream|a1000`), refitted from the saved training windows. It runs on every Tier-1 window.
+- Stage 2 confirms only the windows whose stage-1 score lets through a declared share of validation windows (2 / 5 / 10 / 20 / 30 %). Confirmers:
+  - the 63.1 % YAMNet clip Ridge;
+  - the task 2a YAMNet + Whisper Ridge.
+- Threshold and k-of-n per budget are fitted on validation streams (dense grid).
+- Selection: notebook 05's score, the mean validation recall at 1/2/5/10 FA/h; within 1 point, the cheaper candidate wins.
+
+**Reproduction check:** stage 1 alone on the locally rebuilt validation streams, with the old grid, gives notebook 05's saved recalls exactly:
+- 2.6 / 2.6 / 5.7 / 9.0 / 14.7 / 36.5 %;
+- AUC 0.867 against 0.868;
+- 828 Distress windows (identical);
+- 8,957 noise windows against 8,924 (Tier 1 lets through 33 more, probably a webrtcvad build difference).
+
+Refitted heads match the saved weights: maximum absolute difference ≤ 4.4e-7.
+
+**Validation** (Distress event recall % at 0.5 / 1 / 2 / 5 / 10 / 30 FA/h; score):
+
+| Candidate | Recall | Score |
+|---|---|---|
+| Stage 1 alone (notebook 05) | 3.2 / 5.1 / 7.7 / 9.0 / 14.7 / 36.5 | 9.12 |
+| YAMNet clip model alone (no gate) | 1.2 / 1.2 / 1.2 / 1.2 / 3.2 / 8.4 | 1.70 |
+| + YAMNet confirmer, best (5 %) | 5.1 / 5.1 / 6.4 / 9.0 / 14.1 / 32.1 | 8.65 |
+| + YAMNet + Whisper, 2 % | 8.3 / 10.3 / 11.5 / 17.3 / 23.1 / 24.3 | 15.55 |
+| + YAMNet + Whisper, 5 % | 9.0 / 11.5 / 12.2 / 21.8 / 33.3 / 48.7 | 19.70 |
+| + YAMNet + Whisper, 10 % | 13.5 / 17.3 / 18.6 / 30.8 / 45.5 / 55.8 | 28.05 |
+| + YAMNet + Whisper, 20 % | 15.4 / 18.6 / 24.4 / 34.6 / 47.4 / 64.1 | 31.25 |
+| **+ YAMNet + Whisper, 30 % (chosen)** | **16.0 / 18.6 / 29.5 / 39.1 / 50.7 / 73.1** | **34.48** |
+
+- The YAMNet confirmer adds nothing over stage 1 alone. The Whisper confirmer adds a lot.
+- The chosen share is the largest one declared, and the score was still rising. Larger shares were not tried: they cost more Whisper time, and the grid was declared in advance.
+
+**Frozen test streams** (2.67 h, 72 Distress events; scored once for the chosen candidate and two references):
+
+| Validation operating point | Stage 1 alone | + YAMNet confirmer (5 %) | **+ YAMNet + Whisper (30 %)** |
+|---|---|---|---|
+| 1 FA/h | 0.0 % [0.0, 5.0], 0 FA/h | 1.4 % [0.0, 7.5], 1.9 FA/h | 4.2 % [0.9, 11.7], 0 FA/h |
+| 2 FA/h | 2.8 % [0.3, 9.7], 0 FA/h | 2.8 % [0.3, 9.7], 3.0 FA/h | 11.1 % [4.9, 20.7], 0 FA/h |
+| 5 FA/h | 6.9 % [2.3, 15.5], 0 FA/h | 9.7 % [4.0, 19.0], 1.5 FA/h | **26.4 % [16.7, 38.1], 1.1 FA/h [0.2, 3.3]** |
+| 10 FA/h | 9.7 % [4.0, 19.0], 1.1 FA/h | 12.5 % [5.9, 22.4], 3.8 FA/h | **37.5 % [26.4, 49.7], 3.4 FA/h [1.5, 6.4]** |
+| 30 FA/h | 38.9 % [27.6, 51.1], 16.1 FA/h | 37.5 % [26.4, 49.7], 22.5 FA/h | **68.1 % [56.0, 78.6], 15.8 FA/h [11.4, 21.3]** |
+
+Recall CIs are Clopper-Pearson; FA/h CIs are Poisson.
+
+- At about the same false alarms per hour, the Whisper confirmer catches about 3× more Distress events:
+  - 26.4 % against 9.7 % at about 1.1 FA/h;
+  - 68.1 % against 38.9 % at about 16 FA/h, with non-overlapping CIs.
+- At ≤ 1 FA/h it is still weak (4.2 %).
+- Stage-2 load on test:
+  - 26.1 % of Tier-1 windows, 1,168 windows per hour;
+  - Whisper took 393 ms per window on the laptop CPU, about 13 % of one hour of audio.
+  - Not measured on a phone.
+
+**Live laptop demo** (`demo/live_listen.py`; laptop speaker to laptop microphone, one room; 18 clips from 18 test speakers played once at peak −3 dBFS; nothing tuned on it):
+
+| Validation operating point | Distress clips caught | False alarms |
+|---|---|---|
+| 1 or 5 FA/h | 0 / 8 | 0 |
+| 10 FA/h | 2 / 8 | 0 |
+| 30 FA/h | 4 / 8 | 4 (1 Aggression, 1 Normal, 2 between clips) |
+
+What the demo showed:
+- **Most misses are stage-1 misses.** The stage-1 score stayed below the gate, or Whisper scored too low.
+- **Tier 1 never closes on this microphone.** All 589 windows passed it, including room noise between clips.
+- **The raw dataset files peak at about −29 dBFS.** Played without level scaling they are too quiet for Tier 1. The simulator always rescales them.
+
+This is a demo, not a measurement, but it agrees with the simulation: stage 1 is now the bottleneck.
+
+**Not changed:** the app and the shipped model. **Tests:** +9 (132 passed before task 2b).
+
+## 2026-12-06: task 2a, YAMNet + Whisper features (chosen on validation, frozen test scored once)
+
+**New files only** (the one existing file touched is the package list):
+- `custom/whisper_extract.py`: Whisper encoder features for the same rendered windows as the YAMNet cache (`extract.build_items` / `extract.render`), with resume and its own `cache_config_hash`.
+  - The 3 s window is zero-padded to Whisper's fixed 30 s input. Only the first 150 encoder frames (the 3 s) are pooled, as mean + max.
+- `custom/whisper_compare.py`: joins the two caches by `item_id` (refuses any mismatch), runs the Phase 4 validation grid per feature set and applies the decision rule. It scores the frozen test only with `--score-test`, and only for an adopted candidate.
+- `tests/test_whisper_features.py`: 6 tests.
+- `kaggle_custom/build_package.py`: lists the two new modules (the package test requires every imported module).
+
+**Setup:**
+- `.venv` gained torch 2.15.0+cpu and openai-whisper 20250625.
+- Whisper **tiny** was used. The base model download stalled at 81.5 MB and was not retried.
+- Features: YAMNet 2,048-d + Whisper tiny 768-d = 2,816-d ("concat"). Whisper alone is never a candidate (task rule); it is reported as a diagnostic only.
+- Caches (git-ignored): `custom_local_v1` (YAMNet, hash d4145cb56003) and `custom_local_v1_whisper_tiny` (hash 149f79876c6f), 4,773 items each, 0 skipped.
+- Cost on the laptop CPU, not a phone:
+  - Whisper tiny: **316 ms** median per 3 s window (`whisper_timing.json`), against 20 ms for YAMNet, about 15×.
+  - Whisper tiny encoder: 7,632,384 parameters (15.3 MB at FP16).
+  - Ridge head on concat: 8,451 parameters.
+
+**Reproduction check:** the local YAMNet cache reproduces both published references to the decimal:
+- the Phase 4 validation reference: 55.97 / 62.08 / 51.93 / 47.78;
+- the published frozen-test row (`docs/CUSTOM_URDU_PROGRESS_REPORT.md` §4): 63.1 [55.9, 69.8], 58.6, 50.2 and 37.5, with 61.6 % alarm recall at 2.9 % Normal FAR.
+
+**Validation** (folds 1–4, 4 speaker rotations; score = 0.5 clean + 0.25 moderate + 0.25 hard Macro-F1). The grid is the same as Phase 4: augmentation level 0 / 0.5 / 1.0 × class weight none / balanced × alpha 10 to 100,000.
+
+| Features | Best config | Val score | Clean | Moderate | Hard |
+|---|---|---|---|---|---|
+| YAMNet | level 1.0, balanced, alpha 1,000 | 55.97 | 62.08 | 51.93 | 47.78 |
+| Whisper only (diagnostic) | level 1.0, none, alpha 1,000 | 93.63 | 97.65 | 94.10 | 85.09 |
+| **Concat** | level 1.0, none, alpha 1,000 | **92.64** | 97.19 | 93.32 | 82.85 |
+
+- Pre-declared rule: adopt concat only if the paired speaker-bootstrap 95 % CI of (concat − YAMNet) lies above 0.
+- Result: **+36.67 [34.02, 39.32], so concat was adopted.**
+- **Sentence-held-out check:**
+  - Why: every scripted sentence occurs in every fold, including the test fold, and Whisper is a speech recogniser.
+  - Method: each Aggression/Normal sentence was scored by a model that never saw it (odd/even sentence halves). The 4 Distress phrases were kept.
+  - Holding out sentences also halves the Aggression/Normal training data, so each drop below is an upper bound on the sentence effect.
+
+  | | YAMNet | Whisper only | Concat |
+  |---|---|---|---|
+  | Val score, sentence unseen | 54.17 | 84.64 | 83.10 |
+  | Change from normal validation | −1.80 | −8.99 | −9.54 |
+
+  Concat − YAMNet with unseen sentences: +28.93 [26.63, 31.25]. Part of the gain is sentence recognition, and a clear gain remains.
+
+**Frozen test fold 0** (14 speakers, 255 clips). Scored once, for the adopted concat and the YAMNet reference. Macro-F1 % [95 % speaker-bootstrap CI]:
+
+| Set | YAMNet (= published) | Concat | Concat − YAMNet (paired) |
+|---|---|---|---|
+| Clean | 63.1 [55.9, 69.8] | **97.2 [93.5, 99.6]** | +34.1 [28.1, 41.1] |
+| Moderate noise | 58.6 [50.8, 65.5] | **92.5 [84.5, 97.6]** | +33.9 [26.0, 41.5] |
+| Hard noise | 50.2 [43.4, 56.2] | **84.5 [78.3, 89.1]** | +34.2 [28.1, 40.3] |
+| RealWorld-Urdu (76 internet clips, no Distress) | 37.5 [29.4, 44.9] | 40.1 [32.2, 47.5] | +2.6 [−5.5, 10.5], no clear difference |
+
+- **As an alarm** (threshold set on validation for 5 % Normal false alarms; temperature 0.212):
+
+  | Set | Model | Distress caught | Normal falsely alarmed | Precision |
+  |---|---|---|---|---|
+  | Clean test | YAMNet | 61.6 % | 2.9 % | 86.2 % |
+  | Clean test | Concat | 98.2 % | 1.5 % | 97.3 % |
+  | Hard noise | YAMNet | 61.6 % | 11.8 % | 74.2 % |
+  | Hard noise | Concat | 92.0 % | 7.4 % | 82.4 % |
+
+- **Clean-test confusion for concat** (rows are true D, A, N): [[109, 1, 2], [2, 72, 1], [1, 0, 67]].
+- **RealWorld-Urdu:**
+  - Aggression recall: 32 % for concat, 38 % for YAMNet.
+  - Normal recall: 95 % for concat, 77 % for YAMNet.
+  - Concat calls none of these clips Distress; YAMNet calls one.
+
+**What this does and does not show:**
+- It shows a large, clear gain on our own recordings from speakers never trained on, in clean and noisy conditions.
+- Part of that gain is recognising our scripted sentences:
+  - With Aggression/Normal sentences held out, the gain shrinks from +36.7 to +28.9 validation points.
+  - Distress phrases were not held out, so the Distress gain is partly phrase recognition. That helps for "bachao" or "madad karo" but says nothing about other words.
+- On real internet Urdu clips there is no clear gain, and Aggression is still missed about 2 times in 3.
+- These are clip results only. Streams and the phone were not tested.
+- Whisper costs about 15× YAMNet per window, so on a phone it fits only as a second-stage confirmer (experiment 3).
+- Nothing was shipped and the app is unchanged.
+
+**Outputs:** `shealert_audio_pipeline/output/whisper_compare_tiny/`:
+- `val_grid.csv`, `val_summary.json`, `test_results.json`;
+- `models/{yamnet,concat}_ridge_dense.npz` (not for git).
+
+The comparison took 254 s once the caches existed.
+
+**Tests:** +6. **123 passed.**
+
+## 2026-12-06: independent review of the custom pipeline (no published test number changes)
+
+**Environment (new laptop):**
+- i5-1135G7, 16 GB RAM, no CUDA GPU.
+- `.venv` with Python 3.12.9, TensorFlow 2.20.0, numpy 2.2.6, scikit-learn 1.7.1 and pandas 2.3.3.
+- pandas 3.x fails `test_offline_alert_rules_are_causal_and_mask_tier1`: under copy-on-write, `to_numpy()` returns a read-only array.
+- YAMNet: 19.9 ms median per 3 s window (host CPU, 100 runs).
+
+**Reviewed line by line:**
+- `custom/`: all 13 modules;
+- `provenance.py`, `experiment_protocol.py`;
+- `cascade/tier1_vad.py`, `cascade/tier2_rules.py`.
+
+### Fixed
+
+| # | Change | Why (evidence) | Before → after |
+|---|---|---|---|
+| 1 | `stream_sim.fit_operating_point`: adds 120 log-spaced threshold quantiles (0.99–0.99999) by default. `dense_top=False` keeps the old grid. | The old grid stopped at the 99.9th percentile of window scores, but ≤ 1 false alarm per hour needs about 1 false window in 10,000. Re-fitted on the saved notebook-04 v2 **validation** window scores only. | Validation Distress event recall:<br>• 750 negatives: 3.2 → 4.5 at 1 FA/h; 6.4 → 10.3 at 5 FA/h; 10.9 → 15.4 at 10 FA/h.<br>• 0 negatives: 0.0 → 1.2 at 0.5 FA/h; 1.2 → 3.2 at 10 FA/h.<br>With `dense_top=False` all 12 saved values are reproduced exactly. Published **test** stream numbers were not re-scored and stay as published (old grid). The conclusion is unchanged: ≤ about 5 % validation recall at ≤ 1 FA/h. |
+| 2 | `stream_sim.evaluate_alerts` vectorised (searchsorted). | Keeps the 3× larger threshold search fast. | Identical results: a new test compares it with the original loops on 300 random cases. |
+| 3 | `rerecord_score`: the clip class is now the argmax of the mean probabilities over gated windows. The alert still uses the highest p(Distress) of any window. | The class used to come from the most Distress-like window, which pushes Normal and Aggression clips towards Distress. | No re-recorded result existed, so nothing is re-reported. |
+
+### Found, not changed (decisions needed)
+
+- **The synthetic reverb is far wetter than a real room.**
+  - `augment_v2.reverb` gives a direct-to-reverberant ratio of −23.5 dB (RT60 0.2 s) to −29.6 dB (RT60 0.8 s), measured over 20 draws. A phone at 0.3–2.5 m sees roughly +10 to −5 dB.
+  - It is applied to 40 % of augmented training copies, 30 % / 60 % of the moderate / hard noisy sets, and 30 % of stream events. The published noisy scores (58.6 / 50.2) were measured under it.
+  - Not changed in place: the cache_config hash records the recipe probabilities but not the reverb code, so an in-place change would silently alter what an existing hash means. Proposal: a new recipe with a realistic ratio, chosen on validation with matching noisy validation sets.
+- **`augment_v2.augment` band-limits the speech before adding noise**, so the noise stays full-band. The stream builder band-limits after mixing, which is correct. Realism only.
+- **`background_class.py` scores its streams without the Tier 1 gate**, unlike `stream_sim` and `hard_negatives`. Its FA/h is not comparable with theirs; the experiment was rejected anyway.
+- **`evaluate_alerts` is slightly lenient:** an alert up to 4.5 s after a Distress event ends counts as a hit (k-of-n lag tolerance), even if the alerting window no longer contains the phrase.
+- **Doc-only mismatch in `tier2_rules.py`:** the docstrings say RMS > 8,000 and a 640-sample pitch frame; the code uses 1,500 and 1,024.
+
+**Checked and correct:**
+- noise-pool separation: 0 of the 188 val/test noise files appear in the public splits, and the path formats match;
+- the frozen-test guards;
+- the `FastRidgePath` maths;
+- `threshold_at_far`, temperature scaling and the provenance checks.
+
+**Tests:** +3, covering:
+- the vectorised `evaluate_alerts` against the original loops;
+- the dense grid reaching 1 FA/h where the old grid cannot;
+- the re-record clip decision.
+
+**117 passed.**
+
 ## 2026-12-05: Phases 0–3 and code for 4–5 (custom Urdu data, review fixes)
 
 ### Fixes that change no reported number

@@ -337,6 +337,60 @@ def test_stream_alerts_refractory_and_event_scoring():
     assert lo == 0.0 and 3.6 < hi < 3.8  # exact 95 % upper bound for 0 events is 3.689
 
 
+def _evaluate_alerts_reference(alerts, events, tol_s=1.5):
+    """The original (pre-2026-12-06) per-alert loops of stream_sim.evaluate_alerts."""
+    distress = [e for e in events if e["label"] == 0]
+    hit = [any(e["start_s"] <= a <= e["end_s"] + 3.0 + tol_s for a in alerts) for e in distress]
+    false = [a for a in alerts if not any(e["label"] == 0 and e["start_s"] <= a <= e["end_s"] + 3.0 + tol_s for e in events)]
+    return len(distress), (round(100 * float(np.mean(hit)), 1) if hit else None), len(false)
+
+
+def test_vectorised_evaluate_alerts_equals_original_loops():
+    from custom.stream_sim import evaluate_alerts
+
+    rng = np.random.default_rng(7)
+    for trial in range(300):
+        events, t = [], float(rng.uniform(0, 5))
+        for _ in range(int(rng.integers(0, 25))):
+            d = float(rng.uniform(0.5, 4.0))
+            events.append({"start_s": t, "end_s": t + d, "label": int(rng.integers(0, 3))})
+            t += d + float(rng.uniform(0.0, 12.0))  # gaps shorter than the 4.5 s tolerance -> overlapping spans too
+        alerts = sorted(rng.uniform(0, t + 10, int(rng.integers(0, 60))).round(1))  # rounding -> boundary ties
+        if trial % 3 == 0 and events:  # alerts exactly on span boundaries
+            alerts = sorted(alerts + [events[0]["start_s"], events[-1]["end_s"] + 4.5])
+        r = evaluate_alerts(alerts, events, hours=1.0)
+        assert (r["distress_events"], r["distress_event_recall_pct"], r["false_alarms"]) == _evaluate_alerts_reference(alerts, events)
+
+
+def test_dense_threshold_grid_reaches_one_false_alarm_per_hour():
+    """The old grid stopped at the 99.9th percentile of window scores; <= 1 FA/h needs ~1 false window in 10,000."""
+    import pandas as pd
+
+    from custom.stream_sim import fit_operating_point
+
+    ends = 3.0 + 0.5 * np.arange(7200)  # one hour of windows at hop 0.5 s
+    p = np.random.default_rng(3).permutation(np.linspace(0.0, 0.85, 7200))  # background, all <= 0.85
+    events = [{"start_s": 1800.0, "end_s": 1802.0, "label": 0}]
+    p[np.isin(ends, [1801.0, 1801.5])] = 0.99  # the Distress event: two windows at 0.99
+    p[np.isin(ends, [600.0, 600.5, 3000.0, 3000.5])] = 0.97  # two background bursts just below it
+    scored = [(pd.DataFrame({"end_s": ends, "p_distress": p}), events, 1.0)]
+    old = fit_operating_point(scored, budget=1.0, dense_top=False)
+    new = fit_operating_point(scored, budget=1.0)
+    # old grid tops out at the 99.9th percentile (~0.85): both bursts fire there (>= 2 FA/h, even 2-of-n),
+    # so only operating points that never fire meet the budget
+    assert old["val_recall"] == 0.0
+    assert new["val_recall"] == 1.0 and new["val_fa_per_hour"] == 0.0 and 0.97 < new["threshold"] <= 0.99
+
+
+def test_rerecord_clip_class_is_not_taken_from_the_most_distress_like_window():
+    from custom.rerecord_score import clip_decision
+
+    windows = [[0.6, 0.1, 0.3], [0.1, 0.1, 0.8], [0.1, 0.1, 0.8]]  # one Distress-like window in a Normal recording
+    pred, p_max = clip_decision(windows)
+    assert pred == 2 and p_max == 0.6  # class from the mean (Normal); the alert still sees the 0.6 window
+    assert clip_decision([]) == (2, 0.0)  # nothing passed the gates -> Normal, no alert
+
+
 def test_kaggle_package_lists_every_module_the_scripts_import():
     """Regression: Kaggle notebook 03 failed with 'No module named cascade.noise_reduction' because
     build_package.py shipped only part of the cascade package that cascade/__init__.py imports."""

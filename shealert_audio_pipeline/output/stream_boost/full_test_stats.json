@@ -1,0 +1,454 @@
+{
+  "label": "frozen TEST streams; reporting only (no selection); SIMULATED",
+  "test_hours": 2.67,
+  "models": {
+    "experiment 4 (Ridge)": [
+      {
+        "budget_fa_per_h": 0.5,
+        "k_of_n": "3/4",
+        "threshold": 0.6466,
+        "alarms": 37,
+        "true_alarms": 36,
+        "false_alarms": 1,
+        "events": 72,
+        "events_caught": 36,
+        "event_recall_pct": 50.0,
+        "alarm_precision_pct": 97.3,
+        "f1_pct": 66.1,
+        "false_alarms_per_hour": 0.38,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 1,
+          "background": 0
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 71.1,
+          "recall_pct": 43.1,
+          "f1_pct": 53.7,
+          "accuracy_pct": 98.36,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 82.8,
+            "macro_f1_pct": 72.9,
+            "per_class_recall_pct": {
+              "Distress": 81.8,
+              "Aggression": 86.2,
+              "Normal": 82.5
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 1.0,
+        "k_of_n": "3/4",
+        "threshold": 0.6466,
+        "alarms": 37,
+        "true_alarms": 36,
+        "false_alarms": 1,
+        "events": 72,
+        "events_caught": 36,
+        "event_recall_pct": 50.0,
+        "alarm_precision_pct": 97.3,
+        "f1_pct": 66.1,
+        "false_alarms_per_hour": 0.38,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 1,
+          "background": 0
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 71.1,
+          "recall_pct": 43.1,
+          "f1_pct": 53.7,
+          "accuracy_pct": 98.36,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 82.8,
+            "macro_f1_pct": 72.9,
+            "per_class_recall_pct": {
+              "Distress": 81.8,
+              "Aggression": 86.2,
+              "Normal": 82.5
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 2.0,
+        "k_of_n": "4/4",
+        "threshold": 0.579,
+        "alarms": 36,
+        "true_alarms": 36,
+        "false_alarms": 0,
+        "events": 72,
+        "events_caught": 36,
+        "event_recall_pct": 50.0,
+        "alarm_precision_pct": 100.0,
+        "f1_pct": 66.7,
+        "false_alarms_per_hour": 0.0,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 0,
+          "background": 0
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 68.2,
+          "recall_pct": 55.9,
+          "f1_pct": 61.5,
+          "accuracy_pct": 98.46,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 82.8,
+            "macro_f1_pct": 72.9,
+            "per_class_recall_pct": {
+              "Distress": 81.8,
+              "Aggression": 86.2,
+              "Normal": 82.5
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 5.0,
+        "k_of_n": "3/4",
+        "threshold": 0.579,
+        "alarms": 47,
+        "true_alarms": 46,
+        "false_alarms": 1,
+        "events": 72,
+        "events_caught": 45,
+        "event_recall_pct": 62.5,
+        "alarm_precision_pct": 97.9,
+        "f1_pct": 76.3,
+        "false_alarms_per_hour": 0.38,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 1,
+          "background": 0
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 68.2,
+          "recall_pct": 55.9,
+          "f1_pct": 61.5,
+          "accuracy_pct": 98.46,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 82.8,
+            "macro_f1_pct": 72.9,
+            "per_class_recall_pct": {
+              "Distress": 81.8,
+              "Aggression": 86.2,
+              "Normal": 82.5
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 10.0,
+        "k_of_n": "2/3",
+        "threshold": 0.579,
+        "alarms": 57,
+        "true_alarms": 55,
+        "false_alarms": 2,
+        "events": 72,
+        "events_caught": 54,
+        "event_recall_pct": 75.0,
+        "alarm_precision_pct": 96.5,
+        "f1_pct": 84.4,
+        "false_alarms_per_hour": 0.75,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 2,
+          "background": 0
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 68.2,
+          "recall_pct": 55.9,
+          "f1_pct": 61.5,
+          "accuracy_pct": 98.46,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 82.8,
+            "macro_f1_pct": 72.9,
+            "per_class_recall_pct": {
+              "Distress": 81.8,
+              "Aggression": 86.2,
+              "Normal": 82.5
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 30.0,
+        "k_of_n": "2/4",
+        "threshold": 0.5037,
+        "alarms": 76,
+        "true_alarms": 66,
+        "false_alarms": 10,
+        "events": 72,
+        "events_caught": 65,
+        "event_recall_pct": 90.3,
+        "alarm_precision_pct": 86.8,
+        "f1_pct": 88.5,
+        "false_alarms_per_hour": 3.75,
+        "false_alarm_places": {
+          "Aggression": 1,
+          "Normal": 6,
+          "background": 3
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 56.8,
+          "recall_pct": 67.5,
+          "f1_pct": 61.7,
+          "accuracy_pct": 98.15,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 82.8,
+            "macro_f1_pct": 72.9,
+            "per_class_recall_pct": {
+              "Distress": 81.8,
+              "Aggression": 86.2,
+              "Normal": 82.5
+            }
+          }
+        }
+      }
+    ],
+    "experiment 5 (nb05+extra+hard|ens|e10|m3)": [
+      {
+        "budget_fa_per_h": 0.5,
+        "k_of_n": "1/4",
+        "threshold": 0.8377,
+        "alarms": 36,
+        "true_alarms": 36,
+        "false_alarms": 0,
+        "events": 72,
+        "events_caught": 35,
+        "event_recall_pct": 48.6,
+        "alarm_precision_pct": 100.0,
+        "f1_pct": 65.4,
+        "false_alarms_per_hour": 0.0,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 0,
+          "background": 0
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 79.7,
+          "recall_pct": 27.0,
+          "f1_pct": 40.4,
+          "accuracy_pct": 98.24,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 83.6,
+            "macro_f1_pct": 74.0,
+            "per_class_recall_pct": {
+              "Distress": 83.8,
+              "Aggression": 82.8,
+              "Normal": 83.7
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 1.0,
+        "k_of_n": "3/4",
+        "threshold": 0.7351,
+        "alarms": 46,
+        "true_alarms": 46,
+        "false_alarms": 0,
+        "events": 72,
+        "events_caught": 45,
+        "event_recall_pct": 62.5,
+        "alarm_precision_pct": 100.0,
+        "f1_pct": 76.9,
+        "false_alarms_per_hour": 0.0,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 0,
+          "background": 0
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 70.0,
+          "recall_pct": 46.9,
+          "f1_pct": 56.2,
+          "accuracy_pct": 98.39,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 83.6,
+            "macro_f1_pct": 74.0,
+            "per_class_recall_pct": {
+              "Distress": 83.8,
+              "Aggression": 82.8,
+              "Normal": 83.7
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 2.0,
+        "k_of_n": "3/4",
+        "threshold": 0.7351,
+        "alarms": 46,
+        "true_alarms": 46,
+        "false_alarms": 0,
+        "events": 72,
+        "events_caught": 45,
+        "event_recall_pct": 62.5,
+        "alarm_precision_pct": 100.0,
+        "f1_pct": 76.9,
+        "false_alarms_per_hour": 0.0,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 0,
+          "background": 0
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 70.0,
+          "recall_pct": 46.9,
+          "f1_pct": 56.2,
+          "accuracy_pct": 98.39,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 83.6,
+            "macro_f1_pct": 74.0,
+            "per_class_recall_pct": {
+              "Distress": 83.8,
+              "Aggression": 82.8,
+              "Normal": 83.7
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 5.0,
+        "k_of_n": "3/4",
+        "threshold": 0.6833,
+        "alarms": 60,
+        "true_alarms": 56,
+        "false_alarms": 4,
+        "events": 72,
+        "events_caught": 55,
+        "event_recall_pct": 76.4,
+        "alarm_precision_pct": 93.3,
+        "f1_pct": 84.0,
+        "false_alarms_per_hour": 1.5,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 2,
+          "background": 2
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 68.3,
+          "recall_pct": 55.7,
+          "f1_pct": 61.4,
+          "accuracy_pct": 98.46,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 83.6,
+            "macro_f1_pct": 74.0,
+            "per_class_recall_pct": {
+              "Distress": 83.8,
+              "Aggression": 82.8,
+              "Normal": 83.7
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 10.0,
+        "k_of_n": "1/4",
+        "threshold": 0.7351,
+        "alarms": 65,
+        "true_alarms": 60,
+        "false_alarms": 5,
+        "events": 72,
+        "events_caught": 58,
+        "event_recall_pct": 80.6,
+        "alarm_precision_pct": 92.3,
+        "f1_pct": 86.0,
+        "false_alarms_per_hour": 1.88,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 2,
+          "background": 3
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 70.0,
+          "recall_pct": 46.9,
+          "f1_pct": 56.2,
+          "accuracy_pct": 98.39,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 83.6,
+            "macro_f1_pct": 74.0,
+            "per_class_recall_pct": {
+              "Distress": 83.8,
+              "Aggression": 82.8,
+              "Normal": 83.7
+            }
+          }
+        }
+      },
+      {
+        "budget_fa_per_h": 30.0,
+        "k_of_n": "1/4",
+        "threshold": 0.6004,
+        "alarms": 83,
+        "true_alarms": 67,
+        "false_alarms": 16,
+        "events": 72,
+        "events_caught": 64,
+        "event_recall_pct": 88.9,
+        "alarm_precision_pct": 80.7,
+        "f1_pct": 84.6,
+        "false_alarms_per_hour": 6.0,
+        "false_alarm_places": {
+          "Aggression": 0,
+          "Normal": 10,
+          "background": 6
+        },
+        "window": {
+          "windows": 19180,
+          "distress_windows": 422,
+          "precision_pct": 66.1,
+          "recall_pct": 62.3,
+          "f1_pct": 64.1,
+          "accuracy_pct": 98.47,
+          "three_class_speech_windows": {
+            "n": 6110,
+            "accuracy_pct": 83.6,
+            "macro_f1_pct": 74.0,
+            "per_class_recall_pct": {
+              "Distress": 83.8,
+              "Aggression": 82.8,
+              "Normal": 83.7
+            }
+          }
+        }
+      }
+    ]
+  }
+}

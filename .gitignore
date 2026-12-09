@@ -60,3 +60,7 @@ kaggle_custom/**/train_stream_windows_fold*.npz
 
 # Private per-user Claude Code instructions
 CLAUDE.local.md
+
+# local environment and raw audio archive
+.venv/
+audio data set fyp.rar
