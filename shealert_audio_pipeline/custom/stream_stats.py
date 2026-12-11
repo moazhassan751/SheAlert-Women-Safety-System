@@ -1,4 +1,4 @@
-"""Full statistics for the continuous-listening detectors (experiments 4 and 5) on the frozen TEST streams.
+"""Full statistics for the continuous-listening detectors (experiments 4, 5 and 6) on the frozen TEST streams.
 
 Reporting only: the models, smoothing and operating points are the ones already chosen on validation and already
 scored once on the test streams (custom/stream_whisper.py, custom/stream_boost.py); nothing is selected here. The
@@ -128,6 +128,12 @@ def main() -> int:
                                         v4["operating_points"][v4["chosen_on_validation"]], 1, v4["test_curve"]),
               "experiment 5 (" + v5["chosen_on_validation"] + ")": (BoostJudge(v5["chosen"]["head"]),
                                         v5["operating_points"][v5["chosen_on_validation"]], int(v5["chosen"]["smooth"]), v5["test_curve"])}
+    mix = pipe / "output" / "stream_mix" / "stream_mix_results.json"
+    if mix.exists():  # experiment 6 (custom/stream_mix.py), loaded from its saved files as the laptop demo does
+        v6 = json.loads(mix.read_text())
+        models["experiment 6 (" + v6["chosen_on_validation"] + ")"] = (
+            BoostJudge(v6["chosen"]["head"], pipe / "output" / "stream_mix" / "models"),
+            v6["operating_points"][v6["chosen_on_validation"]], int(v6["chosen"]["smooth"]), v6["test_curve"])
     report = {"label": "frozen TEST streams; reporting only (no selection); SIMULATED", "test_hours": round(hours, 2), "models": {}}
     for name, (judge, ops, m, saved_curve) in models.items():
         probs = [judge.proba(f) for f in feats]
