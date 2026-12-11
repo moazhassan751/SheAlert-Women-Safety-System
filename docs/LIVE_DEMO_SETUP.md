@@ -49,3 +49,16 @@ setting (`--budget 10`). Other detectors: `--detector mix` (experiment 6), `--de
 ## Where the zip comes from
 
 `python kaggle_custom/make_live_demo_zip.py` (needs the trained models on the building machine). The zip is git-ignored: never commit it.
+
+## What a teammate who already has the project foundation needs from us
+
+He already has the repository, the libraries of the first project and the Dec-6 handoff zip. Since then we added:
+
+| Needed for | What | How it arrives |
+|---|---|---|
+| All code, results, docs | new `.py` files, JSON/CSV results, reports | `git pull origin audio/whisper-two-stage` |
+| Live demo | `pip install openai-whisper torch` (new since the first project; now in `requirements.txt`) | pip |
+| Live demo | the saved models + YAMNet + Whisper tiny | `shealert-live-demo.zip` (134 MB) |
+| Re-running experiments 3-6 without about 2 h of rebuilding | feature caches made after the handoff zip | `shealert-experiment-caches.zip` (about 650 MB, optional; `python kaggle_custom/make_experiment_caches_zip.py`) |
+
+Public datasets (`audio data set fyp/...`) and the custom recordings come from the first handoff zip he already has; 10 tests fail without them.
