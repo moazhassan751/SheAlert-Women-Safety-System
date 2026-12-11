@@ -34,7 +34,7 @@ CODE_FILES = [
     "custom/extract.py", "custom/heads.py", "custom/experiments.py", "custom/stream_sim.py", "custom/verify_augmentation_v2.py",
     "custom/background_class.py", "custom/rerecord_score.py", "custom/hard_negatives.py", "custom/stream_training.py",
     "custom/whisper_extract.py", "custom/whisper_compare.py", "custom/two_stage.py", "custom/whisper_keywords.py",
-    "custom/stream_whisper.py", "custom/stream_boost.py", "custom/stream_stats.py",
+    "custom/stream_whisper.py", "custom/stream_boost.py", "custom/stream_stats.py", "custom/stream_mix.py",
 ]
 OUTPUT_FILES = ["splits.csv", "label_assignment_audit.csv", "cache_registry.json"]
 

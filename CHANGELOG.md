@@ -3,6 +3,91 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-11: teammate could not run live_listen.py: setup fixes and a live-demo zip
+
+**Why (found by cloning the pushed branch into an empty folder):**
+- `requirements.txt` lacked `openai-whisper` and `torch`, which `live_listen.py` and the Whisper features import.
+- Git does not hold the saved judge files (`.npz`, `.keras`) or the YAMNet SavedModel, so a fresh clone had 4 missing files; YAMNet would have been downloaded from the internet.
+
+**Changed:**
+- `shealert_audio_pipeline/requirements.txt`: + `openai-whisper`, `torch`.
+- `demo/live_listen.py`: uses `kaggle_custom/package/yamnet_savedmodel` by default when it exists.
+- New `demo/check_live_demo.py`: lists missing packages, files, ffmpeg and the Whisper cache; installs nothing.
+- New `kaggle_custom/make_live_demo_zip.py` and `docs/LIVE_DEMO_SETUP.md`.
+- `shealert-live-demo.zip` (134 MB, git-ignored, no audio): the saved judge files of all four detectors, the YAMNet SavedModel and the checksum-verified Whisper tiny weights.
+
+**Verified:** a clean clone of the branch + the zip, nothing else: `check_live_demo.py` ready; default (experiment 5) 1 alarm at 7.5 s, `--detector mix` 1 at 8.0 s, `--detector stream` 1 at 7.0 s, `--detector two_stage` 0 on the 25 s check file.
+`--mic` needs Windows (ffmpeg DirectShow); use `--wav` elsewhere.
+
+## 2026-12-10: experiment 6, varied training audio + hard-example weights + 5-network MLP vote (adopted on validation; no alarm gain on the frozen test; experiment 5 stays the demo default)
+
+**New files:**
+- `custom/stream_mix.py` and `tests/test_stream_mix.py` (+6 tests):
+  - `lean_ridge`: FastRidgePath computed in chunks, equal to it to 1e-8; needed for the 60k × 2816 windows on a 16 GB laptop.
+  - hard-example weights, the mix augmentation and stream, the selection rule and the candidate keys.
+
+**Changed:**
+- `demo/live_listen.py`:
+  - new `--detector mix`;
+  - `BoostJudge` averages every `boost_mlp*.keras` in the folder (experiment 5's single file still works);
+  - +1 test.
+- `custom/stream_stats.py`: adds experiment 6 when its results exist.
+- `build_package.py`.
+
+**Design** (declared in the module docstring before any result):
+- Data: experiment 5's `nb05+extra+hard` (= `base`), or plus `mix` (120 min per dev fold, seed key `mix|fold{f}`). `mix` is applied to every class alike:
+  - bed −40 to −22 dBFS; gaps 2–9 s; speech peak −6 to −30 dBFS;
+  - p 0.6: pitch −2 to +4 semitones, speed 0.88–1.18×;
+  - p 0.25: hard clip, drive 1.5–4;
+  - p 0.2: dropouts; p 0.4: reverb.
+- Weights: class-balanced (`plain`), or `hnm`. In `hnm`, a leave-one-fold-out Ridge scores every window: the top 10 % of non-Distress windows by p(Distress) count ×3, and the bottom 10 % of Distress windows count ×2.
+- Judges:
+  - Ridge, alpha {300, 1000};
+  - `bag` = mean of 5 M0 MLPs (seeds 0–4) at epochs {10, 20, 30};
+  - `ens` = mean of Ridge and bag.
+- Smoothing m ∈ {1, 2, 3}.
+- 132 candidates.
+- Adopt only if more than 2 points above experiment 5's 71.47.
+- Check: experiment 5 reproduced inside the grid (68.9 = 68.9).
+
+**Training:**
+- `mix` windows per fold: 3,850 / 4,061 / 4,114 / 4,317. That's about 1,000 Distress windows per fold, against about 700 in each earlier set.
+- Final heads: 59,894 windows (folds 1–4); 5 MLPs × 30 epochs; training loss 0.44, training accuracy 0.87.
+
+**Validation** (best score per setting):
+
+| Setting | Best score |
+|---|---|
+| base, plain | 72.28 |
+| base, hnm | 70.83 (hard-example weights hurt here) |
+| base+mix, plain | 73.60 |
+| base+mix, hnm | 74.00 |
+
+- Within 1 point of the best, the simpler `base+mix | plain | ens | a300 | e30 | m1` (**73.6**) was chosen.
+- Adopted: 73.6 > 73.47.
+
+**Frozen test streams** (2.67 h, 72 Distress events; scored once). The saved model files reproduce the run's counts exactly.
+
+| Budget (FA/h) | Exp. 5 recall | Exp. 5 FA | Exp. 5 precision | Exp. 6 recall | Exp. 6 FA | Exp. 6 precision |
+|---|---|---|---|---|---|---|
+| 0.5 | 48.6 % | 0 | 100 % | 51.4 % | 1 | 97.4 % |
+| 1 (strict) | **62.5 %** | **0** | 100 % | 58.3 % [46.1, 69.8] | 1 | 97.7 % |
+| 2 | **62.5 %** | **0** | 100 % | 59.7 % | 1 | 97.8 % |
+| 5 | 76.4 % | **4** | 93.3 % | 77.8 % | 6 | 90.5 % |
+| 10 (medium) | **80.6 %** | **5** | 92.3 % | 79.2 % [68.0, 87.8] | 6 | 90.6 % |
+| 30 (loose) | 88.9 % | **16** | 80.7 % | 88.9 % | 28 | 70.5 % |
+
+- Window level, 3-class on speech windows: 83.6 → **87.6 %** accuracy, macro-F1 74.0 → **77.6 %**.
+- Distress-window recall at the medium threshold: 46.9 → 69.4 %.
+
+**Conclusion:**
+- The validation gain (+2.1) did not carry over to alarms on the frozen test. Recall is equal or slightly lower, false alarms are equal or higher, and all the differences are within the CIs.
+- **Experiment 5 stays the demo default.** It is equal or better on alarms with 1 network instead of 5 (9 MB vs 45 MB of MLP files).
+- Experiment 6 is kept as `--detector mix`.
+- More simulated variety and more judges have stopped helping on these recordings. The next lever is new information: Whisper base (the local `base.pt` fails its checksum, so it needs a re-download) or real shouted recordings.
+- Laptop functional check: `--detector mix` gives 1 alarm at 8.0 s on the 25 s check file.
+- Tests: **196 passed**.
+
 ## 2026-12-07: experiment 5, harder training audio + Ridge/MLP ensemble + smoothing (adopted; frozen test streams scored once)
 
 **New files:**

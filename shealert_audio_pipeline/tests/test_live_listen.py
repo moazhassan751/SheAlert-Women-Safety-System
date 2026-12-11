@@ -78,6 +78,33 @@ def test_live_smoothing_equals_stream_boost_smooth():
         assert np.allclose(got, want, equal_nan=True)
 
 
+def test_boost_judge_averages_several_mlp_files_then_the_ridge(tmp_path):
+    import tensorflow as tf
+
+    from demo.live_listen import BoostJudge
+
+    rng = np.random.default_rng(3)
+    x = rng.normal(size=(20, 5)).astype(np.float32)
+    mean, scale = rng.normal(size=5), rng.uniform(0.5, 2.0, size=5)
+    np.savez(tmp_path / "boost_mlp_scaler.npz", mean=mean, scale=scale)
+    nets = []
+    for k in range(3):
+        tf.keras.utils.set_random_seed(k)
+        inp = tf.keras.Input(shape=(5,))
+        net = tf.keras.Model(inp, tf.keras.layers.Dense(3, activation="softmax")(inp))
+        net.save(tmp_path / f"boost_mlp_seed{k}.keras")
+        nets.append(net)
+    w, b = rng.normal(size=(5, 3)), rng.normal(size=3)
+    np.savez(tmp_path / "boost_ridge_dense.npz", kernel=w, bias=b)
+    xs = (x - mean) / scale
+    bag = np.mean([n.predict(xs, verbose=0) for n in nets], axis=0)
+    z = x @ w + b
+    ridge = np.exp(z - z.max(1, keepdims=True)); ridge /= ridge.sum(1, keepdims=True)
+    assert np.allclose(BoostJudge("bag", tmp_path).proba(x), bag, atol=1e-5)
+    assert np.allclose(BoostJudge("ens", tmp_path).proba(x), 0.5 * (bag + ridge), atol=1e-5)
+    assert np.allclose(BoostJudge("ridge", tmp_path).proba(x), ridge, atol=1e-6)
+
+
 def test_stream_settings_follow_experiment_4s_validation_choice(tmp_path):
     from demo.live_listen import load_stream_settings
 

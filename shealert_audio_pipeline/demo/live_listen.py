@@ -51,6 +51,9 @@ STREAM_SETTINGS = OUT / "stream_whisper" / "stream_whisper_validation.json"
 STREAM_NPZ = OUT / "stream_whisper" / "models" / "stream_concat_ridge_dense.npz"
 BOOST_SETTINGS = OUT / "stream_boost" / "stream_boost_validation.json"
 BOOST_DIR = OUT / "stream_boost" / "models"
+LOCAL_YAMNET = REPO / "kaggle_custom" / "package" / "yamnet_savedmodel"  # from the handoff zip; else YAMNet is downloaded
+MIX_SETTINGS = OUT / "stream_mix" / "stream_mix_validation.json"
+MIX_DIR = OUT / "stream_mix" / "models"
 
 
 class Dense:
@@ -107,28 +110,33 @@ def load_stream_settings(path: Path, budget: float) -> Dict:
             "val_fa_per_hour": round(op["val_fa_per_hour"], 2), "unreachable": "note" in op}
 
 
-def load_boost_settings(path: Path, budget: float) -> Dict:
-    """Experiment 5's validation choice (judge, smoothing) and its operating point for `budget`."""
+def load_boost_settings(path: Path, budget: float, name: str = "stream_boost", folder: Path = BOOST_DIR) -> Dict:
+    """Experiment 5's (or 6's) validation choice (judge, smoothing) and its operating point for `budget`."""
     if not path.exists():
-        raise SystemExit(f"{path} not found: run shealert_audio_pipeline/custom/stream_boost.py first")
+        raise SystemExit(f"{path} not found: run shealert_audio_pipeline/custom/{name}.py first")
     v = json.loads(path.read_text())
     c, op = v["chosen"], v["operating_points"][v["chosen_on_validation"]][f"{budget:g}"]
-    return {"key": f"stream_boost|{v['chosen_on_validation']}", "confirmer": "boost", "head": c["head"], "smooth": int(c["smooth"]),
+    return {"key": f"{name}|{v['chosen_on_validation']}", "confirmer": "boost", "head": c["head"], "smooth": int(c["smooth"]),
+            "folder": folder,
             "gate": None, "threshold": float(op["threshold"]), "k": int(op["k"]), "n": int(op["n"]), "budget": budget,
             "val_recall_pct": round(100 * op["val_recall"], 1), "val_fa_per_hour": round(op["val_fa_per_hour"], 2),
             "unreachable": "note" in op}
 
 
 class BoostJudge:
-    """Experiment 5's judge: Ridge, MLP, or their mean ('ens'), on YAMNet + short-window Whisper features."""
+    """Experiments 5/6 judge: Ridge, MLP(s), or their mean ('ens'), on YAMNet + short-window Whisper features.
+    Several MLP files (experiment 6's 'bag', boost_mlp_seed*.keras) are averaged first."""
 
     def __init__(self, head: str, folder: Path = BOOST_DIR):
-        self.ridge = self.mlp = None
+        self.ridge, self.mlps = None, []
         if head in ("ridge", "ens"):
             self.ridge = Dense(folder / "boost_ridge_dense.npz")
-        if head in ("mlp", "ens"):
+        if head in ("mlp", "bag", "ens"):
             import tensorflow as tf
-            self.mlp = tf.keras.models.load_model(folder / "boost_mlp.keras")
+            files = sorted(folder.glob("boost_mlp*.keras"))
+            if not files:
+                raise SystemExit(f"no boost_mlp*.keras in {folder}: run the training script with --score-test first")
+            self.mlps = [tf.keras.models.load_model(f) for f in files]
             sc = np.load(folder / "boost_mlp_scaler.npz")
             self.mean, self.scale = sc["mean"], sc["scale"]
 
@@ -136,8 +144,9 @@ class BoostJudge:
         ps = []
         if self.ridge is not None:
             ps.append(self.ridge.proba(x))
-        if self.mlp is not None:
-            ps.append(np.asarray(self.mlp((np.asarray(x) - self.mean) / self.scale, training=False), np.float64))
+        if self.mlps:
+            xs = (np.asarray(x) - self.mean) / self.scale
+            ps.append(np.mean([np.asarray(m(xs, training=False), np.float64) for m in self.mlps], axis=0))
         return np.mean(ps, axis=0)
 
 
@@ -165,7 +174,7 @@ class Detector:
         self.yamnet = load_yamnet_backbone(yamnet_path)
         self.smoother = Smoother(s.get("smooth", 1))
         if s["confirmer"] == "boost":
-            self.stage1, self.stage2 = None, BoostJudge(s["head"])
+            self.stage1, self.stage2 = None, BoostJudge(s["head"], s.get("folder", BOOST_DIR))
         elif s["confirmer"] == "stream_concat":
             if not STREAM_NPZ.exists():
                 raise SystemExit(f"{STREAM_NPZ} not found: run shealert_audio_pipeline/custom/stream_whisper.py --score-test first")
@@ -296,9 +305,9 @@ def main() -> int:
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--mic", action="store_true", help="listen to the laptop microphone (Ctrl+C to stop)")
     src.add_argument("--wav", type=Path, help="run a recording (wav, mp3, m4a, ...) through the detector")
-    ap.add_argument("--detector", choices=["boost", "stream", "two_stage"], default="boost",
-                    help="boost = experiment 5 (default); stream = experiment 4 (YAMNet + Whisper on every voice window); "
-                         "two_stage = experiment 3")
+    ap.add_argument("--detector", choices=["mix", "boost", "stream", "two_stage"], default="boost",
+                    help="mix = experiment 6; boost = experiment 5 (default); stream = experiment 4 (YAMNet + Whisper on "
+                         "every voice window); two_stage = experiment 3")
     ap.add_argument("--budget", type=float, default=10.0, choices=[0.5, 1.0, 2.0, 5.0, 10.0, 30.0],
                     help="false alarms per hour the operating point was fitted for on validation streams")
     ap.add_argument("--candidate", default=None, help="two_stage only: a candidate key from two_stage_validation.json")
@@ -306,11 +315,15 @@ def main() -> int:
     ap.add_argument("--stream-settings", type=Path, default=STREAM_SETTINGS, help="stream only")
     ap.add_argument("--device", default=None, help="DirectShow microphone name (default: the first one ffmpeg lists)")
     ap.add_argument("--no-sound", action="store_true", help="no beep on an alarm")
-    ap.add_argument("--yamnet-path", default=None)
+    ap.add_argument("--yamnet-path", default=None, help="YAMNet SavedModel folder (default: the local copy from the "
+                    "handoff zip if present, else downloaded with kagglehub)")
     args = ap.parse_args()
+    if args.yamnet_path is None and LOCAL_YAMNET.exists():
+        args.yamnet_path = str(LOCAL_YAMNET)
 
-    if args.detector == "boost":
-        s = load_boost_settings(BOOST_SETTINGS, args.budget)
+    if args.detector in ("boost", "mix"):
+        s = (load_boost_settings(BOOST_SETTINGS, args.budget) if args.detector == "boost"
+             else load_boost_settings(MIX_SETTINGS, args.budget, name="stream_mix", folder=MIX_DIR))
         print(f"Detector: {s['key']} (YAMNet + Whisper on every voice window, judge '{s['head']}', smoothing over "
               f"{s['smooth']} windows) | budget {s['budget']:g} false alarms/h | threshold {s['threshold']:.4f} | "
               f"alarm when {s['k']} of the last {s['n']} windows pass")

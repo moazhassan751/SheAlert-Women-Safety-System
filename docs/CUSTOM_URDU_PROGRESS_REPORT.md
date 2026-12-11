@@ -1,6 +1,6 @@
 # SheAlert audio module: progress report on the custom Urdu data (December 2026)
 
-**Status date:** 2026-12-07
+**Status date:** 2026-12-10
 **Scope:** Module 3, audio distress detection. It covers everything done since the Stage 1 public-data model (`docs/CURRENT_MODEL_STATUS.md`): an audit and code review, bug fixes, a pipeline for our own Urdu recordings, four Kaggle runs, a real-time (stream) evaluation, a local YAMNet + Whisper comparison and a continuous-listening model that checks every window (section 5.7).
 **Rule used throughout:** every number below comes from a saved result file listed in section 9. Bad numbers are reported, not hidden.
 
@@ -238,6 +238,37 @@ We trained the Ridge head on windows cut from simulated **training** streams (fo
 - **The catch:** the stream model loses the ability to tell Normal speech from Aggression; Normal recall falls to 3 %. It has turned into a "something vocal is happening" detector.
 - **What follows:** use both models together. The stream model listens continuously as a cheap first stage, and the 63.1 % clip model decides whether it was really Distress. This is experiment 3 (section 7). Neither model is changed in the app yet.
 
+### 5.9 Experiment 6: more varied practice audio, five networks voting (2026-12-10; details in `CHANGELOG.md`)
+
+**What changed** (no new recordings):
+- 8 h more simulated practice audio with wider changes on every class alike:
+  - voices higher or lower and faster or slower;
+  - phone-mic clipping, dropouts and echo;
+  - louder backgrounds, and phrases closer together.
+- Five small neural networks plus the Ridge model voting.
+- Also tried: counting confusing windows extra. That was not chosen.
+
+**How it was judged:** chosen on validation and scored once on the frozen test streams.
+- Validation score: 73.6 against experiment 5's 71.47. The adoption bar was 73.47, so it passed narrowly.
+- The experiment 5 reference was reproduced exactly inside the grid (68.9).
+
+| Frozen test streams (2.67 h, 72 emergencies) | Experiment 5 | Experiment 6 |
+|---|---|---|
+| **Strict:** emergencies caught | **62.5 %** | 58.3 % [46.1–69.8] |
+| Strict: false alarms / precision | **0 / 100 %** | 1 / 97.7 % |
+| **Medium:** emergencies caught | **80.6 %** | 79.2 % [68.0–87.8] |
+| Medium: false alarms / precision | **5 / 92.3 %** | 6 / 90.6 % |
+| **Loose:** emergencies caught | 88.9 % | 88.9 % |
+| Loose: false alarms / precision | **16 / 80.7 %** | 28 / 70.5 % |
+| 3-second pieces correctly labelled (speech, 3 classes) | 83.6 % | **87.6 %** |
+
+**Result:**
+- **No gain in alarms.** The validation gain did not hold on the frozen test. The new model labels single 3-second pieces better, but it raises the same or slightly worse alarms, with more false alarms at the loose setting.
+- **Experiment 5 stays the laptop demo's default.** It is equal or better on alarms, and it is 5× smaller: 1 network instead of 5.
+- Experiment 6 is available with `--detector mix`.
+- **Not shipped.**
+- **What this shows:** changing the practice audio and the judges has reached its limit on these recordings. The next real gains need new information: a stronger Whisper model, or real shouted or screamed recordings (section 7).
+
 ### 5.8 Experiment 5: harder practice audio, two judges voting, smoothing (2026-12-07; details in `CHANGELOG.md`)
 
 **What changed** (no new recordings):
@@ -350,7 +381,7 @@ We trained the Ridge head on windows cut from simulated **training** streams (fo
 ## 7. Next steps (ranked)
 
 1. **Re-recorded test.** Play 60 frozen test clips through a speaker and record them on the demo phone at 0.5 m and 2.5 m, quiet and noisy. The playlist generator and scorer are ready; see `SPEAKER_RERECORD_PROTOCOL.md`.
-2. **Two-stage detector (experiment 3).** The stream-trained model raises a candidate and the clip model confirms Distress. Everything is chosen on validation streams. Notebook 05 showed that each stage fixes the other's weakness. **Done (section 5.6)** with the YAMNet + Whisper confirmer: about 3× the stream recall. **Superseded by experiment 4 (section 5.7):** the gate is removed, and one YAMNet + Whisper model trained on continuous audio checks every window (50 % at about 0.4 false alarms per hour on the test streams). **Next:** test on a phone, and real recordings with real background noise and shouting.
+2. **Two-stage detector (experiment 3).** The stream-trained model raises a candidate and the clip model confirms Distress. Everything is chosen on validation streams. Notebook 05 showed that each stage fixes the other's weakness. **Done (section 5.6)** with the YAMNet + Whisper confirmer: about 3× the stream recall. **Superseded by experiment 4 (section 5.7):** the gate is removed, and one YAMNet + Whisper model trained on continuous audio checks every window (50 % at about 0.4 false alarms per hour on the test streams). **Next:** test on a phone, and real recordings with real background noise and shouting. Experiment 5 (section 5.8) is the best so far. Experiment 6 (section 5.9) showed that more simulated variety and more judges no longer help; the next gain needs a stronger Whisper (base) or real shouted recordings.
 3. **Keyword spotting** for the actual alarm phrases. Detectors built for fixed phrases reach much lower false-alarm rates than general sound classifiers. This is an architecture change for after the 60 % demo, and it needs more phrase recordings (`docs/STAGE2_FIELD_COLLECTION_PROTOCOL.md`).
 4. **Live-device recording** for the final submission (`RECORDING_PROTOCOL.md`): consented normal-life audio for false alarms per hour, plus phrases from speakers not in the dataset.
 5. **Android:** compile the fixed Kotlin, run the TFLite model on the phone, and measure real latency and battery.
@@ -386,6 +417,7 @@ We trained the Ridge head on windows cut from simulated **training** streams (fo
 | Hard-negative results and window scores (notebook 04) | `kaggle_custom/results_hardneg_latest/` (first run: `results_hardneg/`) |
 | YAMNet + Whisper code and tests | `custom/whisper_extract.py`, `custom/whisper_compare.py`, `tests/test_whisper_features.py` |
 | Best continuous-listening detector (section 5.8), full statistics | `custom/stream_boost.py`, `custom/stream_stats.py`, `output/stream_boost/` (models not in git) |
+| Experiment 6, varied audio + five networks (section 5.9, no alarm gain) | `custom/stream_mix.py`, `output/stream_mix/` (models not in git); statistics in `output/stream_boost/full_test_stats.json` |
 | Continuous-listening model on every window (section 5.7) | `custom/stream_whisper.py`, `output/stream_whisper/` (head weights in `models/`, not in git) |
 | Two-stage detector (section 5.6) and laptop live demo | `custom/two_stage.py`, `output/two_stage/`, `demo/live_listen.py` |
 | Whisper keyword check (section 4.2, rejected) | `custom/whisper_keywords.py`, `output/whisper_keywords_tiny/keyword_results.json` |

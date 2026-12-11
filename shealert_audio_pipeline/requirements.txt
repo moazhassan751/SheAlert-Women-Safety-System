@@ -8,3 +8,5 @@ scipy>=1.11
 tqdm>=4.66
 webrtcvad>=2.0.10
 kagglehub>=0.3
+openai-whisper>=20240930
+torch>=2.2
