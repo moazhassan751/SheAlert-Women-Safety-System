@@ -3,6 +3,22 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-11: teammate could not run live_listen.py: setup fixes and a live-demo zip
+
+**Why (found by cloning the pushed branch into an empty folder):**
+- `requirements.txt` lacked `openai-whisper` and `torch`, which `live_listen.py` and the Whisper features import.
+- Git does not hold the saved judge files (`.npz`, `.keras`) or the YAMNet SavedModel, so a fresh clone had 4 missing files; YAMNet would have been downloaded from the internet.
+
+**Changed:**
+- `shealert_audio_pipeline/requirements.txt`: + `openai-whisper`, `torch`.
+- `demo/live_listen.py`: uses `kaggle_custom/package/yamnet_savedmodel` by default when it exists.
+- New `demo/check_live_demo.py`: lists missing packages, files, ffmpeg and the Whisper cache; installs nothing.
+- New `kaggle_custom/make_live_demo_zip.py` and `docs/LIVE_DEMO_SETUP.md`.
+- `shealert-live-demo.zip` (134 MB, git-ignored, no audio): the saved judge files of all four detectors, the YAMNet SavedModel and the checksum-verified Whisper tiny weights.
+
+**Verified:** a clean clone of the branch + the zip, nothing else: `check_live_demo.py` ready; default (experiment 5) 1 alarm at 7.5 s, `--detector mix` 1 at 8.0 s, `--detector stream` 1 at 7.0 s, `--detector two_stage` 0 on the 25 s check file.
+`--mic` needs Windows (ffmpeg DirectShow); use `--wav` elsewhere.
+
 ## 2026-12-10: experiment 6, varied training audio + hard-example weights + 5-network MLP vote (adopted on validation; no alarm gain on the frozen test; experiment 5 stays the demo default)
 
 **New files:**
