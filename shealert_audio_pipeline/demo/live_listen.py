@@ -51,6 +51,7 @@ STREAM_SETTINGS = OUT / "stream_whisper" / "stream_whisper_validation.json"
 STREAM_NPZ = OUT / "stream_whisper" / "models" / "stream_concat_ridge_dense.npz"
 BOOST_SETTINGS = OUT / "stream_boost" / "stream_boost_validation.json"
 BOOST_DIR = OUT / "stream_boost" / "models"
+LOCAL_YAMNET = REPO / "kaggle_custom" / "package" / "yamnet_savedmodel"  # from the handoff zip; else YAMNet is downloaded
 MIX_SETTINGS = OUT / "stream_mix" / "stream_mix_validation.json"
 MIX_DIR = OUT / "stream_mix" / "models"
 
@@ -314,8 +315,11 @@ def main() -> int:
     ap.add_argument("--stream-settings", type=Path, default=STREAM_SETTINGS, help="stream only")
     ap.add_argument("--device", default=None, help="DirectShow microphone name (default: the first one ffmpeg lists)")
     ap.add_argument("--no-sound", action="store_true", help="no beep on an alarm")
-    ap.add_argument("--yamnet-path", default=None)
+    ap.add_argument("--yamnet-path", default=None, help="YAMNet SavedModel folder (default: the local copy from the "
+                    "handoff zip if present, else downloaded with kagglehub)")
     args = ap.parse_args()
+    if args.yamnet_path is None and LOCAL_YAMNET.exists():
+        args.yamnet_path = str(LOCAL_YAMNET)
 
     if args.detector in ("boost", "mix"):
         s = (load_boost_settings(BOOST_SETTINGS, args.budget) if args.detector == "boost"
