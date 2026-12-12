@@ -144,7 +144,9 @@ def choose(agg, budget):
     best = None
     for key, g in agg.groupby(KEY, sort=False):
         p = pooled(g)
-        cand = (p["fa_per_h_everyday"] <= budget, _score(p), -p["fa_per_h_everyday"])
+        ok = p["fa_per_h_everyday"] <= budget
+        # feasible settings: best score, then fewer false alarms; if NOTHING meets the budget: fewest false alarms
+        cand = (ok, _score(p) if ok else -p["fa_per_h_everyday"], -p["fa_per_h_everyday"])
         if best is None or cand > best[0]:
             best = (cand, key, p)
     return best[1], best[2]
@@ -190,6 +192,11 @@ def model_probs(probs, seeds):
         for e, members in ENSEMBLES.items():
             if all((x, s) in probs for x in members):
                 yield e, s, np.mean([probs[(x, s)] for x in members], 0)
+    if len(seeds) > 1:            # seed ensembles: the same model trained with every seed, averaged (one evaluation, seed -1)
+        for m in have:
+            yield f"{m}_x{len(seeds)}seeds", -1, np.mean([probs[(m, s)] for s in seeds], 0)
+        if {"cnn", "lstm"} <= set(have):
+            yield f"cnn+lstm_x{len(seeds)}seeds", -1, np.mean([probs[(x, s)] for x in ("cnn", "lstm") for s in seeds], 0)
 
 
 def analyse(table, probs, names, stride_s, out, log=print):
@@ -204,6 +211,9 @@ def analyse(table, probs, names, stride_s, out, log=print):
         crows.append(event_counts(groups, P, nid, stride_s).assign(model=m, seed=s))
         log(f"  analysed {m} seed {s}")
     wres, counts = pd.DataFrame(wrows), pd.concat(crows, ignore_index=True)
+    # a seed ensemble is evaluated once (seed -1), a per-seed model once per seed: weight the ensemble by the number of
+    # seeds so every setting carries the same weight per fold when folds are pooled
+    counts.loc[counts.seed == -1, COUNTS] *= len(seeds)
     agg = counts.groupby(["fold"] + KEY, as_index=False)[COUNTS].sum()          # seeds summed = averaged rates
     picks, nested = nested_select(agg)
 

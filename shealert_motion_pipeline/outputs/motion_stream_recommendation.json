@@ -1,0 +1,124 @@
+{
+ "note": "Deploy the setting chosen on ALL folds; quote the nested (held-out) numbers, not the all-fold ones.",
+ "baseline": {
+  "setting": {
+   "model": "lstm",
+   "smooth": 1,
+   "k": 1,
+   "m": 1,
+   "thr": "argmax"
+  },
+  "pooled": {
+   "threat_recall": 0.987037037037037,
+   "threat_recs": 540,
+   "fall_recall": 0.9995654063450674,
+   "fall_recs": 2301,
+   "fa_per_h_everyday": 150.84865264569902,
+   "fa_per_h_own_normal": 224.6326102169349,
+   "fa_per_h_mobiact": 147.0348868753738,
+   "everyday_hours": 48.45916666666643,
+   "threat_first_alarm_s": 0.6360225140712945
+  }
+ },
+ "budgets": [
+  {
+   "budget_fa_per_h": 60.0,
+   "setting": {
+    "model": "cnn+lstm_x3seeds",
+    "smooth": 3,
+    "k": 2,
+    "m": 3,
+    "thr": "0.6"
+   },
+   "all_fold_metrics": {
+    "threat_recall": 0.95,
+    "threat_recs": 540,
+    "fall_recall": 0.9960886571056062,
+    "fall_recs": 2301,
+    "fa_per_h_everyday": 59.43148011212218,
+    "fa_per_h_own_normal": 137.29881035689291,
+    "fa_per_h_mobiact": 55.40665183657997,
+    "everyday_hours": 48.45916666666643,
+    "threat_first_alarm_s": 1.976608187134503
+   },
+   "heldout_estimate": {
+    "budget": 60.0,
+    "threat_recall": 0.9462962962962963,
+    "threat_recs": 540.0,
+    "fall_recall": 0.9991308126901347,
+    "fall_recs": 2301.0,
+    "fa_per_h_everyday": 57.47106670564593,
+    "fa_per_h_own_normal": 159.55213435969208,
+    "fa_per_h_mobiact": 52.19467201996663,
+    "everyday_hours": 48.45916666666643,
+    "threat_first_alarm_s": 2.4383561643835616
+   }
+  },
+  {
+   "budget_fa_per_h": 20.0,
+   "setting": {
+    "model": "rf",
+    "smooth": 3,
+    "k": 2,
+    "m": 3,
+    "thr": "0.7"
+   },
+   "all_fold_metrics": {
+    "threat_recall": 0.7814814814814814,
+    "threat_recs": 540,
+    "fall_recall": 0.9882659713168188,
+    "fall_recs": 2301,
+    "fa_per_h_everyday": 19.10887173049484,
+    "fa_per_h_own_normal": 117.98460461861441,
+    "fa_per_h_mobiact": 13.998155281862154,
+    "everyday_hours": 48.45916666666643,
+    "threat_first_alarm_s": 1.7535545023696681
+   },
+   "heldout_estimate": {
+    "budget": 20.0,
+    "threat_recall": 0.7388888888888889,
+    "threat_recs": 540.0,
+    "fall_recall": 0.9548022598870056,
+    "fall_recs": 2301.0,
+    "fa_per_h_everyday": 22.658251792746583,
+    "fa_per_h_own_normal": 98.25052484254724,
+    "fa_per_h_mobiact": 18.751017307796744,
+    "everyday_hours": 48.45916666666643,
+    "threat_first_alarm_s": 2.045112781954887
+   }
+  },
+  {
+   "budget_fa_per_h": 6.0,
+   "setting": {
+    "model": "rf_x3seeds",
+    "smooth": 1,
+    "k": 1,
+    "m": 1,
+    "thr": "0.9"
+   },
+   "all_fold_metrics": {
+    "threat_recall": 0.6944444444444444,
+    "threat_recs": 540,
+    "fall_recall": 0.9752281616688396,
+    "fall_recs": 2301,
+    "fa_per_h_everyday": 5.633609052294915,
+    "fa_per_h_own_normal": 54.16375087473757,
+    "fa_per_h_mobiact": 3.1251695512994577,
+    "everyday_hours": 48.45916666666643,
+    "threat_first_alarm_s": 2.152
+   },
+   "heldout_estimate": {
+    "budget": 6.0,
+    "threat_recall": 0.6944444444444444,
+    "threat_recs": 540.0,
+    "fall_recall": 0.9608865710560626,
+    "fall_recs": 2301.0,
+    "fa_per_h_everyday": 7.614658389365655,
+    "fa_per_h_own_normal": 65.50034989503149,
+    "fa_per_h_mobiact": 4.622646627963781,
+    "everyday_hours": 48.45916666666643,
+    "threat_first_alarm_s": 1.744
+   }
+  }
+ ]
+}

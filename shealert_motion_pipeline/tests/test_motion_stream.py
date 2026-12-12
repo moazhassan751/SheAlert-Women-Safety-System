@@ -86,6 +86,8 @@ def test_budget_respected_when_feasible():
     assert key[0] == "quiet"
     key, _ = M.choose(pd.DataFrame(rows), 1000.0)
     assert key[0] == "loud"
+    key, _ = M.choose(pd.DataFrame(rows), 0.1)      # nothing meets the budget: the quietest setting, not the best recall
+    assert key[0] == "quiet"
 
 
 # ------------------------------------------------------------------ end to end on synthetic recordings
