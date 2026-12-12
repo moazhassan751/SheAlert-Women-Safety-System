@@ -171,15 +171,64 @@ Built-in TFLite ops only (no Flex). Export needed an unrolled LSTM with batch 1 
 Equivalence check on 800 windows: TFLite and the Python pipeline agree on the predicted class 100 %, max probability difference 1.1e-5.
 The app still has to deliver evenly spaced 50 Hz windows in these units (and ideally the same ~20 Hz low-pass); see model_card.json "app_must_provide".
 
-## 19. Planned (written, NOT yet run on the real data): stream-level alerting without new recordings (src/motion_stream_experiment.py)
-Question: how many real threats/falls raise an alarm, and how many false alarms per hour of everyday motion, when the app sees one
-window per second? Window-level F1 does not answer this. Training is identical to setup D (RF) / section 16 (CNN, LSTM).
-New evaluation: every held-out recording is replayed as a stream of ALL its windows (own recordings incl. calm edges and capped
-windows; MobiAct falls incl. standing before / lying after; MobiAct everyday recordings in full). Settings compared:
-model (rf, cnn, lstm, cnn+lstm, rf+cnn+lstm mean), trailing mean over 1 or 3 windows, alarm rule 1-of-1 / 2-of-3 / 3-of-3,
-threshold on p(not Normal) (argmax, 0.5-0.9), 10 s refractory. Selection is nested over the 6 folds (chosen on 5, scored on the
-6th) under false-alarm budgets of 60, 20 and 6 per hour; the pooled held-out numbers are the ones to quote.
-The window-level table must reproduce sections 14/16 (sanity check). Held-out per-window probabilities are saved
-(outputs/motion_stream_oof.npz, motion_stream_oof_table.csv.gz) so the analysis can be redone without the data (--from-oof).
-Status 2026-12-12: code + 8 tests on synthetic recordings (tests/test_motion_stream.py, incl. an end-to-end RF/CNN/LSTM run)
-pass; the laptop that wrote it has no motion data. Run: python -m src.motion_stream_experiment  (about 1-2 h, 3 seeds).
+## 19. Smoothing over consecutive windows (src/smoothing_experiment.py, outputs/smoothing_log.txt)
+Question: does averaging the LSTM's probabilities over the last k windows (causal, 1 window = 1 s step; what the app can do) help?
+Same setup D, folds, data and LSTM as section 16 (LSTM only, 3 seeds, fixed 25 epochs). k = 1 reproduces section 16 (4-class F1 0.687).
+Windows count as consecutive only when their starts differ by the stride (50); a gap or a new recording restarts the average.
+
+| | k=1 | k=2 | k=3 | k=5 | k=8 |
+|---|---|---|---|---|---|
+| 4-class macro-F1 | 0.687 | 0.701 | 0.707 | 0.709 | 0.709 |
+| own 3-class macro-F1 | 0.615 | 0.621 | 0.625 | 0.626 | 0.626 |
+| Normal vs threat macro-F1 | 0.808 | 0.820 | 0.823 | 0.821 | 0.819 |
+| recall Struggle / Forced | 0.518 / 0.637 | 0.523 / 0.634 | 0.533 / 0.643 | 0.544 / 0.645 | 0.550 / 0.644 |
+| recall Normal / Fall | 0.743 / 0.901 | 0.756 / 0.944 | 0.754 / 0.954 | 0.752 / 0.956 | 0.751 / 0.956 |
+
+- Gain is modest (+0.02 macro-F1, about one seed standard deviation of 0.014-0.018) but consistent: 5 of 6 test people improve. S06 gets slightly worse at k >= 3 (0.576 -> 0.554 at k = 8).
+- Most of the gain is reached at k = 3; Fall recall improves most (0.90 -> 0.95). Struggle recall stays weak (0.52 -> 0.54).
+- Limitation of this run: the MobiAct everyday windows had been thinned to <= 40 per recording, so long activities (walking) were not consecutive and were never smoothed (the unchanged 23.0 % walking figure is an artefact). Section 20 fixes this.
+
+## 20. Continuous everyday activity: false alarms with and without smoothing (src/continuous_check.py, outputs/continuous_log.txt)
+Same models, but the held-out people's MobiAct everyday recordings are windowed WITHOUT the 40-window cap (53,294 windows = 14.8 h per seed).
+An alert = top class Struggle/Forced (or Fall) for >= 3 windows in a row. Walking, pooled over 3 seeds:
+
+| | k=1 | k=3 | k=5 |
+|---|---|---|---|
+| walking windows flagged as threat | 23.0 % | 20.6 % | 18.9 % |
+| false threat alerts per hour of walking | 69.6 | 48.4 | 28.4 |
+
+- All everyday activity pooled: threat alerts per hour 28.5 / 23.6 / 16.3; windows flagged 10.4 / 8.9 / 8.1 %.
+- Walking errors persist for stretches (a person's gait keeps looking like a struggle), so averaging removes only short blips.
+- Stairs up ~17-20 threat alerts/h; car step-in/out (CSI, CSO) 80+ threat and 100+ Fall alerts/h (short recordings, so noisy). Standing 0.6 %, sitting 0.1 %, jumping 0.6 % of windows flagged.
+- With the "3 in a row" rule on top, smoothing can INCREASE Fall alerts (e.g. sitting down on a chair 6.8 -> 18.8 per hour): it turns one-off blips into longer runs. Alert rule and smoothing must be designed together.
+- The probabilities of sections 19 and 20 come from identical models (max difference 1e-6, CSV rounding), so the two result files can be combined.
+
+## 21. Operating point: threat detection against false alerts (src/operating_point.py, outputs/operating_point_log.txt)
+Alert = smoothed threat score P(Struggle)+P(Forced) >= theta. Detection = share of own Struggle/Forced recordings (180 per seed) with at least one alert
+in the event (lenient: any alert in the ~10 s event). False alerts = alert starts per hour of everyday activity. For each held-out fold, theta was chosen
+as the lowest value meeting a false-alert target on the OTHER folds only. Pooled over 6 folds x 3 seeds, k = 3:
+
+| target false alerts/h | actual false alerts/h (everyday) | recordings detected | Struggle | Forced | own Normal (kameez) false/h |
+|---|---|---|---|---|---|
+| 20 | 23.6 | 81 % | 83 % | 79 % | 80.8 |
+| 10 | 11.4 | 69 % | 67 % | 72 % | 49.0 |
+| 5 | 7.2 | 62 % | 53 % | 70 % | 35.9 |
+| 2 | 4.3 | 57 % | 47 % | 66 % | 24.2 |
+| 1 | 2.7 | 56 % | 46 % | 66 % | 22.7 |
+
+- k = 1 cannot go below ~16 false alerts/h even at theta = 0.99 (probabilities saturate near 1; grid stops at 0.99); k = 5 is no better than k = 3.
+- Targets are exceeded in practice because thresholds chosen on other people do not transfer exactly. Std over seeds of the detection rate: 0.02-0.07.
+- Conclusion: **no good operating point for the motion model alone.** About 7 false alerts/h (one per ~8 min of everyday activity) buys 62 % detection.
+  The motion score is a signal for the fusion engine (smoothed score, k = 3, threshold as a parameter), not an alarm.
+- Caveats: the 14.8 h of everyday data is mostly walking and standing (a real day has more idle time, so real per-hour rates are probably lower);
+  own Normal (kameez pocket) is much worse than MobiAct (trouser pocket), consistent with the placement mismatch in section 13; only 6 threat people, all in trousers.
+- Confirmed by the user (2026-12-05): Struggle/Forced recordings S01-S06 were in trousers; own Normal in a kameez pocket.
+
+## 22. Open (code written, NOT run on the real data): alarm rules over several windows and a model average (src/motion_stream_experiment.py)
+Sections 19-21 (smoothing, continuous everyday check, operating point) already answer most of the question this script was written for, and
+they conclude that the motion LSTM alone has no good operating point (about 62 % detection at about 7 false alerts/h). What this script
+adds on top is still untested: (a) a "k of the last m windows" alarm rule instead of "k in a row", (b) averaging the existing RF, CNN and
+LSTM, (c) one nested selection over all settings under false-alarm budgets, with the held-out per-window predictions saved. It uses the same
+training as setup D and replays every held-out recording as a stream. Expect small gains only; it is optional and should NOT delay the app
+or the presentation. Status 2026-12-12: 8 tests on synthetic recordings pass (tests/test_motion_stream.py); never run on the real data.
+Run (about 1-2 h, 3 seeds): python -m src.motion_stream_experiment

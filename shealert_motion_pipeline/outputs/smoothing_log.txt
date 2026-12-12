@@ -1,0 +1,44 @@
+windows: 4804 kept + 24410 MobiAct everyday; epochs 25, seeds 3
+seed 0 fold S01 trained
+seed 0 fold S02 trained
+seed 0 fold S03 trained
+seed 0 fold S04 trained
+seed 0 fold S05 trained
+seed 0 fold S06 trained
+seed 1 fold S01 trained
+seed 1 fold S02 trained
+seed 1 fold S03 trained
+seed 1 fold S04 trained
+seed 1 fold S05 trained
+seed 1 fold S06 trained
+seed 2 fold S01 trained
+seed 2 fold S02 trained
+seed 2 fold S03 trained
+seed 2 fold S04 trained
+seed 2 fold S05 trained
+seed 2 fold S06 trained
+
+=== Mean over 6 folds x 3 seeds; k = windows averaged (k=1: no smoothing, 1 window = 1 s step) ===
+k                    1      2      3      5      8
+macro_f1_4class  0.687  0.701  0.707  0.709  0.709
+macro_f1_own3    0.615  0.621  0.625  0.626  0.626
+binary_macro_f1  0.808  0.820  0.823  0.821  0.819
+recall_Struggle  0.518  0.523  0.533  0.544  0.550
+recall_Forced    0.637  0.634  0.643  0.645  0.644
+recall_Normal    0.743  0.756  0.754  0.752  0.751
+recall_Fall      0.901  0.944  0.954  0.956  0.956
+adl_threat       0.086  0.073  0.071  0.068  0.067
+walking_threat   0.230  0.230  0.230  0.230  0.230
+sitting_fall     0.151  0.116  0.115  0.115  0.115
+
+Std over seeds of 4-class macro-F1: {1: 0.018, 2: 0.014, 3: 0.014, 5: 0.016, 8: 0.016}
+
+4-class macro-F1 per fold:
+ k         1      2      3      5      8
+fold                                   
+S01   0.715  0.741  0.755  0.767  0.768
+S02   0.764  0.778  0.779  0.780  0.791
+S03   0.717  0.729  0.734  0.738  0.740
+S04   0.740  0.759  0.764  0.768  0.765
+S05   0.610  0.633  0.637  0.639  0.636
+S06   0.576  0.569  0.575  0.561  0.554

@@ -79,7 +79,7 @@ def _adl_windows(args):
     cap = w["max_windows_per_recording"]
     if len(starts) > cap:
         starts = [starts[i] for i in np.linspace(0, len(starts) - 1, cap).round().astype(int)]
-    return [x[s:s + w["size"]] for s in starts], [dict(subject_id=sid, activity=code, trial=trial) for _ in starts]
+    return [x[s:s + w["size"]] for s in starts], [dict(subject_id=sid, activity=code, trial=trial, start=s) for s in starts]
 
 
 def load_adl_windows(cfg):

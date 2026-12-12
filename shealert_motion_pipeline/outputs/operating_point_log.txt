@@ -1,0 +1,32 @@
+k=1 done
+k=3 done
+k=5 done
+
+=== Threshold chosen on the other folds, applied to the held-out fold; pooled over 6 folds x 3 seeds ===
+(target = wanted false alerts per hour of everyday activity; detect = share of own threat recordings with >= 1 alert)
+          theta(mean)  detect_all  detect_Struggle  detect_Forced  false/h everyday  false/h walking  false/h own Normal
+k target                                                                                                                
+1 1             0.990       0.667            0.619          0.715            15.919           33.907              70.202
+  2             0.990       0.667            0.619          0.715            15.919           33.907              70.202
+  5             0.990       0.667            0.619          0.715            15.919           33.907              70.202
+  10            0.990       0.667            0.619          0.715            15.919           33.907              70.202
+  20            0.987       0.696            0.663          0.730            24.003           50.443              79.798
+3 1             0.990       0.559            0.459          0.659             2.702            6.184              22.727
+  2             0.989       0.569            0.474          0.663             4.301           10.492              24.242
+  5             0.984       0.619            0.533          0.704             7.160           14.938              35.859
+  10            0.971       0.693            0.667          0.719            11.393           23.137              48.990
+  20            0.922       0.807            0.830          0.785            23.552           51.277              80.808
+5 1             0.989       0.494            0.396          0.593             2.972            5.767              19.697
+  2             0.988       0.500            0.400          0.600             3.625            7.018              20.707
+  5             0.974       0.604            0.552          0.656             6.462           11.395              34.848
+  10            0.941       0.713            0.719          0.707            12.114           21.400              58.081
+  20            0.821       0.826            0.856          0.796            20.040           30.155              90.909
+
+Recordings per seed: 180 | everyday hours per seed: 14.8
+
+Std over seeds of detect_all:
+ target     1      2      5      10     20
+k                                        
+1       0.039  0.039  0.039  0.039  0.022
+3       0.042  0.050  0.017  0.070  0.033
+5       0.055  0.045  0.052  0.031  0.069
