@@ -1,0 +1,61 @@
+SIMULATED pairing of held-out audio streams and held-out motion recordings, assuming audio and motion are independent in everyday life; not a live-device test
+1042 policy settings; motion model: rf (mean of 3 seeds)
+val: 4 audio streams (4.00 h, 156 Distress events); motion ('S01', 'S02', 'S03'): 90 threat, 395 fall, 1275 everyday recordings
+  val: pairing 1/8 done (41s)
+  val: pairing 2/8 done (63s)
+  val: pairing 3/8 done (80s)
+  val: pairing 4/8 done (93s)
+  val: pairing 5/8 done (117s)
+  val: pairing 6/8 done (136s)
+  val: pairing 7/8 done (145s)
+  val: pairing 8/8 done (153s)
+test: 4 audio streams (2.67 h, 72 Distress events); motion ('S04', 'S05', 'S06'): 90 threat, 372 fall, 1155 everyday recordings
+  test: pairing 1/20 done (16s)
+  test: pairing 2/20 done (27s)
+  test: pairing 3/20 done (37s)
+  test: pairing 4/20 done (45s)
+  test: pairing 5/20 done (56s)
+  test: pairing 6/20 done (70s)
+  test: pairing 7/20 done (81s)
+  test: pairing 8/20 done (93s)
+  test: pairing 9/20 done (100s)
+  test: pairing 10/20 done (105s)
+  test: pairing 11/20 done (110s)
+  test: pairing 12/20 done (115s)
+  test: pairing 13/20 done (122s)
+  test: pairing 14/20 done (135s)
+  test: pairing 15/20 done (168s)
+  test: pairing 16/20 done (199s)
+  test: pairing 17/20 done (228s)
+  test: pairing 18/20 done (255s)
+  test: pairing 19/20 done (269s)
+  test: pairing 20/20 done (276s)
+
+TEST (SIMULATED pairing of held-out audio streams and held-out motion recordings, assuming audio and motion are independent in everyday life; not a live-device test)
+
+budget 1 per hour:
+  family  budget  recall_both  recall_audio_only  recall_motion_only  recall_fall  mean_recall_3  false_sos_per_h  false_checks_per_h  budget_met_on_val
+   audio     1.0         54.8               48.6                 0.0          0.0           34.5             0.00                 0.0               True
+  motion     1.0         15.7                0.1                13.5         76.0            9.8             0.47                 0.0               True
+      or     1.0         61.0               48.7                13.5         76.0           41.1             0.43                 0.0               True
+     and     1.0         42.0                1.3                 1.5          6.9           14.9             0.30                 0.0               True
+weighted     1.0         63.5               38.1                 0.1          0.1           33.9             0.00                 0.0               True
+  tiered     1.0         68.1               63.9                 0.0          0.0           44.0             0.04                 0.0               True
+
+budget 2 per hour:
+  family  budget  recall_both  recall_audio_only  recall_motion_only  recall_fall  mean_recall_3  false_sos_per_h  false_checks_per_h  budget_met_on_val
+   audio     2.0         67.4               62.5                 0.0          0.0           43.3             0.00                 0.0               True
+  motion     2.0         34.2                0.6                27.7         90.3           20.8             1.86                 0.0               True
+      or     2.0         71.5               62.6                13.5         76.0           49.2             0.43                 0.0               True
+     and     2.0         60.1                3.2                 2.6          8.2           21.9             0.84                 0.0               True
+weighted     2.0         70.9               47.3                 0.3          0.3           39.5             0.17                 0.0               True
+  tiered     2.0         68.1               63.9                 0.0          0.0           44.0             0.04                 0.0               True
+
+budget 5 per hour:
+  family  budget  recall_both  recall_audio_only  recall_motion_only  recall_fall  mean_recall_3  false_sos_per_h  false_checks_per_h  budget_met_on_val
+   audio     5.0         78.8               76.4                 0.6          0.5           51.9             1.50                0.00               True
+  motion     5.0         49.4                1.7                42.7         98.1           31.3             5.34                0.00               True
+      or     5.0         74.9               49.2                42.7         98.1           55.6             5.31                0.00               True
+     and     5.0         62.6                2.7                 2.9          8.2           22.7             0.88                0.00               True
+weighted     5.0         78.8               64.0                 0.8          0.7           47.9             0.75                0.00               True
+  tiered     5.0         76.0               64.2                25.2         94.2           55.1             0.04                0.77               True
