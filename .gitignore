@@ -64,3 +64,10 @@ CLAUDE.local.md
 # local environment and raw audio archive
 .venv/
 audio data set fyp.rar
+
+# teammate hand-off zips, unpacked live-demo bundle, scratch listings (regenerable, never commit)
+shealert-live-demo.zip
+shealert-experiment-caches.zip
+shealert-friend-handoff.zip
+_live_demo/
+complete_file_structure.txt
