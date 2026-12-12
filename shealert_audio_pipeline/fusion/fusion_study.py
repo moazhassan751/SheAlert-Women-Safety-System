@@ -351,7 +351,7 @@ def ci_rows(test_sum: pd.DataFrame, picks: pd.DataFrame) -> pd.DataFrame:
             row[f"recall_{sc}_ci95"] = clopper_pearson(int(round(r[f"recall_{sc}"] / 100 * n1)), n1)
             row[f"instant_sos_{sc}"] = round(r[f"instant_{sc}"], 1)
         row["mean_recall_3"] = round(r["select_score"], 1)
-        h1 = r["hours_per_pairing"]
+        h1 = float(r["hours_per_pairing"])
         row["false_sos_per_h"] = round(r["fa_per_h"], 2)
         lo, hi = poisson_ci(int(round(r["fa_per_h"] * h1)))
         row["false_sos_per_h_ci95"] = [round(float(lo) / h1, 2), round(float(hi) / h1, 2)]
