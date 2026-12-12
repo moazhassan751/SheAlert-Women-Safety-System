@@ -3,6 +3,14 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-12: motion stream-level alerting experiment (written and tested on synthetic data; NOT run on the real data yet)
+
+- **Why:** the motion model is scored per window (LSTM Normal-vs-threat 0.808), but the app sees one window per second and raises alarms. Smoothing, k-of-m alarm rules and averaging the existing RF/CNN/LSTM were never measured, and none of them needs new recordings.
+- **What:** `shealert_motion_pipeline/src/motion_stream_experiment.py`. Training is identical to setup D. Every held-out recording is replayed as a stream, including full MobiAct everyday recordings, and the script reports threat and fall recall per recording and everyday false alarms per hour. Settings are chosen with nested selection over the 6 folds under false-alarm budgets of 60, 20 and 6 per hour. It saves the held-out per-window predictions so the analysis can be redone without the data (`--from-oof`).
+- **Tests:** `tests/test_motion_stream.py`, 8 tests on synthetic recordings (alarm logic, nested selection never uses the held-out fold, budget, an end-to-end RF/CNN/LSTM run): 8 passed. Existing motion tests still need the data.
+- **To run** (on a laptop with `shealert_motion_pipeline/data/` and the MobiAct CSVs): `cd shealert_motion_pipeline && python -m src.motion_stream_experiment`. Then commit the `outputs/motion_stream_*` files (the `.npz` only if under 10 MB).
+- **Docs:** motion `findings.md` section 19; `TEAM_STATUS_AND_ROADMAP.md` motion numbers updated to the final setup D (they quoted the first 3-class baselines).
+
 ## 2026-12-12: informal live-microphone test of the default detector (experiment 5) on one laptop (not a measurement)
 
 - **Setup:** the default and `mix` detectors failed to load `boost_mlp*.keras` (saved with Keras 3.16.0, laptop had 3.11.3). Fixed with a local `.venv` (`--system-site-packages`, `keras>=3.16` only). `.venv` is git-ignored. Both detectors then ran on a 24.5 s test file.

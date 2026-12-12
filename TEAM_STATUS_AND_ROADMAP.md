@@ -21,7 +21,7 @@ An alarm needs several windows in a row to agree, so one noisy second cannot tri
 | Custom Urdu audio data and pipeline | **Done** | Speaker-disjoint, frozen test fold |
 | Continuous listening (alarms on a live stream) | **Works in simulation; best model chosen** | Simulated streams only, **not phone-tested** |
 | Laptop live demo (microphone) | **Done, runs on a second laptop with the zips** | Demo, not a measurement |
-| Motion (struggle detection) | **Data + baselines done; accuracy weak** | Leave-one-subject-out, about 0.71 macro-F1 |
+| Motion (struggle, forced movement, fall) | **Data + final LSTM (TFLite) done; accuracy moderate** | Leave-one-subject-out: Normal-vs-threat 0.81, 4-class 0.69 macro-F1 |
 | Late fusion (audio + motion) | Code exists; **not trained or tested on real paired data** | None |
 | PIN countdown + SOS payload | Kotlin classes exist; **never compiled or run on a phone** | None |
 | Android app, background service, SMS / Firebase | **Not done** (not in this repository) | None |
@@ -60,10 +60,15 @@ open risk is that nothing has been measured on a real phone in real surroundings
 ### 3.2 Motion (Modules 1-2, data side)
 
 - 226 phyphox recordings put on a common 50 Hz grid, with QC, windowing, leave-one-subject-out folds and augmentation (`shealert_motion_pipeline/`).
-- Baselines: random forest, LSTM, CNN. Normal-vs-threat macro-F1: **RF about 0.71**, LSTM 0.69 to 0.70, CNN 0.64 to 0.65.
+- First baselines (3 classes, raw features): Normal-vs-threat macro-F1 RF about 0.71, LSTM 0.69 to 0.70, CNN 0.64 to 0.65.
+- Final setup D (4 classes incl. MobiAct Fall, rotation-invariant input, balanced class weights, findings.md sections 14-16):
+  Normal-vs-threat macro-F1 **LSTM 0.808**, CNN 0.812, RF 0.792; 4-class 0.687 / 0.695 / 0.678; Fall recall LSTM about 0.90.
+  About 23 % of MobiAct everyday walking windows are flagged as a threat by the LSTM, so motion never alerts alone.
   Per person it is uneven: threat recall about 1.0 for four subjects but 0.20 and 0.46 for two.
 - Tested and found **not useful**: augmentation (same score), using the calm start of struggle recordings as "Normal", adding UCI HAR as extra Normal data.
-- Saved models: `models/motion_rf_v1`, `models/motion_lstm_v1` (with a `.tflite`). See `outputs/findings.md`.
+- Saved models: `models/motion_lstm_v1` (deployment, 323 kB `.tflite`, matches Python on 800 windows) and `models/motion_rf_v1` (backup). See `outputs/findings.md`.
+- Next (no new data needed): `src/motion_stream_experiment.py` replays each held-out recording as a stream and tests smoothing,
+  k-of-m alarm rules and an RF/CNN/LSTM average with nested selection. Written and tested on synthetic data; **not yet run on the real data**.
 
 ### 3.3 Android handover
 

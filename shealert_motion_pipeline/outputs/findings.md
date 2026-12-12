@@ -170,3 +170,16 @@ Built-in TFLite ops only (no Flex). Export needed an unrolled LSTM with batch 1 
 (run-time READ_VARIABLE error; NaN outputs) - recorded in model_card.json.
 Equivalence check on 800 windows: TFLite and the Python pipeline agree on the predicted class 100 %, max probability difference 1.1e-5.
 The app still has to deliver evenly spaced 50 Hz windows in these units (and ideally the same ~20 Hz low-pass); see model_card.json "app_must_provide".
+
+## 19. Planned (written, NOT yet run on the real data): stream-level alerting without new recordings (src/motion_stream_experiment.py)
+Question: how many real threats/falls raise an alarm, and how many false alarms per hour of everyday motion, when the app sees one
+window per second? Window-level F1 does not answer this. Training is identical to setup D (RF) / section 16 (CNN, LSTM).
+New evaluation: every held-out recording is replayed as a stream of ALL its windows (own recordings incl. calm edges and capped
+windows; MobiAct falls incl. standing before / lying after; MobiAct everyday recordings in full). Settings compared:
+model (rf, cnn, lstm, cnn+lstm, rf+cnn+lstm mean), trailing mean over 1 or 3 windows, alarm rule 1-of-1 / 2-of-3 / 3-of-3,
+threshold on p(not Normal) (argmax, 0.5-0.9), 10 s refractory. Selection is nested over the 6 folds (chosen on 5, scored on the
+6th) under false-alarm budgets of 60, 20 and 6 per hour; the pooled held-out numbers are the ones to quote.
+The window-level table must reproduce sections 14/16 (sanity check). Held-out per-window probabilities are saved
+(outputs/motion_stream_oof.npz, motion_stream_oof_table.csv.gz) so the analysis can be redone without the data (--from-oof).
+Status 2026-12-12: code + 8 tests on synthetic recordings (tests/test_motion_stream.py, incl. an end-to-end RF/CNN/LSTM run)
+pass; the laptop that wrote it has no motion data. Run: python -m src.motion_stream_experiment  (about 1-2 h, 3 seeds).
