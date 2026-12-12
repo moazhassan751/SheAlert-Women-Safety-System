@@ -3,6 +3,12 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-12: motion stream experiment run on the real data (teammate's motion data merged)
+
+- **Merged** the teammate's motion zip: processed data (git-ignored), `smoothing_experiment.py`, `continuous_check.py`, `operating_point.py`, their results and `docs/app_integration.md`; `findings.md` 19-21 are theirs. All 18 motion tests pass with the data.
+- **Ran** `src/motion_stream_experiment.py` (3 seeds, about 1.5 h). Nested held-out result: RF averaged over 3 seeds, alert at p(not Normal) >= 0.9: 69.4 % of threat recordings, 96.1 % of falls, 4.6 false alarms/h of MobiAct everyday motion (today's rule: about 150/h); own kameez Normal 65.5/h. Android-able CNN/LSTM settings lose most falls at that budget. Details and caveats: motion `findings.md` 22.
+- **Fixed** a selection bug found while reading the results (fallback picked the noisiest setting when no setting met the budget) and a pooling weight for seed averages; test added. Sanity: LSTM reproduces setup D exactly, RF about 0.01 lower than before (not explained).
+
 ## 2026-12-12: motion stream-level alerting experiment (written and tested on synthetic data; NOT run on the real data yet)
 
 - **Why:** the motion model is scored per window (LSTM Normal-vs-threat 0.808), but the app sees one window per second and raises alarms. Smoothing, k-of-m alarm rules and averaging the existing RF/CNN/LSTM were never measured, and none of them needs new recordings.

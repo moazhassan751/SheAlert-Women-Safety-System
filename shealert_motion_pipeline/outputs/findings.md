@@ -224,11 +224,35 @@ as the lowest value meeting a false-alert target on the OTHER folds only. Pooled
   own Normal (kameez pocket) is much worse than MobiAct (trouser pocket), consistent with the placement mismatch in section 13; only 6 threat people, all in trousers.
 - Confirmed by the user (2026-12-05): Struggle/Forced recordings S01-S06 were in trousers; own Normal in a kameez pocket.
 
-## 22. Open (code written, NOT run on the real data): alarm rules over several windows and a model average (src/motion_stream_experiment.py)
-Sections 19-21 (smoothing, continuous everyday check, operating point) already answer most of the question this script was written for, and
-they conclude that the motion LSTM alone has no good operating point (about 62 % detection at about 7 false alerts/h). What this script
-adds on top is still untested: (a) a "k of the last m windows" alarm rule instead of "k in a row", (b) averaging the existing RF, CNN and
-LSTM, (c) one nested selection over all settings under false-alarm budgets, with the held-out per-window predictions saved. It uses the same
-training as setup D and replays every held-out recording as a stream. Expect small gains only; it is optional and should NOT delay the app
-or the presentation. Status 2026-12-12: 8 tests on synthetic recordings pass (tests/test_motion_stream.py); never run on the real data.
-Run (about 1-2 h, 3 seeds): python -m src.motion_stream_experiment
+## 22. Alarm rules, model averages and nested selection on full streams (src/motion_stream_experiment.py, outputs/motion_stream_*)
+Run 2026-12-12 on the real data, 3 seeds, RF / CNN / LSTM trained exactly as setup D. Every held-out recording replayed as a stream of
+ALL its windows (1 s step): 540 own threat recordings (180 x 3 seeds), 2,301 MobiAct falls incl. standing before / lying after, and
+48.5 h of everyday motion (own kameez Normal + full MobiAct everyday recordings). Alarm = p(not Normal) passes the rule; 10 s refractory.
+Detection = any alarm in the recording (a little more lenient than section 21, which counts only alarms inside the event).
+
+Sanity check (window level, same test windows as setup D): LSTM 0.686 / 0.611 / 0.808 (section 16: 0.687 / 0.615 / 0.808);
+RF 0.669 / 0.576 / 0.790 (section 14: 0.678 / 0.587 / 0.792, about 0.01 lower, not explained).
+Window level, averages: RF+CNN+LSTM 4-class 0.708, Normal-vs-threat 0.824, Fall recall 0.952 (LSTM alone 0.686 / 0.808 / 0.915).
+
+Stream level, NESTED (setting chosen on 5 folds, scored on the 6th, pooled):
+| setting | threats caught | falls caught | false alarms/h MobiAct everyday | own Normal (kameez) |
+|---|---|---|---|---|
+| today: LSTM, every non-Normal window | 98.7 % | 100 % | 147 | 225 |
+| budget 6/h, any model (chosen: RF averaged over 3 seeds, p >= 0.9, single window) | **69.4 %** | **96.1 %** | **4.6** | 65.5 |
+| budget 20/h, any model | 73.9 % | 95.5 % | 18.8 | 98.3 |
+| budget 6/h, CNN/LSTM family only (Android TFLite-able; CNN+LSTM x3 seeds, 3-of-3 at 0.9) | 70.0 % | 30.1 % | 6.3 | 23.9 |
+| budget 20/h, CNN/LSTM family only | 78.9 % | 77.8 % | 17.1 | 66.8 |
+| budget 6/h, LSTM alone (only the rule tuned) | 77.0 % | 42.9 % | 10.9 (misses the budget) | 53.7 |
+
+- The alarm RULE is the big lever: today's every-window rule gives about 150 false alarms/h; a tuned rule gives 5-20.
+- At a low false-alarm budget the seed-averaged RF at a high threshold is the best: it keeps falls (96 %) because it needs no smoothing.
+  Smoothing / k-of-m rules suppress short falls, so the CNN/LSTM family loses most falls at the 6/h budget.
+- Per held-out person it is uneven: at the 6/h budget S05 and S06 get 10-20 % of their threats (the weak people of sections 8 and 17).
+- Own kameez Normal still has many false alarms (24-98/h): the placement mismatch of section 13; not fixable without new recordings.
+- Compared with section 21 (62 % at 7.2/h): somewhat higher detection at fewer MobiAct false alarms, plus falls, but more own-Normal false
+  alarms; definitions differ slightly (see above), so treat it as "similar or a little better", not a clear win.
+- Decision: the motion model stays a FUSION signal, not an alarm. Laptop prototype (Python): RF, 3 seeds averaged (equivalent to a 900-tree
+  forest), vote "motion agrees" when p(not Normal) >= 0.9. Android: the LSTM TFLite cannot keep falls under a low budget; either port the RF
+  or accept the budget-20 CNN/LSTM setting; decide when the app is built.
+- A selection bug was found and fixed during the run (when no setting met the budget, the noisiest was picked instead of the quietest); the
+  numbers above are after the fix. Held-out predictions are committed (motion_stream_oof.npz, 4 MB): re-analyse with --from-oof.

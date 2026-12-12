@@ -70,7 +70,9 @@ open risk is that nothing has been measured on a real phone in real surroundings
 - Smoothing over 3 windows (teammate's run, `findings.md` 19-21): LSTM 4-class F1 0.687 -> 0.707, Fall recall 0.90 -> 0.95. Everyday motion still gives
   about 24 false threat alerts per hour at 81 % detection, or about 7 per hour at 62 %: **motion alone has no good alarm setting**, so it is a signal
   for audio + motion fusion, not an alarm. How the app feeds the model: `shealert_motion_pipeline/docs/app_integration.md`.
-- Optional, not run: `src/motion_stream_experiment.py` (k-of-m rules, model average); expect small gains only.
+- Alarm rules and model averages on full streams (`findings.md` 22, nested selection): a seed-averaged RF that alerts at p(not Normal) >= 0.9 catches
+  69 % of threat recordings and 96 % of falls at 4.6 false alarms per hour of MobiAct everyday motion (today's every-window rule: about 150/h).
+  Own kameez-pocket Normal still gives 24-98 false alarms/h, so motion stays a fusion signal.
 
 ### 3.3 Android handover
 
