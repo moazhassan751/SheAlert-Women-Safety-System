@@ -4,6 +4,13 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-12-09 — Merge of the Whisper/stream work, audit, documentation corrections
+* Merged `audio/whisper-two-stage` (experiments 3-5, YAMNet + Whisper features, live laptop demo) into `main`; the full suite passes (189 tests).
+* Audit (details in `docs/PROJECT_EXPLAINED.md`, section 8): headline numbers re-read from the saved result files and confirmed; caveats recorded (scripted-sentence effect, reused test streams, small test, simulation only, Whisper cost on a phone unmeasured, motion results weak).
+* Corrected stale test counts and status text in `README.md`, `docs/CUSTOM_URDU_PROGRESS_REPORT.md`, `SHEALERT_PROJECT_QUICK_OVERVIEW.md`, `CLAUDE.md` (priorities) and added section 12 to `docs/CURRENT_MODEL_STATUS.md`.
+
+---
+
 ## Log Entry: 2026-12-05 — Custom Urdu Data Pipeline, Kaggle Runs 01–04 & Stream Evaluation
 * **Audit and fixes:** `AUDIT_REPORT.md`, `CODE_REVIEW.md`.
   * Kotlin output-shape crash and Tier 2 parity fixed (not yet compiled on a phone).

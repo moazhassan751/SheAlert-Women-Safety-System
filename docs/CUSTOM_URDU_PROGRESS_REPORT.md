@@ -79,7 +79,7 @@ We read the whole pipeline against its documentation and saved results.
 | `rerecord_score.py` | Scores the "re-recorded test" (clips played through a speaker and recorded by the phone; protocol in `SPEAKER_RERECORD_PROTOCOL.md`). |
 | `verify_augmentation_v2.py` | Checks leakage, per-level counts, class balance and noise separation. |
 
-Tests: `shealert_audio_pipeline/tests/test_custom_pipeline.py`. **The full suite passes: 110 tests.**
+Tests: `shealert_audio_pipeline/tests/test_custom_pipeline.py` and the later `test_whisper_*`, `test_two_stage.py`, `test_stream_*` and `test_live_listen.py`. **The full suite (all test files) passes: 189 tests** (checked 2026-12-09 on merged `main`).
 
 ### 3.4 Kaggle runs (`kaggle_custom/`)
 

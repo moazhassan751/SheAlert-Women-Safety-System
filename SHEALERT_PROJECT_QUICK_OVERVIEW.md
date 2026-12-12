@@ -1,5 +1,7 @@
 # SheAlert - Quick Project Overview
 
+> **Updated 2026-12-09:** the test count and two "not present" items were corrected. This file describes the Stage 1 public-data model and is not current for the custom-data, Whisper or continuous-listening work. For the current state read `CLAUDE.md`, `docs/CUSTOM_URDU_PROGRESS_REPORT.md` and `docs/PROJECT_EXPLAINED.md`.
+
 ## What SheAlert is
 
 SheAlert is a planned passive Android women-safety system. It is designed to combine motion, audio, optional camera data, and context-aware fusion, offer a cancellation window, and send an emergency SOS with location and media.
@@ -18,7 +20,7 @@ The repository currently contains strong Python audio, cascade, fusion, testing,
 - Ridge decision head
 - Ridge FP32/FP16 TFLite exports
 - Real-audio ridge Keras/TFLite class agreement
-- 82 passing project tests
+- 189 passing project tests (updated 2026-12-09)
 - Python cascade and fusion unit tests
 - Kotlin audio, cascade, fusion, cancellation, and SOS payload handover classes
 
@@ -35,13 +37,13 @@ The repository currently contains strong Python audio, cascade, fusion, testing,
 
 - Flutter application
 - Android foreground monitoring service
-- Motion LSTM implementation and data
+- Motion model inside the app and fusion with audio (a motion pipeline and a TFLite LSTM exist in `shealert_motion_pipeline/` but are not joined to audio and results are weak)
 - Camera/MobileNet implementation
 - Firebase and SMS delivery
 - Complete FastAPI backend
 - Real geofencing and GPS integration
 - Physical Android device tests
-- Continuous false-alarm-per-hour measurements
+- Continuous false-alarm-per-hour measurements on a live phone (simulated-stream measurements exist: see `docs/CUSTOM_URDU_PROGRESS_REPORT.md`)
 
 ## Current verified ridge model
 

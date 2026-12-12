@@ -1,6 +1,6 @@
 # SheAlert Current Model Status
 
-**Status date:** 2026-11-30 (section 11 added 2026-12-05)
+**Status date:** 2026-11-30 (section 11 added 2026-12-05, section 12 added 2026-12-09)
 
 This document is the canonical source for current Stage 1 audio-model claims. Historical and rejected experiment values remain in archived audit reports and must not be presented as current.
 
@@ -178,5 +178,22 @@ Full details: `docs/CUSTOM_URDU_PROGRESS_REPORT.md`. Source files: `kaggle_custo
 
 - **Custom only vs public + custom:** no clear difference (CIs overlap). Custom only is chosen as the simplest: a 12 KB FP16 head.
 - **Alerting on clips:** at the validation 5 %-FAR threshold, Distress recall is 61.6 %, with Normal false alarms 2.9 % and precision 86 %.
-- **Simulated continuous streams:** at most about 3 % of Distress events are caught at ≤ 1 false alarm/hour, and about 15 % at 3–10 FA/h. Continuous listening is **not yet usable**. Tier 2, a 4th Background class and hard negatives were all tested; none was adopted.
+- **Simulated continuous streams:** at most about 3 % of Distress events are caught at ≤ 1 false alarm/hour, and about 15 % at 3–10 FA/h. For the clip Ridge alone, continuous listening is **not usable**. Tier 2, a 4th Background class and hard negatives were all tested; none was adopted. Later stream-trained YAMNet + Whisper detectors are in section 12.
 - **Not shipped:** the custom-only head is a candidate only. A TFLite export and app integration need explicit approval. The shipped Stage 1 model is unchanged (sections 1–5).
+
+## 12. YAMNet + Whisper and stream-trained detectors (2026-12-06 to 2026-12-07)
+
+Full details and caveats: `docs/CUSTOM_URDU_PROGRESS_REPORT.md` (sections 4.1, 4.2, 5.6-5.8) and `CHANGELOG.md`. A plain-language guide: `docs/PROJECT_EXPLAINED.md`. Source files: `shealert_audio_pipeline/output/whisper_compare_tiny/`, `whisper_keywords_tiny/`, `two_stage/`, `stream_whisper/`, `stream_boost/`. Nothing here is shipped; the app still uses the Stage 1 Ridge.
+
+- **YAMNet + Whisper-tiny encoder features (clips), frozen custom test, scored once** (Macro-F1 %, 95 % CI): clean **97.2 [93.5, 99.6]**, moderate noise 92.5 [84.5, 97.6], hard noise 84.5 [78.3, 89.1], RealWorld-Urdu 40.1 [32.2, 47.5] (no clear difference from 37.5). Part of the gain is recognising the scripted sentences (sentence-held-out validation check: +28.9 instead of +36.7).
+- **Whisper keyword check:** rejected on validation (declared rule not met); the frozen test was not used.
+- **Simulated continuous streams** (frozen test streams, 2.67 h, 72 Distress events; chosen on validation streams):
+
+| Detector | Event recall at the strict point | Event recall at the medium point |
+|---|---|---|
+| Experiment 3, two-stage with Whisper confirmer | 4.2 % at 0 false alarms | 26.4 % at about 1 FA/h; 68.1 % at about 16 FA/h |
+| Experiment 4, YAMNet + Whisper on every window | 50.0 % [38.0, 62.0] at 0.38 FA/h | 75.0 % [63.4, 84.5] at 0.75 FA/h |
+| **Experiment 5 (best)**, harder audio + Ridge/MLP + 3-window smoothing | **62.5 % [50.3, 73.6] at 0 false alarms** | **80.6 % [69.5, 88.9] at 1.88 FA/h** (5 alarms) |
+
+- **Caveats:** streams are simulated, not phone-tested; the same test streams were scored by notebooks 03-05 and experiments 3-5, so later designs were made after seeing earlier test results; 72 events over 2.67 h means wide CIs (0 false alarms only bounds the rate below about 1.4 FA/h); Whisper-tiny costs about 316 ms per 3 s window on a laptop CPU (YAMNet about 20 ms), unmeasured on a phone.
+

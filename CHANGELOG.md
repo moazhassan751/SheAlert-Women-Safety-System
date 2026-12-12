@@ -3,6 +3,14 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-12: informal live-microphone test of the default detector (experiment 5) on one laptop (not a measurement)
+
+- **Setup:** the default and `mix` detectors failed to load `boost_mlp*.keras` (saved with Keras 3.16.0, laptop had 3.11.3). Fixed with a local `.venv` (`--system-site-packages`, `keras>=3.16` only). `.venv` is git-ignored. Both detectors then ran on a 24.5 s test file.
+- **Test:** `live_listen.py --mic --no-sound`, one speaker (the audio lead, not blind to the clips), about 12.5 min, laptop microphone, own voice.
+- **Phase 1 (quiet, close, 5 phrases):** 2 alarms (40 %). **Phase 2 (quiet, far, 5 phrases):** up to 3 alarms (60 %; two alarms were 10 s apart, so possibly one repeat). Later noise/distance phases: 4 more alarms, no phase markers, so not scored.
+- **Reported by the tester (not logged per phrase):** few false alarms, recall acceptable; with loud phone noise the voice had to be raised before it triggered; the tester shouted less than a real emergency would, because they were at home.
+- **What this does NOT show:** a false-alarm rate per hour, recall in noise, or any result with a phone microphone or other speakers. The simulated test-stream numbers (experiment 5: 62.5 % strict, 80.6 % medium) remain the only measured ones. Nothing here changes a claim.
+
 ## 2026-12-11: teammate could not run live_listen.py: setup fixes and a live-demo zip
 
 **Why (found by cloning the pushed branch into an empty folder):**
@@ -87,6 +95,15 @@ Every change lists why (evidence) and its before/after numbers. Reported public 
 - More simulated variety and more judges have stopped helping on these recordings. The next lever is new information: Whisper base (the local `base.pt` fails its checksum, so it needs a re-download) or real shouted recordings.
 - Laptop functional check: `--detector mix` gives 1 alarm at 8.0 s on the 25 s check file.
 - Tests: **196 passed**.
+
+## 2026-12-09: audit and documentation corrections (no code or result changed)
+
+- New `docs/PROJECT_EXPLAINED.md`: plain-language guide to the project, folder map, results and audit.
+- Test count corrected to 189 in `README.md`, the progress report and the quick overview (it said 110 and 82).
+- `docs/CURRENT_MODEL_STATUS.md`: section 12 added (Whisper and stream-trained detectors, with caveats); section 11's "not usable" line now says it applies to the clip Ridge alone.
+- `CLAUDE.md`: priorities updated (stream-style training and the Whisper keyword check are done).
+- `SHEALERT_PROJECT_QUICK_OVERVIEW.md`: banner and two "not present" items corrected.
+- Audit findings: headline numbers re-read from the saved files and confirmed; open caveats are listed in `docs/PROJECT_EXPLAINED.md` section 8.
 
 ## 2026-12-07: experiment 5, harder training audio + Ridge/MLP ensemble + smoothing (adopted; frozen test streams scored once)
 
