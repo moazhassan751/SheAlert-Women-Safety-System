@@ -1,0 +1,74 @@
+# Fusion study, phone audio design and Android prototype (2026-12-12)
+
+Everything here is **simulated**: audio = experiment-5 streams (custom Urdu clips mixed into noise), motion = held-out
+recordings replayed as streams, and the two are **paired at random, assuming they are independent in everyday life**.
+No number below is a phone measurement.
+
+## 1. Audio on the phone: run experiment 5 on every voice window
+
+Question: can a cheap YAMNet-only "doorman" decide when to run the expensive Whisper part, saving battery?
+Script `shealert_audio_pipeline/custom/gated_cascade.py`; results `output/gated_cascade/`.
+
+| Whisper runs on (share of voice windows) | 5 % | 10 % | 20 % | 30 % | 50 % | 100 % |
+|---|---|---|---|---|---|---|
+| validation score (mean recall at 1/2/5/10 FA/h) | 23.2 | 33.2 | 46.6 | 56.4 | 65.2 | 67.2 |
+
+Pre-declared rule: the smallest share within 1 point of 100 % → **100 %: the doorman is rejected.** The phone runs
+experiment 5 as validated. Battery is saved by: the voice check (no network on silence or noise), Whisper on the 3 s
+window only (about 10x less work than its standard 30 s input), the 10 s refractory.
+
+Checks: the deterministic Ridge candidates reproduce experiment 5 exactly (68.90 / 71.31 vs 68.90 / 71.30); the MLP
+retrained on this laptop scores 67.15 instead of 71.47 (training noise of the MLP, so the curve above uses the
+retrained judge throughout). The test streams are scored with experiment 5's **saved** judge and reproduce the
+published test numbers exactly (hits 35/45/45/55/58/64, false alarms 0/0/0/4/5/16).
+
+## 2. Fusion: audio alone vs motion alone vs fused
+
+Script `shealert_audio_pipeline/fusion/fusion_study.py`; results `output/fusion_study/` (motion = forest x3 seeds)
+and `output/fusion_study_lstm/` (motion = LSTM x3 seeds). Settings chosen on validation (audio fold-4 streams +
+motion subjects S01-S03), scored once on test (audio fold-0 streams + S04-S06), 20 random pairings.
+
+Scenarios: **both** = scream + struggle within 3 s; **scream only** = phone hears but does not feel (bag);
+**silent struggle** = motion only; **fall** = motion only. False SOS/h counted on the everyday timeline.
+
+Test, budget 5 false alarms per hour on validation (forest motion model):
+
+| System | scream + struggle | scream only | silent struggle | fall | false SOS per hour | "Are you safe?" checks per hour |
+|---|---|---|---|---|---|---|
+| Audio alone | 78.8 % | 76.4 % | 0.6 % | 0.5 % | 1.50 | – |
+| Motion alone | 49.4 % | 1.7 % | 42.7 % | 98.1 % | **5.34** | – |
+| OR (either sends SOS) | 74.9 % | 49.2 % | 42.7 % | 98.1 % | 5.31 | – |
+| AND within 20 s | 62.6 % | 2.7 % | 2.9 % | 8.2 % | 0.88 | – |
+| Weighted score (0.85 audio) | 78.8 % | 64.0 % | 0.8 % | 0.7 % | 0.75 | – |
+| **Tiered (proposed)** | **76.0 %** | 64.2 % | 25.2 % | 94.2 % | **0.04** | 0.77 |
+
+Tiered = SOS at once when the strict audio point fires or audio and motion agree within 10 s; a single channel only
+starts an "Are you safe?" PIN countdown (unanswered → SOS). At the 1-2/h budgets it is 68.1 % / 63.9 % with 0.04
+false SOS/h. CIs are in `fusion_test_results.csv` (e.g. tiered "both" 76.0 % [64.9, 85.6]).
+
+What this shows, honestly:
+- Fusion does **not** catch more screams than audio alone; its gains are **false SOS 1.5 → 0.04 per hour** at the
+  same budget, and **coverage audio cannot have**: falls 94 %, silent struggles 25 %.
+- **Motion must never send an SOS by itself** (5.3 false SOS/h; our own kameez-pocket Normal data alone gives
+  about 50/h). The old `android_handover/kotlin/LateFusionEngine.kt` (weighted sum, motion-only fallback) is superseded.
+- **LSTM vs forest**: with the LSTM the fused systems miss their budgets (false SOS 3.9/h for tiered); the forest is
+  used on the phone (ported to Kotlin, see 3).
+- Limits: independence assumption (real life may correlate shouting with movement → more AND alarms); simulated
+  streams; motion threats from 6 people in trousers.
+
+Two bugs found and fixed before these numbers: everyday motion was drawn in proportion to recording length (weighting
+time by length squared, hiding the own-Normal false alarms; now each recording keeps its true share of time, unit
+test added), and own-Normal recordings replayed in several folds were merged (now one stream per fold).
+
+## 3. Android prototype (`shealert_android/`)
+
+Native Kotlin + Compose. Pipeline, build and use: `shealert_android/README.md`.
+- **Audio judge TFLite** (`android_export/export_phone_judge.py`): YAMNet + Whisper-tiny encoder rebuilt in
+  TensorFlow (STFT as matrix products) + Ridge/MLP, one 22.6 MB FP16 file. Parity vs the Python pipeline on fold-2
+  clips + silence + hiss: FP32 and FP16 100 % class agreement, FP16 p(Distress) within 0.0015. 1.65 G MACs per
+  window; host CPU 60-100 ms (not a phone figure).
+- **Motion forest** (`shealert_motion_pipeline/src/export_rf_android.py`): motion_rf_v2 exported to a 12 MB binary,
+  read in Kotlin with the 68 invariant features ported; reader vs scikit-learn ≤ 4e-9 on real windows.
+- **Policies**: Fused (tiered) / Audio only / Motion only, switchable for the live comparison; PIN countdown;
+  SMS + map link; test mode on by default.
+- To measure on the phone: judge ms per check (shown on screen), battery per hour, real false alarms per hour.

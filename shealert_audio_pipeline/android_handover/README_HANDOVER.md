@@ -1,5 +1,9 @@
 # SheAlert — Mobile Engineering Handover & Integration Package
 
+> **Superseded (2026-12-12):** the working prototype is `shealert_android/` (experiment-5 judge TFLite, motion forest,
+> tiered fusion). `kotlin/LateFusionEngine.kt` here is a weighted sum with a motion-only emergency fallback, which the
+> fusion study rejects (motion alone: 5.3 false SOS/h). See `docs/FUSION_AND_PHONE_RESULTS.md`.
+
 **Deliverable:** Android AI Core Subsystem handover package (Modules 3, 4, 5, 6, 8)  
 **Lead AI Engineer:** Moaz Hassan Khan Manj (Registration No. 231168)  
 **Recipients:** Hunain Ahmed (Reg. 231156, App Lead), Mahad Jokhio (Reg. 231242, Motion Lead)  

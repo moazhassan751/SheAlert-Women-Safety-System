@@ -3,6 +3,13 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-12: fusion study, phone audio design, Android prototype (all simulated; details `docs/FUSION_AND_PHONE_RESULTS.md`)
+
+- **Phone audio** (`custom/gated_cascade.py`): a YAMNet-only doorman in front of the experiment-5 judge is rejected (Whisper on 50 % of voice windows already loses 2 points; pre-declared rule picks 100 %). The phone runs experiment 5 on every voice window. Checks: Ridge candidates reproduce experiment 5 exactly; the retrained MLP scores 67.15 vs 71.47 (MLP training noise); the saved experiment-5 judge reproduces the published test numbers exactly.
+- **Fusion** (`fusion/fusion_study.py`, 10 tests): audio alone / motion alone / OR / AND / weighted / tiered, chosen on validation, test once, 20 pairings, independence assumed. Tiered at the 5/h budget: scream+struggle 76.0 % (audio alone 78.8 %), false SOS 0.04/h (audio alone 1.50/h) plus 0.77 checks/h, falls 94.2 %, silent struggle 25.2 %. Motion alone: 5.34 false SOS/h. The forest beats the LSTM for fusion (LSTM tiered misses its budgets).
+- **Fixed before reporting:** everyday motion was drawn in proportion to recording length (time weighted by length squared), hiding own-Normal false alarms (motion-alone FA 0.5/h → 5.3/h after the fix); own-Normal recordings replayed in several folds were merged.
+- **Android prototype** (`shealert_android/`): Kotlin/Compose app with a foreground service, Tier-1 WebRTC VAD, the experiment-5 judge as one FP16 TFLite (`android_export/export_phone_judge.py`, 100 % class agreement FP32 and FP16 vs Python), the motion_rf_v2 forest ported to Kotlin (`shealert_motion_pipeline/src/export_rf_android.py`, ≤ 4e-9 vs scikit-learn), tiered policy, PIN countdown, SMS (test mode by default). Not yet run on a phone.
+
 ## 2026-12-12: LSTM autoencoder vs multi-class LSTM (the panel's false-alarm concern, measured)
 
 - Added an LSTM autoencoder (trained on Normal only, anomaly score from reconstruction error) to `src/motion_stream_experiment.py` (`--models ae --add-to-oof`) and ran it with 3 seeds on the same folds, streams and nested selection.
