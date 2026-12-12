@@ -142,3 +142,38 @@ def test_end_to_end_nn_synthetic(tmp_path):
     assert {m for m, _ in probs} == {"rf", "cnn", "lstm"}
     wres, *_ = M.analyse(table, probs, cfg4["classes"], 1.0, tmp_path, log=lambda *_: None)
     assert {"cnn+lstm", "rf+cnn+lstm"} <= set(wres.model)
+
+
+# ------------------------------------------------------------------ motion_rf_v2 (seed-averaged forest + alarm rule)
+def test_motion_alert_rule():
+    from src.motion_ensemble import motion_alert
+    flag, p, top = motion_alert(np.array([[0.05, 0.03, 0.92, 0.0], [0.5, 0.2, 0.3, 0.0], [0.0, 0.0, 0.05, 0.95]]))
+    assert flag.tolist() == [False, False, True] and top == ["Normal", "Struggle", "Fall"]
+    assert p[2] == pytest.approx(0.95)
+
+
+def test_seed_average_is_the_mean():
+    from sklearn.ensemble import RandomForestClassifier
+    from src.motion_ensemble import SeedAveragedForest
+    rng = np.random.default_rng(0)
+    F, y = rng.normal(size=(200, 5)), rng.integers(0, 4, 200)
+    fs = [RandomForestClassifier(n_estimators=10, random_state=s).fit(F, y) for s in range(3)]
+    m = SeedAveragedForest(fs)
+    assert np.allclose(m.predict_proba(F), np.mean([f.predict_proba(F) for f in fs], 0))
+    assert m.predict_proba(F).shape == (200, 4) and np.allclose(m.predict_proba(F).sum(1), 1)
+
+
+def test_saved_v2_model_loads_and_files_are_small():
+    from pathlib import Path
+    from src.baseline import window_features
+    from src.motion_ensemble import load_v2, motion_alert
+    d = Path(__file__).resolve().parents[1] / "models" / "motion_rf_v2"
+    if not d.exists():
+        pytest.skip("models/motion_rf_v2 not present (python -m src.train_final_v2)")
+    assert all(f.stat().st_size < 10e6 for f in d.glob("*.joblib"))
+    m = load_v2(d)
+    rng = np.random.default_rng(1)
+    still = np.tile([0, 9.8, 0, 0, 0, 0], (4, 100, 1)) + rng.normal(0, 0.05, (4, 100, 6))
+    P = m.predict_proba(window_features(still.astype(np.float32), kind="invariant"))
+    assert P.shape == (4, 4) and np.allclose(P.sum(1), 1)
+    assert not motion_alert(P)[0].any()                 # a phone lying still must not vote "threat"

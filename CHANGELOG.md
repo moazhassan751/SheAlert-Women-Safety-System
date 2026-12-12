@@ -3,6 +3,11 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-12: motion_rf_v2, the seed-averaged forest with the chosen alarm rule
+
+- `shealert_motion_pipeline/src/train_final_v2.py` trains 3 forests (seeds 0-2, setup D, all data) and saves them as three files of about 5.2 MB (`models/motion_rf_v2/forest_seed*.joblib`) so none breaks the 10 MB rule. `src/motion_ensemble.py` averages them (`load_v2`) and holds the alarm rule `motion_alert` (motion votes threat when p(not Normal) >= 0.9). The model card carries the nested held-out numbers (69.4 % of threats, 96.1 % of falls, 4.6 false alarms/h of MobiAct everyday motion; about 65/h on own kameez Normal), so nobody quotes the training score.
+- 21 motion tests pass (3 new: alarm rule, seed average, saved-model load plus "a still phone never votes threat").
+
 ## 2026-12-12: motion stream experiment run on the real data (teammate's motion data merged)
 
 - **Merged** the teammate's motion zip: processed data (git-ignored), `smoothing_experiment.py`, `continuous_check.py`, `operating_point.py`, their results and `docs/app_integration.md`; `findings.md` 19-21 are theirs. All 18 motion tests pass with the data.

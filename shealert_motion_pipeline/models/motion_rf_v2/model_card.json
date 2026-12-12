@@ -1,0 +1,63 @@
+{
+  "name": "motion_rf_v2",
+  "trained_on": "2026-12-12",
+  "model": "mean of 3 RandomForestClassifier (seeds 0, 1, 2)",
+  "sklearn_version": "1.7.1",
+  "settings": {
+    "n_estimators": 300,
+    "min_samples_leaf": 2,
+    "n_jobs": 4,
+    "class_weight": "balanced"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "classes": [
+    "Struggle",
+    "Forced",
+    "Normal",
+    "Fall"
+  ],
+  "load": "from src.motion_ensemble import load_v2; model = load_v2('models/motion_rf_v2')  (3 files forest_seed*.joblib, each under 10 MB; run from shealert_motion_pipeline/)",
+  "input": {
+    "window_samples": 100,
+    "sample_rate_hz": 50,
+    "stride_samples": 50,
+    "channels": [
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz"
+    ],
+    "units": "accelerometer m/s^2 INCLUDING gravity; gyroscope rad/s",
+    "features": "invariant (src/baseline.py window_features(kind='invariant'), 68 values per window)"
+  },
+  "alarm_rule": {
+    "motion_votes_threat_when": "1 - P(Normal) >= 0.9 on a single window (no smoothing)",
+    "refractory_seconds": 10,
+    "function": "src/motion_ensemble.motion_alert"
+  },
+  "heldout_estimate": {
+    "source": "outputs/motion_stream_recommendation.json + findings.md section 22 (nested over 6 folds, 3 seeds)",
+    "threat_recordings_caught": "69.4 % (6/h budget row)",
+    "falls_caught": "96.1 %",
+    "false_alarms_per_hour_mobiact_everyday": 4.6,
+    "false_alarms_per_hour_own_kameez_normal": 65.5,
+    "everyday_hours_replayed": 48.5
+  },
+  "known_limitations": [
+    "Motion alone is NOT an alarm: own Normal (kameez pocket) still gives about 65 false alarms/h.",
+    "S05 and S06 are detected much worse (10-20 % of threats at this setting).",
+    "Struggle/Forced from 6 people in trousers; Fall and part of Normal from MobiAct (different phones and people).",
+    "Scikit-learn forest: not TFLite-able; Android needs a port or the CNN/LSTM setting (findings.md 22)."
+  ],
+  "file_size_mb": {
+    "forest_seed0.joblib": 5.2,
+    "forest_seed1.joblib": 5.2,
+    "forest_seed2.joblib": 5.2
+  }
+}
