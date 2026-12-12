@@ -1,0 +1,29 @@
+{
+  "clips": "90 fold-2 custom clips (30 per class, seed 0) + silence + hiss",
+  "weights": "output/stream_boost/models (experiment 5 judge, folds 1-4) + openai-whisper tiny + YAMNet",
+  "tf_graph_vs_python": {
+    "max_abs_diff": 1.8973890021367623e-06,
+    "class_agreement": 1.0
+  },
+  "fp32": {
+    "file": "shealert_judge_fp32.tflite",
+    "size_mb": 45.18,
+    "max_abs_diff": 5.4076158285121245e-06,
+    "p_distress_max_abs_diff": 4.850799037114939e-06,
+    "class_agreement": 1.0,
+    "non_finite_windows": [],
+    "host_cpu_median_ms": 58.7,
+    "passed": true
+  },
+  "fp16": {
+    "file": "shealert_judge_fp16.tflite",
+    "size_mb": 22.64,
+    "max_abs_diff": 0.009582883762868644,
+    "p_distress_max_abs_diff": 0.0014535546089894935,
+    "class_agreement": 1.0,
+    "non_finite_windows": [],
+    "host_cpu_median_ms": 64.5,
+    "passed": true
+  },
+  "note": "host CPU latency is not Android latency; measure on the phone"
+}

@@ -1,0 +1,38 @@
+package com.shealert.app
+
+/**
+ * Operating points. Audio: experiment 5's points, fitted on its validation streams
+ * (shealert_audio_pipeline/output/stream_boost/stream_boost_validation.json, candidate nb05+extra+hard|ens|e10|m3).
+ * Motion and fusion: chosen on validation by shealert_audio_pipeline/fusion/fusion_study.py
+ * (output/fusion_study/fusion_val_choices.csv). All of them come from SIMULATED streams, not from phone tests.
+ */
+object Config {
+    /** Audio points keyed by the false-alarm budget (per hour) they were fitted for. */
+    val AUDIO = mapOf(
+        0.5 to AudioPoint(0.8377, 1, 4),
+        1.0 to AudioPoint(0.7351, 3, 4),
+        2.0 to AudioPoint(0.7351, 3, 4),
+        5.0 to AudioPoint(0.6833, 3, 4),
+        10.0 to AudioPoint(0.7351, 1, 4),
+        30.0 to AudioPoint(0.6004, 1, 4),
+    )
+
+    // fusion_val_choices.csv (forest motion model), tiered at the 2/h and 5/h check budgets:
+    //   (strict 0.5, medium 2.0, motion 0.95 2-of-3, W 10 s, check: none) and (... check: motion 0.95 single window).
+    // Test (simulated pairing): standard -> scream+struggle 68 %, scream only 64 %, false SOS 0.04/h;
+    //                           high     -> 76 %, 64 %, silent struggle 25 %, falls 94 %, false SOS 0.04/h + 0.8 checks/h.
+    val TIERED_STANDARD = TieredConfig(
+        strict = AUDIO.getValue(0.5), medium = AUDIO.getValue(2.0),
+        motionAnd = MotionPoint(0.95, 2, 3), windowS = 10.0, motionCheck = null,
+    )
+    val TIERED_HIGH = TIERED_STANDARD.copy(motionCheck = MotionPoint(0.95, 1, 1))
+    val AUDIO_STANDARD = AUDIO.getValue(2.0)
+    val AUDIO_HIGH = AUDIO.getValue(5.0)
+    val MOTION_STANDARD = MotionPoint(0.9, 2, 3)     // motion-alone choice at 2/h (comparison only)
+
+    fun policy(mode: Mode, sensitivity: String): Policy = when (mode) {
+        Mode.FUSED -> TieredFusion(if (sensitivity == "high") TIERED_HIGH else TIERED_STANDARD)
+        Mode.AUDIO -> AudioOnly(if (sensitivity == "high") AUDIO_HIGH else AUDIO_STANDARD)
+        Mode.MOTION -> MotionOnly(MOTION_STANDARD)
+    }
+}

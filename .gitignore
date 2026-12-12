@@ -75,3 +75,6 @@ complete_file_structure.txt
 # teammate motion data zip (1.8 GB of data, never commit) and a regenerable 11 MB probability dump
 shealert_motion_pipeline.zip
 shealert_motion_pipeline/outputs/continuous_probs.csv
+
+# phone judge TFLite (22-45 MB): regenerate with shealert_audio_pipeline/android_export/export_phone_judge.py
+shealert_audio_pipeline/output/phone_models/*.tflite
