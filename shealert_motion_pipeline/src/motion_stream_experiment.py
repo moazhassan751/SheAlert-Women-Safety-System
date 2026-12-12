@@ -44,10 +44,11 @@ import pandas as pd
 from sklearn.metrics import f1_score, recall_score
 
 BASE_MODELS = ["rf", "cnn", "lstm"]
+ALL_MODELS = BASE_MODELS + ["ae"]          # ae = LSTM autoencoder trained on Normal only (anomaly detector)
 ENSEMBLES = {"cnn+lstm": ["cnn", "lstm"], "rf+cnn+lstm": ["rf", "cnn", "lstm"]}
 SMOOTH = [1, 3]                                   # trailing mean of class probabilities over n windows
 RULES = [(1, 1), (2, 3), (3, 3)]                  # alarm when k of the last m windows pass
-THRESHOLDS = ["argmax", "0.5", "0.6", "0.7", "0.8", "0.9"]   # "argmax" = top class is not Normal (current behaviour)
+THRESHOLDS = ["argmax", "0.5", "0.6", "0.7", "0.8", "0.9", "0.95", "0.99"]   # "argmax" = top class is not Normal (current behaviour)
 REFRACTORY_S = 10.0
 BUDGETS = [60.0, 20.0, 6.0]                       # everyday false alarms per hour allowed during selection
 BASELINE = dict(model="lstm", smooth=1, k=1, m=1, thr="argmax")   # what the app does today: every non-Normal window
@@ -257,6 +258,28 @@ def analyse(table, probs, names, stride_s, out, log=print):
 
 
 # ----------------------------------------------------------------------------------------------- data + training
+def build_autoencoder(seed, latent=32):
+    """LSTM autoencoder (the originally proposed anomaly detector): encode a 100 x 6 window, rebuild it."""
+    import tensorflow as tf
+    tf.keras.utils.set_random_seed(seed)
+    L = tf.keras.layers
+    m = tf.keras.Sequential([L.Input((100, 6)), L.LSTM(64), L.Dense(latent, activation="relu"), L.RepeatVector(100),
+                             L.LSTM(64, return_sequences=True), L.TimeDistributed(L.Dense(6))])
+    m.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="mse")
+    return m
+
+
+def ae_scores_to_probs(err, err_train_normal, n_classes, nid):
+    """Anomaly score -> pseudo class probabilities so the same alarm rules apply.
+    s = share of the TRAINING Normal windows whose error is <= this error (0.99 = rarer than 99 % of normal training windows).
+    P(Normal) = 1 - s; the remaining mass is spread evenly over the other classes (an autoencoder cannot tell them apart)."""
+    ref = np.sort(np.asarray(err_train_normal))
+    s = np.searchsorted(ref, err, side="right") / len(ref)
+    P = np.repeat((s / (n_classes - 1))[:, None], n_classes, 1)
+    P[:, nid] = 1.0 - s
+    return P
+
+
 def _adl_stream(args):
     """ALL windows of one MobiAct everyday-activity recording (not only the labelled span, no cap)."""
     from .ingest_mobiact import load_annotated, parse_name
@@ -309,7 +332,7 @@ def run_training(cfg, cfg4, data, models=BASE_MODELS, n_seeds=3, epochs=None, lo
     widx = meta.groupby("rec_id").start.rank(method="first").astype(int) - 1
     if "rf" in models:
         F, Fadl, Fs = (window_features(a, kind="invariant") for a in (X, Xadl, Xs))
-    if {"cnn", "lstm"} & set(models):
+    if {"cnn", "lstm", "ae"} & set(models):
         import tensorflow as tf  # noqa: F401  (build_model imports it too)
         from .nn_baseline import build_model
         C, Cadl, Cs = (invariant_channels(a) for a in (X, Xadl, Xs))
@@ -336,6 +359,16 @@ def run_training(cfg, cfg4, data, models=BASE_MODELS, n_seeds=3, epochs=None, lo
                     clf.fit(np.concatenate([F[tr], Fadl[ia]]), ytr)
                     P = np.zeros((len(s_idx) + len(a_idx), len(names)))
                     P[:, clf.classes_] = clf.predict_proba(np.concatenate([F[s_idx], Fs[a_idx]]))
+                elif kind == "ae":           # trained on the fold's NORMAL training windows only
+                    Ctr = np.concatenate([C[tr], Cadl[ia]])
+                    mu, sd = Ctr.reshape(-1, 6).mean(0), Ctr.reshape(-1, 6).std(0) + 1e-6
+                    Zn = (Ctr[ytr == nid] - mu) / sd
+                    mdl = build_autoencoder(seed)
+                    mdl.fit(Zn, Zn, epochs=epochs, batch_size=nc["batch_size"], verbose=0)
+                    err_tr = ((mdl.predict(Zn, verbose=0, batch_size=512) - Zn) ** 2).mean((1, 2))
+                    Zt = (np.concatenate([C[s_idx], Cs[a_idx]]) - mu) / sd
+                    err = ((mdl.predict(Zt, verbose=0, batch_size=512) - Zt) ** 2).mean((1, 2))
+                    P = ae_scores_to_probs(err, err_tr, len(names), nid)
                 else:
                     Ctr = np.concatenate([C[tr], Cadl[ia]])
                     mu, sd = Ctr.reshape(-1, 6).mean(0), Ctr.reshape(-1, 6).std(0) + 1e-6
@@ -366,7 +399,8 @@ def main(argv=None):
     from .fall_experiment import Tee
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=3)
-    ap.add_argument("--models", nargs="+", default=BASE_MODELS, choices=BASE_MODELS)
+    ap.add_argument("--models", nargs="+", default=BASE_MODELS, choices=ALL_MODELS)
+    ap.add_argument("--add-to-oof", action="store_true", help="train only --models and ADD their predictions to the saved ones")
     ap.add_argument("--from-oof", action="store_true", help="skip training; analyse the saved held-out predictions")
     a = ap.parse_args(argv)
     cfg = load_config()
@@ -384,6 +418,13 @@ def main(argv=None):
             print(f"windows: {int(m.kept.sum())} kept of {len(m)} own+fall stream windows; {len(data['madl'])} MobiAct everyday training-pool windows; "
                   f"{len(data['ms'])} everyday stream windows from {data['ms'].rec_id.nunique()} recordings", flush=True)
             table, probs = run_training(cfg, cfg4, data, a.models, a.seeds)
+            if a.add_to_oof:          # merge with the saved predictions; the stream table must be identical row by row
+                old_table, old_probs = load_oof(out)
+                cols = ["fold", "rec_id", "widx", "kind"]
+                assert len(old_table) == len(table) and (old_table[cols].astype(str).to_numpy() == table[cols].astype(str).to_numpy()).all(), \
+                    "stream table differs from the saved one: cannot merge"
+                old_probs.update(probs); probs = old_probs; table = old_table
+                print(f"Merged with saved predictions: models/seeds {sorted(probs)}")
             sizes = save_oof(out, table, probs)
             print(f"Saved held-out predictions {sizes} MB" + ("  (over 10 MB: do NOT commit, see CLAUDE.md)" if sum(sizes.values()) > 10 else ""))
         analyse(table, probs, cfg4["classes"], stride_s, out)

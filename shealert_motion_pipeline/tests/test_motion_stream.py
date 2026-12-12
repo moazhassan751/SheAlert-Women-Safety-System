@@ -177,3 +177,18 @@ def test_saved_v2_model_loads_and_files_are_small():
     P = m.predict_proba(window_features(still.astype(np.float32), kind="invariant"))
     assert P.shape == (4, 4) and np.allclose(P.sum(1), 1)
     assert not motion_alert(P)[0].any()                 # a phone lying still must not vote "threat"
+
+
+def test_ae_scores_to_probs():
+    P = M.ae_scores_to_probs(np.array([0.5, 2.0, 100.0]), np.arange(1, 101) / 100, 4, 2)
+    assert np.allclose(P.sum(1), 1) and P[0, 2] == pytest.approx(0.5) and P[2, 2] == pytest.approx(0.0)
+    assert M.alert_hits(P, 2, "0.99").tolist() == [False, True, True]
+
+
+def test_end_to_end_autoencoder_synthetic(tmp_path):
+    pytest.importorskip("tensorflow")
+    cfg, cfg4, data = _synthetic()
+    table, probs = M.run_training(cfg, cfg4, data, models=["ae"], n_seeds=1, epochs=1, log=lambda *_: None)
+    P = probs[("ae", 0)]
+    assert P.shape == (len(table), 4) and np.allclose(P.sum(1), 1, atol=1e-5) and (P >= 0).all()
+    M.analyse(table, probs, cfg4["classes"], 1.0, tmp_path, log=lambda *_: None)
