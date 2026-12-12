@@ -67,8 +67,10 @@ open risk is that nothing has been measured on a real phone in real surroundings
   Per person it is uneven: threat recall about 1.0 for four subjects but 0.20 and 0.46 for two.
 - Tested and found **not useful**: augmentation (same score), using the calm start of struggle recordings as "Normal", adding UCI HAR as extra Normal data.
 - Saved models: `models/motion_lstm_v1` (deployment, 323 kB `.tflite`, matches Python on 800 windows) and `models/motion_rf_v1` (backup). See `outputs/findings.md`.
-- Next (no new data needed): `src/motion_stream_experiment.py` replays each held-out recording as a stream and tests smoothing,
-  k-of-m alarm rules and an RF/CNN/LSTM average with nested selection. Written and tested on synthetic data; **not yet run on the real data**.
+- Smoothing over 3 windows (teammate's run, `findings.md` 19-21): LSTM 4-class F1 0.687 -> 0.707, Fall recall 0.90 -> 0.95. Everyday motion still gives
+  about 24 false threat alerts per hour at 81 % detection, or about 7 per hour at 62 %: **motion alone has no good alarm setting**, so it is a signal
+  for audio + motion fusion, not an alarm. How the app feeds the model: `shealert_motion_pipeline/docs/app_integration.md`.
+- Optional, not run: `src/motion_stream_experiment.py` (k-of-m rules, model average); expect small gains only.
 
 ### 3.3 Android handover
 
