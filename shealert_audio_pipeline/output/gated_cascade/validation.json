@@ -1,0 +1,442 @@
+{
+  "label": "SIMULATED streams; gated cascade (YAMNet doorman -> experiment-5 judge); not a live-device test",
+  "judge": {
+    "data": "nb05+extra+hard",
+    "head": "ens",
+    "epochs": 10,
+    "smooth": 3
+  },
+  "gate_alpha": 1000.0,
+  "shares": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+  ],
+  "tolerance": 1.0,
+  "reproduction_check": {
+    "expected_exp5_val_score": 71.47,
+    "got_ungated": 67.15,
+    "ok": false,
+    "note": "MLP retrained on this machine; Ridge-only candidates reproduce experiment 5 exactly"
+  },
+  "curve": [
+    {
+      "share": 0.05,
+      "gate_threshold": 0.8596712036251721,
+      "passed_share_tier1": 0.05,
+      "whisper_calls_per_hour": 232.2,
+      "val_selection_score": 23.23,
+      "val_recall_at_0.5": 18.6,
+      "val_recall_at_1": 19.9,
+      "val_recall_at_2": 21.2,
+      "val_recall_at_5": 23.7,
+      "val_recall_at_10": 28.2,
+      "val_recall_at_30": 47.4
+    },
+    {
+      "share": 0.1,
+      "gate_threshold": 0.8302728489274845,
+      "passed_share_tier1": 0.1,
+      "whisper_calls_per_hour": 464.2,
+      "val_selection_score": 33.19,
+      "val_recall_at_0.5": 27.5,
+      "val_recall_at_1": 27.5,
+      "val_recall_at_2": 30.2,
+      "val_recall_at_5": 32.7,
+      "val_recall_at_10": 42.3,
+      "val_recall_at_30": 62.8
+    },
+    {
+      "share": 0.15,
+      "gate_threshold": 0.8089824130494299,
+      "passed_share_tier1": 0.15,
+      "whisper_calls_per_hour": 696.5,
+      "val_selection_score": 40.07,
+      "val_recall_at_0.5": 34.6,
+      "val_recall_at_1": 34.6,
+      "val_recall_at_2": 37.2,
+      "val_recall_at_5": 39.7,
+      "val_recall_at_10": 48.8,
+      "val_recall_at_30": 62.8
+    },
+    {
+      "share": 0.2,
+      "gate_threshold": 0.7900734797650308,
+      "passed_share_tier1": 0.2,
+      "whisper_calls_per_hour": 928.5,
+      "val_selection_score": 46.63,
+      "val_recall_at_0.5": 35.3,
+      "val_recall_at_1": 42.3,
+      "val_recall_at_2": 42.3,
+      "val_recall_at_5": 50.0,
+      "val_recall_at_10": 51.9,
+      "val_recall_at_30": 68.6
+    },
+    {
+      "share": 0.3,
+      "gate_threshold": 0.7526911437036788,
+      "passed_share_tier1": 0.3,
+      "whisper_calls_per_hour": 1392.8,
+      "val_selection_score": 56.41,
+      "val_recall_at_0.5": 44.3,
+      "val_recall_at_1": 51.3,
+      "val_recall_at_2": 51.3,
+      "val_recall_at_5": 61.5,
+      "val_recall_at_10": 61.5,
+      "val_recall_at_30": 76.3
+    },
+    {
+      "share": 0.5,
+      "gate_threshold": 0.6566642192832031,
+      "passed_share_tier1": 0.5,
+      "whisper_calls_per_hour": 2321.2,
+      "val_selection_score": 65.22,
+      "val_recall_at_0.5": 55.8,
+      "val_recall_at_1": 55.8,
+      "val_recall_at_2": 60.2,
+      "val_recall_at_5": 69.9,
+      "val_recall_at_10": 75.0,
+      "val_recall_at_30": 84.6
+    },
+    {
+      "share": 1.0,
+      "gate_threshold": null,
+      "passed_share_tier1": 1.0,
+      "whisper_calls_per_hour": 4642.2,
+      "val_selection_score": 67.15,
+      "val_recall_at_0.5": 54.5,
+      "val_recall_at_1": 54.5,
+      "val_recall_at_2": 64.8,
+      "val_recall_at_5": 69.9,
+      "val_recall_at_10": 79.5,
+      "val_recall_at_30": 87.2
+    }
+  ],
+  "chosen": {
+    "share": 1.0,
+    "gate_threshold": null,
+    "passed_share_tier1": 1.0,
+    "whisper_calls_per_hour": 4642.2,
+    "val_selection_score": 67.15,
+    "val_recall_at_0.5": 54.5,
+    "val_recall_at_1": 54.5,
+    "val_recall_at_2": 64.8,
+    "val_recall_at_5": 69.9,
+    "val_recall_at_10": 79.5,
+    "val_recall_at_30": 87.2
+  },
+  "operating_points": {
+    "0.05": {
+      "0.5": {
+        "threshold": 0.8051903101009888,
+        "k": 1,
+        "n": 1,
+        "val_recall": 0.18569230769230768,
+        "val_fa_per_hour": 0.0
+      },
+      "1": {
+        "threshold": 0.5735933702564278,
+        "k": 2,
+        "n": 2,
+        "val_recall": 0.19851282051282051,
+        "val_fa_per_hour": 1.0
+      },
+      "2": {
+        "threshold": 0.5581260156401733,
+        "k": 2,
+        "n": 3,
+        "val_recall": 0.21166666666666664,
+        "val_fa_per_hour": 1.5
+      },
+      "5": {
+        "threshold": 0.5735933702564278,
+        "k": 1,
+        "n": 1,
+        "val_recall": 0.23682051282051278,
+        "val_fa_per_hour": 4.25
+      },
+      "10": {
+        "threshold": 0.33955696783374256,
+        "k": 1,
+        "n": 1,
+        "val_recall": 0.28212820512820513,
+        "val_fa_per_hour": 9.75
+      },
+      "30": {
+        "threshold": 0.1606511826134969,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.47448717948717944,
+        "val_fa_per_hour": 26.5
+      }
+    },
+    "0.1": {
+      "0.5": {
+        "threshold": 0.8281643749368298,
+        "k": 1,
+        "n": 1,
+        "val_recall": 0.2754615384615384,
+        "val_fa_per_hour": 0.25
+      },
+      "1": {
+        "threshold": 0.8281643749368298,
+        "k": 1,
+        "n": 1,
+        "val_recall": 0.2754615384615384,
+        "val_fa_per_hour": 0.25
+      },
+      "2": {
+        "threshold": 0.8035042275186942,
+        "k": 1,
+        "n": 1,
+        "val_recall": 0.30176923076923073,
+        "val_fa_per_hour": 1.25
+      },
+      "5": {
+        "threshold": 0.6418514552456974,
+        "k": 1,
+        "n": 1,
+        "val_recall": 0.3270769230769231,
+        "val_fa_per_hour": 4.75
+      },
+      "10": {
+        "threshold": 0.4752739911883082,
+        "k": 1,
+        "n": 1,
+        "val_recall": 0.4231794871794872,
+        "val_fa_per_hour": 10.0
+      },
+      "30": {
+        "threshold": 0.2509193378525478,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.6283846153846153,
+        "val_fa_per_hour": 28.5
+      }
+    },
+    "0.15": {
+      "0.5": {
+        "threshold": 0.8253516018071528,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.34641025641025636,
+        "val_fa_per_hour": 0.5
+      },
+      "1": {
+        "threshold": 0.8253516018071528,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.34641025641025636,
+        "val_fa_per_hour": 0.5
+      },
+      "2": {
+        "threshold": 0.7947483019589511,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.3717179487179487,
+        "val_fa_per_hour": 1.75
+      },
+      "5": {
+        "threshold": 0.7132127665483028,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.3970256410256411,
+        "val_fa_per_hour": 3.75
+      },
+      "10": {
+        "threshold": 0.5479479374260489,
+        "k": 1,
+        "n": 3,
+        "val_recall": 0.4876410256410257,
+        "val_fa_per_hour": 10.0
+      },
+      "30": {
+        "threshold": 0.29691429104236033,
+        "k": 1,
+        "n": 3,
+        "val_recall": 0.6283846153846153,
+        "val_fa_per_hour": 29.75
+      }
+    },
+    "0.2": {
+      "0.5": {
+        "threshold": 0.7892443556450439,
+        "k": 2,
+        "n": 3,
+        "val_recall": 0.3527435897435897,
+        "val_fa_per_hour": 0.5
+      },
+      "1": {
+        "threshold": 0.8192686227640361,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.4228461538461538,
+        "val_fa_per_hour": 1.0
+      },
+      "2": {
+        "threshold": 0.8192686227640361,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.4228461538461538,
+        "val_fa_per_hour": 1.0
+      },
+      "5": {
+        "threshold": 0.7137000558907518,
+        "k": 1,
+        "n": 3,
+        "val_recall": 0.5001282051282052,
+        "val_fa_per_hour": 4.75
+      },
+      "10": {
+        "threshold": 0.6302906311996167,
+        "k": 1,
+        "n": 3,
+        "val_recall": 0.5194615384615384,
+        "val_fa_per_hour": 8.5
+      },
+      "30": {
+        "threshold": 0.38752236888582575,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.6858461538461539,
+        "val_fa_per_hour": 27.75
+      }
+    },
+    "0.3": {
+      "0.5": {
+        "threshold": 0.7873465397442947,
+        "k": 2,
+        "n": 3,
+        "val_recall": 0.4425128205128205,
+        "val_fa_per_hour": 0.5
+      },
+      "1": {
+        "threshold": 0.8191258999309972,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.512974358974359,
+        "val_fa_per_hour": 1.0
+      },
+      "2": {
+        "threshold": 0.8191258999309972,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.512974358974359,
+        "val_fa_per_hour": 1.0
+      },
+      "5": {
+        "threshold": 0.7501455901754965,
+        "k": 1,
+        "n": 3,
+        "val_recall": 0.6152307692307692,
+        "val_fa_per_hour": 4.75
+      },
+      "10": {
+        "threshold": 0.7501455901754965,
+        "k": 1,
+        "n": 3,
+        "val_recall": 0.6152307692307692,
+        "val_fa_per_hour": 4.75
+      },
+      "30": {
+        "threshold": 0.4349706497658864,
+        "k": 1,
+        "n": 3,
+        "val_recall": 0.762974358974359,
+        "val_fa_per_hour": 29.5
+      }
+    },
+    "0.5": {
+      "0.5": {
+        "threshold": 0.8123604843433351,
+        "k": 2,
+        "n": 4,
+        "val_recall": 0.5577692307692308,
+        "val_fa_per_hour": 0.5
+      },
+      "1": {
+        "threshold": 0.8123604843433351,
+        "k": 2,
+        "n": 4,
+        "val_recall": 0.5577692307692308,
+        "val_fa_per_hour": 0.5
+      },
+      "2": {
+        "threshold": 0.778251021798745,
+        "k": 2,
+        "n": 2,
+        "val_recall": 0.6024102564102564,
+        "val_fa_per_hour": 2.0
+      },
+      "5": {
+        "threshold": 0.778251021798745,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.6986666666666667,
+        "val_fa_per_hour": 4.75
+      },
+      "10": {
+        "threshold": 0.7476151885695451,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.7499743589743589,
+        "val_fa_per_hour": 8.75
+      },
+      "30": {
+        "threshold": 0.5614469644269222,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.8459230769230769,
+        "val_fa_per_hour": 28.0
+      }
+    },
+    "1": {
+      "0.5": {
+        "threshold": 0.8387475303836068,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.5447948717948717,
+        "val_fa_per_hour": 0.5
+      },
+      "1": {
+        "threshold": 0.8387475303836068,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.5447948717948717,
+        "val_fa_per_hour": 0.5
+      },
+      "2": {
+        "threshold": 0.7955157723249564,
+        "k": 2,
+        "n": 4,
+        "val_recall": 0.6475641025641025,
+        "val_fa_per_hour": 1.25
+      },
+      "5": {
+        "threshold": 0.7955157723249564,
+        "k": 1,
+        "n": 3,
+        "val_recall": 0.6986666666666667,
+        "val_fa_per_hour": 4.0
+      },
+      "10": {
+        "threshold": 0.7442567814059144,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.7951025641025641,
+        "val_fa_per_hour": 10.0
+      },
+      "30": {
+        "threshold": 0.6049231346336561,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.8722307692307691,
+        "val_fa_per_hour": 29.75
+      }
+    }
+  }
+}

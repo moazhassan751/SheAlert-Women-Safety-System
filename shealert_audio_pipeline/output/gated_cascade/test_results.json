@@ -1,0 +1,184 @@
+{
+  "label": "SIMULATED streams; gated cascade (YAMNet doorman -> experiment-5 judge); not a live-device test",
+  "chosen_on_validation": {
+    "share": 1.0,
+    "gate_threshold": null,
+    "passed_share_tier1": 1.0,
+    "whisper_calls_per_hour": 4642.2,
+    "val_selection_score": 67.15,
+    "val_recall_at_0.5": 54.5,
+    "val_recall_at_1": 54.5,
+    "val_recall_at_2": 64.8,
+    "val_recall_at_5": 69.9,
+    "val_recall_at_10": 79.5,
+    "val_recall_at_30": 87.2
+  },
+  "reproduction_check": {
+    "published_hits": [
+      35,
+      45,
+      45,
+      55,
+      58,
+      64
+    ],
+    "reproduced_hits": [
+      35,
+      45,
+      45,
+      55,
+      58,
+      64
+    ],
+    "published_false_alarms": [
+      0,
+      0,
+      0,
+      4,
+      5,
+      16
+    ],
+    "reproduced_false_alarms": [
+      0,
+      0,
+      0,
+      4,
+      5,
+      16
+    ],
+    "ok": true
+  },
+  "results": {
+    "ungated_experiment5_saved_judge": {
+      "share": 1.0,
+      "curve": [
+        {
+          "budget_fa_per_h": 0.5,
+          "threshold": 0.8377,
+          "k_of_n": "1/4",
+          "val_recall_pct": 55.8,
+          "distress_events": 72,
+          "distress_hits": 35,
+          "event_recall_pct": 48.6,
+          "false_alarms": 0,
+          "hours": 2.67,
+          "fa_per_hour": 0.0,
+          "fa_per_hour_ci95": [
+            0.0,
+            1.38
+          ],
+          "event_recall_ci95": [
+            36.7,
+            60.7
+          ],
+          "val_fa_per_hour": 0.5
+        },
+        {
+          "budget_fa_per_h": 1.0,
+          "threshold": 0.7351,
+          "k_of_n": "3/4",
+          "val_recall_pct": 67.3,
+          "distress_events": 72,
+          "distress_hits": 45,
+          "event_recall_pct": 62.5,
+          "false_alarms": 0,
+          "hours": 2.67,
+          "fa_per_hour": 0.0,
+          "fa_per_hour_ci95": [
+            0.0,
+            1.38
+          ],
+          "event_recall_ci95": [
+            50.3,
+            73.6
+          ],
+          "val_fa_per_hour": 1.0
+        },
+        {
+          "budget_fa_per_h": 2.0,
+          "threshold": 0.7351,
+          "k_of_n": "3/4",
+          "val_recall_pct": 67.3,
+          "distress_events": 72,
+          "distress_hits": 45,
+          "event_recall_pct": 62.5,
+          "false_alarms": 0,
+          "hours": 2.67,
+          "fa_per_hour": 0.0,
+          "fa_per_hour_ci95": [
+            0.0,
+            1.38
+          ],
+          "event_recall_ci95": [
+            50.3,
+            73.6
+          ],
+          "val_fa_per_hour": 1.0
+        },
+        {
+          "budget_fa_per_h": 5.0,
+          "threshold": 0.6833,
+          "k_of_n": "3/4",
+          "val_recall_pct": 72.4,
+          "distress_events": 72,
+          "distress_hits": 55,
+          "event_recall_pct": 76.4,
+          "false_alarms": 4,
+          "hours": 2.67,
+          "fa_per_hour": 1.5,
+          "fa_per_hour_ci95": [
+            0.41,
+            3.84
+          ],
+          "event_recall_ci95": [
+            64.9,
+            85.6
+          ],
+          "val_fa_per_hour": 5.0
+        },
+        {
+          "budget_fa_per_h": 10.0,
+          "threshold": 0.7351,
+          "k_of_n": "1/4",
+          "val_recall_pct": 78.9,
+          "distress_events": 72,
+          "distress_hits": 58,
+          "event_recall_pct": 80.6,
+          "false_alarms": 5,
+          "hours": 2.67,
+          "fa_per_hour": 1.88,
+          "fa_per_hour_ci95": [
+            0.61,
+            4.38
+          ],
+          "event_recall_ci95": [
+            69.5,
+            88.9
+          ],
+          "val_fa_per_hour": 9.5
+        },
+        {
+          "budget_fa_per_h": 30.0,
+          "threshold": 0.6004,
+          "k_of_n": "1/4",
+          "val_recall_pct": 86.6,
+          "distress_events": 72,
+          "distress_hits": 64,
+          "event_recall_pct": 88.9,
+          "false_alarms": 16,
+          "hours": 2.67,
+          "fa_per_hour": 6.0,
+          "fa_per_hour_ci95": [
+            3.43,
+            9.74
+          ],
+          "event_recall_ci95": [
+            79.3,
+            95.1
+          ],
+          "val_fa_per_hour": 28.25
+        }
+      ]
+    }
+  }
+}
