@@ -53,7 +53,7 @@ The zip was extracted at the repository root; `_handoff/` is its helper folder (
 - Never modify, rename, re-encode or delete any audio file. Never edit `splits.csv`, `verified_splits.csv` or `dataset_splits.csv`.
 - Frozen test fold 0 of the custom data: never tune on it. Choose models, heads, thresholds and settings on VALIDATION only; score the test set once.
 - Never hide a bad number. Report failures with their output.
-- Do not commit or push anything unless the user asks. Never commit audio, caches, `.npz`, `.keras`, zips or `_handoff/`.
+- Do not commit or push anything unless the user asks. Never commit audio, zips, `_handoff/`, feature caches or cached training windows, or any file over about 10 MB. DO commit small trained heads and models that a demo or script loads (`*_dense.npz`, `*_scaler.npz`, `*.keras`, `*.tflite`, up to a few MB) and their settings/result JSON/CSV: see `CLAUDE.md`, section "What to commit".
 - Ask before any destructive action, settings change, or edit of a file the user has not mentioned. Do not install packages without asking.
 - Do not change the label set (Distress / Aggression / Normal) of anything shipped without asking. Phase 6 (shipping to Android) needs explicit approval.
 - Never cite superseded numbers: 75.97 %, 75.79 %, 87.52 %, 44.67 %, 8.46 MB.
@@ -171,8 +171,8 @@ for m, need in [("numpy", True), ("pandas", True), ("scipy", True), ("sklearn", 
 # 6. git hygiene: no audio, zip or cache must show up as changes
 try:
     out = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, cwd=root).stdout
-    risky = [l for l in out.splitlines() if re.search(r"\.(wav|mp3|flv|m4a|zip|npz|keras)\b|audio data set fyp|cached_embeddings|_handoff", l)]
-    record("git status shows no audio/cache/zip files", not risky, "; ".join(risky[:5]))
+    risky = [l for l in out.splitlines() if re.search(r"\.(wav|mp3|flv|m4a|zip)\b|audio data set fyp|cached_embeddings|_handoff|train_stream_windows|hard_negatives_train", l)]
+    record("git status shows no audio/zip/cache files (small trained models may be committed)", not risky, "; ".join(risky[:5]))
 except Exception as exc:
     record("git status", False, str(exc))
 
