@@ -3,6 +3,12 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-12: LSTM autoencoder vs multi-class LSTM (the panel's false-alarm concern, measured)
+
+- Added an LSTM autoencoder (trained on Normal only, anomaly score from reconstruction error) to `src/motion_stream_experiment.py` (`--models ae --add-to-oof`) and ran it with 3 seeds on the same folds, streams and nested selection.
+- Result (motion `findings.md` 23): at 6 false alarms/h the autoencoder catches 1.7 % of threats and 0 % of falls; the LSTM classifier 71.7 % and 57.8 %. At 60/h: 30 % / 6.5 % against 89 % / 98 %. Its "unusual" score is no higher for struggles than for everyday motion, because our Normal data includes running and stairs. The panel's concern is confirmed; the autoencoder is rejected.
+- Correction to section 22: the CNN/LSTM-family and LSTM-alone rows had double-weighted seed averages (a second weighting in my comparison script). Correct LSTM alone at 6/h: 71.7 % threats, 57.8 % falls, 3.8 false alarms/h on MobiAct. The "any model" rows and motion_rf_v2 are unchanged.
+
 ## 2026-12-12: motion_rf_v2, the seed-averaged forest with the chosen alarm rule
 
 - `shealert_motion_pipeline/src/train_final_v2.py` trains 3 forests (seeds 0-2, setup D, all data) and saves them as three files of about 5.2 MB (`models/motion_rf_v2/forest_seed*.joblib`) so none breaks the 10 MB rule. `src/motion_ensemble.py` averages them (`load_v2`) and holds the alarm rule `motion_alert` (motion votes threat when p(not Normal) >= 0.9). The model card carries the nested held-out numbers (69.4 % of threats, 96.1 % of falls, 4.6 false alarms/h of MobiAct everyday motion; about 65/h on own kameez Normal), so nobody quotes the training score.

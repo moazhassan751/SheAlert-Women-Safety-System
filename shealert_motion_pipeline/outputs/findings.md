@@ -240,19 +240,41 @@ Stream level, NESTED (setting chosen on 5 folds, scored on the 6th, pooled):
 | today: LSTM, every non-Normal window | 98.7 % | 100 % | 147 | 225 |
 | budget 6/h, any model (chosen: RF averaged over 3 seeds, p >= 0.9, single window) | **69.4 %** | **96.1 %** | **4.6** | 65.5 |
 | budget 20/h, any model | 73.9 % | 95.5 % | 18.8 | 98.3 |
-| budget 6/h, CNN/LSTM family only (Android TFLite-able; CNN+LSTM x3 seeds, 3-of-3 at 0.9) | 70.0 % | 30.1 % | 6.3 | 23.9 |
-| budget 20/h, CNN/LSTM family only | 78.9 % | 77.8 % | 17.1 | 66.8 |
-| budget 6/h, LSTM alone (only the rule tuned) | 77.0 % | 42.9 % | 10.9 (misses the budget) | 53.7 |
+| budget 6/h, CNN/LSTM family only (Android TFLite-able) | 66.7 % | 60.9 % | 5.4 | 30.2 |
+| budget 20/h, CNN/LSTM family only | 78.9 % | 86.6 % | 16.5 | 69.3 |
+| budget 6/h, LSTM alone (today's TFLite model, only the rule tuned) | 71.7 % | 57.8 % | 3.8 | 29.0 |
+| budget 20/h, LSTM alone | 81.7 % | 79.3 % | 14.8 | 65.5 |
 
 - The alarm RULE is the big lever: today's every-window rule gives about 150 false alarms/h; a tuned rule gives 5-20.
-- At a low false-alarm budget the seed-averaged RF at a high threshold is the best: it keeps falls (96 %) because it needs no smoothing.
-  Smoothing / k-of-m rules suppress short falls, so the CNN/LSTM family loses most falls at the 6/h budget.
+- At a low false-alarm budget the seed-averaged RF at a high threshold is the best overall: it keeps falls (96 %) because it needs no smoothing.
+  The LSTM alone (Android TFLite) is close on threats (72 %) and has fewer own-Normal false alarms (29/h) but catches fewer falls (58 %).
+  (Correction 2026-12-12: an earlier version of this table double-weighted the seed-averaged models in the CNN/LSTM and LSTM rows;
+  the "any model" rows were not affected.)
 - Per held-out person it is uneven: at the 6/h budget S05 and S06 get 10-20 % of their threats (the weak people of sections 8 and 17).
 - Own kameez Normal still has many false alarms (24-98/h): the placement mismatch of section 13; not fixable without new recordings.
 - Compared with section 21 (62 % at 7.2/h): somewhat higher detection at fewer MobiAct false alarms, plus falls, but more own-Normal false
   alarms; definitions differ slightly (see above), so treat it as "similar or a little better", not a clear win.
-- Decision: the motion model stays a FUSION signal, not an alarm. Laptop prototype (Python): RF, 3 seeds averaged (equivalent to a 900-tree
-  forest), vote "motion agrees" when p(not Normal) >= 0.9. Android: the LSTM TFLite cannot keep falls under a low budget; either port the RF
-  or accept the budget-20 CNN/LSTM setting; decide when the app is built.
+- Decision: the motion model stays a FUSION signal, not an alarm. Laptop prototype (Python): RF, 3 seeds averaged (models/motion_rf_v2),
+  vote "motion agrees" when p(not Normal) >= 0.9. Android: the existing LSTM TFLite with a tuned rule is a reasonable choice (72 % threats,
+  58 % falls at 3.8/h on MobiAct); porting the RF would add falls; decide when the app is built.
 - A selection bug was found and fixed during the run (when no setting met the budget, the noisiest was picked instead of the quietest); the
   numbers above are after the fix. Held-out predictions are committed (motion_stream_oof.npz, 4 MB): re-analyse with --from-oof.
+
+## 23. LSTM autoencoder (the originally proposed anomaly detector) against the classifiers - the panel's concern tested
+Same folds, data, streams and nested selection as section 22. Autoencoder: LSTM(64) -> Dense(32) -> RepeatVector -> LSTM(64) -> Dense(6),
+trained per fold ONLY on that fold's Normal training windows (own Normal + 1000 MobiAct everyday), 25 epochs, 3 seeds. Alarm score = share of
+the training Normal windows with a lower reconstruction error (0.99 = rarer than 99 % of normal training windows); thresholds up to 0.99 allowed.
+
+| nested held-out | budget 60/h: threats / falls / FA/h | budget 20/h | budget 6/h |
+|---|---|---|---|
+| **LSTM autoencoder** | 30.0 % / 6.5 % / 47.3 | 18.5 % / 0.2 % / 19.0 | 1.7 % / 0 % / 4.6 |
+| LSTM classifier (today's model) | 89.3 % / 97.5 % / 55.8 | 81.7 % / 79.3 % / 17.3 | 71.7 % / 57.8 % / 5.1 |
+| best classifier (any) | 94.6 % / 99.9 % / 57.5 | 73.9 % / 95.5 % / 22.7 | 69.4 % / 96.1 % / 7.6 |
+(FA/h = everyday motion, own Normal + MobiAct. Window level, Normal-vs-threat macro-F1: autoencoder 0.353, LSTM classifier 0.808.)
+
+Why it fails here: its "unusual" score is about the same for threats (median 0.54) as for everyday motion (0.55) and own Normal (0.55), and
+LOWER for falls (0.23). Our Normal data contains running (0.94) and stairs (0.79), which are more vigorous than most struggles, so the
+autoencoder learns "vigorous = normal". It also cannot say WHICH threat it saw (struggle, forced movement or fall).
+Conclusion: the panel's concern is confirmed with numbers. At any false-alarm level the multi-class LSTM catches 3-40 times more threats
+and almost all falls; the autoencoder is rejected. Adding it to the candidate pool did not change any choice of section 22, and the two
+extra thresholds (0.95, 0.99) did not change the section 22 result either.
