@@ -43,12 +43,36 @@ Gradle 8.9 via the wrapper.
 3. Phone: Settings → About phone → tap *Build number* 7 times → Developer options → *USB debugging* on.
    Connect by USB, accept the prompt, then `adb install -r app\build\outputs\apk\debug\app-debug.apk`.
 
+## Emulator (no phone needed)
+
+The AVD `shealert` (Pixel 6, Android 15, x86_64) is under `F:\android-tools\avd`. Windows reserves TCP ports
+5041–5840 on this laptop, so start it on port 5860 and connect adb to 5861:
+```
+set ANDROID_SDK_ROOT=F:\android-tools\sdk
+set ANDROID_AVD_HOME=F:\android-tools\avd
+F:\android-tools\sdk\emulator\emulator.exe -avd shealert -port 5860 -gpu swiftshader_indirect -memory 4096
+adb connect localhost:5861
+```
+The laptop has 4 CPU cores, so the emulator is slow: "System UI isn't responding" during boot is the emulator, not
+the app (tap *Wait*). The emulator has no real sound or movement: use the **Demo** card on the Home tab.
+
 ## Using it
 
-- **Start protection** asks for microphone, notifications and location. A notification shows while it runs.
-- **Detection mode**: *Fused* (recommended), *Audio only*, *Motion only* — the three systems of the comparison.
-  *High sensitivity* also asks "Are you safe?" when motion alone looks like a struggle or a fall.
-- **Test mode** (default ON): an SOS is written to the event log instead of being sent. Turn it off and add
-  contacts to send real SMS.
-- The screen shows the voice flag, the smoothed p(Distress), the judge time per check on this phone, the motion
-  score and the sensor rate. These are the numbers to note for the latency/battery measurements.
+The first start walks through four pages: what SheAlert does, how it decides, the permissions (microphone,
+location, SMS, notifications, run in background), then your name, a 4–6 digit PIN and at least one contact.
+
+| Tab | What it does |
+|---|---|
+| **Home** | Tap the shield to start or stop protection. **Hold for SOS** (1.5 s) sends an SOS by hand. *Detection mode*: **Smart ★** (fused, recommended), **Sound** only, **Motion** only, the three systems of the comparison. Live sound and motion levels with their alarm lines. **Demo** sends made-up scores (strong scream, shout, struggle, shout + struggle) through the real alarm rules. |
+| **Contacts** | Add from the phone's contacts or type a number; call or remove a contact. |
+| **Places** | Safe zones (home, hostel): inside one, motion on its own never starts a check. A new or removed zone applies at once. |
+| **Activity** | Numbers measured on this phone: time protected, checks, false alarms (checks answered with the PIN) and per hour, automatic and button SOS, sound checks and the judge's time per check. Full timeline with the raw detector reasons. |
+| **Settings** | Name and PIN, sensitivity (*High* adds motion-only checks), countdown (10/20/30 s), siren, location updates (off / 2 / 5 min), **Test mode**, permissions and about. |
+
+- **"Are you safe?"**: one sign alone (a medium shout, or in High sensitivity a struggle) shows a countdown. The PIN
+  answers it and counts it as a false alarm; no answer, or *I need help*, sends the SOS.
+- **SOS**: SMS with a map link to every contact, location updates every few minutes, an optional siren on the alarm
+  channel, a *Call police (15)* button. Only the PIN stops it.
+- **Test mode** (default ON): the SOS is shown in the app and written to the timeline instead of being sent. Turn it
+  off to send real SMS.
+- Light and dark themes follow the phone's setting.
