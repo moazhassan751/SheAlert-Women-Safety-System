@@ -132,3 +132,6 @@ class TieredFusion(private val c: TieredConfig) : Policy {
         }
     }
 }
+
+/** One clock for audio, motion and the demo simulator: seconds since boot. */
+fun clockS(): Double = android.os.SystemClock.elapsedRealtimeNanos() / 1e9

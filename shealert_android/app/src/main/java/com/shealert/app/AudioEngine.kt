@@ -47,7 +47,6 @@ class AudioEngine(private val judge: AudioJudge, private val onWindow: (t: Doubl
             val ring = ShortArray(WIN)
             val hop = ShortArray(HOP)
             var filled = 0
-            val t0 = SystemClock.elapsedRealtimeNanos()
             rec.startRecording()
             try {
                 while (running) {
@@ -62,7 +61,7 @@ class AudioEngine(private val judge: AudioJudge, private val onWindow: (t: Doubl
                     System.arraycopy(hop, 0, ring, WIN - HOP, HOP)
                     filled = minOf(WIN, filled + HOP)
                     if (filled < WIN) continue
-                    val t = (SystemClock.elapsedRealtimeNanos() - t0) / 1e9
+                    val t = clockS()
                     val w = if (tier1(ring, vad)) FloatArray(WIN) { ring[it] / 32768f } else null
                     if (!queue.offer(t to w)) {
                         queue.poll(); queue.offer(t to w)

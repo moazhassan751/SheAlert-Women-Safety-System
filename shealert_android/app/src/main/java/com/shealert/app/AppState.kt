@@ -22,17 +22,22 @@ data class LiveState(
     val motionRateHz: Double? = null,
     val pendingCheckUntil: Long? = null, // elapsedRealtime ms when an unanswered check becomes an SOS
     val checkReason: String? = null,
+    val sosActive: Boolean = false,      // an SOS was sent: siren / location updates until the user stops it with the PIN
+    val sosReason: String? = null,
     val lastSos: String? = null,
+    val safeZone: String? = null,        // name of the safe zone the phone is in, if any
+    val lastFix: String? = null,         // "lat, lon (accuracy)" of the last location fix
     val log: List<LogEntry> = emptyList(),
 )
 
-/** One place the service writes to and the screen reads from. */
+/** One place the service writes to and the screens read from. */
 object AppState {
     val live = MutableStateFlow(LiveState())
 
     fun log(text: String, level: Decision = Decision.NONE) {
-        val t = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
-        live.update { it.copy(log = (listOf(LogEntry(t, text, level)) + it.log).take(60)) }
+        val e = LogEntry(SimpleDateFormat("dd MMM HH:mm:ss", Locale.US).format(Date()), text, level)
+        live.update { it.copy(log = (listOf(e) + it.log).take(80)) }
+        Store.addHistory(e)
     }
 }
 
@@ -43,9 +48,6 @@ class Settings(context: Context) {
     var mode: Mode
         get() = Mode.valueOf(p.getString("mode", Mode.FUSED.name)!!)
         set(v) = p.edit().putString("mode", v.name).apply()
-    var contacts: String
-        get() = p.getString("contacts", "")!!
-        set(v) = p.edit().putString("contacts", v).apply()
     var pin: String
         get() = p.getString("pin", "1234")!!
         set(v) = p.edit().putString("pin", v).apply()
@@ -58,6 +60,16 @@ class Settings(context: Context) {
     var countdownS: Int
         get() = p.getInt("countdown_s", 20)
         set(v) = p.edit().putInt("countdown_s", v).apply()
-
-    fun contactList(): List<String> = contacts.split(',', ';', '\n').map { it.trim() }.filter { it.length >= 5 }
+    var siren: Boolean             // loud alarm sound while an SOS is active
+        get() = p.getBoolean("siren", false)
+        set(v) = p.edit().putBoolean("siren", v).apply()
+    var followUpMin: Int           // send an updated location every N minutes while an SOS is active (0 = off)
+        get() = p.getInt("follow_up_min", 2)
+        set(v) = p.edit().putInt("follow_up_min", v).apply()
+    var onboarded: Boolean
+        get() = p.getBoolean("onboarded", false)
+        set(v) = p.edit().putBoolean("onboarded", v).apply()
+    var userName: String
+        get() = p.getString("user_name", "")!!
+        set(v) = p.edit().putString("user_name", v).apply()
 }

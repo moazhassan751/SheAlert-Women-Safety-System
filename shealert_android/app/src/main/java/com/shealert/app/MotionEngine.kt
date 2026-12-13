@@ -19,7 +19,6 @@ class MotionEngine(context: Context, private val model: MotionForest, private va
     private val worker = HandlerThread("shealert-motion").apply { start() }
     private val handler = Handler(worker.looper)
     private val grid = Window50Hz { w -> classify(w) }
-    private val t0 = SystemClock.elapsedRealtimeNanos()
     private var events = 0
     private var rateT = SystemClock.elapsedRealtime()
 
@@ -35,7 +34,7 @@ class MotionEngine(context: Context, private val model: MotionForest, private va
 
     private fun classify(w: Array<FloatArray>) {
         val p = model.classify(w)
-        val t = (SystemClock.elapsedRealtimeNanos() - t0) / 1e9
+        val t = clockS()
         onWindow(t, 1.0 - p[2], p)
     }
 

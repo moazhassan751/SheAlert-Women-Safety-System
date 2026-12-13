@@ -1,6 +1,7 @@
 package com.shealert.app
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -10,6 +11,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -18,90 +22,113 @@ import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import kotlinx.coroutines.flow.update
+import java.util.Locale
 
 /**
  * Foreground service: microphone + motion sensors -> policy -> CHECK (ask the user, PIN countdown) or SOS.
  * Runs while the screen is off. Everything is processed on the phone; nothing is uploaded.
+ * Also: safe zones (motion-only checks are skipped inside one), protection statistics, and the demo simulator.
  */
 class MonitorService : Service() {
     companion object {
         const val CH_RUN = "shealert_running"
         const val CH_ALERT = "shealert_alert"
         const val ACTION_STOP = "com.shealert.app.STOP"
-        const val ACTION_PANIC = "com.shealert.app.PANIC"
+        const val ACTION_SIMULATE = "com.shealert.app.SIMULATE"
+        const val EXTRA_KIND = "kind"
 
-        /** Called by the screen: the user answered the check with the right PIN. */
+        /** Called by the screen: the user answered the check with the right PIN (a false alarm). */
         fun cancelCheck() {
             AppState.live.update { it.copy(pendingCheckUntil = null, checkReason = null) }
-            AppState.log("Check cancelled by the user (PIN)")
+            Store.updateStats { it.copy(checksCancelled = it.checksCancelled + 1) }
+            AppState.log("\"I'm safe\": check cancelled with the PIN (counted as a false alarm)")
         }
     }
 
+    private enum class Source { AUDIO, MOTION }
+
     private lateinit var settings: Settings
     private lateinit var policy: Policy
-    private lateinit var sos: SosSender
     private var audio: AudioEngine? = null
     private var motion: MotionEngine? = null
     private var judge: AudioJudge? = null
-    private var motionModel: MotionForest? = null
     private var wake: PowerManager.WakeLock? = null
+    private var locationListener: LocationListener? = null
     private val main = Handler(Looper.getMainLooper())
     private val lock = Any()
+    @Volatile private var simulatingUntil = 0.0
+    private var lastTick = 0L
+    private var started = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> { stopSelf(); return START_NOT_STICKY }
-            ACTION_PANIC -> { if (::sos.isInitialized) triggerSos("panic button") else SosSender(this, Settings(this)).send("panic button"); return START_STICKY }
+            ACTION_SIMULATE -> { if (started) simulate(intent.getStringExtra(EXTRA_KIND) ?: ""); return START_STICKY }
         }
-        if (AppState.live.value.running) return START_STICKY
+        if (started) return START_STICKY
+        started = true
+        Store.load(this)
         settings = Settings(this)
         policy = Config.policy(settings.mode, settings.sensitivity)
-        sos = SosSender(this, settings)
         channels()
-        val type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or
-            (if (hasLocation()) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0)
+        val type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or (if (hasLocation()) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0)
         startForeground(1, runningNotification(), type)
         wake = (getSystemService(POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "shealert:monitor").apply { acquire() }
 
-        AppState.live.update { LiveState(running = true, log = it.log) }
+        AppState.live.update { LiveState(running = true, log = it.log, sosActive = it.sosActive, sosReason = it.sosReason, lastSos = it.lastSos) }
         AppState.log("Protection started · ${policy.name} · ${settings.sensitivity} · ${if (settings.testMode) "TEST MODE" else "LIVE"}")
-        if (settings.mode != Mode.MOTION) {
-            judge = AudioJudge(this)
-            audio = AudioEngine(judge!!) { t, p, voice -> onAudio(t, p, voice) }.also { it.start() }
-        }
-        if (settings.mode != Mode.AUDIO) {
-            motionModel = MotionForest(assets.open("motion_rf_v2.bin"))
-            motion = MotionEngine(this, motionModel!!) { t, p, _ -> onMotion(t, p) }.also { it.start() }
-        }
+        Thread {
+            runCatching {
+                if (settings.mode != Mode.MOTION) {
+                    judge = AudioJudge(this)
+                    audio = AudioEngine(judge!!) { t, p, voice -> onAudio(t, p, voice) }.also { it.start() }
+                }
+                if (settings.mode != Mode.AUDIO) {
+                    val forest = MotionForest(assets.open("motion_rf_v2.bin"))
+                    motion = MotionEngine(this, forest) { t, p, _ -> onMotion(t, p) }.also { it.start() }
+                }
+                AppState.log("Models loaded: ${listOfNotNull(judge?.let { "audio judge" }, motion?.let { "motion forest" }).joinToString(" + ")}")
+            }.onFailure { AppState.log("Could not start the detectors: ${it.message}", Decision.SOS) }
+        }.start()
+        watchLocation()
+        lastTick = SystemClock.elapsedRealtime()
         tick()
         return START_STICKY
     }
 
+    // ---------------------------------------------------------------- inputs
     private fun onAudio(t: Double, p: Double?, voice: Boolean) {
         AppState.live.update {
-            if (voice) it.copy(voice = true, pDistress = p, judgeMs = judge?.lastMs, judgeCalls = it.judgeCalls + 1)
-            else it.copy(voice = false)
+            if (voice) it.copy(voice = true, pDistress = p, judgeMs = judge?.lastMs, judgeCalls = it.judgeCalls + 1) else it.copy(voice = false)
         }
-        val d = synchronized(lock) { policy.onAudio(t, p) }
-        handle(d, "audio: distress sound (p = %.2f)".format(p ?: 0.0))
+        if (voice) judge?.lastMs?.let { ms -> Store.updateStatsLight(ms) }
+        if (t < simulatingUntil) return
+        decideAudio(t, p, "audio: distress sound (p = %.2f)".format(Locale.US, p ?: 0.0))
     }
 
     private fun onMotion(t: Double, p: Double) {
         AppState.live.update { it.copy(pThreatMotion = p) }
-        val d = synchronized(lock) { policy.onMotion(t, p) }
-        handle(d, "motion: struggle/fall pattern (p = %.2f)".format(p))
+        if (t < simulatingUntil) return
+        decideMotion(t, p, "motion: struggle or fall pattern (p = %.2f)".format(Locale.US, p))
     }
 
-    private fun handle(d: Decision, why: String) {
-        when (d) {
-            Decision.NONE -> {}
-            Decision.SOS -> main.post { triggerSos(if (settings.mode == Mode.FUSED) "fused alarm, $why" else why) }
-            Decision.CHECK -> main.post {
-                if (AppState.live.value.pendingCheckUntil == null) {
+    private fun decideAudio(t: Double, p: Double?, why: String) = handle(synchronized(lock) { policy.onAudio(t, p) }, why, Source.AUDIO)
+    private fun decideMotion(t: Double, p: Double, why: String) = handle(synchronized(lock) { policy.onMotion(t, p) }, why, Source.MOTION)
+
+    private fun handle(d: Decision, why: String, src: Source) {
+        if (d == Decision.NONE) return
+        main.post {
+            val s = AppState.live.value
+            when {
+                s.sosActive -> {}   // already in an emergency: nothing new to decide
+                d == Decision.SOS -> sos(if (settings.mode == Mode.FUSED) "fused alarm, $why" else why)
+                src == Source.MOTION && s.safeZone != null -> AppState.log("Motion check skipped: inside safe zone \"${s.safeZone}\" ($why)")
+                s.pendingCheckUntil == null -> {
                     val until = SystemClock.elapsedRealtime() + settings.countdownS * 1000L
                     AppState.live.update { it.copy(pendingCheckUntil = until, checkReason = why) }
+                    Store.updateStats { it.copy(checks = it.checks + 1) }
                     AppState.log("Are you safe? check started: $why", Decision.CHECK)
                     alertUser("Are you safe?", "Enter your PIN within ${settings.countdownS} s or an SOS is sent.")
                 }
@@ -109,24 +136,59 @@ class MonitorService : Service() {
         }
     }
 
-    private fun triggerSos(reason: String) {
-        AppState.live.update { it.copy(pendingCheckUntil = null, checkReason = null) }
-        AppState.log("SOS: $reason", Decision.SOS)
-        alertUser("SOS triggered", reason)
-        sos.send(reason)
+    private fun sos(reason: String) {
+        alertUser("SOS sent", reason)
+        SosController.trigger(this, reason, panic = false)
     }
 
-    /** Unanswered check -> SOS. */
+    // ---------------------------------------------------------------- demo simulator (feeds the real policy)
+    /** Synthetic windows through the same policy, so the demo works in any room. Real detections pause for 8 s. */
+    private fun simulate(kind: String) {
+        val t0 = clockS()
+        simulatingUntil = t0 + 8.0
+        AppState.log("DEMO: simulating \"$kind\" (real detections paused for 8 s)")
+        fun audioAt(dt: Double, p: Double) = main.postDelayed({ decideAudio(clockS(), p, "audio: distress sound (p = %.2f, simulated)".format(Locale.US, p)) }, (dt * 1000).toLong())
+        fun motionAt(dt: Double, p: Double) = main.postDelayed({ decideMotion(clockS(), p, "motion: struggle pattern (p = %.2f, simulated)".format(Locale.US, p)) }, (dt * 1000).toLong())
+        when (kind) {
+            "scream" -> repeat(4) { audioAt(0.5 * it, 0.93) }                          // strict audio point
+            "shout" -> repeat(4) { audioAt(0.5 * it, 0.76) }                           // medium point only
+            "struggle" -> repeat(3) { motionAt(1.0 * it, 0.97) }                       // motion point only
+            "shout+struggle" -> { repeat(4) { audioAt(0.5 * it, 0.76) }; repeat(3) { motionAt(1.0 + it, 0.97) } }
+        }
+    }
+
+    // ---------------------------------------------------------------- location / safe zones
+    @SuppressLint("MissingPermission")
+    private fun watchLocation() {
+        if (!hasLocation()) return
+        val lm = getSystemService(LocationManager::class.java)
+        val provider = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER).firstOrNull { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) } ?: return
+        val l = LocationListener { loc: Location ->
+            val z = insideZone(loc.latitude, loc.longitude, Store.zones.value)
+            val before = AppState.live.value.safeZone
+            AppState.live.update { it.copy(safeZone = z?.name, lastFix = "%.5f, %.5f (±%.0f m)".format(Locale.US, loc.latitude, loc.longitude, loc.accuracy)) }
+            if (z?.name != before) AppState.log(if (z != null) "Entered safe zone \"${z.name}\": motion-only checks paused" else "Left safe zone \"$before\"")
+        }
+        locationListener = l
+        runCatching { lm.requestLocationUpdates(provider, 60_000L, 25f, l, Looper.getMainLooper()) }
+        runCatching { lm.getLastKnownLocation(provider)?.let { l.onLocationChanged(it) } }
+    }
+
+    // ---------------------------------------------------------------- timers, notifications
     private fun tick() {
         main.postDelayed({
+            val now = SystemClock.elapsedRealtime()
+            val dt = (now - lastTick) / 1000.0; lastTick = now
+            Store.addProtected(dt)
             val until = AppState.live.value.pendingCheckUntil
-            if (until != null && SystemClock.elapsedRealtime() >= until) triggerSos("no answer to the safety check (${AppState.live.value.checkReason})")
-            if (AppState.live.value.running) tick()
+            if (until != null && now >= until) sos("no answer to the safety check (${AppState.live.value.checkReason})")
+            if (started) tick()
         }, 250)
     }
 
     private fun alertUser(title: String, text: String) {
-        (getSystemService(VIBRATOR_SERVICE) as Vibrator).vibrate(VibrationEffect.createWaveform(longArrayOf(0, 400, 200, 400), -1))
+        val vib = getSystemService(VIBRATOR_SERVICE) as Vibrator
+        vib.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 400, 200, 400, 200, 400), -1))
         val open = PendingIntent.getActivity(this, 2, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE)
         val n = Notification.Builder(this, CH_ALERT).setSmallIcon(android.R.drawable.ic_dialog_alert)
@@ -154,11 +216,15 @@ class MonitorService : Service() {
     }
 
     override fun onDestroy() {
+        started = false
         audio?.stop(); motion?.stop()
+        locationListener?.let { l -> runCatching { getSystemService(LocationManager::class.java).removeUpdates(l) } }
         main.removeCallbacksAndMessages(null)
-        main.postDelayed({ judge?.close() }, 1500)
+        val j = judge
+        Handler(Looper.getMainLooper()).postDelayed({ j?.close() }, 1500)
         wake?.let { if (it.isHeld) it.release() }
-        AppState.live.update { it.copy(running = false, pendingCheckUntil = null) }
+        Store.flushStats()
+        AppState.live.update { it.copy(running = false, pendingCheckUntil = null, checkReason = null, voice = false) }
         AppState.log("Protection stopped")
         super.onDestroy()
     }
@@ -166,3 +232,4 @@ class MonitorService : Service() {
 
 fun Context.startProtection() = startForegroundService(Intent(this, MonitorService::class.java))
 fun Context.stopProtection() = startService(Intent(this, MonitorService::class.java).setAction(MonitorService.ACTION_STOP))
+fun Context.simulate(kind: String) = startService(Intent(this, MonitorService::class.java).setAction(MonitorService.ACTION_SIMULATE).putExtra(MonitorService.EXTRA_KIND, kind))
