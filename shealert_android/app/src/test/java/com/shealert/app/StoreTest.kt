@@ -24,8 +24,9 @@ class StoreTest {
     }
 
     @Test fun sosMessageTexts() {
-        val first = sosMessage("Ayesha", "21:04", "fused alarm", null, followUp = false)
-        assertTrue(first.startsWith("SheAlert SOS 21:04: Ayesha may be in danger (fused alarm)."))
+        val first = sosMessage("Ayesha", "21:04", "fused alarm, audio: distress sound (p = 0.95)", null, followUp = false)
+        assertTrue(first.startsWith("SheAlert SOS 21:04: Ayesha may be in danger (a distress sound was detected)."))
+        assertTrue(sosMessage("Ayesha", "21:04", "SOS button held", null, followUp = false).contains("(the SOS button was held)"))
         assertTrue(first.contains("location unavailable"))
         assertTrue(first.contains("police (15)"))
         val anon = sosMessage("", "21:04", "panic", null, followUp = false)

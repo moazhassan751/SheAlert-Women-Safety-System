@@ -18,12 +18,18 @@ import java.util.Locale
 import java.util.concurrent.Executors
 
 /** The SOS text (pure, unit-tested). */
+/** The reason in plain words for the contact, e.g. "a distress sound was detected". */
+internal fun smsReason(raw: String): String {
+    val plain = friendlyReason(raw)
+    return if (plain == "You held the SOS button") "the SOS button was held" else plain.replaceFirstChar { it.lowercase() }
+}
+
 fun sosMessage(user: String, time: String, reason: String, loc: Location?, followUp: Boolean): String {
     val who = user.ifBlank { "A SheAlert user" }
     val where = loc?.let { "https://maps.google.com/?q=%.6f,%.6f (±%.0f m)".format(Locale.US, it.latitude, it.longitude, it.accuracy) }
         ?: "location unavailable"
     return if (followUp) "SheAlert SOS update $time: $who's location: $where"
-    else "SheAlert SOS $time: $who may be in danger ($reason). Location: $where. Please call them now, or the police (15)."
+    else "SheAlert SOS $time: $who may be in danger (${smsReason(reason)}). Location: $where. Please call them now, or the police (15)."
 }
 
 /**
