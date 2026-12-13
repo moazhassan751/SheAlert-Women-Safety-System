@@ -58,6 +58,8 @@ class MonitorService : Service() {
     private val lock = Any()
     @Volatile private var simulatingUntil = 0.0
     private var lastTick = 0L
+    private var lastLoc: Location? = null
+    private var zonesSeen: List<SafeZone>? = null
     private var started = false
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -164,6 +166,7 @@ class MonitorService : Service() {
         val lm = getSystemService(LocationManager::class.java)
         val provider = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER).firstOrNull { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) } ?: return
         val l = LocationListener { loc: Location ->
+            lastLoc = loc; zonesSeen = Store.zones.value
             val z = insideZone(loc.latitude, loc.longitude, Store.zones.value)
             val before = AppState.live.value.safeZone
             AppState.live.update { it.copy(safeZone = z?.name, lastFix = "%.5f, %.5f (±%.0f m)".format(Locale.US, loc.latitude, loc.longitude, loc.accuracy)) }
@@ -180,6 +183,8 @@ class MonitorService : Service() {
             val now = SystemClock.elapsedRealtime()
             val dt = (now - lastTick) / 1000.0; lastTick = now
             Store.addProtected(dt)
+            // a zone was added or removed: re-check the last fix now instead of waiting for the phone to move
+            if (Store.zones.value !== zonesSeen) lastLoc?.let { loc -> locationListener?.onLocationChanged(loc) }
             val until = AppState.live.value.pendingCheckUntil
             if (until != null && now >= until) sos("no answer to the safety check (${AppState.live.value.checkReason})")
             if (started) tick()
@@ -189,6 +194,7 @@ class MonitorService : Service() {
     private fun alertUser(title: String, text: String) {
         val vib = getSystemService(VIBRATOR_SERVICE) as Vibrator
         vib.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 400, 200, 400, 200, 400), -1))
+        if (AppState.uiVisible) return   // the app shows the alert itself
         val open = PendingIntent.getActivity(this, 2, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE)
         val n = Notification.Builder(this, CH_ALERT).setSmallIcon(android.R.drawable.ic_dialog_alert)

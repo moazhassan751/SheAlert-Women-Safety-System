@@ -33,6 +33,7 @@ data class LiveState(
 /** One place the service writes to and the screens read from. */
 object AppState {
     val live = MutableStateFlow(LiveState())
+    @Volatile var uiVisible = false   // the app is on screen: alerts are shown in the app, not as a notification banner
 
     fun log(text: String, level: Decision = Decision.NONE) {
         val e = LogEntry(SimpleDateFormat("dd MMM HH:mm:ss", Locale.US).format(Date()), text, level)
