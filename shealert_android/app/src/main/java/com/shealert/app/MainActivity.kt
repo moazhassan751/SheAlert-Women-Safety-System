@@ -29,7 +29,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Contacts
@@ -120,7 +124,7 @@ class MainActivity : ComponentActivity() {
         onboarded.value = settings.onboarded
         setContent {
             MaterialTheme(colorScheme = lightColorScheme(primary = Purple, error = Danger)) {
-                Surface(Modifier.fillMaxSize(), color = Bg) { if (onboarded.value) App() else Onboarding() }
+                Surface(Modifier.fillMaxSize().background(Bg).safeDrawingPadding(), color = Bg) { if (onboarded.value) App() else Onboarding() }
             }
         }
     }
@@ -530,10 +534,13 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun PinBox(entered: String, onChange: (String) -> Unit) =
+    private fun PinBox(entered: String, onChange: (String) -> Unit, onDone: () -> Unit) =
         OutlinedTextField(entered, { if (it.length <= 6) onChange(it) }, label = { Text("PIN", color = Color.White) },
             visualTransformation = PasswordVisualTransformation(), singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword))
+            colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White,
+                focusedBorderColor = Color.White, unfocusedBorderColor = Color(0xFFFFCDD2), cursorColor = Color.White),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { onDone() }))
 
     @Composable
     private fun CheckOverlay(until: Long, reason: String) {
@@ -542,15 +549,16 @@ class MainActivity : ComponentActivity() {
         var wrong by remember { mutableStateOf(false) }
         LaunchedEffect(until) { while (true) { now = SystemClock.elapsedRealtime(); delay(200) } }
         val left = ((until - now) / 1000).coerceAtLeast(0)
-        Box(Modifier.fillMaxSize().background(Color(0xEE7F0000)), contentAlignment = Alignment.Center) {
-            Column(Modifier.padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        val safe = { if (entered == settings.pin) MonitorService.cancelCheck() else wrong = true }
+        Box(Modifier.fillMaxSize().background(Color(0xFF7F0000)), contentAlignment = Alignment.Center) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Are you safe?", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Bold)
                 Text("$left", color = Color.White, fontSize = 72.sp, fontWeight = FontWeight.Bold)
                 Text("An SOS is sent when the countdown ends.", color = Color.White)
                 Text(reason, color = Color(0xFFFFCDD2), fontSize = 12.sp)
-                PinBox(entered) { entered = it; wrong = false }
+                PinBox(entered, { entered = it; wrong = false }, safe)
                 if (wrong) Text("Wrong PIN", color = Color.Yellow)
-                Button(onClick = { if (entered == settings.pin) MonitorService.cancelCheck() else wrong = true },
+                Button(onClick = safe,
                     colors = ButtonDefaults.buttonColors(containerColor = Ok), modifier = Modifier.fillMaxWidth()) { Text("I'm safe") }
                 OutlinedButton(onClick = { panic() }, modifier = Modifier.fillMaxWidth()) { Text("Send SOS now", color = Color.White) }
             }
@@ -561,8 +569,9 @@ class MainActivity : ComponentActivity() {
     private fun SosActiveOverlay(s: LiveState) {
         var entered by remember { mutableStateOf("") }
         var wrong by remember { mutableStateOf(false) }
-        Box(Modifier.fillMaxSize().background(Color(0xF2B71C1C)), contentAlignment = Alignment.Center) {
-            Column(Modifier.padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val stop = { if (!SosController.stop(this@MainActivity, entered)) wrong = true else entered = "" }
+        Box(Modifier.fillMaxSize().background(Color(0xFFB71C1C)), contentAlignment = Alignment.Center) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("SOS ACTIVE", color = Color.White, fontSize = 38.sp, fontWeight = FontWeight.Bold)
                 Text(s.sosReason ?: "", color = Color(0xFFFFCDD2), fontSize = 13.sp)
                 Text(if (settings.testMode) "Test mode: the SOS was written to the event log, not sent." else
@@ -570,9 +579,9 @@ class MainActivity : ComponentActivity() {
                     color = Color.White, fontSize = 14.sp)
                 s.lastFix?.let { Text("Last location: $it", color = Color.White, fontSize = 12.sp) }
                 Text("Enter your PIN to stop the SOS.", color = Color.White)
-                PinBox(entered) { entered = it; wrong = false }
+                PinBox(entered, { entered = it; wrong = false }, stop)
                 if (wrong) Text("Wrong PIN", color = Color.Yellow)
-                Button(onClick = { if (!SosController.stop(this@MainActivity, entered)) wrong = true else entered = "" },
+                Button(onClick = stop,
                     colors = ButtonDefaults.buttonColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
                     Text("Stop SOS", color = Danger, fontWeight = FontWeight.Bold)
                 }
