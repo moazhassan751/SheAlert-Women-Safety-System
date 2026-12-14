@@ -6,7 +6,7 @@ It is a **demo, not a measurement**. Git does not hold the saved models, so you 
 ## 1. Get the code
 
 ```
-git pull origin audio/whisper-two-stage
+git pull origin main
 ```
 
 ## 2. Extract the zip at the repository root
@@ -56,7 +56,7 @@ He already has the repository, the libraries of the first project and the Dec-6 
 
 | Needed for | What | How it arrives |
 |---|---|---|
-| All code, results, docs | new `.py` files, JSON/CSV results, reports | `git pull origin audio/whisper-two-stage` |
+| All code, results, docs | new `.py` files, JSON/CSV results, reports | `git pull origin main` |
 | Live demo | `pip install openai-whisper torch` (new since the first project; now in `requirements.txt`) | pip |
 | Live demo | the saved models + YAMNet + Whisper tiny | `shealert-live-demo.zip` (134 MB) |
 | Re-running experiments 3-6 without about 2 h of rebuilding | feature caches made after the handoff zip | `shealert-experiment-caches.zip` (about 650 MB, optional; `python kaggle_custom/make_experiment_caches_zip.py`) |
