@@ -35,6 +35,7 @@ CODE_FILES = [
     "custom/background_class.py", "custom/rerecord_score.py", "custom/hard_negatives.py", "custom/stream_training.py",
     "custom/whisper_extract.py", "custom/whisper_compare.py", "custom/two_stage.py", "custom/whisper_keywords.py",
     "custom/stream_whisper.py", "custom/stream_boost.py", "custom/stream_stats.py", "custom/stream_mix.py",
+    "custom/gated_cascade.py",
 ]
 OUTPUT_FILES = ["splits.csv", "label_assignment_audit.csv", "cache_registry.json"]
 
