@@ -1,5 +1,9 @@
 # SheAlert — Android Integration & Mobile Deployment Guide
 
+> **Superseded (2026-12-14):** the working app is `shealert_android/` (see its `README.md` and
+> `docs/FUSION_AND_PHONE_RESULTS.md`). It runs the experiment-5 judge and tiered fusion, not the Ridge head and
+> weighted late fusion described below. This guide is kept for history.
+
 **Author:** Moaz Hassan Khan Manj (Reg. No. 231168)  
 **Target Audience:** Mobile Engineering Team (Hunain - Android App/UI/Dispatch, Mahad - Motion Sensors)  
 **Current candidate:** `shealert_verified_ridge_fp16.tflite` (YAMNet embeddings + StandardScaler/ridge head)  

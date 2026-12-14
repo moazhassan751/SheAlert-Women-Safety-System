@@ -103,6 +103,15 @@
 
 ---
 
+## 4b. Android App Demo (2026-12-14)
+
+- App: `shealert_android/` (native Kotlin). Demo on the emulator or a phone with **Test mode on** (SOS shown, not sent).
+- Show: setup → start protection on Home → **Demo** card: *Strong scream* (SOS at once), *Shout* ("Are you safe?"
+  countdown, answer with the PIN), *Shout + struggle* (SOS at once) → stop the SOS with the PIN → **Activity** tab.
+- Safe zone: at High sensitivity, *Struggle* inside a zone is skipped; outside it asks "Are you safe?".
+- Say: "tested on an emulator; real-phone time, battery and false alarms per hour are the next measurement."
+  Do not quote emulator numbers as results (the emulator has no real microphone or motion).
+
 ## 5. Quick Codebase Tour for Panel Review
 
 If the panel asks to inspect the actual code:
