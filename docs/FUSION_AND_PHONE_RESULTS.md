@@ -1,4 +1,4 @@
-# Fusion study, phone audio design and Android prototype (2026-12-12)
+# Fusion study, phone audio design and Android prototype (2026-12-12; app status updated 2026-12-14)
 
 Everything here is **simulated**: audio = experiment-5 streams (custom Urdu clips mixed into noise), motion = held-out
 recordings replayed as streams, and the two are **paired at random, assuming they are independent in everyday life**.
@@ -72,3 +72,21 @@ Native Kotlin + Compose. Pipeline, build and use: `shealert_android/README.md`.
 - **Policies**: Fused (tiered) / Audio only / Motion only, switchable for the live comparison; PIN countdown;
   SMS + map link; test mode on by default.
 - To measure on the phone: judge ms per check (shown on screen), battery per hour, real false alarms per hour.
+
+## 4. App completed and tested on the emulator (2026-12-14)
+
+The prototype is now a complete app (details and screens: `shealert_android/README.md`; changes: `CHANGELOG.md`).
+
+| Area | What it does | Checked on the emulator |
+|---|---|---|
+| Protection | foreground service: voice check → audio judge, motion forest, Smart (tiered) / Sound / Motion mode, Standard or High sensitivity | starts, stops, shows live levels; models load |
+| "Are you safe?" | 10/20/30 s countdown with PIN pad; PIN = false alarm, no answer or "I need help" = SOS | yes, both outcomes |
+| SOS | SMS + map link to every contact, location update every 2 or 5 min, siren on the alarm channel, call police, only the PIN stops it | yes, in test mode (SMS written to the timeline); siren stops with the PIN |
+| Hold-to-SOS button | 1.5 s hold on the real clock | tap and 0.6 s press do nothing; 2.5 s hold sends |
+| Contacts | from the phone book or typed; call; remove | yes |
+| Safe zones | motion-only checks skipped inside; changes apply at once | yes (High sensitivity, struggle demo, before and after removing the zone) |
+| Activity | time protected, checks, false alarms and per hour, automatic/button SOS, judge time per check, timeline | yes |
+| Demo | made-up scores through the real rules: strong scream, shout, struggle, shout + struggle | all four |
+
+Still unmeasured: judge time and battery on a real phone, real microphone and movement, real SMS delivery, false
+alarms per hour in daily life. The emulator has no real sound or motion, so its numbers are not results.

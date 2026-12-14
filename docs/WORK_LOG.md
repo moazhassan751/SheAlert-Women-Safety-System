@@ -4,6 +4,19 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-12-14 — Android app completed, redesigned, emulator-tested
+* `shealert_android/` (native Kotlin + Jetpack Compose) now has every planned prototype feature: protection service (voice check → experiment-5 audio judge, motion forest, tiered fusion), "Are you safe?" PIN countdown, SOS with siren, SMS + map link and location updates, emergency contacts, safe zones, Activity statistics, settings, four-page setup, demo mode. Full interface redesign with light/dark themes and animations.
+* Tested screen by screen on an Android 15 emulator; five bugs found and fixed (hold-to-SOS fired on a tap with animations off, keypad under the gesture bar, notification over the PIN pad, stale permission list, delayed safe-zone change). 15 Kotlin unit tests pass.
+* Not measured: real phone latency, battery, real microphone/motion, real SMS. Details: `CHANGELOG.md` (2026-12-13 to 12-14), `shealert_android/README.md`, `docs/FUSION_AND_PHONE_RESULTS.md` section 4.
+* Commits c407783, 5901939, c0ba19f, 2e81eb5, b2bba71, 516b4cd (pushed 2026-12-14).
+
+---
+
+## Log Entry: 2026-12-12 — Fusion study, phone audio design, Android prototype
+* Fusion study (tiered fusion chosen: false SOS 1.50 → 0.04 per hour on simulated streams), YAMNet-only doorman rejected (experiment 5 runs on every voice window), first Android prototype built. Details: `docs/FUSION_AND_PHONE_RESULTS.md`, `CHANGELOG.md` (2026-12-12).
+
+---
+
 ## Log Entry: 2026-12-09 — Merge of the Whisper/stream work, audit, documentation corrections
 * Merged `audio/whisper-two-stage` (experiments 3-5, YAMNet + Whisper features, live laptop demo) into `main`; the full suite passes (189 tests).
 * Audit (details in `docs/PROJECT_EXPLAINED.md`, section 8): headline numbers re-read from the saved result files and confirmed; caveats recorded (scripted-sentence effect, reused test streams, small test, simulation only, Whisper cost on a phone unmeasured, motion results weak).

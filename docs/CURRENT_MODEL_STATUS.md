@@ -183,7 +183,7 @@ Full details: `docs/CUSTOM_URDU_PROGRESS_REPORT.md`. Source files: `kaggle_custo
 
 ## 12. YAMNet + Whisper and stream-trained detectors (2026-12-06 to 2026-12-07)
 
-Full details and caveats: `docs/CUSTOM_URDU_PROGRESS_REPORT.md` (sections 4.1, 4.2, 5.6-5.8) and `CHANGELOG.md`. A plain-language guide: `docs/PROJECT_EXPLAINED.md`. Source files: `shealert_audio_pipeline/output/whisper_compare_tiny/`, `whisper_keywords_tiny/`, `two_stage/`, `stream_whisper/`, `stream_boost/`. Nothing here is shipped; the app still uses the Stage 1 Ridge.
+Full details and caveats: `docs/CUSTOM_URDU_PROGRESS_REPORT.md` (sections 4.1, 4.2, 5.6-5.8) and `CHANGELOG.md`. A plain-language guide: `docs/PROJECT_EXPLAINED.md`. Source files: `shealert_audio_pipeline/output/whisper_compare_tiny/`, `whisper_keywords_tiny/`, `two_stage/`, `stream_whisper/`, `stream_boost/`. The Android prototype (`shealert_android/`, section 13) runs experiment 5; no release has been approved.
 
 - **YAMNet + Whisper-tiny encoder features (clips), frozen custom test, scored once** (Macro-F1 %, 95 % CI): clean **97.2 [93.5, 99.6]**, moderate noise 92.5 [84.5, 97.6], hard noise 84.5 [78.3, 89.1], RealWorld-Urdu 40.1 [32.2, 47.5] (no clear difference from 37.5). Part of the gain is recognising the scripted sentences (sentence-held-out validation check: +28.9 instead of +36.7).
 - **Whisper keyword check:** rejected on validation (declared rule not met); the frozen test was not used.
@@ -197,3 +197,8 @@ Full details and caveats: `docs/CUSTOM_URDU_PROGRESS_REPORT.md` (sections 4.1, 4
 
 - **Caveats:** streams are simulated, not phone-tested; the same test streams were scored by notebooks 03-05 and experiments 3-5, so later designs were made after seeing earlier test results; 72 events over 2.67 h means wide CIs (0 false alarms only bounds the rate below about 1.4 FA/h); Whisper-tiny costs about 316 ms per 3 s window on a laptop CPU (YAMNet about 20 ms), unmeasured on a phone.
 
+## 13. Android prototype (2026-12-12 to 2026-12-14)
+
+- `shealert_android/` (native Kotlin) runs, offline: WebRTC voice check → experiment-5 judge (YAMNet + Whisper-tiny encoder + Ridge/MLP, one 22.6 MB FP16 TFLite; FP32 and FP16 100 % class agreement with Python, FP16 p(Distress) within 0.0015) → tiered fusion with the motion_rf_v2 forest (Kotlin port ≤ 4e-9 vs scikit-learn).
+- Complete app (contacts, safe zones, PIN countdown, SOS by SMS with location updates, siren, statistics), tested on an Android 15 emulator; 15 Kotlin unit tests pass.
+- Physical Android latency, battery and real false alarms per hour are **NOT MEASURED**. Host CPU time for the judge is 60-100 ms per window (not a phone figure). Details: `docs/FUSION_AND_PHONE_RESULTS.md`.
