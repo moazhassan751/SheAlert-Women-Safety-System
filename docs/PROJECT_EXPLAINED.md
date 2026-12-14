@@ -7,18 +7,19 @@
 
 ## 1. The idea in one minute
 
-SheAlert is a planned **Android safety app**. It would listen in the background (and sense phone movement), notice danger, ask "Are you safe?" for a few seconds, and if you don't cancel, send an SOS with your location.
+SheAlert is an **Android safety app** (a working prototype). It listens in the background and senses phone movement, notices danger, asks "Are you safe?" for a few seconds, and if you don't answer with your PIN, sends an SOS with your location.
 
 What exists today in this repository:
 
 | Part | State |
 |---|---|
 | **Audio detector** (Python research + trained models + Kotlin code for Android) | Built and tested on a laptop. Not run on a phone. |
-| **Motion detector** (`shealert_motion_pipeline/`, by teammates) | Data processing + baseline models. Weak results (section 8). Not joined to audio yet. |
-| **Late fusion, cancellation, SOS message code** | Written and unit-tested in Python and Kotlin. Not run on a phone. |
-| **Android app (Flutter), backend, SMS/Firebase, GPS** | **Not built.** |
+| **Motion detector** (`shealert_motion_pipeline/`, by teammates) | Data processing + models; motion_rf_v2 forest chosen. Joined to audio in a simulated fusion study (`docs/FUSION_AND_PHONE_RESULTS.md`). |
+| **Fusion, "Are you safe?" countdown, SOS** | Tiered fusion chosen on simulated streams; built into the app. |
+| **Android app** (`shealert_android/`, native Kotlin) | **Built (2026-12-14)**: audio judge + motion forest on the phone, contacts, safe zones (GPS), SOS by SMS with a map link, statistics. Tested on the emulator only, **not yet on a real phone**. |
+| **Backend, Firebase** | **Not built** (the app works offline and sends SMS directly). |
 
-So the project's strongest, best-measured part is the **audio detector**. Everything below is about that.
+So the project's strongest, best-measured part is the **audio detector**. Most of what follows is about that; the app is in `shealert_android/README.md`.
 
 ---
 
@@ -95,6 +96,8 @@ Microphone
 | `shealert_audio_pipeline/tests/` | The 189 automated tests. |
 | `kaggle_custom/` | Package builder, notebooks 01-05, and downloaded Kaggle results. |
 | `shealert_motion_pipeline/` | Motion data (phyphox recordings), windowing, models, TFLite LSTM. |
+| `shealert_android/` | **The Android app** (Kotlin): build, emulator and use in its `README.md`. |
+| `docs/FUSION_AND_PHONE_RESULTS.md` | Fusion study, phone audio design, app status. |
 | `result_kaggle/`, `kaggle_step1b_retry/` | The rejected YAMNet fine-tuning run. History only. |
 
 ---
@@ -112,6 +115,7 @@ Microphone
    - Whisper as a keyword spotter: **rejected** on validation.
    - Experiment 3 (two-stage), 4 (one model on every window), 5 (harder practice audio + two judges + smoothing).
 8. **Motion pipeline (Hunain Ahmed's merge).** Data processing and models: weak (section 8).
+9. **Fusion study and Android app (2026-12-12 to 12-14).** Tiered fusion (strong scream, or sound and struggle together → SOS; one sign alone → "Are you safe?") gives 0.04 false SOS per hour against 1.50 for audio alone on simulated streams. The app runs the experiment-5 judge (one 22.6 MB FP16 TFLite, 100 % class agreement with Python) and the motion forest on the phone; built and tested on the emulator. `docs/FUSION_AND_PHONE_RESULTS.md`
 
 ---
 
@@ -151,8 +155,8 @@ Files: `kaggle_custom/results_phase4/`, `shealert_audio_pipeline/output/whisper_
 2. **The same simulated test streams were used for notebooks 03-05 and experiments 3-5.** Each candidate is chosen on validation, but later experiments were designed after seeing earlier test results. The final numbers are therefore a little optimistic. A fresh test (re-recorded through a phone, or new live recordings) is needed to confirm them.
 3. **The test is small:** 72 emergencies, 2.67 hours. "0 false alarms" only proves the rate is below about 1.4 per hour (upper bound of the CI). 62.5 % really means somewhere between 50 % and 74 %.
 4. **Simulated, not live.** Real phones have different microphones, handling noise, phone-in-pocket muffling and hours of ordinary life. Nothing has been measured on a phone.
-5. **Whisper's cost on a phone is unmeasured.** On the laptop CPU Whisper-tiny was 316 ms per 3 s window against 20 ms for YAMNet (about 15x slower); its encoder is 15 MB at FP16. The Android app has no Whisper code or TFLite model, and a conversion is not yet done.
-6. **The Android Kotlin files have never been compiled or run** (parity with Python was checked offline only).
+5. **Whisper's cost on a phone is unmeasured.** On the laptop CPU Whisper-tiny was 316 ms per 3 s window against 20 ms for YAMNet (about 15x slower); its encoder is 15 MB at FP16. The app now runs it (YAMNet + Whisper-tiny encoder + judge as one 22.6 MB FP16 TFLite, 60-100 ms per window on the laptop CPU), but its time and battery cost on a real phone are still unmeasured.
+6. **The app has run only on an emulator.** It compiles, its 15 Kotlin unit tests pass and every screen was checked on an Android 15 emulator, but the emulator has no real microphone or movement. The old `android_handover/` Kotlin files are superseded by `shealert_android/`.
 7. **Motion is weak:** random forest 3-class Macro-F1 about 0.59, Normal-vs-threat about 0.71, threat recall 0.79-0.85 but Normal recall only 0.64-0.69; one person's folds (S05) have threat recall 0.20. CNN/LSTM were not better than the forest. It has not been fused with audio.
 
 **Housekeeping problems found (documents fixed on 2026-12-09 unless noted)**
@@ -166,10 +170,10 @@ Files: `kaggle_custom/results_phase4/`, `shealert_audio_pipeline/output/whisper_
 
 ## 9. What is NOT built or NOT decided
 
-- The Android app, backend, SMS/Firebase delivery, GPS/geofencing.
-- Any shipped change: the app still ships the Stage 1 Ridge. **Shipping a new model (Phase 6) needs explicit team approval.**
-- A phone test of any kind (latency, battery, microphone, false alarms in daily life).
-- Joining motion and audio with real data.
+- Backend and Firebase delivery (the app sends SMS directly).
+- A release: the prototype app runs the experiment-5 judge, but **releasing it needs explicit team approval.**
+- A real-phone test of any kind (latency, battery, microphone, real SMS, false alarms in daily life).
+- Joining motion and audio with real, synchronised recordings (the fusion study pairs them in simulation).
 - The "confirm before sending" countdown as a product decision (recommended: it makes a few false alarms per hour acceptable).
 
 ---
@@ -183,6 +187,7 @@ Files: `kaggle_custom/results_phase4/`, `shealert_audio_pipeline/output/whisper_
 | Laptop live demo | `py -3.12 shealert_audio_pipeline/demo/live_listen.py --help` |
 | Check a fresh setup | `py -3.12 _handoff/setup_check.py` (needs the handoff zip) |
 | Long experiments | Kaggle: follow `kaggle_custom/README.md` |
+| Android app (build, emulator, install) | `shealert_android/README.md` |
 
 ---
 
@@ -191,7 +196,8 @@ Files: `kaggle_custom/results_phase4/`, `shealert_audio_pipeline/output/whisper_
 - "We built a three-tier audio cascade with a frozen YAMNet and a 6 MB Ridge head; public benchmark **73.30 %** Macro-F1."
 - "On our own Urdu recordings, training on them lifted accuracy from about 43 % to **63 %**; adding Whisper features reached **97 %** on new speakers, with the scripted-sentence caveat."
 - "In simulated continuous listening, the best detector caught **62.5 %** of emergencies with no false alarm in 2.7 hours and **80.6 %** at about 2 false alarms per hour. This is a simulation chosen on validation data, not yet a phone test."
-- Do **not** say: "works on a phone", "97 % in the real world", "no false alarms", or cite 75.97 %, 75.79 %, 87.52 %, 44.67 % or 8.46 MB.
+- "The Android app runs the audio and motion models offline with a tiered alarm: a strong scream, or sound and struggle together, sends an SOS; one sign alone asks 'Are you safe?' first. It is tested on an emulator; real-phone measurements are next."
+- Do **not** say: "works on a phone" (until it has been tested on one), "97 % in the real world", "no false alarms", or cite 75.97 %, 75.79 %, 87.52 %, 44.67 % or 8.46 MB.
 
 ---
 
@@ -199,6 +205,6 @@ Files: `kaggle_custom/results_phase4/`, `shealert_audio_pipeline/output/whisper_
 
 1. Re-record the frozen test through a phone (`SPEAKER_RERECORD_PROTOCOL.md`) to get an honest non-simulated number.
 2. Collect new live recordings: consented normal-life audio for false alarms per hour, and unscripted emergency phrases from unseen speakers.
-3. Measure Whisper-tiny's speed and size on a phone; decide whether it runs always-on or only as a second check.
-4. Decide, as a team, whether to ship; only then export, parity-check and integrate on Android.
+3. Install the app on a real phone; measure the judge time per check, battery per hour and real false alarms per hour (the app shows them in Activity).
+4. Decide, as a team, whether to release the experiment-5 app (export, parity check and integration are done).
 5. Fix the stale documents (section 8) and decide what to do about the Claude co-author lines.

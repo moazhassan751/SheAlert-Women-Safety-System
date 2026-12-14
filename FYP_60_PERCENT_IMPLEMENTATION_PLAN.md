@@ -9,6 +9,18 @@ This document defines a realistic, demonstrable 60% implementation target for th
 60% complete. It defines which modules will be integrated and visible in the
 presentation, while incomplete modules remain explicitly labelled.
 
+## Status update (2026-12-14)
+
+Done since this plan was written (details: `CHANGELOG.md`, `docs/FUSION_AND_PHONE_RESULTS.md`):
+- **Android app** `shealert_android/` (native Kotlin, not Flutter): audio judge + motion forest on the phone,
+  tiered fusion, PIN countdown, SOS by SMS with a map link, contacts, safe zones (geofence UI), statistics.
+  Tested on an emulator only.
+- **Continuous false-alarm streams and temporal smoothing**: experiment 5 on simulated streams.
+- **Fusion comparison** audio vs motion vs fused: simulated pairing, not synchronised real data.
+
+Still open: real-phone latency and battery, real SMS delivery test, Firebase/backend, camera, representative
+female motion data, synchronised real fusion data. Section 7's "do not say" list still applies.
+
 ## 1. Presentation goal
 
 By 14 December, demonstrate:
@@ -338,10 +350,10 @@ Presentation order:
 
 ### Possible with focused work
 
-- [ ] Android Studio audio prototype
-- [ ] Continuous false-alarm stream
-- [ ] Temporal smoothing
-- [ ] Geofence UI
+- [x] Android Studio audio prototype (full app, emulator-tested, 2026-12-14)
+- [x] Continuous false-alarm stream (simulated)
+- [x] Temporal smoothing (3-window, experiment 5)
+- [x] Geofence UI (safe zones in the app)
 - [ ] Keras/TFLite parity page
 - [ ] Camera fail-safe mock
 
@@ -386,7 +398,7 @@ For the revision form:
 3. Fusion: code exists but synchronized real-world improvement is not measured.
 4. Cascade: representative rejection funnel exists; full funnel remains.
 5. Threshold/leakage: nested 3-way validation protocol and audits are implemented.
-6. Phone benchmark: no Android benchmark yet.
+6. Phone benchmark: the Android app is built and emulator-tested; no real-phone benchmark yet.
 7. Multiple datasets: mappings and per-class metrics exist; false alarms/hour missing.
 
 ## 9. Evidence-quality controls

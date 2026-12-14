@@ -110,8 +110,10 @@ SheAlert-Women-Safety-System/
 │   │   ├── rejected_clips.csv         # 1,692 rejected clips with exact reasons
 │   │   ├── SPLIT_INFO.txt             # Split verification and checksums
 │   │   └── corpus_summary.txt         # Comprehensive dataset & fold distribution metrics
-│   ├── tests/                         # Automated pytest test suites (67 tests)
+│   ├── tests/                         # Automated pytest test suites (189 tests as of 2026-12-09)
 │   └── requirements.txt               # Audio pipeline Python dependencies
+├── shealert_motion_pipeline/          # Motion data, features and models (motion_rf_v2 forest)
+├── shealert_android/                  # Android app (Kotlin + Jetpack Compose), see its README.md
 └── audio data set fyp/                # Local raw audio data directories
 ```
 
@@ -130,6 +132,7 @@ SheAlert-Women-Safety-System/
 * **Isolated OOD Partition:** RealWorld-Urdu remains held out as an independent out-of-distribution benchmark. The corrected set contains 76 clips and no Distress labels.
 * **Current verified ridge candidate & head benchmarks:** Verified Ridge achieves 73.30% pooled macro-F1 (73.55% accuracy, 6.18 MB FP16 TFLite, 100% real-clip FP16 class agreement). In `shealert_audio_pipeline/head_experiments.py`, calibrated ensemble **E2** (`R0 + M0`) reaches **75.05% pooled macro-F1** (48.16% recall @ 5% FAR). Full details are in `docs/CURRENT_MODEL_STATUS.md`.
 * **Custom Urdu data (2026-12-05):** Trained on our own 1,238-clip / 72-speaker Urdu recordings on Kaggle. On the frozen custom test set (14 speakers, scored once), custom-only Ridge reaches **63.1% Macro-F1** [95% CI 55.9–69.8] vs **43.4%** for the public-data model; 50.2% in hard noise. Adding Whisper features to YAMNet lifts the clean test to **97.2%** [93.5–99.6] (part of that is recognising our scripted sentences; no clear gain on 76 real internet clips). The clip model alone is not usable for continuous listening (≤ 3% of distress caught at ≤ 1 false alarm/hour), but the stream-trained YAMNet + Whisper detectors (experiments 3–5) reach **62.5%** [50.3–73.6] with 0 false alarms in 2.67 h and **80.6%** [69.5–88.9] at 1.88 false alarms/hour on **simulated** streams (not phone-tested). Details and caveats: [docs/CUSTOM_URDU_PROGRESS_REPORT.md](docs/CUSTOM_URDU_PROGRESS_REPORT.md); a plain-language guide to the whole project: [docs/PROJECT_EXPLAINED.md](docs/PROJECT_EXPLAINED.md).
+* **Android app (2026-12-14):** `shealert_android/` runs the experiment-5 audio judge and the motion forest on the phone, offline, with tiered fusion (a strong scream, or sound and struggle together, sends an SOS; one sign alone asks "Are you safe?" with a PIN countdown). It has emergency contacts, safe zones, SOS by SMS with location updates and a siren, statistics and a demo mode. Tested on an Android emulator; **not yet measured on a real phone**. Build and use: [shealert_android/README.md](shealert_android/README.md); results: [docs/FUSION_AND_PHONE_RESULTS.md](docs/FUSION_AND_PHONE_RESULTS.md).
 * **Automated Verification:** 189 automated tests (`pytest`, as of 2026-12-09) cover QC filtering, cross-fold zero leakage, 3-tier cascade early-exits, context-adaptive late fusion, ROC optimization, Stage 1/2 pipeline guards, and verified ridge exports.
 
 ---
@@ -170,4 +173,6 @@ This inspects all datasets, applies QC filtering, generates `output/unified_mani
 * [Engineering Work Log](file:///f:/SheAlert-Women-Safety-System/docs/WORK_LOG.md)
 * [Custom Urdu Data Progress Report (Dec 2026)](docs/CUSTOM_URDU_PROGRESS_REPORT.md)
 * [Project Explained: what it is, what we built, audit (Dec 2026)](docs/PROJECT_EXPLAINED.md)
+* [Fusion study, phone audio design and Android app status (Dec 2026)](docs/FUSION_AND_PHONE_RESULTS.md)
+* [Android app: build, emulator, use](shealert_android/README.md)
 
