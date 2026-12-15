@@ -1,0 +1,774 @@
+{
+  "label": "SIMULATED pairing of held-out audio streams and held-out motion recordings, assuming audio and motion are independent in everyday life; not a live-device test",
+  "motion_model": "lstm_aug (mean of 3 seeds, leave-one-subject-out predictions)",
+  "scenarios": {
+    "everyday": "false alarms",
+    "audio_only": "scream, motion looks everyday",
+    "both": "scream + struggle within 3 s",
+    "motion_only": "struggle, no Distress audio",
+    "fall": "fall, no Distress audio"
+  },
+  "selection": "validation only: best mean recall over ('both', 'audio_only', 'motion_only') under the false-alarm budget; tiered: false SOS <= 0.5/h and false checks <= budget",
+  "audio_operating_points": {
+    "val": {
+      "0.5": {
+        "threshold": 0.8387475304172534,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.5447948717948717,
+        "val_fa_per_hour": 0.5
+      },
+      "1": {
+        "threshold": 0.8387475304172534,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.5447948717948717,
+        "val_fa_per_hour": 0.5
+      },
+      "2": {
+        "threshold": 0.7955157695247627,
+        "k": 2,
+        "n": 4,
+        "val_recall": 0.6475641025641025,
+        "val_fa_per_hour": 1.25
+      },
+      "5": {
+        "threshold": 0.7955157695247627,
+        "k": 1,
+        "n": 3,
+        "val_recall": 0.6986666666666667,
+        "val_fa_per_hour": 4.0
+      },
+      "10": {
+        "threshold": 0.7442567682535633,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.7951025641025641,
+        "val_fa_per_hour": 10.0
+      },
+      "30": {
+        "threshold": 0.6049231314389716,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.8722307692307691,
+        "val_fa_per_hour": 29.75
+      }
+    },
+    "test": {
+      "0.5": {
+        "threshold": 0.8377261548615553,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.5576153846153846,
+        "val_fa_per_hour": 0.5
+      },
+      "1": {
+        "threshold": 0.7350825992890379,
+        "k": 3,
+        "n": 4,
+        "val_recall": 0.6730256410256411,
+        "val_fa_per_hour": 1.0
+      },
+      "2": {
+        "threshold": 0.7350825992890379,
+        "k": 3,
+        "n": 4,
+        "val_recall": 0.6730256410256411,
+        "val_fa_per_hour": 1.0
+      },
+      "5": {
+        "threshold": 0.6832831505938646,
+        "k": 3,
+        "n": 4,
+        "val_recall": 0.724,
+        "val_fa_per_hour": 5.0
+      },
+      "10": {
+        "threshold": 0.7350825992890379,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.7886153846153846,
+        "val_fa_per_hour": 9.5
+      },
+      "30": {
+        "threshold": 0.6003807468803322,
+        "k": 1,
+        "n": 4,
+        "val_recall": 0.8655641025641025,
+        "val_fa_per_hour": 28.25
+      }
+    }
+  },
+  "draws": {
+    "val": 8,
+    "test": 20
+  },
+  "test_results": [
+    {
+      "family": "audio",
+      "budget": 1.0,
+      "params": "(0.5,)",
+      "budget_met_on_val": true,
+      "recall_both": 54.8,
+      "recall_both_ci95": [
+        42.0,
+        66.0
+      ],
+      "instant_sos_both": 54.8,
+      "recall_audio_only": 48.6,
+      "recall_audio_only_ci95": [
+        36.7,
+        60.7
+      ],
+      "instant_sos_audio_only": 48.6,
+      "recall_motion_only": 0.0,
+      "recall_motion_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_motion_only": 0.0,
+      "recall_fall": 0.0,
+      "recall_fall_ci95": [
+        0.0,
+        4.9
+      ],
+      "instant_sos_fall": 0.0,
+      "mean_recall_3": 34.5,
+      "false_sos_per_h": 0.0,
+      "false_sos_per_h_ci95": [
+        0.0,
+        1.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "audio",
+      "budget": 2.0,
+      "params": "(2.0,)",
+      "budget_met_on_val": true,
+      "recall_both": 67.4,
+      "recall_both_ci95": [
+        54.6,
+        77.3
+      ],
+      "instant_sos_both": 67.4,
+      "recall_audio_only": 62.5,
+      "recall_audio_only_ci95": [
+        50.3,
+        73.6
+      ],
+      "instant_sos_audio_only": 62.5,
+      "recall_motion_only": 0.0,
+      "recall_motion_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_motion_only": 0.0,
+      "recall_fall": 0.0,
+      "recall_fall_ci95": [
+        0.0,
+        4.9
+      ],
+      "instant_sos_fall": 0.0,
+      "mean_recall_3": 43.3,
+      "false_sos_per_h": 0.0,
+      "false_sos_per_h_ci95": [
+        0.0,
+        1.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "audio",
+      "budget": 5.0,
+      "params": "(5.0,)",
+      "budget_met_on_val": true,
+      "recall_both": 78.8,
+      "recall_both_ci95": [
+        68.0,
+        87.8
+      ],
+      "instant_sos_both": 78.8,
+      "recall_audio_only": 76.4,
+      "recall_audio_only_ci95": [
+        64.9,
+        85.6
+      ],
+      "instant_sos_audio_only": 76.4,
+      "recall_motion_only": 0.6,
+      "recall_motion_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_motion_only": 0.6,
+      "recall_fall": 0.5,
+      "recall_fall_ci95": [
+        0.0,
+        4.9
+      ],
+      "instant_sos_fall": 0.5,
+      "mean_recall_3": 51.9,
+      "false_sos_per_h": 1.5,
+      "false_sos_per_h_ci95": [
+        0.41,
+        3.84
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "motion",
+      "budget": 1.0,
+      "params": "(0.95, (2, 3))",
+      "budget_met_on_val": false,
+      "recall_both": 74.6,
+      "recall_both_ci95": [
+        63.4,
+        84.5
+      ],
+      "instant_sos_both": 74.6,
+      "recall_audio_only": 0.4,
+      "recall_audio_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_audio_only": 0.4,
+      "recall_motion_only": 67.7,
+      "recall_motion_only_ci95": [
+        56.0,
+        78.6
+      ],
+      "instant_sos_motion_only": 67.7,
+      "recall_fall": 97.3,
+      "recall_fall_ci95": [
+        90.5,
+        99.7
+      ],
+      "instant_sos_fall": 97.3,
+      "mean_recall_3": 47.6,
+      "false_sos_per_h": 1.84,
+      "false_sos_per_h_ci95": [
+        0.61,
+        4.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "motion",
+      "budget": 2.0,
+      "params": "(0.95, (2, 3))",
+      "budget_met_on_val": false,
+      "recall_both": 74.6,
+      "recall_both_ci95": [
+        63.4,
+        84.5
+      ],
+      "instant_sos_both": 74.6,
+      "recall_audio_only": 0.4,
+      "recall_audio_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_audio_only": 0.4,
+      "recall_motion_only": 67.7,
+      "recall_motion_only_ci95": [
+        56.0,
+        78.6
+      ],
+      "instant_sos_motion_only": 67.7,
+      "recall_fall": 97.3,
+      "recall_fall_ci95": [
+        90.5,
+        99.7
+      ],
+      "instant_sos_fall": 97.3,
+      "mean_recall_3": 47.6,
+      "false_sos_per_h": 1.84,
+      "false_sos_per_h_ci95": [
+        0.61,
+        4.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "motion",
+      "budget": 5.0,
+      "params": "(0.95, (2, 3))",
+      "budget_met_on_val": false,
+      "recall_both": 74.6,
+      "recall_both_ci95": [
+        63.4,
+        84.5
+      ],
+      "instant_sos_both": 74.6,
+      "recall_audio_only": 0.4,
+      "recall_audio_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_audio_only": 0.4,
+      "recall_motion_only": 67.7,
+      "recall_motion_only_ci95": [
+        56.0,
+        78.6
+      ],
+      "instant_sos_motion_only": 67.7,
+      "recall_fall": 97.3,
+      "recall_fall_ci95": [
+        90.5,
+        99.7
+      ],
+      "instant_sos_fall": 97.3,
+      "mean_recall_3": 47.6,
+      "false_sos_per_h": 1.84,
+      "false_sos_per_h_ci95": [
+        0.61,
+        4.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "or",
+      "budget": 1.0,
+      "params": "(0.5, 0.95, (2, 3))",
+      "budget_met_on_val": false,
+      "recall_both": 88.0,
+      "recall_both_ci95": [
+        77.6,
+        94.1
+      ],
+      "instant_sos_both": 88.0,
+      "recall_audio_only": 48.5,
+      "recall_audio_only_ci95": [
+        36.7,
+        60.7
+      ],
+      "instant_sos_audio_only": 48.5,
+      "recall_motion_only": 67.7,
+      "recall_motion_only_ci95": [
+        56.0,
+        78.6
+      ],
+      "instant_sos_motion_only": 67.7,
+      "recall_fall": 97.3,
+      "recall_fall_ci95": [
+        90.5,
+        99.7
+      ],
+      "instant_sos_fall": 97.3,
+      "mean_recall_3": 68.1,
+      "false_sos_per_h": 1.84,
+      "false_sos_per_h_ci95": [
+        0.61,
+        4.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "or",
+      "budget": 2.0,
+      "params": "(0.5, 0.95, (2, 3))",
+      "budget_met_on_val": false,
+      "recall_both": 88.0,
+      "recall_both_ci95": [
+        77.6,
+        94.1
+      ],
+      "instant_sos_both": 88.0,
+      "recall_audio_only": 48.5,
+      "recall_audio_only_ci95": [
+        36.7,
+        60.7
+      ],
+      "instant_sos_audio_only": 48.5,
+      "recall_motion_only": 67.7,
+      "recall_motion_only_ci95": [
+        56.0,
+        78.6
+      ],
+      "instant_sos_motion_only": 67.7,
+      "recall_fall": 97.3,
+      "recall_fall_ci95": [
+        90.5,
+        99.7
+      ],
+      "instant_sos_fall": 97.3,
+      "mean_recall_3": 68.1,
+      "false_sos_per_h": 1.84,
+      "false_sos_per_h_ci95": [
+        0.61,
+        4.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "or",
+      "budget": 5.0,
+      "params": "(0.5, 0.95, (2, 3))",
+      "budget_met_on_val": false,
+      "recall_both": 88.0,
+      "recall_both_ci95": [
+        77.6,
+        94.1
+      ],
+      "instant_sos_both": 88.0,
+      "recall_audio_only": 48.5,
+      "recall_audio_only_ci95": [
+        36.7,
+        60.7
+      ],
+      "instant_sos_audio_only": 48.5,
+      "recall_motion_only": 67.7,
+      "recall_motion_only_ci95": [
+        56.0,
+        78.6
+      ],
+      "instant_sos_motion_only": 67.7,
+      "recall_fall": 97.3,
+      "recall_fall_ci95": [
+        90.5,
+        99.7
+      ],
+      "instant_sos_fall": 97.3,
+      "mean_recall_3": 68.1,
+      "false_sos_per_h": 1.84,
+      "false_sos_per_h_ci95": [
+        0.61,
+        4.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "and",
+      "budget": 1.0,
+      "params": "(30.0, 0.95, (2, 3), 5.0)",
+      "budget_met_on_val": true,
+      "recall_both": 69.5,
+      "recall_both_ci95": [
+        57.5,
+        79.8
+      ],
+      "instant_sos_both": 69.5,
+      "recall_audio_only": 0.7,
+      "recall_audio_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_audio_only": 0.7,
+      "recall_motion_only": 1.7,
+      "recall_motion_only_ci95": [
+        0.0,
+        7.5
+      ],
+      "instant_sos_motion_only": 1.7,
+      "recall_fall": 2.5,
+      "recall_fall_ci95": [
+        0.3,
+        9.5
+      ],
+      "instant_sos_fall": 2.5,
+      "mean_recall_3": 24.0,
+      "false_sos_per_h": 0.11,
+      "false_sos_per_h_ci95": [
+        0.0,
+        1.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "and",
+      "budget": 2.0,
+      "params": "(30.0, 0.95, (2, 3), 10.0)",
+      "budget_met_on_val": true,
+      "recall_both": 74.9,
+      "recall_both_ci95": [
+        63.4,
+        84.5
+      ],
+      "instant_sos_both": 74.9,
+      "recall_audio_only": 0.7,
+      "recall_audio_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_audio_only": 0.7,
+      "recall_motion_only": 2.4,
+      "recall_motion_only_ci95": [
+        0.3,
+        9.7
+      ],
+      "instant_sos_motion_only": 2.4,
+      "recall_fall": 4.3,
+      "recall_fall_ci95": [
+        0.9,
+        11.5
+      ],
+      "instant_sos_fall": 4.3,
+      "mean_recall_3": 26.0,
+      "false_sos_per_h": 0.17,
+      "false_sos_per_h_ci95": [
+        0.0,
+        1.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "and",
+      "budget": 5.0,
+      "params": "(30.0, 0.9, (2, 3), 20.0)",
+      "budget_met_on_val": true,
+      "recall_both": 88.3,
+      "recall_both_ci95": [
+        79.3,
+        95.1
+      ],
+      "instant_sos_both": 88.3,
+      "recall_audio_only": 2.2,
+      "recall_audio_only_ci95": [
+        0.3,
+        9.7
+      ],
+      "instant_sos_audio_only": 2.2,
+      "recall_motion_only": 4.6,
+      "recall_motion_only_ci95": [
+        0.9,
+        11.7
+      ],
+      "instant_sos_motion_only": 4.6,
+      "recall_fall": 8.0,
+      "recall_fall_ci95": [
+        3.1,
+        17.0
+      ],
+      "instant_sos_fall": 8.0,
+      "mean_recall_3": 31.7,
+      "false_sos_per_h": 0.51,
+      "false_sos_per_h_ci95": [
+        0.01,
+        2.09
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "weighted",
+      "budget": 1.0,
+      "params": "(0.85, 0.75, (3, 4))",
+      "budget_met_on_val": true,
+      "recall_both": 65.0,
+      "recall_both_ci95": [
+        53.1,
+        76.1
+      ],
+      "instant_sos_both": 65.0,
+      "recall_audio_only": 33.3,
+      "recall_audio_only_ci95": [
+        22.7,
+        45.4
+      ],
+      "instant_sos_audio_only": 33.3,
+      "recall_motion_only": 0.3,
+      "recall_motion_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_motion_only": 0.3,
+      "recall_fall": 0.2,
+      "recall_fall_ci95": [
+        0.0,
+        4.9
+      ],
+      "instant_sos_fall": 0.2,
+      "mean_recall_3": 32.9,
+      "false_sos_per_h": 0.04,
+      "false_sos_per_h_ci95": [
+        0.0,
+        1.38
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "weighted",
+      "budget": 2.0,
+      "params": "(0.85, 0.7, (3, 4))",
+      "budget_met_on_val": true,
+      "recall_both": 74.0,
+      "recall_both_ci95": [
+        61.9,
+        83.3
+      ],
+      "instant_sos_both": 74.0,
+      "recall_audio_only": 48.8,
+      "recall_audio_only_ci95": [
+        36.7,
+        60.7
+      ],
+      "instant_sos_audio_only": 48.8,
+      "recall_motion_only": 0.6,
+      "recall_motion_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_motion_only": 0.6,
+      "recall_fall": 0.3,
+      "recall_fall_ci95": [
+        0.0,
+        4.9
+      ],
+      "instant_sos_fall": 0.3,
+      "mean_recall_3": 41.1,
+      "false_sos_per_h": 0.22,
+      "false_sos_per_h_ci95": [
+        0.01,
+        2.09
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "weighted",
+      "budget": 5.0,
+      "params": "(0.85, 0.65, (3, 4))",
+      "budget_met_on_val": true,
+      "recall_both": 79.2,
+      "recall_both_ci95": [
+        68.0,
+        87.8
+      ],
+      "instant_sos_both": 79.2,
+      "recall_audio_only": 63.5,
+      "recall_audio_only_ci95": [
+        51.7,
+        74.9
+      ],
+      "instant_sos_audio_only": 63.5,
+      "recall_motion_only": 0.6,
+      "recall_motion_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_motion_only": 0.6,
+      "recall_fall": 0.4,
+      "recall_fall_ci95": [
+        0.0,
+        4.9
+      ],
+      "instant_sos_fall": 0.4,
+      "mean_recall_3": 47.8,
+      "false_sos_per_h": 0.43,
+      "false_sos_per_h_ci95": [
+        0.01,
+        2.09
+      ],
+      "false_checks_per_h": 0.0
+    },
+    {
+      "family": "tiered",
+      "budget": 1.0,
+      "params": "(0.5, 2.0, 0.7, (1, 1), 20.0, None)",
+      "budget_met_on_val": false,
+      "recall_both": 78.2,
+      "recall_both_ci95": [
+        66.4,
+        86.7
+      ],
+      "instant_sos_both": 78.1,
+      "recall_audio_only": 64.4,
+      "recall_audio_only_ci95": [
+        51.7,
+        74.9
+      ],
+      "instant_sos_audio_only": 51.9,
+      "recall_motion_only": 0.3,
+      "recall_motion_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_motion_only": 0.3,
+      "recall_fall": 1.5,
+      "recall_fall_ci95": [
+        0.0,
+        7.4
+      ],
+      "instant_sos_fall": 1.5,
+      "mean_recall_3": 47.6,
+      "false_sos_per_h": 1.69,
+      "false_sos_per_h_ci95": [
+        0.61,
+        4.38
+      ],
+      "false_checks_per_h": 0.02
+    },
+    {
+      "family": "tiered",
+      "budget": 2.0,
+      "params": "(0.5, 2.0, 0.7, (1, 1), 20.0, None)",
+      "budget_met_on_val": false,
+      "recall_both": 78.2,
+      "recall_both_ci95": [
+        66.4,
+        86.7
+      ],
+      "instant_sos_both": 78.1,
+      "recall_audio_only": 64.4,
+      "recall_audio_only_ci95": [
+        51.7,
+        74.9
+      ],
+      "instant_sos_audio_only": 51.9,
+      "recall_motion_only": 0.3,
+      "recall_motion_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_motion_only": 0.3,
+      "recall_fall": 1.5,
+      "recall_fall_ci95": [
+        0.0,
+        7.4
+      ],
+      "instant_sos_fall": 1.5,
+      "mean_recall_3": 47.6,
+      "false_sos_per_h": 1.69,
+      "false_sos_per_h_ci95": [
+        0.61,
+        4.38
+      ],
+      "false_checks_per_h": 0.02
+    },
+    {
+      "family": "tiered",
+      "budget": 5.0,
+      "params": "(0.5, 2.0, 0.7, (1, 1), 20.0, None)",
+      "budget_met_on_val": false,
+      "recall_both": 78.2,
+      "recall_both_ci95": [
+        66.4,
+        86.7
+      ],
+      "instant_sos_both": 78.1,
+      "recall_audio_only": 64.4,
+      "recall_audio_only_ci95": [
+        51.7,
+        74.9
+      ],
+      "instant_sos_audio_only": 51.9,
+      "recall_motion_only": 0.3,
+      "recall_motion_only_ci95": [
+        0.0,
+        5.0
+      ],
+      "instant_sos_motion_only": 0.3,
+      "recall_fall": 1.5,
+      "recall_fall_ci95": [
+        0.0,
+        7.4
+      ],
+      "instant_sos_fall": 1.5,
+      "mean_recall_3": 47.6,
+      "false_sos_per_h": 1.69,
+      "false_sos_per_h_ci95": [
+        0.61,
+        4.38
+      ],
+      "false_checks_per_h": 0.02
+    }
+  ]
+}
