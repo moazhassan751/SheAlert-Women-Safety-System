@@ -175,7 +175,8 @@ def load_audio(split: str, gate_dir: Path, exp5_dir: Path) -> Tuple[List[Dict], 
 def load_motion(split: str, motion_dir: Path, model: str) -> Dict[str, List[np.ndarray]]:
     """p(not Normal) per recording, in time order, grouped by kind, for the split's held-out subjects."""
     table = pd.read_csv(motion_dir / "motion_stream_oof_table.csv.gz")
-    d = np.load(motion_dir / "motion_stream_oof.npz")
+    # *_aug models: trained on augmented copies (shealert_motion_pipeline/src/motion_aug_experiment.py); same held-out rows
+    d = np.load(motion_dir / "motion_aug" / "motion_aug_oof.npz" if "_aug" in model else motion_dir / "motion_stream_oof.npz")
     P = np.mean([d[k] for k in d.files if k.startswith(model + "__s")], axis=0)
     pn = 1.0 - P[:, NORMAL]
     table = table.assign(pn=pn)
@@ -366,7 +367,8 @@ def main() -> int:
     ap.add_argument("--gate-dir", type=Path, default=PIPE / "output" / "gated_cascade")
     ap.add_argument("--exp5-dir", type=Path, default=PIPE / "output" / "stream_boost")
     ap.add_argument("--motion-dir", type=Path, default=REPO / "shealert_motion_pipeline" / "outputs")
-    ap.add_argument("--motion-model", default="rf", choices=["rf", "cnn", "lstm"], help="mean of its 3 seeds")
+    ap.add_argument("--motion-model", default="rf", choices=["rf", "cnn", "lstm", "rf_aug", "rf_augstrong", "lstm_aug"],
+                    help="mean of its 3 seeds (*_aug: trained with augmented copies, motion_aug_experiment.py)")
     ap.add_argument("--out-dir", type=Path, default=PIPE / "output" / "fusion_study")
     ap.add_argument("--draws-val", type=int, default=DRAWS["val"])
     ap.add_argument("--draws-test", type=int, default=DRAWS["test"])
