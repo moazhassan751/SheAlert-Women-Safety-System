@@ -13,7 +13,8 @@ import kotlin.math.sqrt
  * (window_features kind='invariant') + the three seed forests exported by src/export_rf_android.py.
  * Output [Struggle, Forced, Normal, Fall]; the motion score is 1 - P(Normal).
  * Chosen over the LSTM because the fusion study measured far fewer everyday false alarms with it
- * (shealert_audio_pipeline/output/fusion_study vs fusion_study_lstm).
+ * (shealert_audio_pipeline/output/fusion_study vs fusion_study_lstm). Re-checked 2026-12-15 with augmented training
+ * (fusion_study_lstm_aug: 1.69 false SOS/h vs 0.04; fusion_study_rf_aug: more checks, no clear gain), so the forest stays.
  */
 class MotionForest(stream: InputStream) {
     private class Tree(val feature: ByteArray, val threshold: DoubleArray, val next: IntArray, val leaf: FloatArray)
