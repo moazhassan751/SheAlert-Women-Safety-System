@@ -4,6 +4,14 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-12-15 — Motion data augmentation (forest and LSTM)
+* New `shealert_motion_pipeline/src/motion_aug_experiment.py` (8 tests): trains the forest and LSTM with 2 augmented copies of every training window, scored with the section-22 stream replay and nested selection (setting chosen on the other 5 people). The plain forest reproduces section 22 exactly.
+* Result (6 everyday false alarms/h budget): **augmented LSTM 81.7 % of threats, 94.5 % of falls, 5.2 FA/h** (plain LSTM 71.7 / 57.8, forest 69.4 / 96.1 / 7.6). Paired check +10.0 points [+4.4, +15.6], better for 5 of 6 people. Augmenting the forest only helps at 20/h.
+* Fusion study with the augmented models: the LSTM still misses its false-SOS budget (1.69/h vs 0.04/h for the forest, own kameez everyday motion); the augmented forest catches 1-2 points more but asks "are you safe" 1.26/h instead of 0.77/h. **The app keeps motion_rf_v2; no app change.**
+* Details: motion `outputs/findings.md` section 24, `CHANGELOG.md` (2026-12-15), `docs/FUSION_AND_PHONE_RESULTS.md` section 2.
+
+---
+
 ## Log Entry: 2026-12-14 — Android app completed, redesigned, emulator-tested
 * `shealert_android/` (native Kotlin + Jetpack Compose) now has every planned prototype feature: protection service (voice check → experiment-5 audio judge, motion forest, tiered fusion), "Are you safe?" PIN countdown, SOS with siren, SMS + map link and location updates, emergency contacts, safe zones, Activity statistics, settings, four-page setup, demo mode. Full interface redesign with light/dark themes and animations.
 * Tested screen by screen on an Android 15 emulator; five bugs found and fixed (hold-to-SOS fired on a tap with animations off, keypad under the gesture bar, notification over the PIN pad, stale permission list, delayed safe-zone change). 15 Kotlin unit tests pass.

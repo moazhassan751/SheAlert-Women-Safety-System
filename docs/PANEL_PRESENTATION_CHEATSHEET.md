@@ -112,6 +112,23 @@
 - Say: "tested on an emulator; real-phone time, battery and false alarms per hour are the next measurement."
   Do not quote emulator numbers as results (the emulator has no real microphone or motion).
 
+## 4c. Motion model numbers (2026-12-15; motion `outputs/findings.md` 22-24)
+
+All numbers are for people the model never saw in training; the alarm setting was chosen on the other 5 people.
+Always say the false-alarm rate with the catch rate.
+
+| Motion model (alone) | Threats caught | Falls caught | Everyday false alarms/h |
+|---|---|---|---|
+| Forest (motion_rf_v2, in the app) | 69.4 % | 96.1 % | 7.6 |
+| LSTM | 71.7 % | 57.8 % | 5.1 |
+| **LSTM + data augmentation** | **81.7 %** | **94.5 %** | **5.2** |
+
+- Say: "Data augmentation raised the LSTM from 71.7 % to 81.7 % of threats at the same false-alarm level, and it was
+  better for 5 of our 6 people."
+- If asked why the app still uses the forest: "Inside the full sound + motion system the augmented LSTM still gives
+  1.69 false SOS per hour against 0.04 with the forest, because it reacts to everyday movement in a kameez. More
+  everyday recordings in kameez are the next step; then we re-test and switch."
+
 ## 5. Quick Codebase Tour for Panel Review
 
 If the panel asks to inspect the actual code:

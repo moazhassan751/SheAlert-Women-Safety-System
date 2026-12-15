@@ -14,7 +14,7 @@ What exists today in this repository:
 | Part | State |
 |---|---|
 | **Audio detector** (Python research + trained models + Kotlin code for Android) | Built and tested on a laptop. Not run on a phone. |
-| **Motion detector** (`shealert_motion_pipeline/`, by teammates) | Data processing + models; motion_rf_v2 forest chosen. Joined to audio in a simulated fusion study (`docs/FUSION_AND_PHONE_RESULTS.md`). |
+| **Motion detector** (`shealert_motion_pipeline/`, by teammates) | Data processing + models; motion_rf_v2 forest chosen for the app. With data augmentation (2026-12-15) the LSTM alone reaches 81.7 % of threats at about 5 everyday false alarms/h, but it still gives too many false SOS inside fusion, so the app keeps the forest (motion `findings.md` 24). Joined to audio in a simulated fusion study (`docs/FUSION_AND_PHONE_RESULTS.md`). |
 | **Fusion, "Are you safe?" countdown, SOS** | Tiered fusion chosen on simulated streams; built into the app. |
 | **Android app** (`shealert_android/`, native Kotlin) | **Built (2026-12-14)**: audio judge + motion forest on the phone, contacts, safe zones (GPS), SOS by SMS with a map link, statistics. Tested on the emulator only, **not yet on a real phone**. |
 | **Backend, Firebase** | **Not built** (the app works offline and sends SMS directly). |

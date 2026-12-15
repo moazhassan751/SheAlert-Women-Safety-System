@@ -3,6 +3,12 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-15: motion data augmentation (forest and LSTM); app unchanged
+
+- **Experiment** (`shealert_motion_pipeline/src/motion_aug_experiment.py`, 8 tests): 2 augmented copies per training window (jitter, scaling, magnitude/time warp, time shift from the window's own recording, window slice), training side only; same folds, streams, alarm rules and nested selection as motion `findings.md` 22. Check: the plain forest retrained here matches section 22 (max difference 0.00024).
+- **Motion alone, nested held-out, 6 everyday FA/h budget**: augmented LSTM 81.7 % of threats, 94.5 % of falls, 5.2 FA/h (before: LSTM 71.7 % / 57.8 % / 5.1, forest 69.4 % / 96.1 % / 7.6). Paired: +10.0 points [+4.4, +15.6] for the LSTM, 5 of 6 people better. At 20/h: 90.0 % / 99.1 % / 16.2. Augmented forest: worse at 6/h (62.8 %), better at 20/h (81.3 %).
+- **In fusion** (`fusion_study.py --motion-model lstm_aug|rf_aug`): augmented LSTM tiered 1.69 false SOS/h, misses its validation budgets (forest 0.04/h); augmented forest 76.7 % scream+struggle (was 76.0), falls 96.2 % (94.2), false SOS 0.04/h, checks 1.26/h (0.77). Not a clear win, so the app keeps motion_rf_v2. Next lever: more own everyday recordings in kameez (the LSTM fires about 34/h on them).
+
 ## 2026-12-13 to 2026-12-14: Android app completed, redesigned and tested on the emulator (not yet on a phone)
 
 - **Features** (`shealert_android/`, commit c407783): emergency contacts (from the phone book or typed, call, remove), safe zones (motion-only checks skipped inside; a new or removed zone applies at once), SOS mode (siren on the alarm channel, location-update SMS every 2 or 5 minutes, stopped only by the PIN, "Call police (15)"), Activity statistics measured on the phone (time protected, checks, false alarms = checks answered with the PIN, false alarms per hour, automatic and button SOS, judge time per check), demo card that sends made-up scores through the real alarm rules.

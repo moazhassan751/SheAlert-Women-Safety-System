@@ -53,6 +53,11 @@ What this shows, honestly:
   about 50/h). The old `android_handover/kotlin/LateFusionEngine.kt` (weighted sum, motion-only fallback) is superseded.
 - **LSTM vs forest**: with the LSTM the fused systems miss their budgets (false SOS 3.9/h for tiered); the forest is
   used on the phone (ported to Kotlin, see 3).
+- **Augmented motion models (2026-12-15, motion `findings.md` 24)**: training with augmented copies makes the LSTM the best
+  motion model on its own (81.7 % of threats, 94.5 % of falls at about 5 everyday false alarms/h, held-out people), but in
+  fusion it still misses its budgets (tiered: 1.69 false SOS/h on test, `output/fusion_study_lstm_aug/`). The augmented
+  forest (`output/fusion_study_rf_aug/`) gives 76.7 % / falls 96.2 % / 0.04 false SOS/h but 1.26 checks/h instead of 0.77.
+  Neither is a clear win for the app, so the phone keeps motion_rf_v2.
 - Limits: independence assumption (real life may correlate shouting with movement → more AND alarms); simulated
   streams; motion threats from 6 people in trousers.
 
