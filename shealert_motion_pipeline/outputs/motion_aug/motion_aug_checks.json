@@ -1,0 +1,6 @@
+{
+ "stream_table_identical_to_section22": true,
+ "rf_rep_seed0_max_abs_diff_vs_saved_rf": 0.000244140625,
+ "rf_rep_seed1_max_abs_diff_vs_saved_rf": 0.000244140625,
+ "rf_rep_seed2_max_abs_diff_vs_saved_rf": 0.000244140625
+}

@@ -278,3 +278,38 @@ autoencoder learns "vigorous = normal". It also cannot say WHICH threat it saw (
 Conclusion: the panel's concern is confirmed with numbers. At any false-alarm level the multi-class LSTM catches 3-40 times more threats
 and almost all falls; the autoencoder is rejected. Adding it to the candidate pool did not change any choice of section 22, and the two
 extra thresholds (0.95, 0.99) did not change the section 22 result either.
+
+## 24. Data augmentation for the forest and the LSTM (src/motion_aug_experiment.py, outputs/motion_aug/)
+Same folds, data, streams, alarm rules and nested selection as section 22; only the TRAINING side changes. Each training window
+gets 2 augmented copies (jitter, scaling, magnitude warp, time warp, time shift re-cropped from the window's own training recording,
+window slice; `config.yaml` augment block; `rf_augstrong` = stronger settings). Copies are made only from the fold's training
+windows; held-out people and their recordings are never touched. Rotation is not used (the inputs are rotation-invariant).
+Checks (`motion_aug_checks.json`): the stream table is identical to section 22, and the plain forest retrained by this script
+reproduces the saved section-22 forest (max difference 0.00024, float16 rounding). 3 seeds each; 8 tests (`tests/test_motion_aug.py`).
+
+| nested held-out (setting chosen on the other 5 people) | 6 FA/h budget: threats / falls / everyday FA/h | 20 FA/h budget |
+|---|---|---|
+| forest, no augmentation (section 22, motion_rf_v2) | 69.4 % / 96.1 % / 7.6 (MobiAct 4.6, own kameez Normal 65.5) | 73.9 % / 95.5 % / 22.7 |
+| forest, augmented | 62.8 % / 92.2 % / 5.9 | 81.3 % / 99.1 % / 20.0 |
+| LSTM, no augmentation | 71.7 % / 57.8 % / 5.1 | 81.7 % / 79.3 % / 17.3 |
+| **LSTM, augmented** | **81.7 % / 94.5 % / 5.2** (MobiAct 3.7, own kameez Normal 34.0) | **90.0 % / 99.1 % / 16.2** |
+
+Paired check on the same held-out recordings (95 % bootstrap over recordings, `motion_aug_paired.json`):
+- LSTM, augmented minus plain, 6/h: threats +10.0 points [+4.4, +15.6], falls +36.8 [+33.2, +40.3], everyday FA no change [-2.8, +2.8]; better for 5 of 6 people.
+- Best of all models, with minus without augmentation, 6/h: threats +12.2 [+5.6, +18.9], falls -1.6 [-3.4, +0.3], everyday FA -2.4/h [-4.4, -0.5].
+- Forest, augmented minus plain, 6/h: threats -6.7 [-10.7, -3.0] (worse); at 20/h +7.4 [+3.3, +11.7].
+- The augmented LSTM is chosen in all 6 held-out folds at 6/h, with the same rule (2 of 3 windows over 0.95) in 5 of them.
+  Per person at 6/h: S01 96.7 %, S02 100 %, S03 86.7 %, S04 96.7 %, S05 63.3 %, S06 46.7 % of threats.
+- Window level, Normal-vs-threat macro-F1: augmented LSTM x3 seeds 0.849 (plain LSTM 0.811, forest 0.791).
+
+**Inside the fusion system** (`shealert_audio_pipeline/fusion/fusion_study.py --motion-model lstm_aug|rf_aug`, settings chosen on
+S01-S03, scored once on S04-S06, simulated pairing): the augmented LSTM's tiered system still MISSES its false-alarm budgets on
+validation and gives 1.69 false SOS/h on test (forest 0.04/h, plain LSTM 3.90/h); falls in that setting 1.5 % (forest 94.2 %).
+The cause is our own kameez-pocket Normal motion (34 alarms/h for the LSTM at its best motion point), which the fusion study
+weights by time. The augmented forest in fusion: 76.7 % scream+struggle, 96.2 % falls, 0.04 false SOS/h, but 1.26 "are you safe"
+checks/h against 0.77 for the plain forest; the Standard setting is unchanged (68.4 % vs 68.1 %).
+
+Conclusion: augmentation makes the LSTM the best motion model ON ITS OWN (81.7 % of threats and 94.5 % of falls at about 5 everyday
+false alarms per hour, held-out people). It does not yet make the whole app better, because the app must keep false SOS near zero
+and the LSTM still fires on everyday kameez motion. The app keeps motion_rf_v2. What would change this: more own everyday (Normal)
+recordings in kameez, then re-running the fusion study.
