@@ -1,0 +1,11 @@
+name = "shealert-alerts"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+PROJECT_ID = "shealert-ebcb5"
+
+# The service-account key is a secret: npx wrangler secret put SERVICE_ACCOUNT < <key.json>
+
+[triggers]
+crons = ["0 3 * * *"]   # daily: delete alerts older than 7 days and expired link codes
