@@ -3,6 +3,12 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-18: SOS also reaches contacts' SheAlert apps (alongside the SMS)
+
+- **Why**: an SMS is easy to miss; a contact who also has SheAlert now gets a full-screen alarm with the live location. The SMS is unchanged and still goes to everyone (it works without internet).
+- **How**: free Cloudflare Worker (`shealert_android/server/`, no card) + Firebase on the free Spark plan (anonymous sign-in, Firestore for links, Cloud Messaging). Linking by a one-time 6-character code (15 min). Design: `docs/superpowers/specs/2026-12-18-app-to-app-sos-design.md`.
+- **Checked**: server 55 tests + live smoke test against the real project; app 39 Kotlin tests (15 before); emulator: alarm woke the phone with the app closed and the screen off, location update and "safe now" arrived, SMS logged first with no internet and the app alert retried after 30 s, wrong code refused. Not yet on two real phones.
+
 ## 2026-12-15: motion data augmentation (forest and LSTM); app unchanged
 
 - **Experiment** (`shealert_motion_pipeline/src/motion_aug_experiment.py`, 8 tests): 2 augmented copies per training window (jitter, scaling, magnitude/time warp, time shift from the window's own recording, window slice), training side only; same folds, streams, alarm rules and nested selection as motion `findings.md` 22. Check: the plain forest retrained here matches section 22 (max difference 0.00024).

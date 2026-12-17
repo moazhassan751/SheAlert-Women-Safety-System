@@ -92,6 +92,7 @@ The prototype is now a complete app (details and screens: `shealert_android/READ
 | Safe zones | motion-only checks skipped inside; changes apply at once | yes (High sensitivity, struggle demo, before and after removing the zone) |
 | Activity | time protected, checks, false alarms and per hour, automatic/button SOS, judge time per check, timeline | yes |
 | Demo | made-up scores through the real rules: strong scream, shout, struggle, shout + struggle | all four |
+| App alerts (2026-12-18) | the SOS also rings as a full-screen alarm in the SheAlert app of linked contacts (code linking, live location, "safe now"); SMS unchanged | yes: woke the screen with the app closed, update and safe arrived, no-internet retry; not yet phone-to-phone |
 
 Still unmeasured: judge time and battery on a real phone, real microphone and movement, real SMS delivery, false
 alarms per hour in daily life. The emulator has no real sound or motion, so its numbers are not results.

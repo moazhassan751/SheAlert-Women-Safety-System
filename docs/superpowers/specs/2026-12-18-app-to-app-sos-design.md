@@ -1,6 +1,6 @@
 # Design: SOS to contacts' SheAlert apps (app-to-app alert)
 
-**Date:** 2026-12-18 · **Status:** draft for approval (approach B chosen: no card) · **App:** `shealert_android/` (Mahad's code; agree with him before building)
+**Date:** 2026-12-18 · **Status:** built and emulator-tested 2026-12-18 (approach B: no card) · **App:** `shealert_android/` (Mahad's code; agree with him before building)
 
 ## 1. Intent
 

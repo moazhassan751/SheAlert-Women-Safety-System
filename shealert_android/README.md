@@ -77,6 +77,16 @@ location, SMS, notifications, run in background), then your name, a 4–6 digit 
   off to send real SMS.
 - Light and dark themes follow the phone's setting.
 
+## App alerts (SMS + the contact's SheAlert app)
+
+- **Link a contact's app:** the contact opens Contacts → *Get alerts from someone* → *Show my code* (valid 15 minutes, works once).
+  You tap *Link their SheAlert app* under their name and type it; the row shows *App linked*. Tap it to unlink.
+- **On SOS:** every contact gets the SMS (unchanged); linked contacts also get a full-screen alarm (alarm sound, even on
+  silent; over the lock screen) with *Open map*, *Call*, *Call 15*, *Stop sound*. Location updates move the map pin; the
+  PIN stop sends "safe now". If the sender has no internet, the SMS still goes at once and the app alert retries after 30 s.
+- **Test mode:** the SMS is not sent, the app alert is sent and marked TEST ALERT.
+- **Android 14+:** the contact may need to allow full-screen alerts (button in the same card).
+
 ## App alerts server (`server/`)
 
 Every SOS is sent by SMS **and**, to contacts who linked their SheAlert app, as a full-screen alert in that app.
