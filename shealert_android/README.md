@@ -76,3 +76,19 @@ location, SMS, notifications, run in background), then your name, a 4–6 digit 
 - **Test mode** (default ON): the SOS is shown in the app and written to the timeline instead of being sent. Turn it
   off to send real SMS.
 - Light and dark themes follow the phone's setting.
+
+## App alerts server (`server/`)
+
+Every SOS is sent by SMS **and**, to contacts who linked their SheAlert app, as a full-screen alert in that app.
+The apps talk only to a small Cloudflare Worker (free plan, no card); it checks the Firebase sign-in, keeps
+links in Firestore (free Spark plan) and sends Firebase Cloud Messaging. Design:
+`docs/superpowers/specs/2026-12-18-app-to-app-sos-design.md`.
+
+- Live URL: `https://shealert-alerts.shealert-alerts.workers.dev` (set in `gradle.properties` as `shealert.workerUrl`).
+- Tests: `cd server && npm test` (no installs needed, Node 20+).
+- Deploy (account owner): `npx wrangler@4 login`, then `npx wrangler@4 deploy`.
+- Secret (once, never in git): Firebase console → Project settings → Service accounts → Generate new private key, then
+  `npx wrangler@4 secret put SERVICE_ACCOUNT < <key.json>` and delete the downloaded file.
+- Live check: `node scripts/smoke.mjs <url>` must end with `SMOKE TEST PASSED`.
+- Logs: `npx wrangler@4 tail`.
+- Firestore is closed to the apps (`firebase/firestore.rules`, the console's production-mode default).

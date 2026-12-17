@@ -64,3 +64,12 @@ test("server_error_throws", async () => {
   const fetch = fakeFetch(() => ({ status: 500, body: { error: { message: "boom" } } }));
   await assert.rejects(new Firestore("p1", tokenFn, fetch).get("devices/u1"));
 });
+
+test("calls_fetch_unbound_like_cloudflare_requires", async () => {
+  // Cloudflare's fetch throws "Illegal invocation" when called as a method of another object.
+  function strictFetch() {
+    if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+    return Promise.resolve(new Response(JSON.stringify({ fields: {} }), { status: 200 }));
+  }
+  assert.deepEqual(await new Firestore("p1", tokenFn, strictFetch).get("devices/u1"), {});
+});

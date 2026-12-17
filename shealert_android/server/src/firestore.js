@@ -23,7 +23,7 @@ export class Firestore {
   constructor(projectId, tokenFn, fetch = globalThis.fetch) {
     this.base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
     this.tokenFn = tokenFn;
-    this.fetch = fetch;
+    this.fetch = (...args) => fetch(...args); // unbound: Cloudflare forbids fetch called as a method
   }
 
   async request(url, method, body) {

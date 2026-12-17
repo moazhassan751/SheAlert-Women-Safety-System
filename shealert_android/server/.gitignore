@@ -2,3 +2,4 @@ node_modules/
 .wrangler/
 .dev.vars
 *adminsdk*.json
+.smoke-user.json
