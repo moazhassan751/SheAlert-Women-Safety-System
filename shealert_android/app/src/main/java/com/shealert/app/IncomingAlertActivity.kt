@@ -35,6 +35,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -48,21 +50,31 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** Full-screen alert on the contact's phone (shown over the lock screen). */
 class IncomingAlertActivity : ComponentActivity() {
+    /** The person whose notification was tapped; without one, the most urgent alert is shown. */
+    private var shownUid by mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        shownUid = intent.getStringExtra(IncomingAlerts.EXTRA_UID)
         IncomingAlerts.restore(this)
         setContent {
             SheAlertTheme {
-                val s by IncomingAlerts.state.collectAsStateWithLifecycle()
-                val st = s
+                val all by IncomingAlerts.all.collectAsStateWithLifecycle()
+                val st = shownUid?.let { all[it] } ?: currentIncoming(all)
                 if (st == null) { finish(); return@SheAlertTheme }
+                val uid = st.alert.senderUid
                 IncomingAlertScreen(st,
                     openMap = { url -> runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } },
                     dial = { n -> runCatching { startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$n"))) } },
-                    stopSound = { IncomingAlerts.stopSound(this) },
-                    close = { IncomingAlerts.stopSound(this); finish() })
+                    stopSound = { IncomingAlerts.stopSound(this, uid) },
+                    close = { IncomingAlerts.stopSound(this, uid); finish() })
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra(IncomingAlerts.EXTRA_UID)?.let { shownUid = it }
     }
 }
 

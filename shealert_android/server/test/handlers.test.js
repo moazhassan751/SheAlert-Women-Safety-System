@@ -98,7 +98,8 @@ test("unlink_removes_both_directions", async () => {
   assert.equal(db.paths("links/").length, 0);
 });
 
-const alertBody = { kind: "start", reason: "a distress sound was detected", time: "19:42", lat: 24.86, lng: 67.01, acc: 12, test: true };
+const alertBody = { kind: "start", reason: "a distress sound was detected", time: "19:42", lat: 24.86, lng: 67.01, acc: 12, test: true,
+  sosId: "ep-7f3a", sentAt: 1_800_000_000_123 };
 
 test("alert_sends_to_every_linked_receiver", async () => {
   const { h, fcm, db } = setup();
@@ -110,6 +111,7 @@ test("alert_sends_to_every_linked_receiver", async () => {
   assert.deepEqual(fcm.sent[0].data, {
     type: "sos", kind: "start", senderUid: "s1", senderName: "Ayesha", senderPhone: "+923001234567",
     reason: "a distress sound was detected", time: "19:42", lat: "24.86", lng: "67.01", acc: "12", test: "1",
+    sosId: "ep-7f3a", sentAt: "1800000000123",
   });
   assert.equal(db.paths("alerts/").length, 1);
 });
@@ -120,6 +122,16 @@ test("alert_without_location_sends_empty_strings", async () => {
   fcm.sent.length = 0;
   await h.alert("s1", { kind: "safe", reason: "", time: "19:58", test: false });
   assert.equal(fcm.sent[0].data.lat, ""); assert.equal(fcm.sent[0].data.test, "0"); assert.equal(fcm.sent[0].data.kind, "safe");
+  assert.equal(fcm.sent[0].data.sosId, ""); assert.equal(fcm.sent[0].data.sentAt, "");
+});
+
+test("alert_drops_oversized_or_non_string_sosId", async () => {
+  const { h, fcm } = setup();
+  await registered(h, "s1", "Ayesha"); await registered(h, "r1", "Sara"); await linked(h, "s1", "r1");
+  fcm.sent.length = 0;
+  await h.alert("s1", { ...alertBody, sosId: "x".repeat(65) });
+  await h.alert("s1", { ...alertBody, sosId: 42, sentAt: "soon" });
+  assert.deepEqual(fcm.sent.map((m) => [m.data.sosId, m.data.sentAt]), [["", "1800000000123"], ["", ""]]);
 });
 
 test("alert_counts_unregistered_tokens_as_not_sent", async () => {
@@ -144,6 +156,40 @@ test("alert_rate_limited_after_10_per_minute", async () => {
   assert.deepEqual(await h.alert("s1", alertBody), { status: 429, json: { error: "rate_limited" } });
   c.advance(60_000);
   assert.equal((await h.alert("s1", alertBody)).status, 200);
+});
+
+test("link_attempts_limited_to_10_per_15_min", async () => {
+  const { h, c } = setup();
+  await registered(h, "s1", "Ayesha");
+  for (let i = 0; i < 10; i++) assert.equal((await h.link("s1", { code: "ABCDEF" })).status, 404);
+  assert.deepEqual(await h.link("s1", { code: "ABCDEF" }), { status: 429, json: { error: "rate_limited" } });
+  c.advance(15 * 60_000);
+  assert.equal((await h.link("s1", { code: "ABCDEF" })).status, 404);
+});
+
+test("codes_limited_to_10_per_15_min", async () => {
+  const { h, c } = setup();
+  await registered(h, "r1", "Sara");
+  for (let i = 0; i < 10; i++) assert.equal((await h.code("r1", {})).status, 200);
+  assert.deepEqual(await h.code("r1", {}), { status: 429, json: { error: "rate_limited" } });
+  c.advance(15 * 60_000);
+  assert.equal((await h.code("r1", {})).status, 200);
+});
+
+test("register_limited_to_20_per_hour", async () => {
+  const { h, c } = setup();
+  for (let i = 0; i < 20; i++) assert.equal((await h.register("u1", { fcmToken: `t${i}` })).status, 200);
+  assert.deepEqual(await h.register("u1", { fcmToken: "t20" }), { status: 429, json: { error: "rate_limited" } });
+  c.advance(3600_000);
+  assert.equal((await h.register("u1", { fcmToken: "t21" })).status, 200);
+});
+
+test("limits_are_separate_per_action", async () => {
+  const { h } = setup();
+  await registered(h, "s1", "Ayesha");
+  for (let i = 0; i < 10; i++) await h.link("s1", { code: "ABCDEF" });
+  assert.equal((await h.alert("s1", alertBody)).status, 200);
+  assert.equal((await h.code("s1", {})).status, 200);
 });
 
 test("alert_rejects_unknown_kind", async () => {

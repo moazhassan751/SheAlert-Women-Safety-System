@@ -5,6 +5,7 @@ import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.messaging.FirebaseMessaging
 import org.json.JSONObject
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -55,7 +56,7 @@ object Cloud {
         error == "code_not_found" -> "Code not found"
         error == "code_expired" -> "Code expired, ask for a new one"
         error == "self_link" -> "That is your own code"
-        status == 429 -> "Too many alerts, try again in a minute"
+        status == 429 -> "Too many tries, please wait a few minutes"
         status == 401 -> "Sign-in failed"
         else -> "Server error ($status)"
     }
@@ -68,7 +69,26 @@ object Cloud {
                 val fcm = Tasks.await(FirebaseMessaging.getInstance().token, 20, TimeUnit.SECONDS)
                 post("/v1/register", JSONObject().put("fcmToken", fcm).put("name", settings.userName).put("phone", settings.userPhone)).getOrThrow()
             }.onFailure { AppState.log("App alerts: could not register this phone (${it.message})") }
+            flushUnlinks(context)
         }
+    }
+
+    private var queue: UnlinkQueue? = null
+
+    @Synchronized private fun unlinks(context: Context): UnlinkQueue =
+        queue ?: UnlinkQueue(File(context.applicationContext.filesDir, "pending_unlinks.json")) { unlink(it) }.also { queue = it }
+
+    /** Removes the link on the server now, or as soon as the phone is online again (kept across restarts). */
+    fun unlinkLater(context: Context, otherUid: String) {
+        val q = unlinks(context)
+        q.add(otherUid)
+        bg.execute { q.flush() }
+    }
+
+    /** Sends any unlinks still owed (call off the main thread). */
+    fun flushUnlinks(context: Context) {
+        val q = unlinks(context)
+        if (q.pending().isNotEmpty()) q.flush()
     }
 
     /** A code for someone to type, so their SOS reaches this phone: (code, expires at ms). */

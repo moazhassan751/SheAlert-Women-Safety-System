@@ -1,14 +1,15 @@
 // Smoke test for the deployed alerts server, using throw-away anonymous Firebase users.
 //   node scripts/smoke.mjs <worker-url>                    full check with two scripted users (they are deleted after)
 //   node scripts/smoke.mjs <worker-url> --link K7P-Q2M     act as a SENDER: link to the code shown in an app
-//   node scripts/smoke.mjs <worker-url> --alert start|update|safe   send an SOS (test) to the apps linked by --link
+//   node scripts/smoke.mjs <worker-url> --alert start|update|safe [sosId [sentAtMs]]   send an SOS (test) to the apps
+//     linked by --link; sosId names one SOS (start..safe), sentAtMs lets you send a message "late" (default: now)
 //   node scripts/smoke.mjs <worker-url> --code             act as a RECEIVER: print a code to type into an app
 // The --link/--alert/--code user is kept in .smoke-user.json (git-ignored) so the steps can be run one by one.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
-const [url, flag, arg] = process.argv.slice(2);
+const [url, flag, arg, sosId, sentAt] = process.argv.slice(2);
 if (!url) { console.error("usage: node scripts/smoke.mjs <worker-url> [--link CODE | --alert KIND | --code]"); process.exit(2); }
 const KEY = JSON.parse(readFileSync(here("../../app/google-services.json"), "utf8")).client[0].api_key[0].current_key;
 const ID = "https://identitytoolkit.googleapis.com/v1/accounts";
@@ -48,6 +49,7 @@ if (flag === "--link") {
 } else if (flag === "--alert") {
   const u = await savedUser();
   const body = { kind: arg || "start", reason: "a distress sound was detected", time: now(), test: true };
+  if (sosId) Object.assign(body, { sosId, sentAt: Number(sentAt) || Date.now() });
   if (arg !== "safe") Object.assign(body, { lat: 24.8607 + Math.random() / 1000, lng: 67.0011, acc: 15 });
   show(`alert ${body.kind}`, await call(u, "alert", body));
 } else if (flag === "--code") {

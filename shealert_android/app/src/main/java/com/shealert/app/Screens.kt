@@ -302,6 +302,7 @@ fun ContactsScreen(a: AppActions) {
     var linking by remember { mutableStateOf<Contact?>(null) }
     var unlinking by remember { mutableStateOf<Contact?>(null) }
     val scope = rememberCoroutineScope()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     fun update(c: Contact, uid: String?) = Store.setContacts(Store.contacts.value.map { if (it == c) it.copy(linkedUid = uid) else it })
     ScreenTitle("Contacts", "The people who get your SOS")
     SectionCard {
@@ -342,13 +343,13 @@ fun ContactsScreen(a: AppActions) {
             unlinking = null
             val uid = c.linkedUid
             update(c, null)
-            if (uid != null) scope.launch { withContext(Dispatchers.IO) { Cloud.unlink(uid) } }
+            if (uid != null) Cloud.unlinkLater(ctx, uid)
         }, onDismiss = { unlinking = null })
     }
     removing?.let { c ->
         ConfirmDialog("Remove ${c.name}?", "${c.name} will no longer get your SOS messages.", "Remove", onConfirm = {
             Store.setContacts(Store.contacts.value - c); removing = null
-            c.linkedUid?.let { uid -> scope.launch { withContext(Dispatchers.IO) { Cloud.unlink(uid) } } } }, onDismiss = { removing = null })
+            c.linkedUid?.let { uid -> Cloud.unlinkLater(ctx, uid) } }, onDismiss = { removing = null })
     }
 }
 

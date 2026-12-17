@@ -83,7 +83,13 @@ location, SMS, notifications, run in background), then your name, a 4–6 digit 
   You tap *Link their SheAlert app* under their name and type it; the row shows *App linked*. Tap it to unlink.
 - **On SOS:** every contact gets the SMS (unchanged); linked contacts also get a full-screen alarm (alarm sound, even on
   silent; over the lock screen) with *Open map*, *Call*, *Call 15*, *Stop sound*. Location updates move the map pin; the
-  PIN stop sends "safe now". If the sender has no internet, the SMS still goes at once and the app alert retries after 30 s.
+  PIN stop sends "safe now". If the sender has no internet, the SMS still goes at once and the app alert retries after 30 s
+  ("safe now" keeps retrying every 30 s, up to 10 tries, so a stopped SOS does not keep ringing).
+- **Late or repeated messages:** every SOS has its own id and send time. The contact's phone ignores anything that
+  arrives after "safe now" for that SOS, or is older than what it already showed; a *new* SOS always rings, even after
+  *Stop sound*. Each person has their own alarm, so one person's "safe now" never silences another's SOS. After
+  *Stop sound* a quiet "SOS still active" notification stays and opens the alert again.
+- **Unlink offline:** the link is removed on the phone at once and on the server as soon as the phone is online again.
 - **Test mode:** the SMS is not sent, the app alert is sent and marked TEST ALERT.
 - **Android 14+:** the contact may need to allow full-screen alerts (button in the same card).
 
@@ -96,6 +102,10 @@ links in Firestore (free Spark plan) and sends Firebase Cloud Messaging. Design:
 
 - Live URL: `https://shealert-alerts.shealert-alerts.workers.dev` (set in `gradle.properties` as `shealert.workerUrl`).
 - Tests: `cd server && npm test` (no installs needed, Node 20+).
+- Limits per account: 10 alerts a minute, 10 link attempts and 10 codes per 15 minutes, 20 registrations an hour
+  (answer 429). A per-IP rule in the Cloudflare dashboard would also slow code guessing with many new accounts.
+- Live check: `node scripts/smoke.mjs <url>`; to test the contact's phone by hand, `--link CODE`, then
+  `--alert start|update|safe [sosId [sentAtMs]]` (an old `sentAtMs` sends a "late" message).
 - Deploy (account owner): `npx wrangler@4 login`, then `npx wrangler@4 deploy`.
 - Secret (once, never in git): Firebase console → Project settings → Service accounts → Generate new private key, then
   `npx wrangler@4 secret put SERVICE_ACCOUNT < <key.json>` and delete the downloaded file.

@@ -24,6 +24,7 @@ object SosController {
         Store.updateStats { if (panic) it.copy(sosPanic = it.sosPanic + 1) else it.copy(sosAutomatic = it.sosAutomatic + 1) }
         AppState.log("SOS: $reason", Decision.SOS)
         val s = sender ?: SosSender(app, settings).also { sender = it }
+        if (!already) s.newEpisode()
         s.send(reason)
         if (already) return
         if (settings.siren) siren = Siren(app).also { it.start() }

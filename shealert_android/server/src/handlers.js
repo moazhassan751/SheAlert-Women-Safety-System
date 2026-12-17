@@ -2,8 +2,13 @@
 import { newCode, normalizeCode } from "./codes.js";
 
 const CODE_TTL_MS = 15 * 60_000;
-const RATE_WINDOW_MS = 60_000;
-const RATE_MAX = 10;
+// Per-account limits: [max calls, window]. Alerts stay generous; the rest stop quota drain and code guessing.
+const LIMITS = {
+  alert: [10, 60_000],
+  link: [10, 15 * 60_000],
+  code: [10, 15 * 60_000],
+  register: [20, 3600_000],
+};
 const KEEP_ALERTS_MS = 7 * 24 * 3600_000;
 const KINDS = new Set(["start", "update", "safe"]);
 
@@ -11,6 +16,7 @@ const ok = (json) => ({ status: 200, json });
 const fail = (status, error) => ({ status, json: { error } });
 const str = (v) => (typeof v === "string" ? v : "");
 const num = (v) => (typeof v === "number" && Number.isFinite(v) ? String(v) : "");
+const sosId = (v) => (typeof v === "string" && v.length <= 64 ? v : "");
 const hex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 
 export function makeHandlers({ db, fcm, now, random }) {
@@ -18,11 +24,13 @@ export function makeHandlers({ db, fcm, now, random }) {
 
   async function register(uid, body) {
     if (!body || typeof body.fcmToken !== "string" || !body.fcmToken) return fail(400, "bad_request");
+    if (!(await allowed(uid, "register"))) return fail(429, "rate_limited");
     await db.set(`devices/${uid}`, { fcmToken: body.fcmToken, name: str(body.name), phone: str(body.phone), updatedAt: now() });
     return ok({ ok: true });
   }
 
   async function code(uid) {
+    if (!(await allowed(uid, "code"))) return fail(429, "rate_limited");
     const c = newCode(random(6));
     const expiresAt = now() + CODE_TTL_MS;
     await db.set(`codes/${c}`, { uid, name: str((await device(uid)).name), expiresAt });
@@ -30,6 +38,7 @@ export function makeHandlers({ db, fcm, now, random }) {
   }
 
   async function link(uid, body) {
+    if (!(await allowed(uid, "link"))) return fail(429, "rate_limited");
     const c = normalizeCode(body?.code);
     const entry = c && (await db.get(`codes/${c}`));
     if (!entry) return fail(404, "code_not_found");
@@ -50,13 +59,15 @@ export function makeHandlers({ db, fcm, now, random }) {
     return ok({ ok: true });
   }
 
-  async function allowed(uid) {
-    const r = await db.get(`rate/${uid}`);
-    if (r && now() - r.windowStart < RATE_WINDOW_MS) {
-      if (r.count >= RATE_MAX) return false;
-      await db.set(`rate/${uid}`, { windowStart: r.windowStart, count: r.count + 1 });
+  async function allowed(uid, action) {
+    const [max, windowMs] = LIMITS[action];
+    const path = `rate/${uid}_${action}`;
+    const r = await db.get(path);
+    if (r && now() - r.windowStart < windowMs) {
+      if (r.count >= max) return false;
+      await db.set(path, { windowStart: r.windowStart, count: r.count + 1 });
     } else {
-      await db.set(`rate/${uid}`, { windowStart: now(), count: 1 });
+      await db.set(path, { windowStart: now(), count: 1 });
     }
     return true;
   }
@@ -64,11 +75,12 @@ export function makeHandlers({ db, fcm, now, random }) {
   async function alert(uid, body) {
     if (!body || !KINDS.has(body.kind) || typeof body.reason !== "string" || typeof body.time !== "string" || !body.time)
       return fail(400, "bad_request");
-    if (!(await allowed(uid))) return fail(429, "rate_limited");
+    if (!(await allowed(uid, "alert"))) return fail(429, "rate_limited");
     const me = await device(uid);
     const data = {
       type: "sos", kind: body.kind, senderUid: uid, senderName: str(me.name), senderPhone: str(me.phone),
       reason: body.reason, time: body.time, lat: num(body.lat), lng: num(body.lng), acc: num(body.acc), test: body.test ? "1" : "0",
+      sosId: sosId(body.sosId), sentAt: num(body.sentAt),   // the receiving app uses these to order messages
     };
     const links = await db.where("links", "sender", uid);
     let sent = 0;

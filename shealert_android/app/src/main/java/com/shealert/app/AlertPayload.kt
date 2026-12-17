@@ -15,9 +15,13 @@ data class Fix(val lat: Double, val lng: Double, val accM: Double)
 
 fun Location.toFix() = Fix(latitude, longitude, accuracy.toDouble())
 
-/** Body of POST /v1/alert (server contract: shealert_android/server/src/handlers.js). */
-fun alertRequestJson(kind: AlertKind, reason: String, time: String, fix: Fix?, test: Boolean): JSONObject =
-    JSONObject().put("kind", kind.wire).put("reason", reason).put("time", time).put("test", test).apply {
+/**
+ * Body of POST /v1/alert (server contract: shealert_android/server/src/handlers.js). [sosId] names one SOS (start to
+ * safe) and [sentAt] is when this message was made, so the receiving phone can drop late or repeated messages.
+ */
+fun alertRequestJson(kind: AlertKind, sosId: String, sentAt: Long, reason: String, time: String, fix: Fix?, test: Boolean): JSONObject =
+    JSONObject().put("kind", kind.wire).put("sosId", sosId).put("sentAt", sentAt)
+        .put("reason", reason).put("time", time).put("test", test).apply {
         fix?.let { put("lat", it.lat).put("lng", it.lng).put("acc", it.accM) }
     }
 
@@ -33,6 +37,8 @@ data class IncomingAlert(
     val lng: Double?,
     val accM: Double?,
     val test: Boolean,
+    val sosId: String = "",
+    val sentAt: Long = 0L,
 ) {
     fun mapUrl(): String? = if (lat != null && lng != null) "https://maps.google.com/?q=%.6f,%.6f".format(Locale.US, lat, lng) else null
 }
@@ -53,5 +59,7 @@ fun parseIncoming(data: Map<String, String>): IncomingAlert? {
         lng = data["lng"]?.toDoubleOrNull(),
         accM = data["acc"]?.toDoubleOrNull(),
         test = data["test"] == "1",
+        sosId = data["sosId"].orEmpty(),
+        sentAt = data["sentAt"]?.toLongOrNull() ?: 0L,
     )
 }

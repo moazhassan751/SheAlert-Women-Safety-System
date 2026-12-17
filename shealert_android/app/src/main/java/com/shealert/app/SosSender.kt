@@ -15,6 +15,7 @@ import android.telephony.SmsManager
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
@@ -47,22 +48,38 @@ class SosSender(private val context: Context, private val settings: Settings) {
         schedule = { ms, block -> alertIo.schedule(block, ms, TimeUnit.MILLISECONDS) },
         log = { AppState.log(it, Decision.SOS) },
         hasLinks = { Store.contacts.value.any { it.linkedUid != null } },
+        isActive = { id -> AppState.live.value.sosActive && id == sosId },
+        clock = System::currentTimeMillis,
     )
+
+    /** Names the current SOS, from trigger to "safe now", so receiving phones can drop late or repeated messages. */
+    @Volatile var sosId: String = newSosId()
+        private set
+
+    /** Called when a new SOS starts (not for a second alarm while one is already active). */
+    fun newEpisode() { sosId = newSosId() }
+
+    private fun newSosId() = UUID.randomUUID().toString().take(12)
 
     private fun now() = SimpleDateFormat("HH:mm", Locale.US).format(Date())
 
     /** "She is safe now" to linked apps, when the user stops the SOS with her PIN. */
     fun sendSafe() {
         val time = now()
-        alertIo.execute { appAlerts.send(AlertKind.SAFE, "", time, null, settings.testMode) }
+        val id = sosId
+        alertIo.execute { appAlerts.send(AlertKind.SAFE, id, "", time, null, settings.testMode) }
     }
 
     fun send(reason: String, followUp: Boolean = false) {
+        val id = sosId   // the SOS this message belongs to, even if a new one starts during the location wait
         withLocation { loc ->
             val time = now()
             val msg = sosMessage(settings.userName, time, reason, loc, followUp)
             val fix = loc?.toFix()
-            alertIo.execute { appAlerts.send(if (followUp) AlertKind.UPDATE else AlertKind.START, smsReason(reason), time, fix, settings.testMode) }
+            alertIo.execute {
+                Cloud.flushUnlinks(context)   // someone unlinked while offline must not get this SOS
+                appAlerts.send(if (followUp) AlertKind.UPDATE else AlertKind.START, id, smsReason(reason), time, fix, settings.testMode)
+            }
             val to = Store.contacts.value
             loc?.let { l -> AppState.live.value = AppState.live.value.copy(lastFix = "%.5f, %.5f (±%.0f m)".format(Locale.US, l.latitude, l.longitude, l.accuracy)) }
             when {

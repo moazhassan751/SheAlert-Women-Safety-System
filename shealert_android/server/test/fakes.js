@@ -31,4 +31,4 @@ export function clock(start = 1_800_000_000_000) {
 }
 
 let seed = 1;
-export const random = (n) => Uint8Array.from({ length: n }, () => (seed = (seed * 1103515245 + 12345) % 2147483648) & 255);
+export const random = (n) => Uint8Array.from({ length: n }, () => (seed = (seed * 1103515245 + 12345) % 2147483648) >>> 16 & 255);
