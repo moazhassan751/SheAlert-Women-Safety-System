@@ -59,17 +59,21 @@ export function makeHandlers({ db, fcm, now, random }) {
     return ok({ ok: true });
   }
 
+  // One counter per action and time window, added to in a single server-side step, so calls that arrive
+  // together cannot slip past the limit. Expired counters are removed by cleanup().
   async function allowed(uid, action) {
     const [max, windowMs] = LIMITS[action];
-    const path = `rate/${uid}_${action}`;
-    const r = await db.get(path);
-    if (r && now() - r.windowStart < windowMs) {
-      if (r.count >= max) return false;
-      await db.set(path, { windowStart: r.windowStart, count: r.count + 1 });
-    } else {
-      await db.set(path, { windowStart: now(), count: 1 });
-    }
-    return true;
+    const bucket = Math.floor(now() / windowMs);
+    const n = await db.increment(`rate/${uid}_${action}_${bucket}`, "count", { expiresAt: (bucket + 1) * windowMs });
+    return n <= max;
+  }
+
+  async function links(uid) {
+    const pick = (field, name) => (l) => ({ uid: l.data[field], name: str(l.data[name]) });
+    return ok({
+      sending: (await db.where("links", "sender", uid)).map(pick("receiver", "receiverName")),
+      receiving: (await db.where("links", "receiver", uid)).map(pick("sender", "senderName")),
+    });
   }
 
   async function alert(uid, body) {
@@ -87,7 +91,7 @@ export function makeHandlers({ db, fcm, now, random }) {
     for (const { data: l } of links) {
       const d = await db.get(`devices/${l.receiver}`);
       if (!d?.fcmToken) continue;
-      const res = await fcm(d.fcmToken, data);
+      const res = await fcm(d.fcmToken, data).catch(() => "error"); // one failure must not stop the others
       if (res === "ok") sent++;
       else if (res === "unregistered") await db.set(`devices/${l.receiver}`, { ...d, fcmToken: "" });
     }
@@ -98,7 +102,8 @@ export function makeHandlers({ db, fcm, now, random }) {
   async function cleanup() {
     for (const id of await db.olderThan("alerts", "createdAt", now() - KEEP_ALERTS_MS)) await db.delete(`alerts/${id}`);
     for (const id of await db.olderThan("codes", "expiresAt", now())) await db.delete(`codes/${id}`);
+    for (const id of await db.olderThan("rate", "expiresAt", now())) await db.delete(`rate/${id}`);
   }
 
-  return { register, code, link, unlink, alert, cleanup };
+  return { register, code, link, unlink, alert, links, cleanup };
 }

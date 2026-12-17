@@ -110,6 +110,7 @@ class MainActivity : ComponentActivity(), AppActions {
         Store.load(this)
         settings = Settings(this)
         Cloud.registerInBackground(this)
+        IncomingAlerts.restore(this)
         onboarded.value = settings.onboarded
         setContent {
             SheAlertTheme {

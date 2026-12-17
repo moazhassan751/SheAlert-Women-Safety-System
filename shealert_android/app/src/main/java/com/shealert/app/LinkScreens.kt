@@ -36,6 +36,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material.icons.rounded.NotificationsOff
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -72,9 +74,10 @@ fun LinkChip(c: Contact, onLink: () -> Unit, onUnlink: () -> Unit) {
     }
 }
 
-/** Type the code shown in the contact's app. */
+/** Type the code shown in the contact's app. [onLinked] gets (their uid, the name their app is registered under), so the user can check it is the right person.
+ */
 @Composable
-fun LinkAppDialog(contact: Contact, onDismiss: () -> Unit, onLinked: (String) -> Unit) {
+fun LinkAppDialog(contact: Contact, onDismiss: () -> Unit, onLinked: (String, String) -> Unit) {
     var text by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -99,7 +102,7 @@ fun LinkAppDialog(contact: Contact, onDismiss: () -> Unit, onLinked: (String) ->
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { Cloud.link(text) }
                     busy = false
-                    r.onSuccess { onLinked(it.first) }.onFailure { error = it.message ?: "Could not link" }
+                    r.onSuccess { onLinked(it.first, it.second) }.onFailure { error = it.message ?: "Could not link" }
                 }
             }) { Text(if (busy) "Linking…" else "Link") }
         },
@@ -149,6 +152,18 @@ fun ReceiveAlertsCard(permTick: Int) {
         error?.let { Text(it, color = Brand.Danger, fontSize = 13.sp) }
 
         val nm = ctx.getSystemService(NotificationManager::class.java)
+        val blocked = remember(permTick) {
+            IncomingAlerts.ensureChannels(ctx)
+            alertsBlocked(nm.areNotificationsEnabled(), nm.getNotificationChannel(IncomingAlerts.CH_SOS)?.importance)
+        }
+        if (blocked) Surface(shape = RoundedCornerShape(14.dp), color = Brand.Danger.copy(alpha = 0.10f), modifier = Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.NotificationsOff, null, tint = Brand.Danger); Spacer(Modifier.width(10.dp))
+                Text("Notifications are off, so an SOS cannot ring here.", fontSize = 13.sp, color = Brand.Danger, modifier = Modifier.weight(1f))
+                TextButton({ runCatching { ctx.startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName)) } }) { Text("Turn on") }
+            }
+        }
         if (permTick >= 0 && Build.VERSION.SDK_INT >= 34 && !nm.canUseFullScreenIntent())
             TextButton({ runCatching { ctx.startActivity(Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:${ctx.packageName}"))) } }) {
                 Text("Allow full-screen alerts (needed to wake this phone)")
@@ -169,11 +184,8 @@ fun ReceiveAlertsCard(permTick: Int) {
         ConfirmDialog("Stop alerts from ${s.name.ifBlank { "this person" }}?", "Their SOS will no longer ring on this phone. They still have their other contacts and SMS.", "Stop alerts",
             onConfirm = {
                 removing = null
-                scope.launch {
-                    withContext(Dispatchers.IO) { Cloud.unlink(s.uid) }
-                        .onSuccess { Store.setAlertSenders(Store.alertSenders.value - s) }
-                        .onFailure { error = it.message ?: "Could not remove" }
-                }
+                Store.setAlertSenders(Store.alertSenders.value - s)   // at once; the server copy follows when online
+                Cloud.unlinkLater(ctx, s.uid)
             }, onDismiss = { removing = null })
     }
 }

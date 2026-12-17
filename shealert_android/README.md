@@ -90,6 +90,11 @@ location, SMS, notifications, run in background), then your name, a 4–6 digit 
   *Stop sound*. Each person has their own alarm, so one person's "safe now" never silences another's SOS. After
   *Stop sound* a quiet "SOS still active" notification stays and opens the alert again.
 - **Unlink offline:** the link is removed on the phone at once and on the server as soon as the phone is online again.
+  This also holds for *Stop alerts* on the contact's phone; until the server copy is gone, their SOS is ignored there.
+- **Links stay in step:** each time the app starts it asks the server for its links (`/v1/links`), so an *App linked*
+  badge or a sender that no longer exists on the server disappears. Linking an app that was on another contact moves it.
+- **Home banner:** while someone's SOS is active, a red banner on Home opens their alert.
+- **Notifications off:** the *Get alerts from someone* card warns when notifications (or the SOS channel) are turned off.
 - **Test mode:** the SMS is not sent, the app alert is sent and marked TEST ALERT.
 - **Android 14+:** the contact may need to allow full-screen alerts (button in the same card).
 
@@ -102,7 +107,8 @@ links in Firestore (free Spark plan) and sends Firebase Cloud Messaging. Design:
 
 - Live URL: `https://shealert-alerts.shealert-alerts.workers.dev` (set in `gradle.properties` as `shealert.workerUrl`).
 - Tests: `cd server && npm test` (no installs needed, Node 20+).
-- Limits per account: 10 alerts a minute, 10 link attempts and 10 codes per 15 minutes, 20 registrations an hour
+- Endpoints: `register`, `code`, `link`, `unlink`, `alert`, `links` (POST `/v1/<name>`, Firebase sign-in token).
+- Limits per account (counted in one server-side step, so simultaneous calls cannot slip through): 10 alerts a minute, 10 link attempts and 10 codes per 15 minutes, 20 registrations an hour
   (answer 429). A per-IP rule in the Cloudflare dashboard would also slow code guessing with many new accounts.
 - Live check: `node scripts/smoke.mjs <url>`; to test the contact's phone by hand, `--link CODE`, then
   `--alert start|update|safe [sosId [sentAtMs]]` (an old `sentAtMs` sends a "late" message).

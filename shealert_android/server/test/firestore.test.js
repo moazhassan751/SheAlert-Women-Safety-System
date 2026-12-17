@@ -73,3 +73,16 @@ test("calls_fetch_unbound_like_cloudflare_requires", async () => {
   }
   assert.deepEqual(await new Firestore("p1", tokenFn, strictFetch).get("devices/u1"), {});
 });
+
+test("increment_commits_a_transform_and_returns_the_new_count", async () => {
+  const fetch = fakeFetch(() => ({ body: { writeResults: [{ transformResults: [{ integerValue: "3" }] }] } }));
+  const n = await new Firestore("p1", tokenFn, fetch).increment("rate/u1_alert_7", "count", { expiresAt: 5 });
+  assert.equal(n, 3);
+  assert.equal(fetch.calls[0].url, `${BASE}:commit`);
+  assert.equal(fetch.calls[0].init.method, "POST");
+  assert.deepEqual(JSON.parse(fetch.calls[0].init.body), { writes: [{
+    update: { name: "projects/p1/databases/(default)/documents/rate/u1_alert_7", fields: { expiresAt: { integerValue: "5" } } },
+    updateMask: { fieldPaths: ["expiresAt"] },
+    updateTransforms: [{ fieldPath: "count", increment: { integerValue: "1" } }],
+  }] });
+});

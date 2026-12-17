@@ -34,6 +34,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -61,7 +62,7 @@ class IncomingAlertActivity : ComponentActivity() {
             SheAlertTheme {
                 val all by IncomingAlerts.all.collectAsStateWithLifecycle()
                 val st = shownUid?.let { all[it] } ?: currentIncoming(all)
-                if (st == null) { finish(); return@SheAlertTheme }
+                if (st == null) { LaunchedEffect(Unit) { finish() }; return@SheAlertTheme }
                 val uid = st.alert.senderUid
                 IncomingAlertScreen(st,
                     openMap = { url -> runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } },

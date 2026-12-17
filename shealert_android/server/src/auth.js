@@ -9,7 +9,7 @@ const moduleCache = {};
 async function keys(fetch, now, cache, force) {
   if (!force && cache.keys && cache.until > now()) return cache.keys;
   const r = await fetch(JWKS_URL);
-  if (!r.ok) throw new AuthError(`key fetch failed (${r.status})`);
+  if (!r.ok) throw new Error(`key fetch failed (${r.status})`); // Google's outage, not a bad token: answer 503
   const age = /max-age=(\d+)/.exec(r.headers.get("cache-control") || "");
   cache.keys = (await r.json()).keys || [];
   cache.until = now() + (age ? Number(age[1]) * 1000 : 3_600_000);

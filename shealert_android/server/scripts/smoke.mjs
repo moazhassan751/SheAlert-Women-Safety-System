@@ -66,6 +66,7 @@ if (flag === "--link") {
   const code = await step("code (B)", call(b, "code"), 200);
   await step("link (A -> B)", call(a, "link", { code: code.json.code }), 200);
   await step("link again, used code", call(a, "link", { code: code.json.code }), 404);
+  await step("links (A sees B)", call(a, "links", {}), 200);
   await step("alert (A, test)", call(a, "alert", { kind: "start", reason: "smoke test", time: now(), test: true }), 200);
   await step("unlink", call(a, "unlink", { otherUid: b.uid }), 200);
   await step("no sign-in token", call(null, "alert", {}), 401);

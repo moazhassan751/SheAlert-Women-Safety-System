@@ -76,3 +76,11 @@ internal fun incomingMapFromJson(text: String): Map<String, IncomingState> = run
     val arr = JSONArray(text)
     (0 until arr.length()).mapNotNull { incomingFromJson(arr.getJSONObject(it).toString()) }.associateBy { it.alert.senderUid }
 }.getOrDefault(emptyMap())
+
+/** The SOS to show as a banner on Home: someone's alert that is still active and not stale. */
+fun activeIncoming(states: Map<String, IncomingState>, nowMs: Long): IncomingState? =
+    currentIncoming(states.filterValues { !it.safe && nowMs - it.receivedAtMs <= INCOMING_STALE_MS })
+
+/** True when an SOS from a linked person could not ring: notifications off, or the SOS channel muted (importance 0). */
+fun alertsBlocked(notificationsOn: Boolean, sosChannelImportance: Int?): Boolean =
+    !notificationsOn || sosChannelImportance == 0

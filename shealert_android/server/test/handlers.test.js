@@ -6,6 +6,7 @@ import { fakeDb, fakeFcm, clock, random } from "./fakes.js";
 function setup(fcmResults) {
   const db = fakeDb(), fcm = fakeFcm(fcmResults), c = clock();
   const h = makeHandlers({ db, fcm, now: c.now, random });
+  h._db = db; h._now = c.now;
   return { db, fcm, c, h };
 }
 
@@ -190,6 +191,42 @@ test("limits_are_separate_per_action", async () => {
   for (let i = 0; i < 10; i++) await h.link("s1", { code: "ABCDEF" });
   assert.equal((await h.alert("s1", alertBody)).status, 200);
   assert.equal((await h.code("s1", {})).status, 200);
+});
+
+test("rate_limit_holds_for_simultaneous_alerts", async () => {
+  const { h } = setup();
+  await registered(h, "s1", "Ayesha");
+  const results = await Promise.all(Array.from({ length: 15 }, () => h.alert("s1", alertBody)));
+  assert.equal(results.filter((r) => r.status === 200).length, 10);
+});
+
+test("cleanup_deletes_expired_rate_counters", async () => {
+  const { h, db, c } = setup();
+  await registered(h, "s1", "Ayesha");
+  await h.alert("s1", alertBody);
+  assert.ok(db.paths("rate/").length > 0);
+  c.advance(2 * 3600_000);
+  await h.cleanup();
+  assert.deepEqual(db.paths("rate/"), []);
+});
+
+test("alert_keeps_going_when_one_receiver_fails", async () => {
+  const { h, fcm } = setup();
+  await registered(h, "s1", "Ayesha"); await registered(h, "r1", "Sara"); await registered(h, "r2", "Hina");
+  await linked(h, "s1", "r1"); await linked(h, "s1", "r2");
+  const real = fcm;
+  const flaky = async (token, data) => { if (token === "tok-r1") throw new Error("network"); return real(token, data); };
+  const h2 = makeHandlers({ db: h._db, fcm: flaky, now: h._now, random });
+  assert.deepEqual((await h2.alert("s1", alertBody)).json, { sent: 1, total: 2 });
+});
+
+test("links_lists_who_i_alert_and_who_alerts_me", async () => {
+  const { h } = setup();
+  await registered(h, "s1", "Ayesha"); await registered(h, "r1", "Sara"); await registered(h, "s2", "Hina");
+  await linked(h, "s1", "r1"); await linked(h, "s2", "s1");
+  assert.deepEqual(await h.links("s1", {}), { status: 200, json: {
+    sending: [{ uid: "r1", name: "Sara" }], receiving: [{ uid: "s2", name: "Hina" }],
+  } });
 });
 
 test("alert_rejects_unknown_kind", async () => {

@@ -61,3 +61,9 @@ test("rejects_non_rs256", async () => {
   const { s, opts } = await setup();
   await assert.rejects(verifyIdToken(await s.sign(good, { alg: "HS256" }), PROJECT, opts), AuthError);
 });
+
+test("key_server_down_is_not_an_auth_error", async () => {
+  const { s } = await setup();
+  const fetch = fakeFetch(() => ({ status: 503, body: {} }));
+  await assert.rejects(verifyIdToken(await s.sign(good), PROJECT, { fetch, now: () => NOW, cache: {} }), (e) => !(e instanceof AuthError));
+});

@@ -4,6 +4,8 @@ import android.content.Context
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.messaging.FirebaseMessaging
+import com.google.firebase.FirebaseNetworkException
+import java.util.concurrent.TimeoutException
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
@@ -33,7 +35,7 @@ object Cloud {
 
     /** POST /v1/<path> with the sign-in token; error codes become readable messages. */
     fun post(path: String, body: JSONObject): Result<JSONObject> = runCatching {
-        val token = try { idToken() } catch (e: Exception) { throw CloudError(if (e.cause is IOException || e is IOException) "no internet" else "sign-in failed") }
+        val token = try { idToken() } catch (e: Exception) { throw CloudError(signInMessage(e)) }
         val c = (URL(BuildConfig.WORKER_URL.trimEnd('/') + path).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"; connectTimeout = 10_000; readTimeout = 10_000; doOutput = true
             setRequestProperty("content-type", "application/json"); setRequestProperty("authorization", "Bearer $token")
@@ -51,6 +53,11 @@ object Cloud {
             c.disconnect()
         }
     }
+
+    /** Why signing in failed, in the user's words: anything caused by the network is "no internet". */
+    internal fun signInMessage(e: Throwable): String =
+        if (generateSequence(e) { it.cause }.any { it is IOException || it is FirebaseNetworkException || it is TimeoutException }) "no internet"
+        else "sign-in failed"
 
     internal fun messageFor(status: Int, error: String): String = when {
         error == "code_not_found" -> "Code not found"
@@ -70,6 +77,7 @@ object Cloud {
                 post("/v1/register", JSONObject().put("fcmToken", fcm).put("name", settings.userName).put("phone", settings.userPhone)).getOrThrow()
             }.onFailure { AppState.log("App alerts: could not register this phone (${it.message})") }
             flushUnlinks(context)
+            syncLinks(context)
         }
     }
 
@@ -83,6 +91,21 @@ object Cloud {
         val q = unlinks(context)
         q.add(otherUid)
         bg.execute { q.flush() }
+    }
+
+    fun isUnlinking(context: Context, uid: String) = uid in unlinks(context).pending()
+
+    /** Makes "App linked" badges and the senders list match the server (call off the main thread). */
+    fun syncLinks(context: Context) {
+        post("/v1/links", JSONObject()).onSuccess { r ->
+            fun list(key: String) = r.optJSONArray(key)?.let { a -> List(a.length()) { a.getJSONObject(it) } }.orEmpty()
+                .map { AlertSender(it.getString("uid"), it.optString("name")) }
+            Store.load(context)
+            val (contacts, senders) = reconcileLinks(Store.contacts.value, list("sending").map { it.uid }.toSet(), list("receiving"),
+                unlinks(context).pending().toSet())
+            if (contacts != Store.contacts.value) Store.setContacts(contacts)
+            if (senders != Store.alertSenders.value) Store.setAlertSenders(senders)
+        }
     }
 
     /** Sends any unlinks still owed (call off the main thread). */

@@ -126,6 +126,9 @@ fun HomeScreen(s: LiveState, a: AppActions, audioHist: List<Float>, motionHist: 
         if (a.settings.testMode) StatusPill("Test mode", Brand.Warn, Icons.Rounded.Science) else StatusPill("Live", Brand.Ok)
     }
 
+    val incoming by IncomingAlerts.all.collectAsStateWithLifecycle()
+    activeIncoming(incoming, System.currentTimeMillis())?.let { IncomingBanner(it) }
+
     HeroShield(s, mode, a)
 
     if (contacts.isEmpty()) Surface(shape = MaterialTheme.shapes.medium, color = Brand.Warn.copy(alpha = 0.12f), modifier = Modifier.fillMaxWidth()) {
@@ -185,6 +188,28 @@ fun HomeScreen(s: LiveState, a: AppActions, audioHist: List<Float>, motionHist: 
     }
     Muted("Prototype for a final-year project. The accuracy figures come from simulated recordings, not phone tests. Sound and motion are processed on this phone only.", size = 11)
     BottomGap()
+}
+
+/** Someone who linked this phone has an active SOS: a red banner that opens their alert. */
+@Composable
+private fun IncomingBanner(st: IncomingState) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val a = st.alert
+    Surface(shape = MaterialTheme.shapes.large, color = Brand.Danger, modifier = Modifier.fillMaxWidth().clickable {
+        ctx.startActivity(android.content.Intent(ctx, IncomingAlertActivity::class.java).putExtra(IncomingAlerts.EXTRA_UID, a.senderUid)
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+    }) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.Warning, null, tint = Color.White, modifier = Modifier.scale(breathing(true, 0.1f, 600)))
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text("${if (a.test) "TEST · " else ""}${a.senderName.ifBlank { "Someone" }} may be in danger", color = Color.White, fontWeight = FontWeight.Bold)
+                Text("SOS at ${a.time} · tap to see where", color = Color.White.copy(alpha = 0.85f), fontSize = 13.sp)
+            }
+        }
+    }
 }
 
 @Composable
@@ -337,7 +362,10 @@ fun ContactsScreen(a: AppActions) {
     ReceiveAlertsCard(a.permTick)
     BottomGap()
     if (adding) AddContactDialog(onDismiss = { adding = false }) { n, num -> if (a.addContact(n, num)) adding = false }
-    linking?.let { c -> LinkAppDialog(c, onDismiss = { linking = null }) { uid -> update(c, uid); linking = null } }
+    linking?.let { c -> LinkAppDialog(c, onDismiss = { linking = null }) { uid, theirName ->
+        Store.setContacts(linkContact(Store.contacts.value, c, uid)); linking = null
+        android.widget.Toast.makeText(ctx, "Linked to the SheAlert app of ${theirName.ifBlank { c.name }}", android.widget.Toast.LENGTH_LONG).show()
+    } }
     unlinking?.let { c ->
         ConfirmDialog("Unlink ${c.name}'s app?", "${c.name} will still get your SMS, but your SOS will no longer ring in their app.", "Unlink", onConfirm = {
             unlinking = null

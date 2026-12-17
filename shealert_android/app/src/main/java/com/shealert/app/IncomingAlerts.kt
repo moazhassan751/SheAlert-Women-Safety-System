@@ -68,6 +68,7 @@ object IncomingAlerts {
     @Synchronized fun receive(context: Context, a: IncomingAlert) {
         ensureChannels(context)
         restore(context)
+        if (Cloud.isUnlinking(context, a.senderUid)) return   // this phone already chose "Stop alerts" for them
         val step = applyIncoming(all.value, a, System.currentTimeMillis())
         if (step.action == IncomingAction.IGNORE) return
         save(context, step.states)

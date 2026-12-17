@@ -124,4 +124,19 @@ class IncomingTransitionTest {
         assertEquals(states, incomingMapFromJson(incomingMapToJson(states)))
         assertEquals(emptyMap<String, IncomingState>(), incomingMapFromJson("{oops"))
     }
+
+    @Test fun homeBannerShowsOnlyAnActiveRecentSos() {
+        assertNull(activeIncoming(emptyMap(), now))
+        val active = state(AlertKind.START, "a1", 1000, receivedAt = now - 60_000)
+        assertEquals(active, activeIncoming(mapOf("s1" to active), now))
+        assertNull(activeIncoming(mapOf("s1" to state(AlertKind.SAFE, "a1", 2000, safe = true)), now))
+        assertNull(activeIncoming(mapOf("s1" to state(AlertKind.START, "a1", 1000, receivedAt = now - 7 * 3600_000L)), now))
+    }
+
+    @Test fun alertsBlockedWhenNotificationsOffOrSosChannelMuted() {
+        assertTrue(alertsBlocked(notificationsOn = false, sosChannelImportance = 4))
+        assertTrue(alertsBlocked(notificationsOn = true, sosChannelImportance = 0))
+        assertFalse(alertsBlocked(notificationsOn = true, sosChannelImportance = 4))
+        assertFalse(alertsBlocked(notificationsOn = true, sosChannelImportance = null))
+    }
 }

@@ -5,7 +5,7 @@ import { Firestore } from "./firestore.js";
 import { sendFcm } from "./fcm.js";
 import { makeHandlers } from "./handlers.js";
 
-const ACTIONS = new Set(["register", "code", "link", "unlink", "alert"]);
+const ACTIONS = new Set(["register", "code", "link", "unlink", "alert", "links"]);
 const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json" } });
 
 export function makeApp({ verify, handlers }) {

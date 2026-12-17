@@ -21,7 +21,8 @@ export const decode = (fields = {}) => Object.fromEntries(Object.entries(fields)
 
 export class Firestore {
   constructor(projectId, tokenFn, fetch = globalThis.fetch) {
-    this.base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
+    this.root = `projects/${projectId}/databases/(default)/documents`;
+    this.base = `https://firestore.googleapis.com/v1/${this.root}`;
     this.tokenFn = tokenFn;
     this.fetch = (...args) => fetch(...args); // unbound: Cloudflare forbids fetch called as a method
   }
@@ -45,6 +46,16 @@ export class Firestore {
   async set(path, obj) { await this.request(`${this.base}/${path}`, "PATCH", { fields: encode(obj) }); }
 
   async delete(path) { await this.request(`${this.base}/${path}`, "DELETE"); }
+
+  /** Adds 1 to a number field in one server-side step (safe when calls overlap); returns the new value. */
+  async increment(path, field, extra = {}) {
+    const r = await this.request(`${this.base}:commit`, "POST", { writes: [{
+      update: { name: `${this.root}/${path}`, fields: encode(extra) },
+      updateMask: { fieldPaths: Object.keys(extra) },
+      updateTransforms: [{ fieldPath: field, increment: { integerValue: "1" } }],
+    }] });
+    return Number(r.writeResults[0].transformResults[0].integerValue);
+  }
 
   async query(collection, field, op, value) {
     const rows = await this.request(`${this.base}:runQuery`, "POST", {

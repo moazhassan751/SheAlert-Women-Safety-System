@@ -6,6 +6,13 @@ export function fakeDb() {
     async get(path) { return docs.has(path) ? { ...docs.get(path) } : null; },
     async set(path, obj) { docs.set(path, { ...obj }); },
     async delete(path) { docs.delete(path); },
+    async increment(path, field, extra = {}) {
+      await null; // like the network: other calls may run before this one
+      const d = { ...(docs.get(path) || {}), ...extra };
+      d[field] = (d[field] || 0) + 1;
+      docs.set(path, d);
+      return d[field];
+    },
     async where(collection, field, value) {
       return [...docs].filter(([p, d]) => p.startsWith(`${collection}/`) && d[field] === value)
         .map(([p, d]) => ({ id: p.slice(collection.length + 1), data: { ...d } }));
