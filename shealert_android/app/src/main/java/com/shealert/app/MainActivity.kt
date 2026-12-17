@@ -8,6 +8,7 @@ import android.location.Location
 import android.location.LocationManager
 import android.net.Uri
 import android.os.Bundle
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import android.os.PowerManager
 import android.provider.ContactsContract
 import android.widget.Toast
@@ -105,6 +106,7 @@ class MainActivity : ComponentActivity(), AppActions {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         Store.load(this)

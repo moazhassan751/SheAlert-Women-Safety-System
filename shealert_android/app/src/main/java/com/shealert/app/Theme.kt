@@ -13,46 +13,73 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 
-/** Brand colours. Semantic colours (danger, ok, warn) are the same in light and dark themes. */
+/**
+ * Brand colours, taken from the SheAlert logo (purple → magenta shield, indigo "SHE"). Red stays for emergencies only.
+ * Semantic colours (danger, ok, warn) are the same in light and dark themes.
+ */
 object Brand {
-    val Violet = Color(0xFF7C3AED)
-    val VioletDeep = Color(0xFF5B21B6)
-    val VioletSoft = Color(0xFFEDE9FE)
+    val Violet = Color(0xFF7C2AE8)
+    val VioletDeep = Color(0xFF3B1585)
+    val VioletSoft = Color(0xFFEFE6FF)
+    val Magenta = Color(0xFFD6259B)
+    val Indigo = Color(0xFF2A1E5C)
     val Rose = Color(0xFFE11D48)
     val RoseDeep = Color(0xFF9F1239)
     val Danger = Color(0xFFDC2626)
     val Ok = Color(0xFF059669)
     val Warn = Color(0xFFD97706)
     val Sky = Color(0xFF0284C7)
-    val AvatarColors = listOf(Color(0xFF7C3AED), Color(0xFFDB2777), Color(0xFF0891B2), Color(0xFF059669), Color(0xFFD97706), Color(0xFF4F46E5))
+    /** The logo gradient: purple, orchid, magenta. */
+    val Gradient = listOf(Color(0xFF6D28E8), Color(0xFFB026D6), Color(0xFFEC1E86))
+    val AvatarColors = listOf(Color(0xFF7C2AE8), Color(0xFFD6259B), Color(0xFF0891B2), Color(0xFF059669), Color(0xFFD97706), Color(0xFF4F46E5))
 }
+
+/** Diagonal brand gradient (top-left purple to bottom-right magenta). */
+fun brandBrush(colors: List<Color> = Brand.Gradient) = Brush.linearGradient(colors, start = Offset.Zero, end = Offset.Infinite)
 
 private val Light = lightColorScheme(
     primary = Brand.Violet, onPrimary = Color.White, primaryContainer = Brand.VioletSoft, onPrimaryContainer = Brand.VioletDeep,
-    secondary = Brand.Rose, onSecondary = Color.White, secondaryContainer = Color(0xFFFFE4E6), onSecondaryContainer = Brand.RoseDeep,
-    error = Brand.Danger, background = Color(0xFFF7F6FB), onBackground = Color(0xFF1C1A27),
-    surface = Color.White, onSurface = Color(0xFF1C1A27), surfaceVariant = Color(0xFFF1EFF7), onSurfaceVariant = Color(0xFF6B6880),
-    outline = Color(0xFFD9D6E4), outlineVariant = Color(0xFFECEAF2),
+    secondary = Color(0xFFC0218F), onSecondary = Color.White, secondaryContainer = Color(0xFFFCE4F3), onSecondaryContainer = Color(0xFF6B0F4E),
+    tertiary = Brand.Indigo, onTertiary = Color.White,
+    error = Brand.Danger, background = Color(0xFFFBF8FF), onBackground = Color(0xFF1A1433),
+    surface = Color.White, onSurface = Color(0xFF1A1433), surfaceVariant = Color(0xFFF2ECFB), onSurfaceVariant = Color(0xFF645C7A),
+    outline = Color(0xFFDCD3EC), outlineVariant = Color(0xFFEDE7F6),
 )
 
 private val Dark = darkColorScheme(
-    primary = Color(0xFFA78BFA), onPrimary = Color(0xFF2E1065), primaryContainer = Color(0xFF3B2A63), onPrimaryContainer = Color(0xFFEDE9FE),
-    secondary = Color(0xFFFB7185), onSecondary = Color(0xFF4C0519), secondaryContainer = Color(0xFF5B1528), onSecondaryContainer = Color(0xFFFFE4E6),
-    error = Color(0xFFF87171), background = Color(0xFF110F18), onBackground = Color(0xFFEDEAF5),
-    surface = Color(0xFF1B1824), onSurface = Color(0xFFEDEAF5), surfaceVariant = Color(0xFF262233), onSurfaceVariant = Color(0xFFA9A5BA),
-    outline = Color(0xFF3A3548), outlineVariant = Color(0xFF2A2636),
+    primary = Color(0xFFC9A7FF), onPrimary = Color(0xFF2E0B6E), primaryContainer = Color(0xFF43207F), onPrimaryContainer = Color(0xFFEFE6FF),
+    secondary = Color(0xFFFF85CB), onSecondary = Color(0xFF5A0A40), secondaryContainer = Color(0xFF6E1653), onSecondaryContainer = Color(0xFFFFD8EE),
+    tertiary = Color(0xFFE4DCFF), onTertiary = Brand.Indigo,
+    error = Color(0xFFF87171), background = Color(0xFF0F0B1A), onBackground = Color(0xFFEEE8FA),
+    surface = Color(0xFF19132A), onSurface = Color(0xFFEEE8FA), surfaceVariant = Color(0xFF241C38), onSurfaceVariant = Color(0xFFADA3C4),
+    outline = Color(0xFF3B3152), outlineVariant = Color(0xFF2A2140),
 )
 
+/** Plus Jakarta Sans (SIL Open Font License, shealert_android/docs/brand/PlusJakartaSans-OFL.txt), one variable file. */
+@OptIn(ExperimentalTextApi::class)
+val Jakarta = FontFamily(listOf(400, 500, 600, 700, 800).map { w ->
+    Font(R.font.plus_jakarta_sans, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
+})
+
 private val Type = Typography().let { t ->
+    fun TextStyle.j(w: FontWeight? = fontWeight, ls: TextUnit = letterSpacing) = copy(fontFamily = Jakarta, fontWeight = w, letterSpacing = ls)
     t.copy(
-        displaySmall = t.displaySmall.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
-        headlineMedium = t.headlineMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.3).sp),
-        headlineSmall = t.headlineSmall.copy(fontWeight = FontWeight.Bold),
-        titleLarge = t.titleLarge.copy(fontWeight = FontWeight.SemiBold),
-        titleMedium = t.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-        labelLarge = t.labelLarge.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.2.sp),
-        bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 20.sp),
+        displayLarge = t.displayLarge.j(FontWeight.ExtraBold), displayMedium = t.displayMedium.j(FontWeight.ExtraBold),
+        displaySmall = t.displaySmall.j(FontWeight.ExtraBold, (-0.6).sp),
+        headlineLarge = t.headlineLarge.j(FontWeight.ExtraBold, (-0.4).sp),
+        headlineMedium = t.headlineMedium.j(FontWeight.ExtraBold, (-0.4).sp),
+        headlineSmall = t.headlineSmall.j(FontWeight.Bold, (-0.2).sp),
+        titleLarge = t.titleLarge.j(FontWeight.Bold), titleMedium = t.titleMedium.j(FontWeight.Bold), titleSmall = t.titleSmall.j(FontWeight.SemiBold),
+        bodyLarge = t.bodyLarge.j(), bodyMedium = TextStyle(fontFamily = Jakarta, fontSize = 14.sp, lineHeight = 20.sp), bodySmall = t.bodySmall.j(),
+        labelLarge = t.labelLarge.j(FontWeight.Bold, 0.2.sp), labelMedium = t.labelMedium.j(FontWeight.SemiBold), labelSmall = t.labelSmall.j(FontWeight.SemiBold),
     )
 }
 

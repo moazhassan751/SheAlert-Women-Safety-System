@@ -18,15 +18,17 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@drawable/ic_shealert"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="SheAlert"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:theme="@style/Theme.SheAlert">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
+            android:theme="@style/Theme.SheAlert.Starting"
             android:showWhenLocked="true"
             android:turnScreenOn="true">
             <intent-filter>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window behind Compose (light); the night version is in values-night. -->
+    <style name="Theme.SheAlert" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/brand_bg</item>
+    </style>
+    <!-- Launch: the SheAlert shield on the brand background, then the app (AndroidX SplashScreen, Android 10+). -->
+    <style name="Theme.SheAlert.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.SheAlert</item>
+    </style>
+</resources>

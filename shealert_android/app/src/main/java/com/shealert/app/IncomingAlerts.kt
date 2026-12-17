@@ -114,7 +114,7 @@ object IncomingAlerts {
     private fun sos(context: Context, a: IncomingAlert) {
         val open = openAlert(context, a.senderUid)
         val n = Notification.Builder(context, CH_SOS)
-            .setSmallIcon(android.R.drawable.ic_dialog_alert)
+            .setSmallIcon(R.drawable.ic_stat_shealert)
             .setContentTitle("${if (a.test) "TEST · " else ""}${a.senderName.ifBlank { "Someone" }} may be in danger")
             .setContentText("${a.reason.replaceFirstChar { it.uppercase() }} · ${a.time}")
             .setCategory(Notification.CATEGORY_ALARM)
@@ -132,7 +132,7 @@ object IncomingAlerts {
     /** Quiet, ongoing: the SOS is still active but its sound was stopped. Opens the alert screen. */
     private fun active(context: Context, a: IncomingAlert, text: String) {
         nm(context).notify(idFor(a.senderUid), Notification.Builder(context, CH_ACTIVE)
-            .setSmallIcon(android.R.drawable.ic_dialog_alert)
+            .setSmallIcon(R.drawable.ic_stat_shealert)
             .setContentTitle("${if (a.test) "TEST · " else ""}${a.senderName.ifBlank { "Someone" }} may be in danger")
             .setContentText(text)
             .setColor(Brand.Danger.toArgb())
@@ -144,7 +144,7 @@ object IncomingAlerts {
     private fun info(context: Context, title: String, text: String, uid: String?) {
         val open = if (uid != null) openAlert(context, uid)
             else PendingIntent.getActivity(context, 42, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
-        nm(context).notify(ID_INFO, Notification.Builder(context, CH_INFO).setSmallIcon(android.R.drawable.ic_dialog_info)
+        nm(context).notify(ID_INFO, Notification.Builder(context, CH_INFO).setSmallIcon(R.drawable.ic_stat_shealert)
             .setContentTitle(title).setContentText(text).setContentIntent(open).setAutoCancel(true).build())
     }
 }

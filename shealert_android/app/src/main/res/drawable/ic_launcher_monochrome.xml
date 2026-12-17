@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-colour SheAlert mark (shield with the profile cut out): themed icon and notification icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M54.00,25.92 C60.48,29.16 68.04,30.78 75.60,31.32 C76.68,49.68 73.44,68.04 54.00,82.08 C34.56,68.04 31.32,49.68 32.40,31.32 C39.96,30.78 47.52,29.16 54.00,25.92 Z M58.32,37.26 C53.46,35.10 47.52,36.72 45.36,41.58 C43.20,46.44 44.28,51.84 44.82,55.62 C45.36,59.94 43.74,63.18 40.50,65.88 C44.82,66.96 48.60,65.34 50.76,62.64 L50.76,69.12 C52.38,70.20 55.62,70.20 57.24,69.12 L57.24,61.02 C58.86,59.94 59.94,58.86 60.48,57.24 C59.94,56.16 59.94,55.62 60.48,55.08 C61.02,54.54 61.02,54.00 60.48,53.46 C61.02,52.92 61.02,52.38 60.48,51.84 C61.02,51.30 61.56,50.76 61.56,50.22 C62.10,49.68 62.64,49.14 62.10,48.60 C61.56,47.52 61.02,46.44 60.48,45.36 C60.48,42.12 60.48,38.88 58.32,37.26 Z"/>
+</vector>

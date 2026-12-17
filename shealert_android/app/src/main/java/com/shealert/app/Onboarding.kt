@@ -74,7 +74,7 @@ fun Onboarding(a: AppActions) {
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding().imePadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("SheAlert", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+            BrandHeader(Modifier.weight(1f), logo = 24.dp, fontSize = 18.sp)
             Muted("${pager.currentPage + 1} of $pages", size = 13)
         }
         HorizontalPager(pager, Modifier.weight(1f)) { page ->
@@ -86,7 +86,7 @@ fun Onboarding(a: AppActions) {
                     2 -> {
                         PageTitle("Allow access", "SheAlert needs these to protect you. Nothing leaves your phone except an SOS: an SMS, and an alert to contacts who linked their SheAlert app.")
                         SectionCard { PermissionList(a, a.permTick) }
-                        Button({ a.requestPermissions() }, Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("Allow all") }
+                        BrandButton("Allow all", { a.requestPermissions() }, Modifier.fillMaxWidth())
                         if (a.permTick >= 0 && !a.batteryExempt()) TextButton({ a.askBattery() }, Modifier.fillMaxWidth()) { Text("Let it run in the background") }
                     }
                     else -> {
@@ -129,13 +129,10 @@ fun Onboarding(a: AppActions) {
                 }
             }
             val last = pager.currentPage == pages - 1
-            Button({
+            BrandButton(if (last) "Start using SheAlert" else if (pager.currentPage == 0) "Get started" else "Next", {
                 if (!last) scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
                 else { a.settings.userName = name.trim(); a.settings.userPhone = phone.trim(); a.settings.pin = pin; a.finishOnboarding() }
-            }, enabled = !last || pin.length >= 4, shape = RoundedCornerShape(16.dp), modifier = Modifier.height(52.dp)) {
-                Text(if (last) "Start using SheAlert" else "Next"); Spacer(Modifier.width(6.dp))
-                Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(18.dp))
-            }
+            }, enabled = !last || pin.length >= 4, trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward)
         }
     }
     if (addingContact) AddContactDialog(onDismiss = { addingContact = false }) { n, num -> if (a.addContact(n, num)) addingContact = false }
@@ -151,17 +148,18 @@ private fun PageTitle(title: String, body: String) {
 
 @Composable
 private fun Welcome() {
-    Spacer(Modifier.height(12.dp))
-    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(240.dp).clip(CircleShape).background(Brush.radialGradient(listOf(Color(0xFF8B5CF6), Brand.VioletDeep))), contentAlignment = Alignment.Center) {
-            PulsingRings(Color.White, true, Modifier.fillMaxSize())
-            Icon(Icons.Rounded.GppGood, null, tint = Color.White, modifier = Modifier.size(84.dp).scale(breathing(true, 0.05f)))
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        AnimatedLogo(132.dp)
+        Wordmark(40.sp)
+        Tagline(Modifier.fillMaxWidth().padding(horizontal = 12.dp), fontSize = 17.sp)
+        Spacer(Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            StatusPill("Hears distress", MaterialTheme.colorScheme.primary, Icons.Rounded.Hearing)
+            StatusPill("Feels a struggle", MaterialTheme.colorScheme.secondary, Icons.Rounded.DirectionsRun)
         }
+        Muted("If you're in danger and can't reach your phone, SheAlert alerts the people you trust: an SMS with your location, and an alarm in their SheAlert app.",
+            size = 15, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
     }
-    Spacer(Modifier.height(8.dp))
-    Text("Help that listens", style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-    Muted("SheAlert listens for screams and feels for struggles. If you're in danger and can't reach your phone, it alerts the people you trust.",
-        size = 16, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
 }
 
 @Composable

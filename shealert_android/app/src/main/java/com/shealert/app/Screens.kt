@@ -102,6 +102,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.res.painterResource
 import java.util.Calendar
 import java.util.Locale
 
@@ -118,10 +119,11 @@ fun HomeScreen(s: LiveState, a: AppActions, audioHist: List<Float>, motionHist: 
 
     // greeting + mode badge
     Row(verticalAlignment = Alignment.CenterVertically) {
+        SheAlertLogo(38.dp); Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             val h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
             Muted((if (h < 5) "Hello" else if (h < 12) "Good morning" else if (h < 17) "Good afternoon" else "Good evening") + if (name.isNotBlank()) ", $name" else "", size = 14)
-            Text("SheAlert", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+            Wordmark(24.sp)
         }
         if (a.settings.testMode) StatusPill("Test mode", Brand.Warn, Icons.Rounded.Science) else StatusPill("Live", Brand.Ok)
     }
@@ -215,8 +217,8 @@ private fun IncomingBanner(st: IncomingState) {
 @Composable
 private fun HeroShield(s: LiveState, mode: Mode, a: AppActions) {
     val on = s.running
-    val bg = if (on) Brush.linearGradient(listOf(Color(0xFF8B5CF6), Brand.VioletDeep))
-    else Brush.linearGradient(listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.surface))
+    val bg = if (on) brandBrush()
+    else Brush.verticalGradient(listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)))
     val fg = if (on) Color.White else MaterialTheme.colorScheme.onSurface
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(bg)
         .border(1.dp, if (on) Color.Transparent else MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(28.dp))
@@ -226,11 +228,11 @@ private fun HeroShield(s: LiveState, mode: Mode, a: AppActions) {
                 PulsingRings(Color.White, on, Modifier.fillMaxSize())
                 val sc = breathing(on, 0.035f)
                 Box(Modifier.size(122.dp).scale(sc).clip(CircleShape)
-                    .background(if (on) Color.White.copy(alpha = 0.18f) else MaterialTheme.colorScheme.primary)
+                    .background(if (on) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.18f), Color.White.copy(alpha = 0.18f))) else brandBrush())
                     .border(3.dp, if (on) Color.White.copy(alpha = 0.55f) else MaterialTheme.colorScheme.primaryContainer, CircleShape)
                     .clickable { a.toggleProtection(!on) }, contentAlignment = Alignment.Center) {
-                    Crossfade(on, label = "shield") { o -> Icon(if (o) Icons.Rounded.GppGood else Icons.Rounded.Shield, if (o) "Stop protection" else "Start protection",
-                        tint = Color.White, modifier = Modifier.size(58.dp)) }
+                    Crossfade(on, label = "shield") { o -> Icon(painterResource(R.drawable.ic_stat_shealert), if (o) "Stop protection" else "Start protection",
+                        tint = Color.White, modifier = Modifier.size(62.dp)) }
                 }
             }
             AnimatedContent(on, transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) }, label = "herotitle") { o ->
@@ -576,6 +578,12 @@ fun SettingsScreen(running: Boolean, a: AppActions) {
     }
 
     SectionCard(title = "About", icon = Icons.Rounded.Info) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            AnimatedLogo(64.dp)
+            Wordmark(24.sp)
+            Tagline(fontSize = 13.sp)
+            Muted("Version ${BuildConfig.VERSION_NAME}", size = 11)
+        }
         Muted("SheAlert prototype · final-year project.\n\nSound: YAMNet and a Whisper-tiny encoder feed a Ridge + MLP judge, which runs only when someone speaks. " +
             "Motion: a random forest on 68 orientation-free features. Smart mode combines both: a strong scream, or sound and struggle together, send an SOS; one sign alone asks first.\n\n" +
             "Everything is processed on this phone. No sound is recorded or uploaded.", size = 12)

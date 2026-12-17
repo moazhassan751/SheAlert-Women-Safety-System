@@ -197,7 +197,7 @@ class MonitorService : Service() {
         if (AppState.uiVisible) return   // the app shows the alert itself
         val open = PendingIntent.getActivity(this, 2, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(this, CH_ALERT).setSmallIcon(android.R.drawable.ic_dialog_alert)
+        val n = Notification.Builder(this, CH_ALERT).setSmallIcon(R.drawable.ic_stat_shealert)
             .setContentTitle(title).setContentText(text).setCategory(Notification.CATEGORY_ALARM)
             .setFullScreenIntent(open, true).setContentIntent(open).setAutoCancel(true).build()
         getSystemService(NotificationManager::class.java).notify(2, n)
@@ -215,7 +215,7 @@ class MonitorService : Service() {
     private fun runningNotification(): Notification {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val stop = PendingIntent.getService(this, 1, Intent(this, MonitorService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
-        return Notification.Builder(this, CH_RUN).setSmallIcon(android.R.drawable.ic_lock_idle_lock)
+        return Notification.Builder(this, CH_RUN).setSmallIcon(R.drawable.ic_stat_shealert)
             .setContentTitle("SheAlert is protecting you").setContentText("Listening for distress and watching motion, on the phone only")
             .setContentIntent(open).setOngoing(true)
             .addAction(Notification.Action.Builder(null, "Stop", stop).build()).build()
