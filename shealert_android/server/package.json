@@ -1,0 +1,9 @@
+{
+  "name": "shealert-alerts",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that links SheAlert apps and fans an SOS out by Firebase Cloud Messaging",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}
