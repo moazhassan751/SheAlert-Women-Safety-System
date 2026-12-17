@@ -45,6 +45,7 @@ object SosController {
     fun stop(context: Context, pin: String): Boolean {
         if (pin != Settings(context).pin) return false
         siren?.stop(); siren = null
+        sender?.sendSafe()
         followUp?.let { main.removeCallbacks(it) }; followUp = null
         AppState.live.update { it.copy(sosActive = false, sosReason = null) }
         AppState.log("SOS stopped by the user (PIN)")

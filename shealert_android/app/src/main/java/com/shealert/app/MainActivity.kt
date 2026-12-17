@@ -109,6 +109,7 @@ class MainActivity : ComponentActivity(), AppActions {
         super.onCreate(savedInstanceState)
         Store.load(this)
         settings = Settings(this)
+        Cloud.registerInBackground(this)
         onboarded.value = settings.onboarded
         setContent {
             SheAlertTheme {
@@ -161,7 +162,7 @@ class MainActivity : ComponentActivity(), AppActions {
 
     override fun call(number: String) { runCatching { startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number"))) } }
 
-    override fun finishOnboarding() { settings.onboarded = true; onboarded.value = true }
+    override fun finishOnboarding() { settings.onboarded = true; onboarded.value = true; Cloud.registerInBackground(this) }
 
     @SuppressLint("MissingPermission")
     override fun currentLocation(done: (Location?) -> Unit) {
