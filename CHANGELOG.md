@@ -6,7 +6,7 @@ Every change lists why (evidence) and its before/after numbers. Reported public 
 ## 2026-12-18: app brand redesign (logo, icon, splash, wordmark, colours, font)
 
 - **What**: the user's SheAlert logo redrawn as vectors (shield, profile, swoosh), used as the in-app logo, adaptive launcher icon (with a themed version), notification icon and launch splash. Wordmark SHEΛLERT and the tagline "Because every woman deserves to feel safe." on the welcome page, home header and Settings → About. Colours taken from the logo, Plus Jakarta Sans font, brand-gradient protection card and buttons, animated logo on the welcome page. Alert and SOS screens stay red/green on purpose.
-- **Checked**: 66 app tests pass, app builds; emulator screenshots of splash, welcome, home (off/on), every tab, About, incoming alert and "safe now", in light and dark mode. Detection, alarm, SMS and app-alert logic unchanged. Design: `docs/superpowers/specs/2026-12-18-app-redesign-design.md`.
+- **Checked**: 75 app tests pass, app builds; emulator screenshots of splash, welcome, home (off/on), every tab, About, incoming alert and "safe now", in light and dark mode. Detection, alarm, SMS and app-alert logic unchanged. Design: `docs/superpowers/specs/2026-12-18-app-redesign-design.md`.
 
 ## 2026-12-18: SOS also reaches contacts' SheAlert apps (alongside the SMS)
 

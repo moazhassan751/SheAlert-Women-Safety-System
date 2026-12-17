@@ -88,9 +88,11 @@ fun Wordmark(fontSize: TextUnit = 28.sp, modifier: Modifier = Modifier, onDark: 
     }
     val lambda = InlineTextContent(Placeholder(0.76.em, 0.715.em, PlaceholderVerticalAlign.AboveBaseline)) {
         Canvas(Modifier.fillMaxSize()) {
-            val w = size.width; val h = size.height; val t = w * 0.30f; val pad = w * 0.03f
+            // Two legs of even thickness (inner edges parallel to the outer ones), as heavy as the font's ExtraBold stems.
+            val w = size.width; val h = size.height; val t = w * 0.27f; val pad = w * 0.02f
+            val notch = h * t / (w / 2f - pad)
             val p = Path().apply {
-                moveTo(pad, h); lineTo(w / 2f, 0f); lineTo(w - pad, h); lineTo(w - pad - t, h); lineTo(w / 2f, h * 0.40f); lineTo(pad + t, h); close()
+                moveTo(pad, h); lineTo(w / 2f, 0f); lineTo(w - pad, h); lineTo(w - pad - t, h); lineTo(w / 2f, notch); lineTo(pad + t, h); close()
             }
             drawPath(p, Brush.linearGradient(listOf(Brand.Gradient[0], Brand.Gradient[1]), Offset.Zero, Offset(w, h)))
         }
