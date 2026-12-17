@@ -68,6 +68,7 @@ fun Onboarding(a: AppActions) {
     val pager = rememberPagerState { pages }
     val scope = rememberCoroutineScope()
     var name by remember { mutableStateOf(a.settings.userName) }
+    var phone by remember { mutableStateOf(a.settings.userPhone) }
     var pin by remember { mutableStateOf("") }
     var addingContact by remember { mutableStateOf(false) }
 
@@ -83,14 +84,16 @@ fun Onboarding(a: AppActions) {
                     0 -> Welcome()
                     1 -> HowItWorks()
                     2 -> {
-                        PageTitle("Allow access", "SheAlert needs these to protect you. Nothing leaves your phone except the SOS message.")
+                        PageTitle("Allow access", "SheAlert needs these to protect you. Nothing leaves your phone except an SOS: an SMS, and an alert to contacts who linked their SheAlert app.")
                         SectionCard { PermissionList(a, a.permTick) }
                         Button({ a.requestPermissions() }, Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("Allow all") }
                         if (a.permTick >= 0 && !a.batteryExempt()) TextButton({ a.askBattery() }, Modifier.fillMaxWidth()) { Text("Let it run in the background") }
                     }
                     else -> {
-                        PageTitle("Almost done", "Your name goes in the SOS message. Your PIN stops an alarm.")
+                        PageTitle("Almost done", "Your name and number go in the SOS, so your people know who needs help. Your PIN stops an alarm.")
                         OutlinedTextField(name, { name = it }, label = { Text("Your name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(phone, { if (it.length <= 16 && it.all { ch -> ch.isDigit() || ch == '+' || ch == ' ' }) phone = it }, label = { Text("Your phone number") },
+                            singleLine = true, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone))
                         OutlinedTextField(pin, { if (it.length <= 6 && it.all(Char::isDigit)) pin = it }, label = { Text("Choose a PIN (4–6 digits)") },
                             singleLine = true, modifier = Modifier.fillMaxWidth(), visualTransformation = PasswordVisualTransformation(),
                             leadingIcon = { Icon(Icons.Rounded.Lock, null) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword))
@@ -128,7 +131,7 @@ fun Onboarding(a: AppActions) {
             val last = pager.currentPage == pages - 1
             Button({
                 if (!last) scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
-                else { a.settings.userName = name.trim(); a.settings.pin = pin; a.finishOnboarding() }
+                else { a.settings.userName = name.trim(); a.settings.userPhone = phone.trim(); a.settings.pin = pin; a.finishOnboarding() }
             }, enabled = !last || pin.length >= 4, shape = RoundedCornerShape(16.dp), modifier = Modifier.height(52.dp)) {
                 Text(if (last) "Start using SheAlert" else "Next"); Spacer(Modifier.width(6.dp))
                 Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(18.dp))

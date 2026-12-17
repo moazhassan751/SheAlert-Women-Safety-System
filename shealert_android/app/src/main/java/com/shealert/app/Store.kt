@@ -22,7 +22,7 @@ data class Stats(
     val judgeMsTotal: Double = 0.0,
 )
 
-/** Everything kept on the phone between runs (JSON files in the app's private storage; nothing leaves the phone). */
+/** Everything kept on the phone between runs (JSON files in the app's private storage; nothing leaves the phone except an SOS: the SMS, and the app alert to linked contacts through the alerts server). */
 object Store {
     val contacts = MutableStateFlow<List<Contact>>(emptyList())
     val alertSenders = MutableStateFlow<List<AlertSender>>(emptyList())

@@ -35,6 +35,23 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".IncomingAlertActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.shealert.app.incoming"
+            android:excludeFromRecents="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true" />
+
+        <service
+            android:name=".AlertMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
         <service
             android:name=".MonitorService"
             android:exported="false"

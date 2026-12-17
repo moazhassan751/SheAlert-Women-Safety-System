@@ -1,5 +1,9 @@
 package com.shealert.app
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.runtime.rememberCoroutineScope
 import android.Manifest
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -295,13 +299,20 @@ fun ContactsScreen(a: AppActions) {
     val contacts by Store.contacts.collectAsStateWithLifecycle()
     var adding by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<Contact?>(null) }
+    var linking by remember { mutableStateOf<Contact?>(null) }
+    var unlinking by remember { mutableStateOf<Contact?>(null) }
+    val scope = rememberCoroutineScope()
+    fun update(c: Contact, uid: String?) = Store.setContacts(Store.contacts.value.map { if (it == c) it.copy(linkedUid = uid) else it })
     ScreenTitle("Contacts", "The people who get your SOS")
     SectionCard {
         if (contacts.isEmpty()) EmptyState(Icons.Rounded.Contacts, "No contacts yet", "Add at least one person you trust. They get an SMS with your location if you need help.")
         contacts.forEachIndexed { i, c ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Avatar(c.name); Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) { Text(c.name, fontWeight = FontWeight.SemiBold); Muted(c.number, size = 13) }
+                Column(Modifier.weight(1f)) {
+                    Text(c.name, fontWeight = FontWeight.SemiBold); Muted(c.number, size = 13)
+                    LinkChip(c, onLink = { linking = c }, onUnlink = { unlinking = c })
+                }
                 IconButton({ a.call(c.number) }) { Icon(Icons.Rounded.Call, "Call ${c.name}", tint = Brand.Ok) }
                 IconButton({ removing = c }) { Icon(Icons.Rounded.DeleteOutline, "Remove ${c.name}", tint = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
@@ -318,14 +329,26 @@ fun ContactsScreen(a: AppActions) {
     }
     SectionCard(title = "What they receive", icon = Icons.Rounded.Sms) {
         InfoRow(Icons.Rounded.Sms, "An SMS at once", "Your name, what happened and the time")
+        InfoRow(Icons.Rounded.NotificationsActive, "An alarm in their SheAlert app", "If their app is linked: a full-screen alarm with your live location, even on silent")
         InfoRow(Icons.Rounded.Map, "Your location", "A Google Maps link to where you are")
         InfoRow(Icons.Rounded.MyLocation, "Location updates", if (a.settings.followUpMin > 0) "Every ${a.settings.followUpMin} minutes until you stop the SOS" else "Off (turn on in Settings)")
     }
+    ReceiveAlertsCard(a.permTick)
     BottomGap()
     if (adding) AddContactDialog(onDismiss = { adding = false }) { n, num -> if (a.addContact(n, num)) adding = false }
+    linking?.let { c -> LinkAppDialog(c, onDismiss = { linking = null }) { uid -> update(c, uid); linking = null } }
+    unlinking?.let { c ->
+        ConfirmDialog("Unlink ${c.name}'s app?", "${c.name} will still get your SMS, but your SOS will no longer ring in their app.", "Unlink", onConfirm = {
+            unlinking = null
+            val uid = c.linkedUid
+            update(c, null)
+            if (uid != null) scope.launch { withContext(Dispatchers.IO) { Cloud.unlink(uid) } }
+        }, onDismiss = { unlinking = null })
+    }
     removing?.let { c ->
         ConfirmDialog("Remove ${c.name}?", "${c.name} will no longer get your SOS messages.", "Remove", onConfirm = {
-            Store.setContacts(Store.contacts.value - c); removing = null }, onDismiss = { removing = null })
+            Store.setContacts(Store.contacts.value - c); removing = null
+            c.linkedUid?.let { uid -> scope.launch { withContext(Dispatchers.IO) { Cloud.unlink(uid) } } } }, onDismiss = { removing = null })
     }
 }
 
