@@ -35,4 +35,20 @@ class StoreTest {
         assertEquals("SheAlert SOS update 21:06: Ayesha's location: location unavailable", upd)
         assertFalse(upd.contains("police"))
     }
+
+    @Test fun contactsJsonRoundTripKeepsLinkedUid() {
+        val list = listOf(Contact("Sara", "+923001111111", linkedUid = "r1"), Contact("Hina", "+923002222222"))
+        assertEquals(list, contactsFromJson(contactsToJson(list)))
+    }
+
+    @Test fun oldContactsJsonWithoutLinkedUidStillLoads() {
+        val old = """[{"name":"Sara","number":"+923001111111"}]"""
+        assertEquals(listOf(Contact("Sara", "+923001111111", linkedUid = null)), contactsFromJson(old))
+    }
+
+    @Test fun alertSendersRoundTrip() {
+        val list = listOf(AlertSender("s1", "Ayesha"))
+        assertEquals(list, alertSendersFromJson(alertSendersToJson(list)))
+        assertEquals(emptyList<AlertSender>(), alertSendersFromJson("not json"))
+    }
 }

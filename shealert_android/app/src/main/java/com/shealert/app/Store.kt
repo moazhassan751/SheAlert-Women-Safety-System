@@ -6,7 +6,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-data class Contact(val name: String, val number: String)
+/** [linkedUid]: the contact's SheAlert app, once linked with a code (they also get the SOS in their app). */
+data class Contact(val name: String, val number: String, val linkedUid: String? = null)
+
+/** Someone whose SOS this phone receives in the app (they linked this phone's code). */
+data class AlertSender(val uid: String, val name: String)
 data class SafeZone(val name: String, val lat: Double, val lon: Double, val radiusM: Double)
 data class Stats(
     val protectedSeconds: Double = 0.0,
@@ -21,6 +25,7 @@ data class Stats(
 /** Everything kept on the phone between runs (JSON files in the app's private storage; nothing leaves the phone). */
 object Store {
     val contacts = MutableStateFlow<List<Contact>>(emptyList())
+    val alertSenders = MutableStateFlow<List<AlertSender>>(emptyList())
     val zones = MutableStateFlow<List<SafeZone>>(emptyList())
     val stats = MutableStateFlow(Stats())
     val history = MutableStateFlow<List<LogEntry>>(emptyList())
@@ -31,7 +36,8 @@ object Store {
     fun load(context: Context) {
         if (loaded) return
         dir = context.filesDir
-        contacts.value = readArray("contacts.json") { Contact(it.getString("name"), it.getString("number")) }
+        contacts.value = contactsFromJson(readText("contacts.json"))
+        alertSenders.value = alertSendersFromJson(readText("alert_senders.json"))
         zones.value = readArray("zones.json") { SafeZone(it.getString("name"), it.getDouble("lat"), it.getDouble("lon"), it.getDouble("radius_m")) }
         history.value = readArray("history.json") { LogEntry(it.getString("time"), it.getString("text"), Decision.valueOf(it.getString("level"))) }
         stats.value = runCatching {
@@ -47,11 +53,18 @@ object Store {
         List(a.length()) { f(a.getJSONObject(it)) }
     }.getOrDefault(emptyList())
 
+    private fun readText(name: String) = runCatching { File(dir, name).readText() }.getOrDefault("[]")
+
     private fun write(name: String, text: String) = runCatching { File(dir, name).writeText(text) }
 
     fun setContacts(list: List<Contact>) {
         contacts.value = list
-        write("contacts.json", JSONArray(list.map { JSONObject().put("name", it.name).put("number", it.number) }).toString())
+        write("contacts.json", contactsToJson(list))
+    }
+
+    fun setAlertSenders(list: List<AlertSender>) {
+        alertSenders.value = list
+        write("alert_senders.json", alertSendersToJson(list))
     }
 
     fun setZones(list: List<SafeZone>) {
@@ -110,3 +123,19 @@ fun distanceM(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
     val a = Math.sin(dp / 2).let { it * it } + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2).let { it * it }
     return 2 * r * Math.asin(Math.sqrt(a))
 }
+
+fun contactsToJson(list: List<Contact>): String =
+    JSONArray(list.map { c -> JSONObject().put("name", c.name).put("number", c.number).apply { c.linkedUid?.let { put("linked_uid", it) } } }).toString()
+
+fun contactsFromJson(text: String): List<Contact> = runCatching {
+    val a = JSONArray(text)
+    List(a.length()) { i -> a.getJSONObject(i).let { Contact(it.getString("name"), it.getString("number"), it.optString("linked_uid").ifBlank { null }) } }
+}.getOrDefault(emptyList())
+
+fun alertSendersToJson(list: List<AlertSender>): String =
+    JSONArray(list.map { JSONObject().put("uid", it.uid).put("name", it.name) }).toString()
+
+fun alertSendersFromJson(text: String): List<AlertSender> = runCatching {
+    val a = JSONArray(text)
+    List(a.length()) { i -> a.getJSONObject(i).let { AlertSender(it.getString("uid"), it.getString("name")) } }
+}.getOrDefault(emptyList())

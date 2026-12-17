@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -14,6 +15,7 @@ android {
         versionCode = 1
         versionName = "0.1-prototype"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        buildConfigField("String", "WORKER_URL", "\"${project.property("shealert.workerUrl")}\"")
     }
     buildTypes {
         release { isMinifyEnabled = false }
@@ -23,7 +25,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     androidResources { noCompress += "tflite" }
     testOptions { unitTests.isReturnDefaultValues = true }
 }
@@ -38,6 +40,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("org.tensorflow:tensorflow-lite:2.16.1")
     implementation("com.github.gkonovalov.android-vad:webrtc:2.0.10")
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-messaging")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }

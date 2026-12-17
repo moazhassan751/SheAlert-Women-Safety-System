@@ -73,4 +73,7 @@ class Settings(context: Context) {
     var userName: String
         get() = p.getString("user_name", "")!!
         set(v) = p.edit().putString("user_name", v).apply()
+    var userPhone: String          // sent with app alerts so linked contacts can call back
+        get() = p.getString("user_phone", "")!!
+        set(v) = p.edit().putString("user_phone", v).apply()
 }
