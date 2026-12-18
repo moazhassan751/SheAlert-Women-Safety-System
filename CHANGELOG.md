@@ -3,6 +3,12 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-18: logo replaced with the approved design
+
+- **Why**: the first hand-drawn logo did not look like the approved design. The approved picture (`shealert_android/docs/brand/shealert_logo_reference.png`, 216 × 202 px) is too small and blurry to use directly.
+- **What**: `docs/brand/trace_logo.py` rebuilds it as vectors: the shield is exact symmetric geometry fitted to the picture's edges (error under 2 px at 4× size), the woman's profile and the white curve are traced from the picture and smoothed, and the gradient colours are fitted to the picture (average error 6.9 of 255). `make_icons.py` now reads that master logo to make the in-app logo, launcher icon, themed icon and notification icon.
+- **Checked**: the redrawn logo covers 95 % of the same area as the picture (the rest is the picture's blurred edges); 75 app tests pass, app builds; on the emulator the new logo shows on the splash, home header, protection button, Settings → About and the home-screen icon.
+
 ## 2026-12-18: app brand redesign (logo, icon, splash, wordmark, colours, font)
 
 - **What**: the user's SheAlert logo redrawn as vectors (shield, profile, swoosh), used as the in-app logo, adaptive launcher icon (with a themed version), notification icon and launch splash. Wordmark SHEΛLERT and the tagline "Because every woman deserves to feel safe." on the welcome page, home header and Settings → About. Colours taken from the logo, Plus Jakarta Sans font, brand-gradient protection card and buttons, animated logo on the welcome page. Alert and SOS screens stay red/green on purpose.
