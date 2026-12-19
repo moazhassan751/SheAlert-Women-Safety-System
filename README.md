@@ -1,23 +1,12 @@
-# SheAlert: An Automatic Women Safety System Using Sensors, Audio, and Camera
+# SheAlert | On-device distress detection for Android
 
-[![Tests](https://img.shields.io/badge/pytest-82%20passed-brightgreen.svg)]()
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)]()
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Flutter-purple.svg)]()
-[![Institution](https://img.shields.io/badge/Air%20University-Islamabad-red.svg)]()
+A team final-year project at Air University, Islamabad. SheAlert explores whether a phone can recognize signs of distress when someone cannot reach an SOS button.
 
-> **Final Year Project (FYP) — BS Artificial Intelligence**  
-> Department of Creative Technologies, Faculty of Computing & Artificial Intelligence  
-> Air University, Islamabad, Pakistan  
+The Kotlin prototype combines microphone audio (YAMNet and Whisper-tiny) with a random forest for motion. It can continue monitoring, ask the user to confirm their safety with a PIN, or start an SOS flow. **Use demo mode** to explore the alert sequence without sending emergency messages.
 
----
+**One design decision.** The team retained the random forest after the LSTM produced more false SOS alerts in a simulated comparison. The study paired audio and motion streams independently. The emulator demo and offline tests do not establish how reliably the app works on a physical phone. This research prototype should never be relied on in an emergency.
 
-## 📌 Executive Summary
-
-Existing women safety applications suffer from a fundamental flaw: they require an active physical action—such as unlocking the screen, tapping an SOS button, or shaking the phone. In real-world violent encounters, victims often suffer from **tonic immobility (fear-induced paralysis)**, are physically restrained, or have their phone snatched immediately.
-
-**SheAlert is a fully passive, on-device safety intelligence system.** It operates in the background on an Android device, fusing motion sensors (accelerometer & gyroscope) and acoustic signatures (microphone). When an abnormal pattern of physical resistance or acoustic distress is detected outside the user's home perimeter, SheAlert calculates a unified threat score via context-adaptive late fusion. If a threat is confirmed, the system initiates a two-stage cancellation window (10s silent + 10s audible siren, protected by a 4-digit Dead Man's Switch PIN, FR-6.3) before autonomously dispatching an emergency alert package (GPS coordinates, 5-second audio snippet, and optional camera snapshot) to pre-registered trusted contacts.
-
----
+[Android build and fusion study](docs/FUSION_AND_PHONE_RESULTS.md) · [Urdu recording tool](https://github.com/moazhassan751/shealert-audio-collector) · [Audio evaluation](docs/CURRENT_MODEL_STATUS.md)
 
 ## 👥 Project Team & Module Ownership
 
@@ -34,7 +23,9 @@ Existing women safety applications suffer from a fundamental flaw: they require 
 
 ---
 
-## 🏛 System Architecture Overview
+## Original system design and planned modules
+
+The diagram includes proposed components. See the [Android prototype notes](docs/FUSION_AND_PHONE_RESULTS.md) for implemented features.
 
 ```mermaid
 flowchart TD
