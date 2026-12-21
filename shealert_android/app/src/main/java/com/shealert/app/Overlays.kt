@@ -64,8 +64,9 @@ fun AlertLayer(s: LiveState, a: AppActions) {
         // keep the last values while the exit animation runs
         var until by remember { mutableLongStateOf(0L) }
         var reason by remember { mutableStateOf("") }
-        s.pendingCheckUntil?.let { until = it; reason = s.checkReason ?: "" }
-        SafetyCheck(until, reason, a)
+        var totalMs by remember { mutableLongStateOf(0L) }
+        s.pendingCheckUntil?.let { until = it; reason = s.checkReason ?: ""; totalMs = s.checkTotalMs ?: a.settings.countdownS * 1000L }
+        SafetyCheck(until, totalMs, reason, a)
     }
 }
 
@@ -76,8 +77,8 @@ private fun Backdrop(colors: List<Color>, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun SafetyCheck(until: Long, reason: String, a: AppActions) {
-    val total = a.settings.countdownS * 1000f
+private fun SafetyCheck(until: Long, totalMs: Long, reason: String, a: AppActions) {
+    val total = totalMs.coerceAtLeast(1L).toFloat()
     var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
     LaunchedEffect(until) { while (true) { now = SystemClock.elapsedRealtime(); delay(100) } }
     val leftMs = (until - now).coerceAtLeast(0)

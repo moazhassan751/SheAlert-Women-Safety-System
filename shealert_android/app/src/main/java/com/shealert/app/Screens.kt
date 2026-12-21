@@ -161,9 +161,9 @@ fun HomeScreen(s: LiveState, a: AppActions, audioHist: List<Float>, motionHist: 
         Segmented(listOf(Mode.FUSED to "Smart ★", Mode.AUDIO to "Sound", Mode.MOTION to "Motion"), mode, enabled = !s.running) { mode = it; a.settings.mode = it }
         AnimatedContent(mode, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(120)) }, label = "modehelp") { m ->
             Muted(when (m) {
-                Mode.FUSED -> "Recommended. A strong scream, or sound and struggle together, sends an SOS at once. One sign alone first asks \"Are you safe?\"."
-                Mode.AUDIO -> "Sound only: every sound alarm sends an SOS. Used to compare with Smart mode."
-                Mode.MOTION -> "Motion only: every motion alarm sends an SOS. Many false alarms when walking or running."
+                Mode.FUSED -> "Recommended. Every alarm first asks \"Are you safe?\". A strong scream, or sound and struggle together, gives only 10 s to answer; one sign alone gives your full countdown."
+                Mode.AUDIO -> "Sound only: every sound alarm asks \"Are you safe?\" first. Used to compare with Smart mode."
+                Mode.MOTION -> "Motion only: every motion alarm asks \"Are you safe?\" first. Many false alarms when walking or running."
             })
         }
         if (s.running) Muted("Stop protection to change the mode.", size = 12)
@@ -177,8 +177,10 @@ fun HomeScreen(s: LiveState, a: AppActions, audioHist: List<Float>, motionHist: 
             foot = s.judgeMs?.let { "%.0f ms per check".format(Locale.US, it) } ?: "Checks only when someone speaks")
         SignalCard(Modifier.weight(1f), Icons.Rounded.Vibration, "Motion", s.pThreatMotion, motionHist, MOTION_LINE,
             on = s.running && mode != Mode.AUDIO,
-            status = if (!s.running || mode == Mode.AUDIO) "Off" else "Sensing",
-            foot = s.motionRateHz?.let { "Sensors at %.0f Hz".format(Locale.US, it) } ?: "One reading per second")
+            status = if (!s.running || mode == Mode.AUDIO) "Off" else if (s.motionInHand) "Paused" else "Sensing",
+            foot = if (s.running && s.motionInHand) "Not used while the phone is in use; sound still protects you"
+                else s.motionRateHz?.let { "Sensors at %.0f Hz".format(Locale.US, it) } ?: "One reading per second",
+            paused = s.running && s.motionInHand)
     }
 
     DemoCard(s.running, a)
@@ -253,9 +255,10 @@ private fun HeroShield(s: LiveState, mode: Mode, a: AppActions) {
 }
 
 @Composable
-private fun SignalCard(mod: Modifier, icon: ImageVector, title: String, p: Double?, hist: List<Float>, line: Float, on: Boolean, status: String, foot: String) {
+private fun SignalCard(mod: Modifier, icon: ImageVector, title: String, p: Double?, hist: List<Float>, line: Float, on: Boolean, status: String, foot: String,
+                       paused: Boolean = false) {
     val v by animateFloatAsState((p ?: 0.0).toFloat().coerceIn(0f, 1f), tween(400), label = "sig")
-    val c = when { !on -> MaterialTheme.colorScheme.onSurfaceVariant; v >= line -> Brand.Danger; v >= line - 0.12f -> Brand.Warn; else -> MaterialTheme.colorScheme.primary }
+    val c = when { !on || paused -> MaterialTheme.colorScheme.onSurfaceVariant; v >= line -> Brand.Danger; v >= line - 0.12f -> Brand.Warn; else -> MaterialTheme.colorScheme.primary }
     SectionCard(mod.fillMaxHeight()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconBadge(icon, c, 30.dp); Spacer(Modifier.width(8.dp))
@@ -541,6 +544,7 @@ fun SettingsScreen(running: Boolean, a: AppActions) {
     var name by remember { mutableStateOf(set.userName) }
     var test by remember { mutableStateOf(set.testMode) }
     var siren by remember { mutableStateOf(set.siren) }
+    var diary by remember { mutableStateOf(set.scoreDiary) }
     var countdown by remember { mutableIntStateOf(set.countdownS) }
     var follow by remember { mutableIntStateOf(set.followUpMin) }
     var sens by remember { mutableStateOf(set.sensitivity) }
@@ -556,11 +560,14 @@ fun SettingsScreen(running: Boolean, a: AppActions) {
     SectionCard(title = "Detection", icon = Icons.Rounded.Tune) {
         if (running) Muted("Stop protection to change these.", size = 12)
         Text("Sensitivity", fontWeight = FontWeight.Medium)
-        Segmented(listOf("standard" to "Standard", "high" to "High"), sens, enabled = !running) { sens = it; set.sensitivity = it }
-        Muted(if (sens == "high") "Motion alone can also start a check. More checks, fewer missed events."
-            else "Fewer false alarms: about 1–2 per hour or less in our simulation.", size = 12)
+        Segmented(listOf("high" to "High ★", "standard" to "Standard"), sens, enabled = !running) { sens = it; set.sensitivity = it }
+        Muted(if (sens == "high") "Recommended. A struggle or a fall in your pocket also asks \"Are you safe?\", even without a sound."
+            else "Fewer checks, but a silent struggle or a fall alone is not detected: it needs a sound too.", size = 12)
         Text("\"Are you safe?\" countdown", fontWeight = FontWeight.Medium)
         Segmented(listOf(10 to "10 s", 20 to "20 s", 30 to "30 s"), countdown, enabled = !running) { countdown = it; set.countdownS = it }
+        Muted("Every automatic alarm asks first. A strong sign gives at most 10 s; no answer sends the SOS.", size = 12)
+        SwitchRow(Icons.Rounded.Science, "Score diary", if (diary) "Keeps detector scores (numbers only, no audio) for 14 days to tune alarms"
+            else "Off: no scores are kept", diary, enabled = !running) { diary = it; set.scoreDiary = it }
     }
 
     SectionCard(title = "When an SOS is sent", icon = Icons.Rounded.NotificationsActive) {
@@ -585,7 +592,7 @@ fun SettingsScreen(running: Boolean, a: AppActions) {
             Muted("Version ${BuildConfig.VERSION_NAME}", size = 11)
         }
         Muted("SheAlert prototype · final-year project.\n\nSound: YAMNet and a Whisper-tiny encoder feed a Ridge + MLP judge, which runs only when someone speaks. " +
-            "Motion: a random forest on 68 orientation-free features. Smart mode combines both: a strong scream, or sound and struggle together, send an SOS; one sign alone asks first.\n\n" +
+            "Motion: a random forest on 68 orientation-free features. Smart mode combines both. Every automatic alarm asks \"Are you safe?\" first: a strong sign gives 10 s to answer, one sign alone your full countdown. No answer sends the SOS.\n\n" +
             "Everything is processed on this phone. No sound is recorded or uploaded.", size = 12)
     }
     BottomGap()

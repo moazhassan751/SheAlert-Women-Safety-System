@@ -20,7 +20,7 @@ object SosController {
         val settings = Settings(app)
         Store.load(app)
         val already = AppState.live.value.sosActive
-        AppState.live.update { it.copy(pendingCheckUntil = null, checkReason = null, sosActive = true, sosReason = reason) }
+        AppState.live.update { it.copy(pendingCheckUntil = null, checkReason = null, checkStrong = false, checkTotalMs = null, sosActive = true, sosReason = reason) }
         Store.updateStats { if (panic) it.copy(sosPanic = it.sosPanic + 1) else it.copy(sosAutomatic = it.sosAutomatic + 1) }
         AppState.log("SOS: $reason", Decision.SOS)
         val s = sender ?: SosSender(app, settings).also { sender = it }
