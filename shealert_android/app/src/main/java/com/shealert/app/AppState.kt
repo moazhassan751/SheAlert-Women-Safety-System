@@ -19,9 +19,12 @@ data class LiveState(
     val judgeCalls: Int = 0,
     val windowsDropped: Int = 0,
     val pThreatMotion: Double? = null,   // 1 - P(Normal), last motion window
+    val motionInHand: Boolean = false,   // screen on: the phone is in use, so motion is not used by the rules (MotionGate)
     val motionRateHz: Double? = null,
     val pendingCheckUntil: Long? = null, // elapsedRealtime ms when an unanswered check becomes an SOS
     val checkReason: String? = null,
+    val checkStrong: Boolean = false,    // the countdown was started by a strong sign (shorter countdown)
+    val checkTotalMs: Long? = null,      // length of the running countdown, for the ring
     val sosActive: Boolean = false,      // an SOS was sent: siren / location updates until the user stops it with the PIN
     val sosReason: String? = null,
     val lastSos: String? = null,
@@ -55,8 +58,11 @@ class Settings(context: Context) {
     var testMode: Boolean
         get() = p.getBoolean("test_mode", true)
         set(v) = p.edit().putBoolean("test_mode", v).apply()
-    var sensitivity: String        // "standard" or "high" (operating points from the fusion study)
-        get() = p.getString("sensitivity", "standard")!!
+    // "high" (default since 21 Dec 2026) or "standard" (operating points from the fusion study). High = the fusion
+    // study's proposed tiered system: a silent struggle or a fall alone also starts a check. It became the default once
+    // every alarm asks first (ConfirmFirst) and motion is ignored while the phone is in use (MotionGate).
+    var sensitivity: String
+        get() = p.getString("sensitivity", "high")!!
         set(v) = p.edit().putString("sensitivity", v).apply()
     var countdownS: Int
         get() = p.getInt("countdown_s", 20)
@@ -64,6 +70,9 @@ class Settings(context: Context) {
     var siren: Boolean             // loud alarm sound while an SOS is active
         get() = p.getBoolean("siren", false)
         set(v) = p.edit().putBoolean("siren", v).apply()
+    var scoreDiary: Boolean        // testing aid: keep detector scores (numbers only, no audio) on the phone for 14 days
+        get() = p.getBoolean("score_diary", true)
+        set(v) = p.edit().putBoolean("score_diary", v).apply()
     var followUpMin: Int           // send an updated location every N minutes while an SOS is active (0 = off)
         get() = p.getInt("follow_up_min", 2)
         set(v) = p.edit().putInt("follow_up_min", v).apply()

@@ -19,7 +19,7 @@ import kotlin.math.sqrt
  * Battery: silence and non-voice windows stop at the voice check (no neural network runs).
  * If the judge falls behind, the oldest windows are dropped and counted (shown on screen).
  */
-class AudioEngine(private val judge: AudioJudge, private val onWindow: (t: Double, pSmoothed: Double?, voice: Boolean) -> Unit) {
+class AudioEngine(private val judge: AudioJudge, private val onWindow: (t: Double, pRaw: Double?, pSmoothed: Double?, voice: Boolean) -> Unit) {
     companion object {
         const val SR = 16_000
         const val WIN = 48_000
@@ -76,7 +76,7 @@ class AudioEngine(private val judge: AudioJudge, private val onWindow: (t: Doubl
             while (running) {
                 val (t, w) = queue.poll(500, java.util.concurrent.TimeUnit.MILLISECONDS) ?: continue
                 val p = w?.let { judge.classify(it)[0].toDouble() }
-                onWindow(t, smoother.push(p), w != null)
+                onWindow(t, p, smoother.push(p), w != null)
             }
         }
     }
