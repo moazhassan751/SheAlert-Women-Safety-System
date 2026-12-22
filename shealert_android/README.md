@@ -11,7 +11,8 @@ accelerometer + gyroscope ─► 50 Hz grid ─► 2 s windows every 1 s ─► 
                                    ▼
               policy: Fused (tiered) ★ | Audio only | Motion only        (switchable, for the live comparison)
                                    │
-          SOS at once  ◄───────────┴──────────►  "Are you safe?" PIN countdown (unanswered → SOS)
+     strong sign: 15 s  ◄──────────┴──────────►  one sign: 30 s       "Are you safe?" check, ringing + vibrating
+                                   │                                    (PIN = safe; unanswered → SOS)
           SMS + map link to the emergency contacts (TEST MODE by default: shown, not sent)
 ```
 
@@ -63,16 +64,20 @@ location, SMS, notifications, run in background), then your name, a 4–6 digit 
 
 | Tab | What it does |
 |---|---|
-| **Home** | Tap the shield to start or stop protection. **Hold for SOS** (1.5 s) sends an SOS by hand. *Detection mode*: **Smart ★** (fused, recommended), **Sound** only, **Motion** only, the three systems of the comparison. Live sound and motion levels with their alarm lines. **Demo** sends made-up scores (strong scream, shout, struggle, shout + struggle) through the real alarm rules. |
+| **Home** | Tap the shield to start or stop protection. **Hold for SOS** (1.5 s) sends an SOS by hand. *Detection mode*: **Smart ★** (fused, recommended), **Sound** only, **Motion** only, the three systems of the comparison. Live sound and motion levels with their alarm lines. **Demo** sends made-up scores (strong scream, shout, struggle, shout + struggle) through the real alarm rules; *Shout in 10 s (lock the phone)* shows the alarm on a locked phone. |
 | **Contacts** | Add from the phone's contacts or type a number; call or remove a contact. |
 | **Places** | Safe zones (home, hostel): inside one, motion on its own never starts a check. A new or removed zone applies at once. |
 | **Activity** | Numbers measured on this phone: time protected, checks, false alarms (checks answered with the PIN) and per hour, automatic and button SOS, sound checks and the judge's time per check. Full timeline with the raw detector reasons. |
-| **Settings** | Name and PIN, sensitivity (*High* adds motion-only checks), countdown (10/20/30 s), siren, location updates (off / 2 / 5 min), **Test mode**, permissions and about. |
+| **Settings** | Name and PIN, sensitivity (**Standard ★** default; *High* adds motion-only checks), countdown (15 / **30** / 60 s), siren, location updates (off / 2 / 5 min), **Test mode**, permissions and about. |
 
-- **"Are you safe?"**: one sign alone (a medium shout, or in High sensitivity a struggle) shows a countdown. The PIN
-  answers it and counts it as a false alarm; no answer, or *I need help*, sends the SOS.
+- **"Are you safe?"**: no automatic alarm sends an SOS without asking first. One sign (a medium shout, or in High
+  sensitivity a struggle or fall with the phone put away) gives the user's countdown (30 s by default); a strong sign
+  (a strict shout, or a shout with a struggle) gives at most 15 s. The check **rings and vibrates like an alarm clock**
+  from the first second, on the alarm channel at full volume, and opens over the lock screen. The PIN answers it and
+  counts it as a false alarm; no answer, or *I need help*, sends the SOS. While an alarm rings, and for 7 s after,
+  sound is not acted on (the microphone hears the alarm).
 - **SOS**: SMS with a map link to every contact, location updates every few minutes, an optional siren on the alarm
-  channel, a *Call police (15)* button. Only the PIN stops it.
+  channel, a *Call police (15)* button. Only the PIN stops it, and stopping it texts every contact "I'm safe".
 - **Test mode** (default ON): the SOS is shown in the app and written to the timeline instead of being sent. Turn it
   off to send real SMS.
 - Light and dark themes follow the phone's setting.

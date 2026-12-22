@@ -85,7 +85,7 @@ The prototype is now a complete app (details and screens: `shealert_android/READ
 | Area | What it does | Checked on the emulator |
 |---|---|---|
 | Protection | foreground service: voice check → audio judge, motion forest, Smart (tiered) / Sound / Motion mode, Standard or High sensitivity | starts, stops, shows live levels; models load |
-| "Are you safe?" | 10/20/30 s countdown with PIN pad; PIN = false alarm, no answer or "I need help" = SOS | yes, both outcomes |
+| "Are you safe?" | countdown with PIN pad (since 2026-12-22: rings and vibrates, 30 s, strong sign 15 s, see section 5); PIN = false alarm, no answer or "I need help" = SOS | yes, both outcomes |
 | SOS | SMS + map link to every contact, location update every 2 or 5 min, siren on the alarm channel, call police, only the PIN stops it | yes, in test mode (SMS written to the timeline); siren stops with the PIN |
 | Hold-to-SOS button | 1.5 s hold on the real clock | tap and 0.6 s press do nothing; 2.5 s hold sends |
 | Contacts | from the phone book or typed; call; remove | yes |
@@ -96,3 +96,31 @@ The prototype is now a complete app (details and screens: `shealert_android/READ
 
 Still unmeasured: judge time and battery on a real phone, real microphone and movement, real SMS delivery, false
 alarms per hour in daily life. The emulator has no real sound or motion, so its numbers are not results.
+
+## 5. First real-phone use and the final app (2026-12-18 to 2026-12-22)
+
+These are what happened during everyday use on one phone (Infinix X6878), not a planned study. Hours and events are
+too few for a false-alarm rate.
+
+| When | What happened | Change |
+|---|---|---|
+| 18-21 Dec, 6.26 h | 9 automatic SOS on ordinary talk, 1 while a friend handled the phone | 21 Dec (commit a29eef5): no automatic SOS without asking first ("confirm-first"); motion counts only when the phone is put away (screen off and proximity covered) |
+| 21 Dec walk test | phone in the hand ignored, pocket and bag used, 0 alarms in 6 min | - |
+| 22 Dec, High sensitivity | phone in a pocket on stairs started a motion-only check; one silent 1.5 s buzz was missed and the SOS was sent | 22 Dec (final app): Standard default, the check rings and vibrates, 30 s countdown |
+
+**Final app (2026-12-22)** (`CHANGELOG.md`; plan `docs/superpowers/plans/2026-12-22-final-app-alarms.md`):
+
+| | Standard (default) | High |
+|---|---|---|
+| Strict shout, or shout + struggle | "Are you safe?" 15 s, ringing | same |
+| Medium shout alone | "Are you safe?" 30 s, ringing | same |
+| Struggle or fall alone (phone put away) | nothing | "Are you safe?" 30 s, ringing |
+| Simulated result (section 2) | 68.1 % scream + struggle, 0.04 false SOS/h | 76.0 %, silent struggle 25.2 %, falls 94.2 %, 0.04 false SOS/h + 0.77 checks/h |
+
+- An unanswered check sends the SOS; the PIN stops the check or the SOS (stopping an SOS texts "I'm safe").
+- While a check or SOS rings, and for 7 s after, the app does not act on sound (the microphone hears the alarm).
+- The 15/30 s countdowns and the ringing were chosen from how phone safety features ask first (fall and crash
+  detection sound an alarm and count down before calling), not measured on SheAlert users.
+- Emulator: the check rings, vibrates and opens over a locked screen (with a PIN, app in the background), two alarms
+  in a row. **Still to do on the real phone**: the same lock-screen test, and a day of use with the score diary to
+  count checks per hour (`shealert_audio_pipeline/analysis/replay_score_diary.py`).
