@@ -34,6 +34,10 @@ fun sosMessage(user: String, time: String, reason: String, loc: Location?, follo
     else "SheAlert SOS $time: $who may be in danger (${smsReason(reason)}). Location: $where. Please call them now, or the police (15)."
 }
 
+/** The "I'm safe" SMS (22 Dec 2026), sent to every contact when the user stops an SOS with her PIN (pure, unit-tested). */
+fun safeMessage(user: String, time: String): String =
+    "SheAlert $time: ${user.ifBlank { "A SheAlert user" }} is safe now. The SOS was stopped with the PIN. No help is needed."
+
 /**
  * Sends the SOS by SMS (with a map link) to every emergency contact, and updates it every few minutes while the SOS
  * is active. In TEST MODE (the default) no SMS is sent: the message is shown in the event log instead.
@@ -63,11 +67,32 @@ class SosSender(private val context: Context, private val settings: Settings) {
 
     private fun now() = SimpleDateFormat("HH:mm", Locale.US).format(Date())
 
-    /** "She is safe now" to linked apps, when the user stops the SOS with her PIN. */
+    /** "She is safe now" to linked apps and, by SMS, to every contact, when the user stops the SOS with her PIN. */
     fun sendSafe() {
         val time = now()
         val id = sosId
         alertIo.execute { appAlerts.send(AlertKind.SAFE, id, "", time, null, settings.testMode) }
+        io.execute { sms(safeMessage(settings.userName, time), "\"I'm safe\"") }
+    }
+
+    /** SMS to every contact (or, in test mode, only to the event log). [what] names the message in the log. */
+    private fun sms(msg: String, what: String) {
+        val to = Store.contacts.value
+        when {
+            settings.testMode || to.isEmpty() ->
+                AppState.log("TEST MODE, not sent${if (to.isEmpty()) " (no contacts)" else " to ${to.joinToString { it.name }}"}: $msg", Decision.SOS)
+            context.checkSelfPermission(Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED ->
+                AppState.log("SMS permission missing: $what NOT sent", Decision.SOS)
+            else -> {
+                val sms = if (Build.VERSION.SDK_INT >= 31) context.getSystemService(SmsManager::class.java) else @Suppress("DEPRECATION") SmsManager.getDefault()
+                var ok = 0
+                to.forEach { c ->
+                    runCatching { sms.sendMultipartTextMessage(c.number, null, sms.divideMessage(msg), null, null) }
+                        .onSuccess { ok++ }.onFailure { AppState.log("SMS to ${c.name} failed: ${it.message}", Decision.SOS) }
+                }
+                AppState.log("$what SMS sent to $ok of ${to.size} contact(s): $msg", Decision.SOS)
+            }
+        }
     }
 
     fun send(reason: String, followUp: Boolean = false) {
@@ -80,23 +105,8 @@ class SosSender(private val context: Context, private val settings: Settings) {
                 Cloud.flushUnlinks(context)   // someone unlinked while offline must not get this SOS
                 appAlerts.send(if (followUp) AlertKind.UPDATE else AlertKind.START, id, smsReason(reason), time, fix, settings.testMode)
             }
-            val to = Store.contacts.value
             loc?.let { l -> AppState.live.value = AppState.live.value.copy(lastFix = "%.5f, %.5f (±%.0f m)".format(Locale.US, l.latitude, l.longitude, l.accuracy)) }
-            when {
-                settings.testMode || to.isEmpty() ->
-                    AppState.log("TEST MODE, not sent${if (to.isEmpty()) " (no contacts)" else " to ${to.joinToString { it.name }}"}: $msg", Decision.SOS)
-                context.checkSelfPermission(Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED ->
-                    AppState.log("SMS permission missing: SOS NOT sent", Decision.SOS)
-                else -> {
-                    val sms = if (Build.VERSION.SDK_INT >= 31) context.getSystemService(SmsManager::class.java) else @Suppress("DEPRECATION") SmsManager.getDefault()
-                    var ok = 0
-                    to.forEach { c ->
-                        runCatching { sms.sendMultipartTextMessage(c.number, null, sms.divideMessage(msg), null, null) }
-                            .onSuccess { ok++ }.onFailure { AppState.log("SMS to ${c.name} failed: ${it.message}", Decision.SOS) }
-                    }
-                    AppState.log("SOS SMS sent to $ok of ${to.size} contact(s): $msg", Decision.SOS)
-                }
-            }
+            sms(msg, if (followUp) "SOS update" else "SOS")
             if (!followUp) AppState.live.value = AppState.live.value.copy(lastSos = "$time · $reason")
         }
     }
