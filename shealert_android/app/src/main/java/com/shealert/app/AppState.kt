@@ -58,15 +58,17 @@ class Settings(context: Context) {
     var testMode: Boolean
         get() = p.getBoolean("test_mode", true)
         set(v) = p.edit().putBoolean("test_mode", v).apply()
-    // "high" (default since 21 Dec 2026) or "standard" (operating points from the fusion study). High = the fusion
-    // study's proposed tiered system: a silent struggle or a fall alone also starts a check. It became the default once
-    // every alarm asks first (ConfirmFirst) and motion is ignored while the phone is in use (MotionGate).
+    // "standard" (default again since 22 Dec 2026, see [Defaults]) or "high" (operating points from the fusion study).
+    // High also lets a silent struggle or a fall alone start a check. New key "sensitivity_v2": the 21 Dec version
+    // stored nothing but defaulted to High, and an install that saved High there starts on Standard now.
     var sensitivity: String
-        get() = p.getString("sensitivity", "high")!!
-        set(v) = p.edit().putString("sensitivity", v).apply()
+        get() = p.getString("sensitivity_v2", Defaults.SENSITIVITY)!!.let { if (it == "high") "high" else "standard" }
+        set(v) = p.edit().putString("sensitivity_v2", v).apply()
+    // seconds to answer one sign alone; a strong sign gets at most ConfirmFirst.STRONG_COUNTDOWN_S. New key: the old
+    // choices (10/20/30 s) are replaced by Defaults.COUNTDOWN_CHOICES.
     var countdownS: Int
-        get() = p.getInt("countdown_s", 20)
-        set(v) = p.edit().putInt("countdown_s", v).apply()
+        get() = p.getInt("countdown_s_v2", Defaults.COUNTDOWN_S).let { if (it in Defaults.COUNTDOWN_CHOICES) it else Defaults.COUNTDOWN_S }
+        set(v) = p.edit().putInt("countdown_s_v2", v).apply()
     var siren: Boolean             // loud alarm sound while an SOS is active
         get() = p.getBoolean("siren", false)
         set(v) = p.edit().putBoolean("siren", v).apply()

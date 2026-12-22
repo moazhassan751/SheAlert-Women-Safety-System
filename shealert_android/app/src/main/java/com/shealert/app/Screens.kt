@@ -161,7 +161,7 @@ fun HomeScreen(s: LiveState, a: AppActions, audioHist: List<Float>, motionHist: 
         Segmented(listOf(Mode.FUSED to "Smart ★", Mode.AUDIO to "Sound", Mode.MOTION to "Motion"), mode, enabled = !s.running) { mode = it; a.settings.mode = it }
         AnimatedContent(mode, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(120)) }, label = "modehelp") { m ->
             Muted(when (m) {
-                Mode.FUSED -> "Recommended. Every alarm first asks \"Are you safe?\". A strong scream, or sound and struggle together, gives only 10 s to answer; one sign alone gives your full countdown."
+                Mode.FUSED -> "Recommended. Every alarm first asks \"Are you safe?\". A strong scream, or sound and struggle together, gives only ${ConfirmFirst.STRONG_COUNTDOWN_S} s to answer; one sign alone gives your full countdown."
                 Mode.AUDIO -> "Sound only: every sound alarm asks \"Are you safe?\" first. Used to compare with Smart mode."
                 Mode.MOTION -> "Motion only: every motion alarm asks \"Are you safe?\" first. Many false alarms when walking or running."
             })
@@ -292,6 +292,8 @@ private fun DemoCard(running: Boolean, a: AppActions) {
                     DemoButton("Struggle", Icons.Rounded.DirectionsRun, "struggle", running, a, Modifier.weight(1f))
                     DemoButton("Shout + struggle", Icons.Rounded.Warning, "shout+struggle", running, a, Modifier.weight(1f))
                 }
+                // the pocket case: lock the phone after tapping; the check then rings and opens over the lock screen
+                DemoButton("Shout in 10 s (lock the phone)", Icons.Rounded.AccessTime, "shout@10", running, a, Modifier.fillMaxWidth())
             }
         }
         if (!open) Muted("Simulate a scream, a shout or a struggle.", size = 12)
@@ -560,12 +562,12 @@ fun SettingsScreen(running: Boolean, a: AppActions) {
     SectionCard(title = "Detection", icon = Icons.Rounded.Tune) {
         if (running) Muted("Stop protection to change these.", size = 12)
         Text("Sensitivity", fontWeight = FontWeight.Medium)
-        Segmented(listOf("high" to "High ★", "standard" to "Standard"), sens, enabled = !running) { sens = it; set.sensitivity = it }
-        Muted(if (sens == "high") "Recommended. A struggle or a fall in your pocket also asks \"Are you safe?\", even without a sound."
-            else "Fewer checks, but a silent struggle or a fall alone is not detected: it needs a sound too.", size = 12)
+        Segmented(listOf("standard" to "Standard ★", "high" to "High"), sens, enabled = !running) { sens = it; set.sensitivity = it }
+        Muted(if (sens == "high") "A struggle or a fall in your pocket also asks \"Are you safe?\", even without a sound. More checks: walking or stairs can start one."
+            else "Recommended. A distress shout, or a shout with a struggle, asks \"Are you safe?\". Movement alone (walking, stairs) never does.", size = 12)
         Text("\"Are you safe?\" countdown", fontWeight = FontWeight.Medium)
-        Segmented(listOf(10 to "10 s", 20 to "20 s", 30 to "30 s"), countdown, enabled = !running) { countdown = it; set.countdownS = it }
-        Muted("Every automatic alarm asks first. A strong sign gives at most 10 s; no answer sends the SOS.", size = 12)
+        Segmented(Defaults.COUNTDOWN_CHOICES.map { it to "$it s" }, countdown, enabled = !running) { countdown = it; set.countdownS = it }
+        Muted("Every automatic alarm rings and vibrates, and asks first. A strong sign gives at most ${ConfirmFirst.STRONG_COUNTDOWN_S} s; no answer sends the SOS.", size = 12)
         SwitchRow(Icons.Rounded.Science, "Score diary", if (diary) "Keeps detector scores (numbers only, no audio) for 14 days to tune alarms"
             else "Off: no scores are kept", diary, enabled = !running) { diary = it; set.scoreDiary = it }
     }
@@ -592,7 +594,7 @@ fun SettingsScreen(running: Boolean, a: AppActions) {
             Muted("Version ${BuildConfig.VERSION_NAME}", size = 11)
         }
         Muted("SheAlert prototype · final-year project.\n\nSound: YAMNet and a Whisper-tiny encoder feed a Ridge + MLP judge, which runs only when someone speaks. " +
-            "Motion: a random forest on 68 orientation-free features. Smart mode combines both. Every automatic alarm asks \"Are you safe?\" first: a strong sign gives 10 s to answer, one sign alone your full countdown. No answer sends the SOS.\n\n" +
+            "Motion: a random forest on 68 orientation-free features. Smart mode combines both. Every automatic alarm rings and asks \"Are you safe?\" first: a strong sign gives ${ConfirmFirst.STRONG_COUNTDOWN_S} s to answer, one sign alone your full countdown. No answer sends the SOS; stopping an SOS with your PIN texts your contacts that you are safe.\n\n" +
             "Everything is processed on this phone. No sound is recorded or uploaded.", size = 12)
     }
     BottomGap()

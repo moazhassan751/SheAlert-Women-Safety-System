@@ -103,14 +103,23 @@
 
 ---
 
-## 4b. Android App Demo (2026-12-14)
+## 4b. Android App Demo (final app, 2026-12-22)
 
-- App: `shealert_android/` (native Kotlin). Demo on the emulator or a phone with **Test mode on** (SOS shown, not sent).
-- Show: setup → start protection on Home → **Demo** card: *Strong scream* (SOS at once), *Shout* ("Are you safe?"
-  countdown, answer with the PIN), *Shout + struggle* (SOS at once) → stop the SOS with the PIN → **Activity** tab.
-- Safe zone: at High sensitivity, *Struggle* inside a zone is skipped; outside it asks "Are you safe?".
-- Say: "tested on an emulator; real-phone time, battery and false alarms per hour are the next measurement."
-  Do not quote emulator numbers as results (the emulator has no real microphone or motion).
+- App: `shealert_android/` (native Kotlin). Demo on the phone with **Test mode on** (SOS shown and logged, not sent).
+  Sensitivity **Standard** (default), countdown 30 s.
+- Show: start protection on Home → **Demo** card:
+  - *Shout* → "Are you safe?" **rings and vibrates**, 30 s → enter the PIN (counted as a false alarm).
+  - *Strong scream* → the same check, but 15 s → let it run out → **SOS** → stop it with the PIN → the timeline
+    shows the "I'm safe" text.
+  - *Shout in 10 s (lock the phone)* → tap, lock the phone (or put it in a pocket) → after 10 s it wakes up and rings
+    over the lock screen.
+  - Finish on the **Activity** tab (checks, false alarms, SOS, timeline).
+- Safe zone (only at High sensitivity): *Struggle* inside a zone is skipped; outside it asks "Are you safe?".
+- Say why it asks first: "The phone tests (18-22 Dec) showed false alarms from talk and from stairs. So no automatic
+  alarm sends an SOS by itself: it rings and asks, like fall and crash detection on phones. If she can't answer,
+  the SOS goes after 15-30 s."
+- Do not quote emulator or demo numbers as results. The accuracy numbers are from simulated streams. The phone
+  use so far is too short to give a false-alarm rate.
 
 ## 4c. Motion model numbers (2026-12-15; motion `outputs/findings.md` 22-24)
 

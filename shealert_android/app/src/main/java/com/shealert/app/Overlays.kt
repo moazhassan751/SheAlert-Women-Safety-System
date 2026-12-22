@@ -102,7 +102,7 @@ private fun SafetyCheck(until: Long, totalMs: Long, reason: String, a: AppAction
                     Text("seconds", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp)
                 }
             }
-            Text("Enter your PIN if you're OK. If not, an SOS is sent when the timer ends.", color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center)
+            Text("Enter your PIN to stop the alarm if you're OK. If not, an SOS is sent when the timer ends.", color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center)
             PinDots(pin.length, target.length, err)
             Box(Modifier.height(18.dp)) { if (err > 0) Text("Wrong PIN, try again", color = Color(0xFFFFF3C4), fontSize = 13.sp) }
             PinPad(::digit, { pin = pin.dropLast(1) })

@@ -3,6 +3,25 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-22: final app for the 28 Dec presentation (Standard default, ringing check, "I'm safe" SMS)
+
+- **Why**: real-phone use (Infinix X6878). 18-21 Dec, 6.26 h: 9 automatic SOS on ordinary talk and 1 while a friend handled the phone (fixed on 21 Dec by confirm-first and the pocket-only motion gate, commit a29eef5). On 22 Dec, with the 21 Dec default **High**, a phone in a pocket on stairs started a motion-only check. The check was one 1.5 s buzz with no sound, it was missed, and the SOS was sent. Stairs are the motion forest's known weak spot.
+- **What changed** (plan: `docs/superpowers/plans/2026-12-22-final-app-alarms.md`):
+  - **Standard is the default again.** It uses a new settings key, so a phone that had High from the 21 Dec build starts on Standard. In Standard, movement alone (walking, stairs) never starts a check. High can still be chosen.
+  - **The "Are you safe?" check rings and vibrates from the first second** until the PIN, the SOS or Stop (`CheckAlarm.kt`). It plays the phone's alarm sound on the alarm channel, louder over 3 s, with the alarm volume at maximum and put back afterwards, and an alarm-type vibration. Before: one short buzz.
+  - **Countdown 30 s by default** (choices 15 / 30 / 60 s; before 20 s, 10 / 20 / 30). A strong sign gives at most **15 s** (before 10 s).
+  - **Sound is not acted on while a check or SOS rings, and for 7 s after**, because the microphone hears the alarm itself. The detectors and the score diary keep running.
+  - **"I'm safe" SMS**: stopping an SOS with the PIN texts every contact that the user is safe (test mode: written to the timeline only).
+  - **Each alert is a new notification, removed when the alarm is over.** Found on the emulator: the old alert stayed in the tray, so the next alarm on a locked phone was only an update. Android opens the full-screen PIN screen only for a new notification, so that alarm rang but did not show the screen.
+  - Demo: **"Shout in 10 s (lock the phone)"**, to show the alarm on a locked phone or one in a pocket.
+- **Unchanged**: the models (experiment-5 judge, motion_rf_v2), thresholds and tiered rules. The simulated results stay as they were: Standard 68.1 % of scream + struggle events at 0.04 false SOS/h; High 76.0 % (`docs/FUSION_AND_PHONE_RESULTS.md` section 2).
+- **Checked**: 91 Kotlin tests pass (84 before); `pytest` 217 passed. Emulator (Android 15):
+  - Install over the old app: Settings shows Standard and 30 s.
+  - *Shout*: 30 s check with an alarm-type sound player, alarm vibration and alarm volume 7/7. The PIN stops all three and the volume goes back.
+  - *Strong scream*: 15 s check; no answer sends the SOS; the PIN stops it and logs the "I'm safe" text.
+  - Screen off (no lock), and also with a lock-screen PIN and SheAlert in the background: the phone wakes and shows the check over the lock screen, ringing and vibrating, two alarms in a row.
+  - **Not yet on a real phone.**
+
 ## 2026-12-18: logo replaced with the approved design
 
 - **Why**: the first hand-drawn logo did not look like the approved design. The approved picture (`shealert_android/docs/brand/shealert_logo_reference.png`, 216 × 202 px) is too small and blurry to use directly.

@@ -4,6 +4,13 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-12-22 — Final app for the 28 Dec presentation
+* Cause: on 22 Dec, with High sensitivity (the 21 Dec default), a phone in a pocket on stairs started a motion-only "Are you safe?" check. The check was one silent 1.5 s buzz, it was missed, and an SOS was sent.
+* Changes: Standard is the default again (new settings key, so 21 Dec installs move to it). The check rings and vibrates like an alarm clock from the first second (`CheckAlarm.kt`). Countdown 30 s (15 s for a strong sign). Sound is ignored while an alarm rings and for 7 s after. An "I'm safe" SMS is sent when the SOS is stopped. Every alert is a new notification, so the PIN screen opens on a locked phone every time. New demo button "Shout in 10 s (lock the phone)".
+* Models, thresholds and fusion rules are unchanged, so the simulated numbers are unchanged.
+* Tests: 91 Kotlin (84 before), `pytest` 217 passed. Emulator checks include a locked phone with a PIN and the app in the background, two alarms in a row. Not yet on a real phone.
+* Details: `CHANGELOG.md` (2026-12-22), plan `docs/superpowers/plans/2026-12-22-final-app-alarms.md`, `docs/FUSION_AND_PHONE_RESULTS.md` section 5.
+
 ## Log Entry: 2026-12-15 — Motion data augmentation (forest and LSTM)
 * New `shealert_motion_pipeline/src/motion_aug_experiment.py` (8 tests): trains the forest and LSTM with 2 augmented copies of every training window, scored with the section-22 stream replay and nested selection (setting chosen on the other 5 people). The plain forest reproduces section 22 exactly.
 * Result (6 everyday false alarms/h budget): **augmented LSTM 81.7 % of threats, 94.5 % of falls, 5.2 FA/h** (plain LSTM 71.7 / 57.8, forest 69.4 / 96.1 / 7.6). Paired check +10.0 points [+4.4, +15.6], better for 5 of 6 people. Augmenting the forest only helps at 20/h.

@@ -8,7 +8,7 @@ class EscalationTest {
     private val now = 1_000_000L
 
     private fun step(d: Decision, pending: PendingCheck? = null, motion: Boolean = false, zone: Boolean = false,
-                     sosActive: Boolean = false, countdownS: Int = 20) =
+                     sosActive: Boolean = false, countdownS: Int = Defaults.COUNTDOWN_S) =
         ConfirmFirst.step(d, motion, "why", zone, sosActive, pending, now, countdownS)
 
     @Test
@@ -17,8 +17,8 @@ class EscalationTest {
         assertTrue(s is Step.Start)
         val c = (s as Step.Start).check
         assertTrue(c.strong)
-        assertEquals(now + 10_000L, c.untilMs)      // short countdown for a strong alarm
-        assertEquals(10_000L, c.totalMs)
+        assertEquals(now + 15_000L, c.untilMs)      // short countdown for a strong alarm (15 s since 22 Dec)
+        assertEquals(15_000L, c.totalMs)
     }
 
     @Test
@@ -36,12 +36,12 @@ class EscalationTest {
 
     @Test
     fun strongSignDuringWeakCheckShortensIt() {
-        val weak = PendingCheck(untilMs = now + 18_000L, totalMs = 20_000L, strong = false, reason = "medium shout")
+        val weak = PendingCheck(untilMs = now + 28_000L, totalMs = 30_000L, strong = false, reason = "medium shout")
         val s = step(Decision.SOS, pending = weak)
         assertTrue(s is Step.Upgrade)
         val c = (s as Step.Upgrade).check
         assertTrue(c.strong)
-        assertEquals(now + 10_000L, c.untilMs)
+        assertEquals(now + 15_000L, c.untilMs)
     }
 
     @Test
@@ -53,7 +53,7 @@ class EscalationTest {
 
     @Test
     fun nothingNewWhileACheckOrSosIsRunning() {
-        val strong = PendingCheck(now + 9_000L, 10_000L, true, "x")
+        val strong = PendingCheck(now + 9_000L, 15_000L, true, "x")
         assertEquals(Step.Ignore, step(Decision.SOS, pending = strong))
         assertEquals(Step.Ignore, step(Decision.CHECK, pending = strong))
         assertEquals(Step.Ignore, step(Decision.SOS, sosActive = true))
@@ -65,6 +65,46 @@ class EscalationTest {
         assertEquals(Step.SkipSafeZone, step(Decision.CHECK, motion = true, zone = true))
         assertTrue(step(Decision.SOS, motion = true, zone = true) is Step.Start)
         assertTrue(step(Decision.CHECK, motion = false, zone = true) is Step.Start)
+    }
+
+    @Test
+    fun defaultsAreStandardAndThirtySeconds() {
+        assertEquals("standard", Defaults.SENSITIVITY)                 // 22 Dec: High made stairs and walking start checks
+        assertEquals(30, Defaults.COUNTDOWN_S)
+        assertEquals(listOf(15, 30, 60), Defaults.COUNTDOWN_CHOICES)
+        assertTrue(Defaults.COUNTDOWN_S in Defaults.COUNTDOWN_CHOICES)
+        val c = (step(Decision.CHECK) as Step.Start).check            // one sign alone with the default setting
+        assertEquals(30_000L, c.totalMs)
+    }
+
+    @Test
+    fun theCheckRingsOnlyWhileItWaitsForAnAnswer() {
+        assertTrue(CheckAlarmPlan.shouldRing(checkPending = true, sosActive = false))
+        assertEquals(false, CheckAlarmPlan.shouldRing(checkPending = false, sosActive = false))   // answered or none
+        assertEquals(false, CheckAlarmPlan.shouldRing(checkPending = true, sosActive = true))     // the SOS took over
+        assertEquals(false, CheckAlarmPlan.shouldRing(checkPending = false, sosActive = true))
+    }
+
+    @Test
+    fun soundIsNotActedOnWhileAnAlarmRingsAndShortlyAfter() {
+        // the alarm itself reaches the microphone; the 3 s audio windows, smoothing and 4-window rules keep hearing it
+        // for a few seconds after it stops, so it must never count as a new distress sound
+        val g = CheckAlarmPlan.SOUND_GRACE_MS
+        assertEquals(false, CheckAlarmPlan.judgeSound(alarmBusy = true, nowMs = now, lastBusyMs = now))
+        assertEquals(false, CheckAlarmPlan.judgeSound(alarmBusy = false, nowMs = now + g - 1, lastBusyMs = now))
+        assertTrue(CheckAlarmPlan.judgeSound(alarmBusy = false, nowMs = now + g, lastBusyMs = now))
+        assertTrue(CheckAlarmPlan.judgeSound(alarmBusy = false, nowMs = now, lastBusyMs = Long.MIN_VALUE / 2))   // never busy
+        assertTrue(g >= 7_000L)   // 3 s window + 3-window smoothing (1 s) + 4-window rule (2 s) + margin
+    }
+
+    @Test
+    fun theAlertNotificationIsRemovedWhenTheAlarmIsOver() {
+        // a stale notification would make the next alarm an update, and Android opens the lock-screen PIN screen only
+        // for a new notification (seen on the emulator: the second locked-phone alarm rang without its screen)
+        assertTrue(CheckAlarmPlan.clearAlert(alertPosted = true, checkPending = false, sosActive = false))
+        assertEquals(false, CheckAlarmPlan.clearAlert(alertPosted = true, checkPending = true, sosActive = false))   // still waiting
+        assertEquals(false, CheckAlarmPlan.clearAlert(alertPosted = true, checkPending = false, sosActive = true))   // SOS keeps it
+        assertEquals(false, CheckAlarmPlan.clearAlert(alertPosted = false, checkPending = false, sosActive = false))
     }
 
     /** The 13:15 false SOS: talk (medium sound) while a friend handles the phone (struggle-like motion, screen on). */

@@ -33,6 +33,7 @@ class MonitorService : Service() {
     companion object {
         const val CH_RUN = "shealert_running"
         const val CH_ALERT = "shealert_alert"
+        const val ALERT_ID = 2
         const val ACTION_STOP = "com.shealert.app.STOP"
         const val ACTION_SIMULATE = "com.shealert.app.SIMULATE"
         const val EXTRA_KIND = "kind"
@@ -55,6 +56,9 @@ class MonitorService : Service() {
     @Volatile private var diary: ScoreDiary? = null
     private val power by lazy { getSystemService(PowerManager::class.java) }
     private var pocket: PocketSensor? = null
+    private var checkAlarm: CheckAlarm? = null
+    @Volatile private var lastBusyMs = Long.MIN_VALUE / 2   // last time a check or an SOS was active ([CheckAlarmPlan.judgeSound])
+    private var alertPosted = false                          // an alert notification is in the tray ([CheckAlarmPlan.clearAlert])
     private var wake: PowerManager.WakeLock? = null
     private var locationListener: LocationListener? = null
     private val main = Handler(Looper.getMainLooper())
@@ -70,7 +74,16 @@ class MonitorService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> { stopSelf(); return START_NOT_STICKY }
-            ACTION_SIMULATE -> { if (started) simulate(intent.getStringExtra(EXTRA_KIND) ?: ""); return START_STICKY }
+            ACTION_SIMULATE -> {
+                // "shout@10": the same demo 10 s later, so the phone can be locked and put away first (the pocket case)
+                val k = intent.getStringExtra(EXTRA_KIND) ?: ""
+                val delayS = k.substringAfter('@', "").toIntOrNull()
+                if (started && delayS != null) {
+                    AppState.log("DEMO: \"${k.substringBefore('@')}\" in $delayS s: lock the phone now")
+                    main.postDelayed({ if (started) simulate(k.substringBefore('@')) }, delayS * 1000L)
+                } else if (started) simulate(k)
+                return START_STICKY
+            }
         }
         if (started) return START_STICKY
         started = true
@@ -79,6 +92,7 @@ class MonitorService : Service() {
         policy = Config.policy(settings.mode, settings.sensitivity)
         if (settings.scoreDiary) diary = ScoreDiary(this)
         if (settings.mode != Mode.AUDIO) pocket = PocketSensor(this).also { it.start() }
+        checkAlarm = CheckAlarm(this)
         channels()
         val type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or (if (hasLocation()) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0)
         startForeground(1, runningNotification(), type)
@@ -137,9 +151,11 @@ class MonitorService : Service() {
         if (d == Decision.NONE) return
         main.post {
             val s = AppState.live.value
+            val now = SystemClock.elapsedRealtime()
+            // while a check or SOS rings (and shortly after), the microphone hears our own alarm: not a new distress sound
+            if (src == Source.AUDIO && !CheckAlarmPlan.judgeSound(s.pendingCheckUntil != null || s.sosActive, now, lastBusyMs)) return@post
             val reason = if (d == Decision.SOS && settings.mode == Mode.FUSED) "fused alarm, $why" else why
             val pending = s.pendingCheckUntil?.let { PendingCheck(it, s.checkTotalMs ?: 0L, s.checkStrong, s.checkReason ?: "") }
-            val now = SystemClock.elapsedRealtime()
             when (val step = ConfirmFirst.step(d, src == Source.MOTION, reason, s.safeZone != null, s.sosActive, pending, now, settings.countdownS)) {
                 Step.Ignore -> {}
                 Step.SkipSafeZone -> AppState.log("Motion check skipped: inside safe zone \"${s.safeZone}\" ($why)")
@@ -149,19 +165,23 @@ class MonitorService : Service() {
                     Store.updateStats { it.copy(checks = it.checks + 1) }
                     val secs = c.totalMs / 1000
                     AppState.log("Are you safe? check started${if (c.strong) " (strong sign, $secs s)" else ""}: ${c.reason}", Decision.CHECK)
-                    alertUser("Are you safe?", "Enter your PIN within $secs s or an SOS is sent.")
+                    lastBusyMs = now
+                    checkAlarm?.start()   // rings and vibrates until the PIN, the SOS, or protection stops ([CheckAlarm])
+                    alertUser("Are you safe?", "Enter your PIN within $secs s or an SOS is sent.", vibrate = false)
                 }
                 is Step.Upgrade -> {
                     val c = step.check
                     AppState.live.update { it.copy(pendingCheckUntil = c.untilMs, checkReason = c.reason, checkStrong = true, checkTotalMs = c.totalMs) }
                     AppState.log("Are you safe? check shortened to ${(c.untilMs - now + 999) / 1000} s (strong sign): ${c.reason}", Decision.CHECK)
-                    alertUser("Are you safe?", "Strong alarm: enter your PIN now or an SOS is sent.")
+                    checkAlarm?.start()
+                    alertUser("Are you safe?", "Strong alarm: enter your PIN now or an SOS is sent.", vibrate = false)
                 }
             }
         }
     }
 
     private fun sos(reason: String) {
+        checkAlarm?.stop()   // the check is over; the SOS siren (if turned on) takes over
         alertUser("SOS sent", reason)
         SosController.trigger(this, reason, panic = false)
     }
@@ -208,22 +228,39 @@ class MonitorService : Service() {
             Store.addProtected(dt)
             // a zone was added or removed: re-check the last fix now instead of waiting for the phone to move
             if (Store.zones.value !== zonesSeen) lastLoc?.let { loc -> locationListener?.onLocationChanged(loc) }
-            val until = AppState.live.value.pendingCheckUntil
-            if (until != null && now >= until) sos("no answer to the safety check (${AppState.live.value.checkReason})")
+            val live = AppState.live.value
+            if (live.pendingCheckUntil != null || live.sosActive) lastBusyMs = now
+            // the check alarm follows the live state, so every way a check ends (PIN, SOS button, timeout) silences it
+            val ring = CheckAlarmPlan.shouldRing(live.pendingCheckUntil != null, live.sosActive)
+            checkAlarm?.let { if (ring && !it.ringing) it.start() else if (!ring && it.ringing) it.stop() }
+            if (CheckAlarmPlan.clearAlert(alertPosted, live.pendingCheckUntil != null, live.sosActive)) cancelAlert()
+            val until = live.pendingCheckUntil
+            if (until != null && now >= until) sos("no answer to the safety check (${live.checkReason})")
             if (started) tick()
         }, 250)
     }
 
-    private fun alertUser(title: String, text: String) {
-        val vib = getSystemService(VIBRATOR_SERVICE) as Vibrator
-        vib.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 400, 200, 400, 200, 400), -1))
+    /** Notification (full screen over the lock screen) when the app is not on screen; [vibrate] = one short buzz (the check alarm vibrates by itself). */
+    private fun alertUser(title: String, text: String, vibrate: Boolean = true) {
+        if (vibrate) {
+            val vib = getSystemService(VIBRATOR_SERVICE) as Vibrator
+            vib.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 400, 200, 400, 200, 400), -1))
+        }
         if (AppState.uiVisible) return   // the app shows the alert itself
         val open = PendingIntent.getActivity(this, 2, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE)
         val n = Notification.Builder(this, CH_ALERT).setSmallIcon(R.drawable.ic_stat_shealert)
             .setContentTitle(title).setContentText(text).setCategory(Notification.CATEGORY_ALARM)
             .setFullScreenIntent(open, true).setContentIntent(open).setAutoCancel(true).build()
-        getSystemService(NotificationManager::class.java).notify(2, n)
+        val nm = getSystemService(NotificationManager::class.java)
+        nm.cancel(ALERT_ID)   // always a NEW notification: Android opens the full-screen screen only for a new one, not an update
+        nm.notify(ALERT_ID, n)
+        alertPosted = true
+    }
+
+    private fun cancelAlert() {
+        runCatching { getSystemService(NotificationManager::class.java).cancel(ALERT_ID) }
+        alertPosted = false
     }
 
     private fun hasLocation() = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
@@ -246,6 +283,8 @@ class MonitorService : Service() {
 
     override fun onDestroy() {
         started = false
+        checkAlarm?.stop(); checkAlarm = null
+        if (!AppState.live.value.sosActive) cancelAlert()   // an active SOS keeps its notification
         audio?.stop(); motion?.stop()
         diary?.close(); diary = null
         pocket?.stop(); pocket = null
