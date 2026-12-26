@@ -179,8 +179,12 @@ CANDIDATES: List[Candidate] = [
 STANDARD_22DEC = replace(CURRENT, name="22 Dec app: Standard", motion_check=None)
 FINAL_27DEC = replace(STANDARD_22DEC, name="final app (27 Dec): Standard, sound 0.88 1/4 + 0.82 4/4",
                       strict=Point(0.88, 1, 4), medium=Point(0.82, 4, 4))
-APP_VERSIONS: List[Candidate] = [CURRENT, STANDARD_22DEC, FINAL_27DEC]
-CANDIDATES.append(FINAL_27DEC)
+# v4, 27 Dec 00:15: strict line 0.88 -> 0.92 after the 26-27 Dec evening diary (5 checks -> 2 in 5.37 h; same
+# shout-test result); chosen after seeing that diary, so later days are its clean test.
+FINAL_27DEC_V4 = replace(FINAL_27DEC, name="final app v4 (27 Dec): Standard, sound 0.92 1/4 + 0.82 4/4",
+                         strict=Point(0.92, 1, 4))
+APP_VERSIONS: List[Candidate] = [CURRENT, STANDARD_22DEC, FINAL_27DEC, FINAL_27DEC_V4]
+CANDIDATES += [FINAL_27DEC, FINAL_27DEC_V4]
 
 # Revision point 3: the three systems of the comparison, with the app's own settings
 # (Config.kt AUDIO_STANDARD for sound only, MOTION_STANDARD for motion only, TIERED_STANDARD for Smart).

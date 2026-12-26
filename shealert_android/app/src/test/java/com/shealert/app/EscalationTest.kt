@@ -152,7 +152,7 @@ class EscalationTest {
     fun phoneSoundLinesIgnoreBackgroundSoundButNotASustainedShout() {
         // 22 Dec: background sound (traffic, people) reached 0.77-0.87 for a moment and started 13 checks in 7 h
         val c = Config.TIERED_STANDARD
-        assertEquals(0.88, c.strict.threshold, 0.0); assertEquals(1, c.strict.k)
+        assertEquals(0.92, c.strict.threshold, 0.0); assertEquals(1, c.strict.k)
         assertEquals(0.82, c.medium.threshold, 0.0); assertEquals(4, c.medium.k); assertEquals(4, c.medium.n)
         val f = TieredFusion(c)
         assertTrue((0 until 12).map { f.onAudio(200.0 + 0.5 * it, 0.80) }.all { it == Decision.NONE })   // old medium line

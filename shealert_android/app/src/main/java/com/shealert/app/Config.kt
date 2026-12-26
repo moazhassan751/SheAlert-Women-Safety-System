@@ -25,8 +25,15 @@ object Config {
      * test they still catch all 9 shouted words (hand, table, pocket), 1 of 3 screams (same as before) and no normal
      * talk; they miss 1 more of 20 quiet laptop-played clips (10 vs 11) and of 20 frozen test-fold clips (5 vs 6).
      * Chosen on that one day, so the real rate is checked on new days before it is trusted.
+     *
+     * 27 Dec 00:15: strict line raised from 0.88 to 0.92 (same 1 of 4). On the new 26-27 Dec diary (5.37 h of
+     * ordinary life, not used before) the 0.88 line gave 5 checks (0.93/h), all of them single "strong sign" bursts of
+     * loud voice (name-calling, a laugh with talk, an unknown 2 s sound at night); 0.92 gives 2 (0.37/h), and both
+     * become ordinary 30 s checks. On the 26 Dec shout test it catches the same 9/9 words, 1/3 screams and 10/20
+     * playback clips (frozen-fold playback 4 vs 5 of 20). Chosen after seeing that diary, so the rest of the night of
+     * 27 Dec is the first clean test of it.
      */
-    val PHONE_STRICT = AudioPoint(0.88, 1, 4)
+    val PHONE_STRICT = AudioPoint(0.92, 1, 4)
     val PHONE_MEDIUM = AudioPoint(0.82, 4, 4)
 
     // fusion_val_choices.csv (forest motion model), tiered at the 2/h and 5/h check budgets:
