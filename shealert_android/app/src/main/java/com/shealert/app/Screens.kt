@@ -106,7 +106,7 @@ import androidx.compose.ui.res.painterResource
 import java.util.Calendar
 import java.util.Locale
 
-const val AUDIO_LINE = 0.735f   // medium audio operating point (smoothed p), shown on the graph
+val AUDIO_LINE = Config.TIERED_STANDARD.medium.threshold.toFloat()   // medium sound line (smoothed p), shown on the graph
 const val MOTION_LINE = 0.95f   // motion operating point
 
 // ====================================================================== HOME

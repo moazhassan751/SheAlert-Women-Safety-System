@@ -77,6 +77,19 @@ object Defaults {
  * The "Are you safe?" alarm (22 Dec 2026): every automatic check rings like an alarm clock and vibrates for its whole
  * countdown ([CheckAlarm]), because a single short buzz in a pocket was missed and the SOS went out.
  */
+/**
+ * Made-up scores the demo buttons feed into the real rules (MonitorService.simulate). Derived from [Config], so a
+ * change of the sound lines cannot silently break a demo button: a shout is between the medium and the strict line
+ * for [WINDOWS] windows (more than the medium rule needs), a scream is above the strict line. EscalationTest checks it.
+ */
+object DemoScores {
+    private val c = Config.TIERED_STANDARD
+    val SHOUT = (c.medium.threshold + c.strict.threshold) / 2
+    val SCREAM = (c.strict.threshold + 1.0) / 2
+    const val STRUGGLE = 0.97
+    val WINDOWS = c.medium.n + 1
+}
+
 object CheckAlarmPlan {
     /** Ring while a check waits for an answer; stop when it is answered, when the SOS takes over, or when protection stops. */
     fun shouldRing(checkPending: Boolean, sosActive: Boolean): Boolean = checkPending && !sosActive

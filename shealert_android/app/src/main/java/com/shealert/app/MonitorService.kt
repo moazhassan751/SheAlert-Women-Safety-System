@@ -194,11 +194,12 @@ class MonitorService : Service() {
         AppState.log("DEMO: simulating \"$kind\" (real detections paused for 8 s)")
         fun audioAt(dt: Double, p: Double) = main.postDelayed({ decideAudio(clockS(), p, "audio: distress sound (p = %.2f, simulated)".format(Locale.US, p)) }, (dt * 1000).toLong())
         fun motionAt(dt: Double, p: Double) = main.postDelayed({ decideMotion(clockS(), p, "motion: struggle pattern (p = %.2f, simulated)".format(Locale.US, p)) }, (dt * 1000).toLong())
+        val d = DemoScores
         when (kind) {
-            "scream" -> repeat(4) { audioAt(0.5 * it, 0.93) }                          // strict audio point
-            "shout" -> repeat(4) { audioAt(0.5 * it, 0.76) }                           // medium point only
-            "struggle" -> repeat(3) { motionAt(1.0 * it, 0.97) }                       // motion point only
-            "shout+struggle" -> { repeat(4) { audioAt(0.5 * it, 0.76) }; repeat(3) { motionAt(1.0 + it, 0.97) } }
+            "scream" -> repeat(d.WINDOWS) { audioAt(0.5 * it, d.SCREAM) }               // strict audio point
+            "shout" -> repeat(d.WINDOWS) { audioAt(0.5 * it, d.SHOUT) }                 // medium point only
+            "struggle" -> repeat(3) { motionAt(1.0 * it, d.STRUGGLE) }                  // motion point only
+            "shout+struggle" -> { repeat(d.WINDOWS) { audioAt(0.5 * it, d.SHOUT) }; repeat(3) { motionAt(1.0 + it, d.STRUGGLE) } }
         }
     }
 
