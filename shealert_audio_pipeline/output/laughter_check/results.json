@@ -1,0 +1,41 @@
+{
+  "label": "laughter never seen in training; control = own Distress clips, dev folds 1-4; offline, no phone microphone",
+  "rules": {
+    "final": "strict 0.88 1/4, medium 0.82 4/4",
+    "dec22": "strict 0.8377 1/4, medium 0.7351 3/4"
+  },
+  "groups": {
+    "laughter (ESC-50, gender unknown)": {
+      "clips": 40,
+      "with_voice_pct": 100.0,
+      "rings_final_pct": 0.0,
+      "strong_final_pct": 0.0,
+      "rings_dec22_pct": 0.0,
+      "median_max_p_smooth": 0.288
+    },
+    "laughter (VocalSound, female)": {
+      "clips": 200,
+      "with_voice_pct": 98.0,
+      "rings_final_pct": 0.0,
+      "strong_final_pct": 0.0,
+      "rings_dec22_pct": 0.5,
+      "median_max_p_smooth": 0.254
+    },
+    "laughter (VocalSound, male)": {
+      "clips": 200,
+      "with_voice_pct": 98.5,
+      "rings_final_pct": 0.0,
+      "strong_final_pct": 0.0,
+      "rings_dec22_pct": 0.0,
+      "median_max_p_smooth": 0.248
+    },
+    "own Urdu Distress (control, dev folds)": {
+      "clips": 60,
+      "with_voice_pct": 68.3,
+      "rings_final_pct": 28.3,
+      "strong_final_pct": 25.0,
+      "rings_dec22_pct": 50.0,
+      "median_max_p_smooth": 0.801
+    }
+  }
+}

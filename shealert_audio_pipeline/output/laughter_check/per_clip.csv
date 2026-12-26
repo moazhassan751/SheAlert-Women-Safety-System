@@ -1,0 +1,501 @@
+source,clip,group,voice_windows,max_p_smooth,final_alarm,final_strong,dec22_alarm,dec22_strong
+esc50_laughing,1-1791-A-26.wav,"laughter (ESC-50, gender unknown)",9,0.169,False,False,False,False
+esc50_laughing,1-30039-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.287,False,False,False,False
+esc50_laughing,1-30043-A-26.wav,"laughter (ESC-50, gender unknown)",11,0.1721,False,False,False,False
+esc50_laughing,1-33658-A-26.wav,"laughter (ESC-50, gender unknown)",13,0.5245,False,False,False,False
+esc50_laughing,1-36164-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.2606,False,False,False,False
+esc50_laughing,1-36164-B-26.wav,"laughter (ESC-50, gender unknown)",14,0.3118,False,False,False,False
+esc50_laughing,1-72695-A-26.wav,"laughter (ESC-50, gender unknown)",13,0.168,False,False,False,False
+esc50_laughing,1-73123-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.1312,False,False,False,False
+esc50_laughing,2-109759-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.2398,False,False,False,False
+esc50_laughing,2-109759-B-26.wav,"laughter (ESC-50, gender unknown)",15,0.2402,False,False,False,False
+esc50_laughing,2-60791-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.1889,False,False,False,False
+esc50_laughing,2-60794-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.3597,False,False,False,False
+esc50_laughing,2-60795-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.3727,False,False,False,False
+esc50_laughing,2-62226-A-26.wav,"laughter (ESC-50, gender unknown)",11,0.1341,False,False,False,False
+esc50_laughing,2-79769-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.3381,False,False,False,False
+esc50_laughing,2-79775-A-26.wav,"laughter (ESC-50, gender unknown)",9,0.1477,False,False,False,False
+esc50_laughing,3-107123-A-26.wav,"laughter (ESC-50, gender unknown)",11,0.2542,False,False,False,False
+esc50_laughing,3-110536-A-26.wav,"laughter (ESC-50, gender unknown)",7,0.1391,False,False,False,False
+esc50_laughing,3-118487-A-26.wav,"laughter (ESC-50, gender unknown)",10,0.5131,False,False,False,False
+esc50_laughing,3-119459-A-26.wav,"laughter (ESC-50, gender unknown)",12,0.1306,False,False,False,False
+esc50_laughing,3-126113-A-26.wav,"laughter (ESC-50, gender unknown)",12,0.3669,False,False,False,False
+esc50_laughing,3-132747-A-26.wav,"laughter (ESC-50, gender unknown)",11,0.1578,False,False,False,False
+esc50_laughing,3-152912-A-26.wav,"laughter (ESC-50, gender unknown)",9,0.1986,False,False,False,False
+esc50_laughing,3-152997-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.5023,False,False,False,False
+esc50_laughing,4-132803-A-26.wav,"laughter (ESC-50, gender unknown)",10,0.42,False,False,False,False
+esc50_laughing,4-132810-A-26.wav,"laughter (ESC-50, gender unknown)",10,0.0927,False,False,False,False
+esc50_laughing,4-132816-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.4269,False,False,False,False
+esc50_laughing,4-133674-A-26.wav,"laughter (ESC-50, gender unknown)",13,0.1333,False,False,False,False
+esc50_laughing,4-155670-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.3484,False,False,False,False
+esc50_laughing,4-164243-A-26.wav,"laughter (ESC-50, gender unknown)",13,0.5394,False,False,False,False
+esc50_laughing,4-167571-A-26.wav,"laughter (ESC-50, gender unknown)",9,0.0933,False,False,False,False
+esc50_laughing,4-181599-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.4305,False,False,False,False
+esc50_laughing,5-171118-A-26.wav,"laughter (ESC-50, gender unknown)",10,0.3166,False,False,False,False
+esc50_laughing,5-242932-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.3476,False,False,False,False
+esc50_laughing,5-242932-B-26.wav,"laughter (ESC-50, gender unknown)",15,0.2896,False,False,False,False
+esc50_laughing,5-244526-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.1524,False,False,False,False
+esc50_laughing,5-253534-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.5919,False,False,False,False
+esc50_laughing,5-259514-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.3509,False,False,False,False
+esc50_laughing,5-263775-A-26.wav,"laughter (ESC-50, gender unknown)",15,0.4558,False,False,False,False
+esc50_laughing,5-263775-B-26.wav,"laughter (ESC-50, gender unknown)",15,0.3429,False,False,False,False
+vocalsound_laughter,f1502_0_laughter.wav,"laughter (VocalSound, female)",11,0.2063,False,False,False,False
+vocalsound_laughter,f1453_0_laughter.wav,"laughter (VocalSound, female)",13,0.6007,False,False,False,False
+vocalsound_laughter,f3087_0_laughter.wav,"laughter (VocalSound, female)",15,0.1242,False,False,False,False
+vocalsound_laughter,f0675_0_laughter.wav,"laughter (VocalSound, female)",14,0.4083,False,False,False,False
+vocalsound_laughter,f1064_0_laughter.wav,"laughter (VocalSound, female)",11,0.3038,False,False,False,False
+vocalsound_laughter,f0424_0_laughter.wav,"laughter (VocalSound, female)",10,0.1584,False,False,False,False
+vocalsound_laughter,f1956_2_laughter.wav,"laughter (VocalSound, female)",14,0.4215,False,False,False,False
+vocalsound_laughter,f1378_0_laughter.wav,"laughter (VocalSound, female)",9,0.1123,False,False,False,False
+vocalsound_laughter,f3167_0_laughter.wav,"laughter (VocalSound, female)",13,0.3342,False,False,False,False
+vocalsound_laughter,f1300_0_laughter.wav,"laughter (VocalSound, female)",8,0.2512,False,False,False,False
+vocalsound_laughter,f0925_0_laughter.wav,"laughter (VocalSound, female)",10,0.1361,False,False,False,False
+vocalsound_laughter,f0793_0_laughter.wav,"laughter (VocalSound, female)",9,0.09,False,False,False,False
+vocalsound_laughter,f0149_0_laughter.wav,"laughter (VocalSound, female)",16,0.3027,False,False,False,False
+vocalsound_laughter,f0804_0_laughter.wav,"laughter (VocalSound, female)",9,0.1488,False,False,False,False
+vocalsound_laughter,f2745_0_laughter.wav,"laughter (VocalSound, female)",9,0.418,False,False,False,False
+vocalsound_laughter,f1930_0_laughter.wav,"laughter (VocalSound, female)",7,0.1371,False,False,False,False
+vocalsound_laughter,f2413_0_laughter.wav,"laughter (VocalSound, female)",9,0.2211,False,False,False,False
+vocalsound_laughter,f1945_0_laughter.wav,"laughter (VocalSound, female)",10,0.1615,False,False,False,False
+vocalsound_laughter,f1989_0_laughter.wav,"laughter (VocalSound, female)",9,0.1877,False,False,False,False
+vocalsound_laughter,f0232_0_laughter.wav,"laughter (VocalSound, female)",21,0.618,False,False,False,False
+vocalsound_laughter,f1643_0_laughter.wav,"laughter (VocalSound, female)",11,0.3028,False,False,False,False
+vocalsound_laughter,f0567_0_laughter.wav,"laughter (VocalSound, female)",8,0.2074,False,False,False,False
+vocalsound_laughter,f1252_0_laughter.wav,"laughter (VocalSound, female)",11,0.1334,False,False,False,False
+vocalsound_laughter,f0061_0_laughter.wav,"laughter (VocalSound, female)",17,0.2541,False,False,False,False
+vocalsound_laughter,f2377_0_laughter.wav,"laughter (VocalSound, female)",16,0.3737,False,False,False,False
+vocalsound_laughter,f2535_1_laughter.wav,"laughter (VocalSound, female)",9,0.0853,False,False,False,False
+vocalsound_laughter,f0112_0_laughter.wav,"laughter (VocalSound, female)",7,0.1634,False,False,False,False
+vocalsound_laughter,f2712_0_laughter.wav,"laughter (VocalSound, female)",7,0.0627,False,False,False,False
+vocalsound_laughter,f1752_0_laughter.wav,"laughter (VocalSound, female)",9,0.1631,False,False,False,False
+vocalsound_laughter,f0004_0_laughter.wav,"laughter (VocalSound, female)",11,0.3745,False,False,False,False
+vocalsound_laughter,f1539_0_laughter.wav,"laughter (VocalSound, female)",7,0.3557,False,False,False,False
+vocalsound_laughter,f2055_0_laughter.wav,"laughter (VocalSound, female)",10,0.2828,False,False,False,False
+vocalsound_laughter,f0382_0_laughter.wav,"laughter (VocalSound, female)",15,0.6136,False,False,False,False
+vocalsound_laughter,f0227_0_laughter.wav,"laughter (VocalSound, female)",9,0.2381,False,False,False,False
+vocalsound_laughter,f0378_0_laughter.wav,"laughter (VocalSound, female)",13,0.4416,False,False,False,False
+vocalsound_laughter,f1952_0_laughter.wav,"laughter (VocalSound, female)",0,0.0,False,False,False,False
+vocalsound_laughter,f0570_0_laughter.wav,"laughter (VocalSound, female)",0,0.0,False,False,False,False
+vocalsound_laughter,f2347_0_laughter.wav,"laughter (VocalSound, female)",8,0.3416,False,False,False,False
+vocalsound_laughter,f2054_0_laughter.wav,"laughter (VocalSound, female)",8,0.5748,False,False,False,False
+vocalsound_laughter,f2548_0_laughter.wav,"laughter (VocalSound, female)",10,0.258,False,False,False,False
+vocalsound_laughter,f2711_0_laughter.wav,"laughter (VocalSound, female)",8,0.1275,False,False,False,False
+vocalsound_laughter,f2003_0_laughter.wav,"laughter (VocalSound, female)",9,0.188,False,False,False,False
+vocalsound_laughter,f1844_0_laughter.wav,"laughter (VocalSound, female)",6,0.1163,False,False,False,False
+vocalsound_laughter,f0281_0_laughter.wav,"laughter (VocalSound, female)",10,0.6526,False,False,False,False
+vocalsound_laughter,f1204_0_laughter.wav,"laughter (VocalSound, female)",11,0.6849,False,False,False,False
+vocalsound_laughter,f1840_0_laughter.wav,"laughter (VocalSound, female)",11,0.2049,False,False,False,False
+vocalsound_laughter,f2350_0_laughter.wav,"laughter (VocalSound, female)",13,0.1936,False,False,False,False
+vocalsound_laughter,f2285_0_laughter.wav,"laughter (VocalSound, female)",7,0.2107,False,False,False,False
+vocalsound_laughter,f0816_0_laughter.wav,"laughter (VocalSound, female)",11,0.7184,False,False,False,False
+vocalsound_laughter,f1814_0_laughter.wav,"laughter (VocalSound, female)",21,0.3625,False,False,False,False
+vocalsound_laughter,f2629_0_laughter.wav,"laughter (VocalSound, female)",18,0.2813,False,False,False,False
+vocalsound_laughter,f2286_0_laughter.wav,"laughter (VocalSound, female)",8,0.2446,False,False,False,False
+vocalsound_laughter,f0800_0_laughter.wav,"laughter (VocalSound, female)",9,0.3356,False,False,False,False
+vocalsound_laughter,f2895_0_laughter.wav,"laughter (VocalSound, female)",10,0.29,False,False,False,False
+vocalsound_laughter,f0776_0_laughter.wav,"laughter (VocalSound, female)",14,0.1631,False,False,False,False
+vocalsound_laughter,f0624_0_laughter.wav,"laughter (VocalSound, female)",6,0.2196,False,False,False,False
+vocalsound_laughter,f0444_0_laughter.wav,"laughter (VocalSound, female)",9,0.2563,False,False,False,False
+vocalsound_laughter,f2625_0_laughter.wav,"laughter (VocalSound, female)",10,0.8202,False,False,True,False
+vocalsound_laughter,f2194_0_laughter.wav,"laughter (VocalSound, female)",7,0.1203,False,False,False,False
+vocalsound_laughter,f0458_0_laughter.wav,"laughter (VocalSound, female)",14,0.1719,False,False,False,False
+vocalsound_laughter,f0258_0_laughter.wav,"laughter (VocalSound, female)",9,0.1968,False,False,False,False
+vocalsound_laughter,f1603_0_laughter.wav,"laughter (VocalSound, female)",11,0.1999,False,False,False,False
+vocalsound_laughter,f0324_0_laughter.wav,"laughter (VocalSound, female)",7,0.4027,False,False,False,False
+vocalsound_laughter,f3351_0_laughter.wav,"laughter (VocalSound, female)",9,0.1764,False,False,False,False
+vocalsound_laughter,f0276_0_laughter.wav,"laughter (VocalSound, female)",10,0.3211,False,False,False,False
+vocalsound_laughter,f1755_0_laughter.wav,"laughter (VocalSound, female)",8,0.1168,False,False,False,False
+vocalsound_laughter,f1842_0_laughter.wav,"laughter (VocalSound, female)",11,0.051,False,False,False,False
+vocalsound_laughter,f2564_0_laughter.wav,"laughter (VocalSound, female)",10,0.1105,False,False,False,False
+vocalsound_laughter,f1199_0_laughter.wav,"laughter (VocalSound, female)",9,0.2297,False,False,False,False
+vocalsound_laughter,f1376_0_laughter.wav,"laughter (VocalSound, female)",12,0.1701,False,False,False,False
+vocalsound_laughter,f1198_0_laughter.wav,"laughter (VocalSound, female)",9,0.156,False,False,False,False
+vocalsound_laughter,f2697_0_laughter.wav,"laughter (VocalSound, female)",19,0.6233,False,False,False,False
+vocalsound_laughter,f2336_0_laughter.wav,"laughter (VocalSound, female)",14,0.6899,False,False,False,False
+vocalsound_laughter,f2199_0_laughter.wav,"laughter (VocalSound, female)",9,0.2345,False,False,False,False
+vocalsound_laughter,f2589_0_laughter.wav,"laughter (VocalSound, female)",14,0.2987,False,False,False,False
+vocalsound_laughter,f3039_0_laughter.wav,"laughter (VocalSound, female)",10,0.2179,False,False,False,False
+vocalsound_laughter,f2551_0_laughter.wav,"laughter (VocalSound, female)",0,0.0,False,False,False,False
+vocalsound_laughter,f0964_0_laughter.wav,"laughter (VocalSound, female)",7,0.4375,False,False,False,False
+vocalsound_laughter,f0741_0_laughter.wav,"laughter (VocalSound, female)",12,0.3726,False,False,False,False
+vocalsound_laughter,f1647_0_laughter.wav,"laughter (VocalSound, female)",11,0.4277,False,False,False,False
+vocalsound_laughter,f2206_0_laughter.wav,"laughter (VocalSound, female)",15,0.2161,False,False,False,False
+vocalsound_laughter,f2456_0_laughter.wav,"laughter (VocalSound, female)",8,0.111,False,False,False,False
+vocalsound_laughter,f2770_0_laughter.wav,"laughter (VocalSound, female)",9,0.1577,False,False,False,False
+vocalsound_laughter,f1276_0_laughter.wav,"laughter (VocalSound, female)",7,0.1906,False,False,False,False
+vocalsound_laughter,f1103_0_laughter.wav,"laughter (VocalSound, female)",16,0.4545,False,False,False,False
+vocalsound_laughter,f2494_0_laughter.wav,"laughter (VocalSound, female)",21,0.1924,False,False,False,False
+vocalsound_laughter,f0393_0_laughter.wav,"laughter (VocalSound, female)",16,0.3937,False,False,False,False
+vocalsound_laughter,f2679_0_laughter.wav,"laughter (VocalSound, female)",14,0.5271,False,False,False,False
+vocalsound_laughter,f0109_0_laughter.wav,"laughter (VocalSound, female)",13,0.4978,False,False,False,False
+vocalsound_laughter,f1601_0_laughter.wav,"laughter (VocalSound, female)",7,0.206,False,False,False,False
+vocalsound_laughter,f1319_0_laughter.wav,"laughter (VocalSound, female)",19,0.1717,False,False,False,False
+vocalsound_laughter,f0679_0_laughter.wav,"laughter (VocalSound, female)",12,0.2162,False,False,False,False
+vocalsound_laughter,f1716_0_laughter.wav,"laughter (VocalSound, female)",9,0.1737,False,False,False,False
+vocalsound_laughter,f1100_0_laughter.wav,"laughter (VocalSound, female)",7,0.3673,False,False,False,False
+vocalsound_laughter,f0737_0_laughter.wav,"laughter (VocalSound, female)",7,0.2547,False,False,False,False
+vocalsound_laughter,f2293_1_laughter.wav,"laughter (VocalSound, female)",9,0.2763,False,False,False,False
+vocalsound_laughter,f0315_0_laughter.wav,"laughter (VocalSound, female)",12,0.3777,False,False,False,False
+vocalsound_laughter,f2537_0_laughter.wav,"laughter (VocalSound, female)",12,0.6944,False,False,False,False
+vocalsound_laughter,f0115_0_laughter.wav,"laughter (VocalSound, female)",10,0.6654,False,False,False,False
+vocalsound_laughter,f0066_0_laughter.wav,"laughter (VocalSound, female)",10,0.5919,False,False,False,False
+vocalsound_laughter,f0617_0_laughter.wav,"laughter (VocalSound, female)",7,0.1096,False,False,False,False
+vocalsound_laughter,f0314_0_laughter.wav,"laughter (VocalSound, female)",11,0.3513,False,False,False,False
+vocalsound_laughter,f2436_0_laughter.wav,"laughter (VocalSound, female)",13,0.3408,False,False,False,False
+vocalsound_laughter,f1924_0_laughter.wav,"laughter (VocalSound, female)",12,0.2586,False,False,False,False
+vocalsound_laughter,f0684_0_laughter.wav,"laughter (VocalSound, female)",9,0.1829,False,False,False,False
+vocalsound_laughter,f3005_0_laughter.wav,"laughter (VocalSound, female)",7,0.0783,False,False,False,False
+vocalsound_laughter,f2535_0_laughter.wav,"laughter (VocalSound, female)",9,0.138,False,False,False,False
+vocalsound_laughter,f0953_0_laughter.wav,"laughter (VocalSound, female)",21,0.5477,False,False,False,False
+vocalsound_laughter,f2195_0_laughter.wav,"laughter (VocalSound, female)",15,0.0969,False,False,False,False
+vocalsound_laughter,f0295_0_laughter.wav,"laughter (VocalSound, female)",11,0.1611,False,False,False,False
+vocalsound_laughter,f1174_0_laughter.wav,"laughter (VocalSound, female)",16,0.4964,False,False,False,False
+vocalsound_laughter,f2155_0_laughter.wav,"laughter (VocalSound, female)",8,0.1692,False,False,False,False
+vocalsound_laughter,f1224_0_laughter.wav,"laughter (VocalSound, female)",12,0.1819,False,False,False,False
+vocalsound_laughter,f0723_0_laughter.wav,"laughter (VocalSound, female)",10,0.1542,False,False,False,False
+vocalsound_laughter,f2916_0_laughter.wav,"laughter (VocalSound, female)",7,0.1206,False,False,False,False
+vocalsound_laughter,f1939_1_laughter.wav,"laughter (VocalSound, female)",16,0.5301,False,False,False,False
+vocalsound_laughter,f2173_0_laughter.wav,"laughter (VocalSound, female)",10,0.3227,False,False,False,False
+vocalsound_laughter,f0423_0_laughter.wav,"laughter (VocalSound, female)",18,0.3273,False,False,False,False
+vocalsound_laughter,f0747_0_laughter.wav,"laughter (VocalSound, female)",11,0.4251,False,False,False,False
+vocalsound_laughter,f0944_0_laughter.wav,"laughter (VocalSound, female)",19,0.2094,False,False,False,False
+vocalsound_laughter,f1995_0_laughter.wav,"laughter (VocalSound, female)",10,0.1449,False,False,False,False
+vocalsound_laughter,f1003_0_laughter.wav,"laughter (VocalSound, female)",7,0.4296,False,False,False,False
+vocalsound_laughter,f0597_3_laughter.wav,"laughter (VocalSound, female)",13,0.2029,False,False,False,False
+vocalsound_laughter,f0200_0_laughter.wav,"laughter (VocalSound, female)",15,0.1996,False,False,False,False
+vocalsound_laughter,f1110_0_laughter.wav,"laughter (VocalSound, female)",8,0.2522,False,False,False,False
+vocalsound_laughter,f1301_0_laughter.wav,"laughter (VocalSound, female)",18,0.5605,False,False,False,False
+vocalsound_laughter,f1309_0_laughter.wav,"laughter (VocalSound, female)",7,0.3095,False,False,False,False
+vocalsound_laughter,f0151_0_laughter.wav,"laughter (VocalSound, female)",8,0.3414,False,False,False,False
+vocalsound_laughter,f3296_0_laughter.wav,"laughter (VocalSound, female)",10,0.5053,False,False,False,False
+vocalsound_laughter,f2012_0_laughter.wav,"laughter (VocalSound, female)",12,0.2419,False,False,False,False
+vocalsound_laughter,f2805_0_laughter.wav,"laughter (VocalSound, female)",8,0.0826,False,False,False,False
+vocalsound_laughter,f1009_0_laughter.wav,"laughter (VocalSound, female)",7,0.1743,False,False,False,False
+vocalsound_laughter,f2170_0_laughter.wav,"laughter (VocalSound, female)",11,0.2712,False,False,False,False
+vocalsound_laughter,f1236_0_laughter.wav,"laughter (VocalSound, female)",12,0.2217,False,False,False,False
+vocalsound_laughter,f2213_0_laughter.wav,"laughter (VocalSound, female)",8,0.5054,False,False,False,False
+vocalsound_laughter,f0152_0_laughter.wav,"laughter (VocalSound, female)",7,0.2403,False,False,False,False
+vocalsound_laughter,f0081_0_laughter.wav,"laughter (VocalSound, female)",9,0.7458,False,False,False,False
+vocalsound_laughter,f3231_0_laughter.wav,"laughter (VocalSound, female)",15,0.4511,False,False,False,False
+vocalsound_laughter,f0782_0_laughter.wav,"laughter (VocalSound, female)",15,0.2328,False,False,False,False
+vocalsound_laughter,f2042_0_laughter.wav,"laughter (VocalSound, female)",9,0.1839,False,False,False,False
+vocalsound_laughter,f1485_0_laughter.wav,"laughter (VocalSound, female)",13,0.2732,False,False,False,False
+vocalsound_laughter,f1939_0_laughter.wav,"laughter (VocalSound, female)",15,0.6057,False,False,False,False
+vocalsound_laughter,f0525_0_laughter.wav,"laughter (VocalSound, female)",9,0.1649,False,False,False,False
+vocalsound_laughter,f1945_1_laughter.wav,"laughter (VocalSound, female)",11,0.2876,False,False,False,False
+vocalsound_laughter,f2676_0_laughter.wav,"laughter (VocalSound, female)",13,0.438,False,False,False,False
+vocalsound_laughter,f0908_0_laughter.wav,"laughter (VocalSound, female)",15,0.4201,False,False,False,False
+vocalsound_laughter,f0415_0_laughter.wav,"laughter (VocalSound, female)",11,0.1827,False,False,False,False
+vocalsound_laughter,f1349_1_laughter.wav,"laughter (VocalSound, female)",12,0.4736,False,False,False,False
+vocalsound_laughter,f0974_0_laughter.wav,"laughter (VocalSound, female)",11,0.2357,False,False,False,False
+vocalsound_laughter,f0118_0_laughter.wav,"laughter (VocalSound, female)",12,0.1746,False,False,False,False
+vocalsound_laughter,f3024_0_laughter.wav,"laughter (VocalSound, female)",18,0.1814,False,False,False,False
+vocalsound_laughter,f3097_0_laughter.wav,"laughter (VocalSound, female)",11,0.5025,False,False,False,False
+vocalsound_laughter,f2355_0_laughter.wav,"laughter (VocalSound, female)",16,0.653,False,False,False,False
+vocalsound_laughter,f1451_0_laughter.wav,"laughter (VocalSound, female)",14,0.1282,False,False,False,False
+vocalsound_laughter,f1516_0_laughter.wav,"laughter (VocalSound, female)",11,0.5027,False,False,False,False
+vocalsound_laughter,f1868_0_laughter.wav,"laughter (VocalSound, female)",15,0.6259,False,False,False,False
+vocalsound_laughter,f1165_0_laughter.wav,"laughter (VocalSound, female)",12,0.6126,False,False,False,False
+vocalsound_laughter,f0088_0_laughter.wav,"laughter (VocalSound, female)",16,0.5928,False,False,False,False
+vocalsound_laughter,f0597_2_laughter.wav,"laughter (VocalSound, female)",13,0.1437,False,False,False,False
+vocalsound_laughter,f1700_0_laughter.wav,"laughter (VocalSound, female)",9,0.588,False,False,False,False
+vocalsound_laughter,f2298_0_laughter.wav,"laughter (VocalSound, female)",0,0.0,False,False,False,False
+vocalsound_laughter,f2443_0_laughter.wav,"laughter (VocalSound, female)",15,0.3058,False,False,False,False
+vocalsound_laughter,f2738_1_laughter.wav,"laughter (VocalSound, female)",12,0.1525,False,False,False,False
+vocalsound_laughter,f2659_0_laughter.wav,"laughter (VocalSound, female)",16,0.2973,False,False,False,False
+vocalsound_laughter,f3241_0_laughter.wav,"laughter (VocalSound, female)",8,0.2001,False,False,False,False
+vocalsound_laughter,f1591_0_laughter.wav,"laughter (VocalSound, female)",11,0.4184,False,False,False,False
+vocalsound_laughter,f2614_0_laughter.wav,"laughter (VocalSound, female)",13,0.2826,False,False,False,False
+vocalsound_laughter,f1847_0_laughter.wav,"laughter (VocalSound, female)",9,0.1619,False,False,False,False
+vocalsound_laughter,f2115_0_laughter.wav,"laughter (VocalSound, female)",12,0.2013,False,False,False,False
+vocalsound_laughter,f2482_0_laughter.wav,"laughter (VocalSound, female)",7,0.4766,False,False,False,False
+vocalsound_laughter,f1414_0_laughter.wav,"laughter (VocalSound, female)",11,0.1788,False,False,False,False
+vocalsound_laughter,f2956_0_laughter.wav,"laughter (VocalSound, female)",15,0.1834,False,False,False,False
+vocalsound_laughter,f1254_0_laughter.wav,"laughter (VocalSound, female)",11,0.4536,False,False,False,False
+vocalsound_laughter,f1094_0_laughter.wav,"laughter (VocalSound, female)",10,0.3891,False,False,False,False
+vocalsound_laughter,f1177_0_laughter.wav,"laughter (VocalSound, female)",9,0.3224,False,False,False,False
+vocalsound_laughter,f3353_0_laughter.wav,"laughter (VocalSound, female)",8,0.2794,False,False,False,False
+vocalsound_laughter,f1586_0_laughter.wav,"laughter (VocalSound, female)",18,0.7148,False,False,False,False
+vocalsound_laughter,f0922_0_laughter.wav,"laughter (VocalSound, female)",9,0.1819,False,False,False,False
+vocalsound_laughter,f0581_1_laughter.wav,"laughter (VocalSound, female)",11,0.2863,False,False,False,False
+vocalsound_laughter,f1375_0_laughter.wav,"laughter (VocalSound, female)",10,0.1146,False,False,False,False
+vocalsound_laughter,f0811_0_laughter.wav,"laughter (VocalSound, female)",13,0.7156,False,False,False,False
+vocalsound_laughter,f2478_0_laughter.wav,"laughter (VocalSound, female)",12,0.1441,False,False,False,False
+vocalsound_laughter,f2383_0_laughter.wav,"laughter (VocalSound, female)",11,0.4694,False,False,False,False
+vocalsound_laughter,f0588_0_laughter.wav,"laughter (VocalSound, female)",7,0.2448,False,False,False,False
+vocalsound_laughter,f2822_0_laughter.wav,"laughter (VocalSound, female)",11,0.4611,False,False,False,False
+vocalsound_laughter,f2728_0_laughter.wav,"laughter (VocalSound, female)",8,0.1126,False,False,False,False
+vocalsound_laughter,f0746_0_laughter.wav,"laughter (VocalSound, female)",9,0.1994,False,False,False,False
+vocalsound_laughter,f1652_0_laughter.wav,"laughter (VocalSound, female)",10,0.4364,False,False,False,False
+vocalsound_laughter,f3235_0_laughter.wav,"laughter (VocalSound, female)",8,0.1537,False,False,False,False
+vocalsound_laughter,f1335_0_laughter.wav,"laughter (VocalSound, female)",13,0.7373,False,False,False,False
+vocalsound_laughter,f2011_0_laughter.wav,"laughter (VocalSound, female)",10,0.152,False,False,False,False
+vocalsound_laughter,f2145_0_laughter.wav,"laughter (VocalSound, female)",10,0.3232,False,False,False,False
+vocalsound_laughter,f0546_0_laughter.wav,"laughter (VocalSound, female)",11,0.2133,False,False,False,False
+vocalsound_laughter,f0757_0_laughter.wav,"laughter (VocalSound, female)",14,0.4901,False,False,False,False
+vocalsound_laughter,f1008_0_laughter.wav,"laughter (VocalSound, female)",13,0.3622,False,False,False,False
+vocalsound_laughter,f1398_0_laughter.wav,"laughter (VocalSound, female)",9,0.2497,False,False,False,False
+vocalsound_laughter,f0259_0_laughter.wav,"laughter (VocalSound, female)",7,0.5798,False,False,False,False
+vocalsound_laughter,f1825_0_laughter.wav,"laughter (VocalSound, female)",12,0.293,False,False,False,False
+vocalsound_laughter,f0856_0_laughter.wav,"laughter (VocalSound, female)",16,0.7667,False,False,False,False
+vocalsound_laughter,f3287_0_laughter.wav,"laughter (VocalSound, female)",7,0.276,False,False,False,False
+vocalsound_laughter,m3134_0_laughter.wav,"laughter (VocalSound, male)",18,0.2693,False,False,False,False
+vocalsound_laughter,m2203_0_laughter.wav,"laughter (VocalSound, male)",18,0.2955,False,False,False,False
+vocalsound_laughter,m2555_0_laughter.wav,"laughter (VocalSound, male)",7,0.2122,False,False,False,False
+vocalsound_laughter,m0896_0_laughter.wav,"laughter (VocalSound, male)",10,0.2601,False,False,False,False
+vocalsound_laughter,m0497_0_laughter.wav,"laughter (VocalSound, male)",11,0.3506,False,False,False,False
+vocalsound_laughter,m2163_0_laughter.wav,"laughter (VocalSound, male)",10,0.1187,False,False,False,False
+vocalsound_laughter,m1564_0_laughter.wav,"laughter (VocalSound, male)",10,0.1793,False,False,False,False
+vocalsound_laughter,m1589_0_laughter.wav,"laughter (VocalSound, male)",23,0.3146,False,False,False,False
+vocalsound_laughter,m1579_0_laughter.wav,"laughter (VocalSound, male)",12,0.3328,False,False,False,False
+vocalsound_laughter,m3259_0_laughter.wav,"laughter (VocalSound, male)",14,0.244,False,False,False,False
+vocalsound_laughter,m0002_0_laughter.wav,"laughter (VocalSound, male)",9,0.2079,False,False,False,False
+vocalsound_laughter,m0564_0_laughter.wav,"laughter (VocalSound, male)",10,0.1926,False,False,False,False
+vocalsound_laughter,m0573_2_laughter.wav,"laughter (VocalSound, male)",9,0.4915,False,False,False,False
+vocalsound_laughter,m2389_0_laughter.wav,"laughter (VocalSound, male)",8,0.3943,False,False,False,False
+vocalsound_laughter,m0014_0_laughter.wav,"laughter (VocalSound, male)",14,0.2265,False,False,False,False
+vocalsound_laughter,m1834_0_laughter.wav,"laughter (VocalSound, male)",11,0.2845,False,False,False,False
+vocalsound_laughter,m1222_0_laughter.wav,"laughter (VocalSound, male)",20,0.4079,False,False,False,False
+vocalsound_laughter,m2998_0_laughter.wav,"laughter (VocalSound, male)",12,0.1141,False,False,False,False
+vocalsound_laughter,m0771_0_laughter.wav,"laughter (VocalSound, male)",14,0.2483,False,False,False,False
+vocalsound_laughter,m3165_0_laughter.wav,"laughter (VocalSound, male)",12,0.4123,False,False,False,False
+vocalsound_laughter,m1039_0_laughter.wav,"laughter (VocalSound, male)",14,0.4482,False,False,False,False
+vocalsound_laughter,m0345_0_laughter.wav,"laughter (VocalSound, male)",7,0.2386,False,False,False,False
+vocalsound_laughter,m2591_0_laughter.wav,"laughter (VocalSound, male)",12,0.3008,False,False,False,False
+vocalsound_laughter,m0402_0_laughter.wav,"laughter (VocalSound, male)",15,0.2435,False,False,False,False
+vocalsound_laughter,m2762_0_laughter.wav,"laughter (VocalSound, male)",11,0.3102,False,False,False,False
+vocalsound_laughter,m1551_0_laughter.wav,"laughter (VocalSound, male)",12,0.1848,False,False,False,False
+vocalsound_laughter,m2841_0_laughter.wav,"laughter (VocalSound, male)",10,0.5799,False,False,False,False
+vocalsound_laughter,m0682_0_laughter.wav,"laughter (VocalSound, male)",16,0.1406,False,False,False,False
+vocalsound_laughter,m2190_0_laughter.wav,"laughter (VocalSound, male)",10,0.4282,False,False,False,False
+vocalsound_laughter,m2704_0_laughter.wav,"laughter (VocalSound, male)",12,0.4871,False,False,False,False
+vocalsound_laughter,m1112_0_laughter.wav,"laughter (VocalSound, male)",13,0.1976,False,False,False,False
+vocalsound_laughter,m0323_0_laughter.wav,"laughter (VocalSound, male)",8,0.3327,False,False,False,False
+vocalsound_laughter,m0507_0_laughter.wav,"laughter (VocalSound, male)",13,0.161,False,False,False,False
+vocalsound_laughter,m2315_0_laughter.wav,"laughter (VocalSound, male)",12,0.2594,False,False,False,False
+vocalsound_laughter,m0696_0_laughter.wav,"laughter (VocalSound, male)",12,0.2028,False,False,False,False
+vocalsound_laughter,m0722_0_laughter.wav,"laughter (VocalSound, male)",17,0.698,False,False,False,False
+vocalsound_laughter,m1901_0_laughter.wav,"laughter (VocalSound, male)",9,0.2579,False,False,False,False
+vocalsound_laughter,m1477_0_laughter.wav,"laughter (VocalSound, male)",8,0.1346,False,False,False,False
+vocalsound_laughter,m2174_0_laughter.wav,"laughter (VocalSound, male)",16,0.4251,False,False,False,False
+vocalsound_laughter,m0527_0_laughter.wav,"laughter (VocalSound, male)",7,0.2802,False,False,False,False
+vocalsound_laughter,m3325_0_laughter.wav,"laughter (VocalSound, male)",7,0.1633,False,False,False,False
+vocalsound_laughter,m2954_0_laughter.wav,"laughter (VocalSound, male)",15,0.1999,False,False,False,False
+vocalsound_laughter,m3089_0_laughter.wav,"laughter (VocalSound, male)",9,0.2809,False,False,False,False
+vocalsound_laughter,m1808_0_laughter.wav,"laughter (VocalSound, male)",25,0.5169,False,False,False,False
+vocalsound_laughter,m3192_0_laughter.wav,"laughter (VocalSound, male)",10,0.1466,False,False,False,False
+vocalsound_laughter,m3267_0_laughter.wav,"laughter (VocalSound, male)",17,0.5835,False,False,False,False
+vocalsound_laughter,m1663_0_laughter.wav,"laughter (VocalSound, male)",21,0.205,False,False,False,False
+vocalsound_laughter,m2135_0_laughter.wav,"laughter (VocalSound, male)",9,0.2965,False,False,False,False
+vocalsound_laughter,m1503_0_laughter.wav,"laughter (VocalSound, male)",7,0.2575,False,False,False,False
+vocalsound_laughter,m0582_5_laughter.wav,"laughter (VocalSound, male)",8,0.2686,False,False,False,False
+vocalsound_laughter,m0187_0_laughter.wav,"laughter (VocalSound, male)",9,0.1378,False,False,False,False
+vocalsound_laughter,m0130_0_laughter.wav,"laughter (VocalSound, male)",11,0.1999,False,False,False,False
+vocalsound_laughter,m0612_0_laughter.wav,"laughter (VocalSound, male)",17,0.2243,False,False,False,False
+vocalsound_laughter,m3201_0_laughter.wav,"laughter (VocalSound, male)",9,0.2811,False,False,False,False
+vocalsound_laughter,m0582_2_laughter.wav,"laughter (VocalSound, male)",7,0.2796,False,False,False,False
+vocalsound_laughter,m0399_0_laughter.wav,"laughter (VocalSound, male)",8,0.1743,False,False,False,False
+vocalsound_laughter,m2667_0_laughter.wav,"laughter (VocalSound, male)",8,0.4629,False,False,False,False
+vocalsound_laughter,m0113_0_laughter.wav,"laughter (VocalSound, male)",7,0.1157,False,False,False,False
+vocalsound_laughter,m0042_0_laughter.wav,"laughter (VocalSound, male)",8,0.135,False,False,False,False
+vocalsound_laughter,m0192_0_laughter.wav,"laughter (VocalSound, male)",7,0.07,False,False,False,False
+vocalsound_laughter,m1487_0_laughter.wav,"laughter (VocalSound, male)",16,0.1714,False,False,False,False
+vocalsound_laughter,m2220_0_laughter.wav,"laughter (VocalSound, male)",10,0.3569,False,False,False,False
+vocalsound_laughter,m2294_0_laughter.wav,"laughter (VocalSound, male)",13,0.3756,False,False,False,False
+vocalsound_laughter,m1345_0_laughter.wav,"laughter (VocalSound, male)",12,0.0761,False,False,False,False
+vocalsound_laughter,m0846_0_laughter.wav,"laughter (VocalSound, male)",10,0.374,False,False,False,False
+vocalsound_laughter,m2722_0_laughter.wav,"laughter (VocalSound, male)",9,0.1525,False,False,False,False
+vocalsound_laughter,m2920_0_laughter.wav,"laughter (VocalSound, male)",8,0.1035,False,False,False,False
+vocalsound_laughter,m1737_0_laughter.wav,"laughter (VocalSound, male)",8,0.2465,False,False,False,False
+vocalsound_laughter,m0817_0_laughter.wav,"laughter (VocalSound, male)",8,0.1057,False,False,False,False
+vocalsound_laughter,m0712_0_laughter.wav,"laughter (VocalSound, male)",17,0.2987,False,False,False,False
+vocalsound_laughter,m0985_0_laughter.wav,"laughter (VocalSound, male)",22,0.3962,False,False,False,False
+vocalsound_laughter,m1237_0_laughter.wav,"laughter (VocalSound, male)",8,0.2157,False,False,False,False
+vocalsound_laughter,m2838_0_laughter.wav,"laughter (VocalSound, male)",13,0.338,False,False,False,False
+vocalsound_laughter,m1364_0_laughter.wav,"laughter (VocalSound, male)",13,0.2808,False,False,False,False
+vocalsound_laughter,m2403_0_laughter.wav,"laughter (VocalSound, male)",14,0.6482,False,False,False,False
+vocalsound_laughter,m0318_0_laughter.wav,"laughter (VocalSound, male)",9,0.1964,False,False,False,False
+vocalsound_laughter,m1102_0_laughter.wav,"laughter (VocalSound, male)",13,0.1725,False,False,False,False
+vocalsound_laughter,m0895_0_laughter.wav,"laughter (VocalSound, male)",14,0.483,False,False,False,False
+vocalsound_laughter,m0308_0_laughter.wav,"laughter (VocalSound, male)",15,0.3384,False,False,False,False
+vocalsound_laughter,m0493_0_laughter.wav,"laughter (VocalSound, male)",8,0.1752,False,False,False,False
+vocalsound_laughter,m2402_0_laughter.wav,"laughter (VocalSound, male)",13,0.2586,False,False,False,False
+vocalsound_laughter,m2970_0_laughter.wav,"laughter (VocalSound, male)",14,0.1471,False,False,False,False
+vocalsound_laughter,m2824_0_laughter.wav,"laughter (VocalSound, male)",11,0.3937,False,False,False,False
+vocalsound_laughter,m0129_0_laughter.wav,"laughter (VocalSound, male)",9,0.249,False,False,False,False
+vocalsound_laughter,m2123_0_laughter.wav,"laughter (VocalSound, male)",12,0.1975,False,False,False,False
+vocalsound_laughter,m2891_0_laughter.wav,"laughter (VocalSound, male)",14,0.237,False,False,False,False
+vocalsound_laughter,m0156_0_laughter.wav,"laughter (VocalSound, male)",13,0.1808,False,False,False,False
+vocalsound_laughter,m0398_0_laughter.wav,"laughter (VocalSound, male)",7,0.2375,False,False,False,False
+vocalsound_laughter,m1729_0_laughter.wav,"laughter (VocalSound, male)",6,0.2668,False,False,False,False
+vocalsound_laughter,m0731_0_laughter.wav,"laughter (VocalSound, male)",14,0.2723,False,False,False,False
+vocalsound_laughter,m0248_0_laughter.wav,"laughter (VocalSound, male)",8,0.1609,False,False,False,False
+vocalsound_laughter,m2053_0_laughter.wav,"laughter (VocalSound, male)",13,0.1894,False,False,False,False
+vocalsound_laughter,m0693_0_laughter.wav,"laughter (VocalSound, male)",12,0.329,False,False,False,False
+vocalsound_laughter,m2091_0_laughter.wav,"laughter (VocalSound, male)",17,0.4612,False,False,False,False
+vocalsound_laughter,m0947_0_laughter.wav,"laughter (VocalSound, male)",12,0.4468,False,False,False,False
+vocalsound_laughter,m1707_0_laughter.wav,"laughter (VocalSound, male)",12,0.4743,False,False,False,False
+vocalsound_laughter,m2278_0_laughter.wav,"laughter (VocalSound, male)",6,0.2589,False,False,False,False
+vocalsound_laughter,m3066_0_laughter.wav,"laughter (VocalSound, male)",8,0.1811,False,False,False,False
+vocalsound_laughter,m2529_0_laughter.wav,"laughter (VocalSound, male)",17,0.5173,False,False,False,False
+vocalsound_laughter,m0289_0_laughter.wav,"laughter (VocalSound, male)",7,0.1174,False,False,False,False
+vocalsound_laughter,m1461_0_laughter.wav,"laughter (VocalSound, male)",12,0.2522,False,False,False,False
+vocalsound_laughter,m0670_0_laughter.wav,"laughter (VocalSound, male)",8,0.2021,False,False,False,False
+vocalsound_laughter,m0312_0_laughter.wav,"laughter (VocalSound, male)",8,0.4527,False,False,False,False
+vocalsound_laughter,m0561_0_laughter.wav,"laughter (VocalSound, male)",6,0.6532,False,False,False,False
+vocalsound_laughter,m2064_0_laughter.wav,"laughter (VocalSound, male)",7,0.2482,False,False,False,False
+vocalsound_laughter,m0694_0_laughter.wav,"laughter (VocalSound, male)",8,0.1883,False,False,False,False
+vocalsound_laughter,m2241_0_laughter.wav,"laughter (VocalSound, male)",9,0.6873,False,False,False,False
+vocalsound_laughter,m1058_0_laughter.wav,"laughter (VocalSound, male)",17,0.1803,False,False,False,False
+vocalsound_laughter,m3110_0_laughter.wav,"laughter (VocalSound, male)",22,0.4019,False,False,False,False
+vocalsound_laughter,m3009_0_laughter.wav,"laughter (VocalSound, male)",13,0.2575,False,False,False,False
+vocalsound_laughter,m2312_0_laughter.wav,"laughter (VocalSound, male)",17,0.3586,False,False,False,False
+vocalsound_laughter,m2046_0_laughter.wav,"laughter (VocalSound, male)",9,0.3711,False,False,False,False
+vocalsound_laughter,m0071_0_laughter.wav,"laughter (VocalSound, male)",8,0.1496,False,False,False,False
+vocalsound_laughter,m2010_0_laughter.wav,"laughter (VocalSound, male)",0,0.0,False,False,False,False
+vocalsound_laughter,m2873_0_laughter.wav,"laughter (VocalSound, male)",11,0.1115,False,False,False,False
+vocalsound_laughter,m0730_0_laughter.wav,"laughter (VocalSound, male)",7,0.2417,False,False,False,False
+vocalsound_laughter,m0486_0_laughter.wav,"laughter (VocalSound, male)",8,0.1539,False,False,False,False
+vocalsound_laughter,m2782_0_laughter.wav,"laughter (VocalSound, male)",15,0.2237,False,False,False,False
+vocalsound_laughter,m0432_0_laughter.wav,"laughter (VocalSound, male)",14,0.1471,False,False,False,False
+vocalsound_laughter,m1889_0_laughter.wav,"laughter (VocalSound, male)",8,0.1706,False,False,False,False
+vocalsound_laughter,m0082_0_laughter.wav,"laughter (VocalSound, male)",12,0.5733,False,False,False,False
+vocalsound_laughter,m0160_0_laughter.wav,"laughter (VocalSound, male)",18,0.2165,False,False,False,False
+vocalsound_laughter,m2016_0_laughter.wav,"laughter (VocalSound, male)",7,0.151,False,False,False,False
+vocalsound_laughter,m2121_0_laughter.wav,"laughter (VocalSound, male)",10,0.4508,False,False,False,False
+vocalsound_laughter,m0036_0_laughter.wav,"laughter (VocalSound, male)",6,0.1702,False,False,False,False
+vocalsound_laughter,m3211_0_laughter.wav,"laughter (VocalSound, male)",7,0.1693,False,False,False,False
+vocalsound_laughter,m1178_0_laughter.wav,"laughter (VocalSound, male)",9,0.2895,False,False,False,False
+vocalsound_laughter,m1351_0_laughter.wav,"laughter (VocalSound, male)",11,0.1619,False,False,False,False
+vocalsound_laughter,m0180_0_laughter.wav,"laughter (VocalSound, male)",7,0.135,False,False,False,False
+vocalsound_laughter,m0611_0_laughter.wav,"laughter (VocalSound, male)",11,0.4489,False,False,False,False
+vocalsound_laughter,m2149_0_laughter.wav,"laughter (VocalSound, male)",7,0.2093,False,False,False,False
+vocalsound_laughter,m2343_0_laughter.wav,"laughter (VocalSound, male)",10,0.3048,False,False,False,False
+vocalsound_laughter,m2418_0_laughter.wav,"laughter (VocalSound, male)",15,0.5816,False,False,False,False
+vocalsound_laughter,m2202_0_laughter.wav,"laughter (VocalSound, male)",14,0.3434,False,False,False,False
+vocalsound_laughter,m1758_0_laughter.wav,"laughter (VocalSound, male)",8,0.3277,False,False,False,False
+vocalsound_laughter,m1677_0_laughter.wav,"laughter (VocalSound, male)",11,0.2033,False,False,False,False
+vocalsound_laughter,m0446_0_laughter.wav,"laughter (VocalSound, male)",10,0.3917,False,False,False,False
+vocalsound_laughter,m1749_0_laughter.wav,"laughter (VocalSound, male)",11,0.3823,False,False,False,False
+vocalsound_laughter,m0744_0_laughter.wav,"laughter (VocalSound, male)",8,0.2152,False,False,False,False
+vocalsound_laughter,m2238_0_laughter.wav,"laughter (VocalSound, male)",12,0.3972,False,False,False,False
+vocalsound_laughter,m1271_0_laughter.wav,"laughter (VocalSound, male)",14,0.2928,False,False,False,False
+vocalsound_laughter,m0709_0_laughter.wav,"laughter (VocalSound, male)",9,0.1377,False,False,False,False
+vocalsound_laughter,m1766_0_laughter.wav,"laughter (VocalSound, male)",12,0.3537,False,False,False,False
+vocalsound_laughter,m0084_0_laughter.wav,"laughter (VocalSound, male)",9,0.2135,False,False,False,False
+vocalsound_laughter,m2346_0_laughter.wav,"laughter (VocalSound, male)",10,0.1637,False,False,False,False
+vocalsound_laughter,m0452_0_laughter.wav,"laughter (VocalSound, male)",14,0.2519,False,False,False,False
+vocalsound_laughter,m3272_0_laughter.wav,"laughter (VocalSound, male)",8,0.4643,False,False,False,False
+vocalsound_laughter,m0467_0_laughter.wav,"laughter (VocalSound, male)",8,0.1456,False,False,False,False
+vocalsound_laughter,m2919_0_laughter.wav,"laughter (VocalSound, male)",9,0.2177,False,False,False,False
+vocalsound_laughter,m0531_0_laughter.wav,"laughter (VocalSound, male)",8,0.1077,False,False,False,False
+vocalsound_laughter,m3071_0_laughter.wav,"laughter (VocalSound, male)",9,0.4587,False,False,False,False
+vocalsound_laughter,m1678_0_laughter.wav,"laughter (VocalSound, male)",12,0.3688,False,False,False,False
+vocalsound_laughter,m2693_0_laughter.wav,"laughter (VocalSound, male)",7,0.3044,False,False,False,False
+vocalsound_laughter,m2887_0_laughter.wav,"laughter (VocalSound, male)",10,0.1653,False,False,False,False
+vocalsound_laughter,m0960_0_laughter.wav,"laughter (VocalSound, male)",10,0.5765,False,False,False,False
+vocalsound_laughter,m1584_0_laughter.wav,"laughter (VocalSound, male)",9,0.2304,False,False,False,False
+vocalsound_laughter,m3157_0_laughter.wav,"laughter (VocalSound, male)",18,0.1529,False,False,False,False
+vocalsound_laughter,m0049_0_laughter.wav,"laughter (VocalSound, male)",8,0.2062,False,False,False,False
+vocalsound_laughter,m0439_0_laughter.wav,"laughter (VocalSound, male)",15,0.1371,False,False,False,False
+vocalsound_laughter,m0845_0_laughter.wav,"laughter (VocalSound, male)",12,0.4931,False,False,False,False
+vocalsound_laughter,m3057_0_laughter.wav,"laughter (VocalSound, male)",8,0.1227,False,False,False,False
+vocalsound_laughter,m1418_0_laughter.wav,"laughter (VocalSound, male)",9,0.2043,False,False,False,False
+vocalsound_laughter,m0321_0_laughter.wav,"laughter (VocalSound, male)",13,0.5338,False,False,False,False
+vocalsound_laughter,m0560_3_laughter.wav,"laughter (VocalSound, male)",14,0.2596,False,False,False,False
+vocalsound_laughter,m0048_0_laughter.wav,"laughter (VocalSound, male)",11,0.3612,False,False,False,False
+vocalsound_laughter,m2877_0_laughter.wav,"laughter (VocalSound, male)",9,0.1964,False,False,False,False
+vocalsound_laughter,m1277_0_laughter.wav,"laughter (VocalSound, male)",13,0.151,False,False,False,False
+vocalsound_laughter,m0760_0_laughter.wav,"laughter (VocalSound, male)",9,0.2504,False,False,False,False
+vocalsound_laughter,m2484_0_laughter.wav,"laughter (VocalSound, male)",15,0.1304,False,False,False,False
+vocalsound_laughter,m0189_0_laughter.wav,"laughter (VocalSound, male)",12,0.3551,False,False,False,False
+vocalsound_laughter,m2869_0_laughter.wav,"laughter (VocalSound, male)",9,0.0876,False,False,False,False
+vocalsound_laughter,m3021_0_laughter.wav,"laughter (VocalSound, male)",17,0.2991,False,False,False,False
+vocalsound_laughter,m1610_0_laughter.wav,"laughter (VocalSound, male)",7,0.1504,False,False,False,False
+vocalsound_laughter,m1269_0_laughter.wav,"laughter (VocalSound, male)",12,0.1603,False,False,False,False
+vocalsound_laughter,m0083_0_laughter.wav,"laughter (VocalSound, male)",10,0.1313,False,False,False,False
+vocalsound_laughter,m1411_0_laughter.wav,"laughter (VocalSound, male)",10,0.3505,False,False,False,False
+vocalsound_laughter,m1914_0_laughter.wav,"laughter (VocalSound, male)",9,0.2679,False,False,False,False
+vocalsound_laughter,m2538_0_laughter.wav,"laughter (VocalSound, male)",0,0.0,False,False,False,False
+vocalsound_laughter,m1895_0_laughter.wav,"laughter (VocalSound, male)",17,0.2693,False,False,False,False
+vocalsound_laughter,m0070_0_laughter.wav,"laughter (VocalSound, male)",18,0.3822,False,False,False,False
+vocalsound_laughter,m1712_0_laughter.wav,"laughter (VocalSound, male)",18,0.2982,False,False,False,False
+vocalsound_laughter,m3294_0_laughter.wav,"laughter (VocalSound, male)",7,0.2279,False,False,False,False
+vocalsound_laughter,m3221_0_laughter.wav,"laughter (VocalSound, male)",12,0.2433,False,False,False,False
+vocalsound_laughter,m2384_0_laughter.wav,"laughter (VocalSound, male)",7,0.1054,False,False,False,False
+vocalsound_laughter,m0501_0_laughter.wav,"laughter (VocalSound, male)",14,0.5692,False,False,False,False
+vocalsound_laughter,m2813_0_laughter.wav,"laughter (VocalSound, male)",7,0.1902,False,False,False,False
+vocalsound_laughter,m0745_0_laughter.wav,"laughter (VocalSound, male)",12,0.2114,False,False,False,False
+vocalsound_laughter,m2575_0_laughter.wav,"laughter (VocalSound, male)",0,0.0,False,False,False,False
+vocalsound_laughter,m3041_0_laughter.wav,"laughter (VocalSound, male)",8,0.1196,False,False,False,False
+vocalsound_laughter,m0131_0_laughter.wav,"laughter (VocalSound, male)",7,0.181,False,False,False,False
+vocalsound_laughter,m2527_0_laughter.wav,"laughter (VocalSound, male)",10,0.2513,False,False,False,False
+vocalsound_laughter,m0686_0_laughter.wav,"laughter (VocalSound, male)",15,0.5241,False,False,False,False
+vocalsound_laughter,m0538_0_laughter.wav,"laughter (VocalSound, male)",8,0.2665,False,False,False,False
+vocalsound_laughter,m0474_0_laughter.wav,"laughter (VocalSound, male)",8,0.1599,False,False,False,False
+vocalsound_laughter,m1304_0_laughter.wav,"laughter (VocalSound, male)",11,0.2656,False,False,False,False
+vocalsound_laughter,m1893_0_laughter.wav,"laughter (VocalSound, male)",12,0.3019,False,False,False,False
+vocalsound_laughter,m0897_0_laughter.wav,"laughter (VocalSound, male)",12,0.1579,False,False,False,False
+vocalsound_laughter,m2883_0_laughter.wav,"laughter (VocalSound, male)",8,0.1218,False,False,False,False
+vocalsound_laughter,m1436_0_laughter.wav,"laughter (VocalSound, male)",10,0.2202,False,False,False,False
+vocalsound_laughter,m2761_0_laughter.wav,"laughter (VocalSound, male)",16,0.3432,False,False,False,False
+control_distress,SHEA_M036_D_HLP_R01_E01.wav,"own Urdu Distress (control, dev folds)",13,0.9319,True,True,True,True
+control_distress,SHEA_F050_D_HLP_R01_E01.wav,"own Urdu Distress (control, dev folds)",7,0.668,False,False,False,False
+control_distress,SHEA_F065_D_HLP_R01_E01.wav,"own Urdu Distress (control, dev folds)",7,0.8577,False,False,True,True
+control_distress,SHEA_F063_D_CHM_R02_E01.wav,"own Urdu Distress (control, dev folds)",6,0.9307,True,True,True,True
+control_distress,SHEA_M027_D_HLP_R03_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_M039_D_HLP_R02_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F072_D_CHM_R01_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F006_D_CHM_R02_E01.wav,"own Urdu Distress (control, dev folds)",11,0.8355,False,False,True,False
+control_distress,SHEA_F056_D_BCH_R01_E01.wav,"own Urdu Distress (control, dev folds)",15,0.7965,False,False,True,False
+control_distress,SHEA_F071_D_BCH_R02_E02.wav,"own Urdu Distress (control, dev folds)",12,0.8438,True,False,True,True
+control_distress,SHEA_M035_D_HLP_R01_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F014_D_BCH_R01_E01.wav,"own Urdu Distress (control, dev folds)",13,0.9111,True,True,True,True
+control_distress,SHEA_M018_D_CHM_R02_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F041_D_CHM_R01_E01.wav,"own Urdu Distress (control, dev folds)",6,0.8671,False,False,True,True
+control_distress,SHEA_F065_D_MAD_R01_E01.wav,"own Urdu Distress (control, dev folds)",8,0.8958,True,True,True,True
+control_distress,SHEA_F063_D_CHM_R01_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F050_D_HLP_R02_E01.wav,"own Urdu Distress (control, dev folds)",7,0.5514,False,False,False,False
+control_distress,SHEA_M029_D_BCH_R01_E01.wav,"own Urdu Distress (control, dev folds)",14,0.8395,False,False,True,True
+control_distress,SHEA_F027_D_CHM_R01_E04.wav,"own Urdu Distress (control, dev folds)",10,0.8948,True,True,True,True
+control_distress,SHEA_F022_D_BCH_R01_E01.wav,"own Urdu Distress (control, dev folds)",8,0.598,False,False,False,False
+control_distress,SHEA_F061_D_BCH_R02_E01.wav,"own Urdu Distress (control, dev folds)",7,0.4927,False,False,False,False
+control_distress,SHEA_F030_D_HLP_R02_E01.wav,"own Urdu Distress (control, dev folds)",15,0.8588,True,False,True,True
+control_distress,SHEA_F037_D_HLP_R01_E01.wav,"own Urdu Distress (control, dev folds)",8,0.9241,True,True,True,True
+control_distress,SHEA_F022_D_CHM_R01_E01.wav,"own Urdu Distress (control, dev folds)",8,0.8952,True,True,True,True
+control_distress,SHEA_F050_D_MAD_R01_E01.wav,"own Urdu Distress (control, dev folds)",7,0.804,False,False,True,False
+control_distress,SHEA_M031_D_BCH_R02_E01.wav,"own Urdu Distress (control, dev folds)",4,0.8441,False,False,True,True
+control_distress,SHEA_M027_D_CHM_R01_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F004_D_HLP_R02_E01.wav,"own Urdu Distress (control, dev folds)",6,0.8851,True,True,True,True
+control_distress,SHEA_F068_D_BCH_R01_E01.wav,"own Urdu Distress (control, dev folds)",12,0.9347,True,True,True,True
+control_distress,SHEA_M037_D_MAD_R03_E01.wav,"own Urdu Distress (control, dev folds)",19,0.9088,True,True,True,True
+control_distress,SHEA_F039_D_CHM_R01_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_M036_D_BCH_R03_E01.wav,"own Urdu Distress (control, dev folds)",10,0.853,False,False,True,True
+control_distress,SHEA_M029_D_HLP_R03_E01.wav,"own Urdu Distress (control, dev folds)",7,0.8191,False,False,False,False
+control_distress,SHEA_M037_D_MAD_R01_E01.wav,"own Urdu Distress (control, dev folds)",14,0.8895,True,True,True,True
+control_distress,SHEA_F049_D_MAD_R01_E01.wav,"own Urdu Distress (control, dev folds)",9,0.899,True,True,True,True
+control_distress,SHEA_M018_D_MAD_R02_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_M038_D_BCH_R01_E01.wav,"own Urdu Distress (control, dev folds)",12,0.9277,True,True,True,True
+control_distress,SHEA_F030_D_HLP_R01_E01.wav,"own Urdu Distress (control, dev folds)",9,0.8671,False,False,True,True
+control_distress,SHEA_F029_D_HLP_R01_E03.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F062_D_HLP_R01_E01.wav,"own Urdu Distress (control, dev folds)",7,0.469,False,False,False,False
+control_distress,SHEA_M039_D_MAD_R01_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F042_D_CHM_R02_E01.wav,"own Urdu Distress (control, dev folds)",9,0.8798,False,False,True,True
+control_distress,SHEA_F072_D_HLP_R02_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_M038_D_MAD_R03_E01.wav,"own Urdu Distress (control, dev folds)",10,0.9412,True,True,True,True
+control_distress,SHEA_F070_D_CHM_R02_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F013_D_MAD_R02_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F004_D_CHM_R02_E01.wav,"own Urdu Distress (control, dev folds)",6,0.8613,False,False,True,True
+control_distress,SHEA_M035_D_MAD_R01_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_M028_D_MAD_R01_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F048_D_CHM_R01_E01.wav,"own Urdu Distress (control, dev folds)",7,0.7703,False,False,False,False
+control_distress,SHEA_F014_D_BCH_R02_E01.wav,"own Urdu Distress (control, dev folds)",8,0.7972,False,False,False,False
+control_distress,SHEA_F065_D_MAD_R02_E01.wav,"own Urdu Distress (control, dev folds)",8,0.7772,False,False,False,False
+control_distress,SHEA_M027_D_MAD_R03_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F051_D_BCH_R01_E01.wav,"own Urdu Distress (control, dev folds)",7,0.8125,False,False,True,False
+control_distress,SHEA_F060_D_MAD_R01_E01.wav,"own Urdu Distress (control, dev folds)",8,0.6403,False,False,False,False
+control_distress,SHEA_M032_D_CHM_R03_E01.wav,"own Urdu Distress (control, dev folds)",5,0.8289,False,False,False,False
+control_distress,SHEA_F039_D_MAD_R02_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
+control_distress,SHEA_F026_D_BCH_R01_E04.wav,"own Urdu Distress (control, dev folds)",11,0.7965,False,False,True,False
+control_distress,SHEA_M028_D_HLP_R03_E01.wav,"own Urdu Distress (control, dev folds)",10,0.9191,True,True,True,True
+control_distress,SHEA_F013_D_CHM_R01_E01.wav,"own Urdu Distress (control, dev folds)",0,0.0,False,False,False,False
