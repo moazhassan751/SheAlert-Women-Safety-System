@@ -18,8 +18,13 @@ import kotlin.math.sqrt
  * Same as the simulated streams (custom/hard_negatives.stream_features + stream_boost.smooth).
  * Battery: silence and non-voice windows stop at the voice check (no neural network runs).
  * If the judge falls behind, the oldest windows are dropped and counted (shown on screen).
+ * Scream check (optional, 27 Dec): the same voice windows also go to [ScreamCheck]; pScream = YAMNet "Screaming".
  */
-class AudioEngine(private val judge: AudioJudge, private val onWindow: (t: Double, pRaw: Double?, pSmoothed: Double?, voice: Boolean) -> Unit) {
+class AudioEngine(
+    private val judge: AudioJudge,
+    private val scream: ScreamCheck? = null,
+    private val onWindow: (t: Double, pRaw: Double?, pSmoothed: Double?, voice: Boolean, pScream: Double?) -> Unit,
+) {
     companion object {
         const val SR = 16_000
         const val WIN = 48_000
@@ -76,7 +81,8 @@ class AudioEngine(private val judge: AudioJudge, private val onWindow: (t: Doubl
             while (running) {
                 val (t, w) = queue.poll(500, java.util.concurrent.TimeUnit.MILLISECONDS) ?: continue
                 val p = w?.let { judge.classify(it)[0].toDouble() }
-                onWindow(t, p, smoother.push(p), w != null)
+                val ps = w?.let { win -> scream?.let { runCatching { it.score(win)[0].toDouble() }.getOrNull() } }
+                onWindow(t, p, smoother.push(p), w != null, ps)
             }
         }
     }

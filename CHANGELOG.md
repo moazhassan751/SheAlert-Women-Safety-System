@@ -3,6 +3,36 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-27: scream check, record only (v5)
+
+- **Why**: the experiment-5 judge learned Distress from spoken phrases, so it caught **0 %** of unseen screams offline (and 1 of 3 screams in the 26 Dec phone shout test).
+- **Offline check** (`shealert_audio_pipeline/analysis/scream_check.py`, results in `output/scream_check/results.json`): YAMNet's own AudioSet "Screaming" score, exported as a 3 s TFLite (`android_export/export_phone_scream.py`; FP32 passes parity, FP16 fails on 1 of 122 windows, so FP32 is used). Rule declared beforehand, chosen on one half (by recording), judged once on the other half:
+  - Chosen: **0.45 in 2 of 4 windows**, then 30 s quiet.
+  - Unseen Nonspeech7k screams: **62.4 % [52.8, 71.8]** (judge: 0 %). Pocket-like muffled: 5.7 %. Cheap-mic band-pass: 42.0 %.
+  - Own Urdu talk, own angry shouting, other Urdu speech, acted English anger/fear: **0 %**. Laughter 1.1 %, children playing 1.1 %, body sounds 0.9 %, everyday sounds 0.3 %, **crying 8.6 %**.
+  - Clean recordings fed straight into the model, not through a phone microphone.
+- **App (commit ae5631e)**: the scream model scores the same voice windows as the judge. **By default it only records**: Activity shows "Scream heard (record only, no alarm)" and the score diary gets `p_scream` and `scream` columns. Settings → "Scream check rings (test)" turns it into a normal 30 s "Are you safe?" check. The judge, its lines and the Standard settings are unchanged. If the scream model cannot load, the app runs as v4.
+- `analysis/scream_diary.py` replays the rule on phone diaries and lists every time it fired.
+- **Checked**: 99 Kotlin tests (93 before), `pytest` 222 passed. **Not yet on the phone**: speed, battery, and how often it fires in everyday life. APK 113 MB (v4: 98 MB).
+
+## 2026-12-26 to 12-27: sound lines set on the real phone (v3, v4) and offline checks
+
+- **Why**: everyday use of the 22 Dec app on the Infinix X6878 still gave "Are you safe?" checks on ordinary talk, loud name-calling and laughter.
+- **v3 (commit 8568470, 26 Dec)**: the sound lines were re-set from the phone's own score diary (simulated points before: strict 0.8377 in 1 of 4, medium 0.7351 in 3 of 4).
+  - New lines: strict 0.88 in 1 of 4, medium 0.82 in 4 of 4.
+  - 21-23 Dec diary (7.98 h of normal life): 1.88 checks/h before, 0.25/h after.
+  - 26 Dec shout test: still all 9 shouted words and 1 of 3 screams.
+  - The demo buttons take their scores from the config, so "Shout" still rings.
+- **v4 (commit ef57f52, 27 Dec 00:16)**: strict line 0.88 → **0.92**.
+  - 26-27 Dec evening diary (5.37 h, not used for the 0.88 choice): 0.88 rang 5 times (0.93/h), each a single burst of loud voice (name-calling, a laugh with talk, an unknown 2 s sound). 0.92 gives 2 checks (0.37/h), both ordinary 30 s checks. The 22 Dec app would have rung 21 times.
+  - Shout test unchanged: 9/9 shouted words, 1/3 screams.
+  - 0.92 was chosen after seeing that diary, so later days are its clean test.
+- **Offline checks (no app change)**:
+  - Laughter (`analysis/laughter_check.py`): 0 of 440 unseen laughs (ESC-50 and VocalSound, female and male) ring with the v3/v4 lines. Control: own Urdu Distress clips ring 28-35 % in the same set-up.
+  - Bigger Whisper or a word hint (`custom/whisper_keyword_sizes.py`, dev folds only): no setting passed the rule declared beforehand (≥ 70 % of Urdu alarm words found with ≤ 2 % false). A hint makes Whisper find the words, but it also writes them when nobody said them (7.5-17 % false).
+  - `analysis/verify_app_versions.py` replays every app version on every phone diary and on the shout test.
+- **Checked**: 93 Kotlin tests. Phone diaries are one person on one phone, too few hours for a false-alarm rate.
+
 ## 2026-12-22: final app for the 28 Dec presentation (Standard default, ringing check, "I'm safe" SMS)
 
 - **Why**: real-phone use (Infinix X6878). 18-21 Dec, 6.26 h: 9 automatic SOS on ordinary talk and 1 while a friend handled the phone (fixed on 21 Dec by confirm-first and the pocket-only motion gate, commit a29eef5). On 22 Dec, with the 21 Dec default **High**, a phone in a pocket on stairs started a motion-only check. The check was one 1.5 s buzz with no sound, it was missed, and the SOS was sent. Stairs are the motion forest's known weak spot.

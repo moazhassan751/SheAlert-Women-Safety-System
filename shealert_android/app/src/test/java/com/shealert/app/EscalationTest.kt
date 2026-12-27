@@ -112,7 +112,9 @@ class EscalationTest {
         val f = TieredFusion(Config.TIERED_STANDARD)
         val out = mutableListOf<Decision>()
         for (i in 0 until 8) out += f.onMotion(100.0 + i, MotionGate.forRules(0.97, screenOn))
-        for (i in 0 until 8) out += f.onAudio(104.0 + 0.5 * i, 0.80)   // above medium (0.7351), below strict (0.8377)
+        val c = Config.TIERED_STANDARD
+        val medium = (c.medium.threshold + c.strict.threshold) / 2      // above the medium line, below the strict line
+        for (i in 0 until 8) out += f.onAudio(104.0 + 0.5 * i, medium)
         return out
     }
 
@@ -121,6 +123,42 @@ class EscalationTest {
         assertTrue(Decision.SOS !in talkWhileHandled(screenOn = true))
         assertTrue(Decision.CHECK in talkWhileHandled(screenOn = true))   // the sound alone still asks
         assertTrue(Decision.SOS in talkWhileHandled(screenOn = false))    // in a pocket, motion still counts
+    }
+
+    /** The demo buttons, fed through the real rules exactly as MonitorService.simulate does. */
+    private fun demo(kind: String, config: TieredConfig = Config.TIERED_STANDARD): List<Decision> {
+        val f = TieredFusion(config)
+        val d = DemoScores
+        val events = mutableListOf<Pair<Double, () -> Decision>>()
+        if (kind in listOf("scream", "shout", "shout+struggle")) {
+            val p = if (kind == "scream") d.SCREAM else d.SHOUT
+            repeat(d.WINDOWS) { i -> events += (100.0 + 0.5 * i) to { f.onAudio(100.0 + 0.5 * i, p) } }
+        }
+        if (kind == "struggle") repeat(3) { i -> events += (100.0 + i) to { f.onMotion(100.0 + i, d.STRUGGLE) } }
+        if (kind == "shout+struggle") repeat(3) { i -> events += (101.0 + i) to { f.onMotion(101.0 + i, d.STRUGGLE) } }
+        return events.sortedBy { it.first }.map { it.second() }
+    }
+
+    @Test
+    fun everyDemoButtonStillTriggersWithThePhoneSoundLines() {
+        assertTrue(Decision.CHECK in demo("shout") && Decision.SOS !in demo("shout"))     // weak sign: user's countdown
+        assertTrue(Decision.SOS in demo("scream"))                                         // strong sign: 15 s
+        assertTrue(Decision.SOS in demo("shout+struggle"))                                 // strong sign: 15 s
+        assertTrue(demo("struggle").all { it == Decision.NONE })                           // Standard: motion alone never
+        assertTrue(Decision.CHECK in demo("struggle", Config.TIERED_HIGH))                 // High: motion alone asks
+    }
+
+    @Test
+    fun phoneSoundLinesIgnoreBackgroundSoundButNotASustainedShout() {
+        // 22 Dec: background sound (traffic, people) reached 0.77-0.87 for a moment and started 13 checks in 7 h
+        val c = Config.TIERED_STANDARD
+        assertEquals(0.92, c.strict.threshold, 0.0); assertEquals(1, c.strict.k)
+        assertEquals(0.82, c.medium.threshold, 0.0); assertEquals(4, c.medium.k); assertEquals(4, c.medium.n)
+        val f = TieredFusion(c)
+        assertTrue((0 until 12).map { f.onAudio(200.0 + 0.5 * it, 0.80) }.all { it == Decision.NONE })   // old medium line
+        val g = TieredFusion(c)   // 3 windows above the medium line: not yet; the 4th in a row asks
+        val out = (0 until 4).map { g.onAudio(300.0 + 0.5 * it, 0.85) }
+        assertEquals(listOf(Decision.NONE, Decision.NONE, Decision.NONE, Decision.CHECK), out)
     }
 
     @Test

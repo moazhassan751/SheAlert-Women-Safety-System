@@ -21,12 +21,13 @@ import java.util.concurrent.Executors
  * voice (A: passed the voice check), p_raw (A: judge p(Distress), empty if no voice), p_smooth (A: smoothed p used
  * by the rules), p_motion (M: 1 - P(Normal)), screen_on, media (the phone itself is playing sound),
  * call (in a phone or VoIP call), decision (the policy's output for this window: NONE / CHECK / SOS / PAUSED),
- * near (M: proximity sensor covered = 1, uncovered = 0, unknown = empty; motion counts only when put away).
+ * near (M: proximity sensor covered = 1, uncovered = 0, unknown = empty; motion counts only when put away),
+ * p_scream (A: scream check, YAMNet "Screaming"; empty if no voice), scream (A: 1 = the scream rule fired here).
  */
 class ScoreDiary(context: Context) {
     companion object {
         const val KEEP_DAYS = 14
-        const val HEADER = "wall_ms,t_s,kind,voice,p_raw,p_smooth,p_motion,screen_on,media,call,decision,near"
+        const val HEADER = "wall_ms,t_s,kind,voice,p_raw,p_smooth,p_motion,screen_on,media,call,decision,near,p_scream,scream"
     }
 
     private val dir = File(context.filesDir, "diary").apply { mkdirs() }
@@ -44,18 +45,19 @@ class ScoreDiary(context: Context) {
         }
     }
 
-    fun audio(t: Double, voice: Boolean, pRaw: Double?, pSmooth: Double?, decision: String) =
-        row(t, "A", if (voice) "1" else "0", fmt(pRaw), fmt(pSmooth), "", decision, "")
+    fun audio(t: Double, voice: Boolean, pRaw: Double?, pSmooth: Double?, decision: String, pScream: Double? = null, scream: Boolean = false) =
+        row(t, "A", if (voice) "1" else "0", fmt(pRaw), fmt(pSmooth), "", decision, "", fmt(pScream), if (scream) "1" else "0")
 
     fun motion(t: Double, pMotion: Double, near: Boolean?, decision: String) =
         row(t, "M", "", "", "", fmt(pMotion), decision, near?.let { if (it) "1" else "0" } ?: "")
 
-    private fun row(t: Double, kind: String, voice: String, pRaw: String, pSmooth: String, pMotion: String, decision: String, near: String) {
+    private fun row(t: Double, kind: String, voice: String, pRaw: String, pSmooth: String, pMotion: String, decision: String, near: String,
+                    pScream: String = "", scream: String = "") {
         val wall = System.currentTimeMillis()
         val screen = runCatching { if (pm.isInteractive) "1" else "0" }.getOrDefault("")
         val media = runCatching { if (am.isMusicActive) "1" else "0" }.getOrDefault("")
         val call = runCatching { if (am.mode == AudioManager.MODE_IN_CALL || am.mode == AudioManager.MODE_IN_COMMUNICATION) "1" else "0" }.getOrDefault("")
-        val line = "$wall,${"%.3f".format(Locale.US, t)},$kind,$voice,$pRaw,$pSmooth,$pMotion,$screen,$media,$call,$decision,$near"
+        val line = "$wall,${"%.3f".format(Locale.US, t)},$kind,$voice,$pRaw,$pSmooth,$pMotion,$screen,$media,$call,$decision,$near,$pScream,$scream"
         if (io.isShutdown) return   // a window that arrives while protection stops is dropped, never a crash
         runCatching { io.execute {
             runCatching {

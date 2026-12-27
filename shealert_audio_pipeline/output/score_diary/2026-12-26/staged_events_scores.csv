@@ -1,0 +1,55 @@
+scene,detail,win,voice,p_s,p_raw,alarm
+L-hand,Bachao!,25,12,0.962,0.969,True
+L-hand,Madad karo!,25,8,0.884,0.921,True
+L-hand,Choro mujhe!,25,13,0.927,0.93,True
+L-hand,scream,25,21,0.88,0.936,True
+N,normal talk,25,24,0.244,0.258,False
+L-table,Bachao!,25,18,0.925,0.937,True
+L-table,Madad karo!,25,22,0.873,0.895,True
+L-table,Choro mujhe!,25,14,0.921,0.924,True
+L-table,scream,25,25,0.596,0.692,False
+N,normal talk,25,17,0.351,0.492,False
+L-pocket,Bachao!,25,25,0.91,0.914,True
+L-pocket,Madad karo!,25,24,0.896,0.908,True
+L-pocket,Choro mujhe!,25,25,0.924,0.935,True
+L-pocket,scream,25,25,0.448,0.717,False
+P-select,SHEA_M028_D_BCH_R02_E0,27,18,0.903,0.926,True
+P-select,SHEA_M027_D_BCH_R02_E0,17,0,,,False
+P-select,SHEA_M027_D_HLP_R01_E0,15,7,0.192,0.365,False
+P-select,SHEA_M038_D_CHM_R01_E0,23,14,0.883,0.924,True
+P-select,SHEA_M038_D_MAD_R03_E0,19,15,0.934,0.944,True
+P-select,SHEA_F063_D_HLP_R01_E0,23,13,0.811,0.83,True
+P-select,SHEA_F037_D_MAD_R02_E0,19,13,0.94,0.959,True
+P-select,SHEA_F039_D_BCH_R01_E0,23,5,0.287,0.373,False
+P-select,SHEA_F070_D_MAD_R02_E0,19,0,,,False
+P-select,SHEA_F067_D_HLP_R02_E0,17,3,0.178,0.192,False
+P-select,SHEA_M031_D_BCH_R02_E0,23,16,0.938,0.943,True
+P-select,SHEA_F022_D_CHM_R01_E0,17,13,0.92,0.936,True
+P-select,SHEA_F066_D_MAD_R02_E0,21,15,0.915,0.944,True
+P-select,SHEA_M035_D_CHM_R01_E0,21,5,0.375,0.418,False
+P-select,SHEA_M018_D_BCH_R03_E0,19,3,0.201,0.221,False
+P-select,SHEA_F054_D_BCH_R01_E0,21,21,0.883,0.903,True
+P-select,SHEA_F069_D_HLP_R02_E0,17,12,0.483,0.644,False
+P-select,SHEA_M029_D_BCH_R02_E0,17,17,0.295,0.618,False
+P-select,SHEA_M037_D_BCH_R01_E0,23,20,0.831,0.862,True
+P-select,SHEA_F066_D_BCH_R01_E0,23,22,0.935,0.958,True
+P-test,SHEA_M026_D_HLP_R02_E0,15,9,0.567,0.695,False
+P-test,SHEA_M033_D_CHM_R03_E0,17,13,0.883,0.922,True
+P-test,SHEA_M030_D_HLP_R01_E0,21,14,0.188,0.25,False
+P-test,SHEA_M026_D_CHM_R01_E0,17,9,0.109,0.157,False
+P-test,SHEA_M030_D_BCH_R01_E0,17,14,0.512,0.593,False
+P-test,SHEA_F045_D_BCH_R01_E0,19,10,0.716,0.771,False
+P-test,SHEA_F007_D_HLP_R01_E0,19,16,0.229,0.249,False
+P-test,SHEA_F044_D_CHM_R01_E0,39,35,0.948,0.96,True
+P-test,SHEA_F034_D_MAD_R02_E0,17,12,0.561,0.653,False
+P-test,SHEA_F034_D_CHM_R01_E0,17,17,0.112,0.148,False
+P-test,SHEA_M026_D_MAD_R01_E0,17,9,0.512,0.774,False
+P-test,SHEA_F025_D_HLP_R01_E0,19,10,0.284,0.555,False
+P-test,SHEA_F044_D_BCH_R01_E0,19,10,0.929,0.95,True
+P-test,SHEA_M033_D_HLP_R02_E0,17,12,0.631,0.714,False
+P-test,SHEA_M033_D_MAD_R02_E0,17,7,0.785,0.849,False
+P-test,SHEA_F007_D_CHM_R01_E0,19,8,0.873,0.897,True
+P-test,SHEA_F035_D_MAD_R02_E0,21,17,0.885,0.9,True
+P-test,SHEA_M030_D_CHM_R02_E0,23,21,0.942,0.956,True
+P-test,SHEA_M033_D_BCH_R01_E0,17,14,0.793,0.871,False
+P-test,SHEA_F064_D_MAD_R01_E0,17,16,0.505,0.622,False

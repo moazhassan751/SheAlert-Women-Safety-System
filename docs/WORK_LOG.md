@@ -4,6 +4,19 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-12-27 — Scream check, record only (v5)
+* Cause: the judge learned Distress from spoken phrases and caught 0 % of unseen screams offline.
+* Offline check (`analysis/scream_check.py`): YAMNet's "Screaming" score, 0.45 in 2 of 4 windows (chosen on one half by a rule declared beforehand, judged once on the other half). Unseen Nonspeech7k screams 62.4 % [52.8, 71.8]; Urdu talk and angry shouting 0 %; laughter and children about 1 %; crying 8.6 %; muffled (pocket-like) 5.7 %. Clean recordings, not through a phone.
+* App v5 (commit ae5631e): the scream check only records by default (Activity + score diary); a Settings switch makes it ring a 30 s check. Judge and sound lines unchanged. Model: `android_export/export_phone_scream.py` (FP32; FP16 failed parity).
+* Tests: 99 Kotlin, `pytest` 222 passed. Not yet installed: phone speed, battery and everyday fires still to measure (`analysis/scream_diary.py`).
+* Details: `CHANGELOG.md` (2026-12-27).
+
+## Log Entry: 2026-12-26 to 12-27 — Sound lines set on the real phone (v3, v4)
+* v3: strict 0.88 in 1 of 4, medium 0.82 in 4 of 4, from the phone score diary. 21-23 Dec diary: 1.88 → 0.25 checks/h; shout test still 9/9 shouted words.
+* v4: strict 0.92. 26-27 Dec evening diary: 0.93 → 0.37 checks/h; shout test unchanged. Chosen after seeing that diary, so later days are its clean test.
+* Offline, no app change: 0 of 440 unseen laughs ring; a bigger Whisper or a word hint does not pass the declared rule for Urdu alarm words.
+* Details: `CHANGELOG.md` (2026-12-26 to 12-27), `docs/FUSION_AND_PHONE_RESULTS.md` section 6.
+
 ## Log Entry: 2026-12-22 — Final app for the 28 Dec presentation
 * Cause: on 22 Dec, with High sensitivity (the 21 Dec default), a phone in a pocket on stairs started a motion-only "Are you safe?" check. The check was one silent 1.5 s buzz, it was missed, and an SOS was sent.
 * Changes: Standard is the default again (new settings key, so 21 Dec installs move to it). The check rings and vibrates like an alarm clock from the first second (`CheckAlarm.kt`). Countdown 30 s (15 s for a strong sign). Sound is ignored while an alarm rings and for 7 s after. An "I'm safe" SMS is sent when the SOS is stopped. Every alert is a new notification, so the PIN screen opens on a locked phone every time. New demo button "Shout in 10 s (lock the phone)".

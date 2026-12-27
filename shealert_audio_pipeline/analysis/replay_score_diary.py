@@ -36,6 +36,9 @@ from typing import Deque, Dict, Iterable, List, Optional
 
 import pandas as pd
 
+# the guided test (analysis/phone_shout_test.py) adds L-hand / L-table / L-pocket (own shouts) and P-select (clips of
+# training folds); P-test (frozen fold 0) is reported only, never used to choose
+SELECTION_SCENES = ["A", "B", "C", "D", "L-hand", "L-table", "L-pocket", "P-select"]
 DANGER_SCENES = ["A", "B", "C", "D"]   # staged scene codes: A shout+struggle, B shout, C silent struggle, D fall;
                                       # N = normal talk (a control: an alarm there is a false alarm)
 GAP_S = 5.0         # a gap longer than this between rows = protection was stopped: rules restart from empty
@@ -160,7 +163,28 @@ CANDIDATES: List[Candidate] = [
     replace(CURRENT, name="strict 0.90, 2 of 4", strict=Point(0.90, 2, 4)),
     replace(CURRENT, name="medium 4 of 4", medium=Point(0.7351, 4, 4)),
     replace(CURRENT, name="+ audio ignored during own media/call", audio_ignored_when_media_or_call=True),
+    # Added 2026-12-26, before any diary of 21-26 Dec was pulled or replayed: the final app (22 Dec) is Standard,
+    # so the stricter sound rules are also tried on top of Standard. Same decision rule as above.
+    replace(CURRENT, name="Standard + strict 2 of 4", motion_check=None, strict=Point(0.8377, 2, 4)),
+    replace(CURRENT, name="Standard + strict 0.90, 2 of 4", motion_check=None, strict=Point(0.90, 2, 4)),
+    replace(CURRENT, name="Standard + strict 0.90, 2 of 4 + medium 4 of 4", motion_check=None,
+            strict=Point(0.90, 2, 4), medium=Point(0.7351, 4, 4)),
+    replace(CURRENT, name="Standard + audio ignored during own media/call", motion_check=None,
+            audio_ignored_when_media_or_call=True),
 ]
+
+# App versions the phone may have run (for the parity check). FINAL_27DEC = Config.kt since 2026-12-26: Standard with
+# the phone-calibrated sound points, chosen with the grid in analysis/ (not one of the candidates declared above:
+# no declared candidate cut checks without losing a staged clip, so the trade-off was put to the user).
+STANDARD_22DEC = replace(CURRENT, name="22 Dec app: Standard", motion_check=None)
+FINAL_27DEC = replace(STANDARD_22DEC, name="final app (27 Dec): Standard, sound 0.88 1/4 + 0.82 4/4",
+                      strict=Point(0.88, 1, 4), medium=Point(0.82, 4, 4))
+# v4, 27 Dec 00:15: strict line 0.88 -> 0.92 after the 26-27 Dec evening diary (5 checks -> 2 in 5.37 h; same
+# shout-test result); chosen after seeing that diary, so later days are its clean test.
+FINAL_27DEC_V4 = replace(FINAL_27DEC, name="final app v4 (27 Dec): Standard, sound 0.92 1/4 + 0.82 4/4",
+                         strict=Point(0.92, 1, 4))
+APP_VERSIONS: List[Candidate] = [CURRENT, STANDARD_22DEC, FINAL_27DEC, FINAL_27DEC_V4]
+CANDIDATES += [FINAL_27DEC, FINAL_27DEC_V4]
 
 # Revision point 3: the three systems of the comparison, with the app's own settings
 # (Config.kt AUDIO_STANDARD for sound only, MOTION_STANDARD for motion only, TIERED_STANDARD for Smart).
@@ -233,9 +257,9 @@ def replay(d: pd.DataFrame, c: Candidate, recompute_smoothing: bool = False) -> 
     return out
 
 
-def parity(d: pd.DataFrame) -> Dict:
-    """Does replaying the current rules give the decisions the phone logged?"""
-    r = replay(d, CURRENT)
+def parity(d: pd.DataFrame, config: Optional["Candidate"] = None) -> Dict:
+    """Does replaying an app version's rules (default: CURRENT) give the decisions the phone logged?"""
+    r = replay(d, CURRENT if config is None else config)
     logged = d["decision"].astype(str).tolist()
     mism = [i for i, (a, b) in enumerate(zip(logged, r.decisions)) if a != b]
     alarms_logged = sum(x in ("CHECK", "SOS") for x in logged)
@@ -337,18 +361,24 @@ def main(argv: Optional[List[str]] = None) -> int:
         ev = read_event_table(a.events)
         lo, hi = ev["start_ms"].min() - 120_000, ev["until_ms"].max() + 120_000
         everyday = everyday[(everyday["wall_ms"] < lo) | (everyday["wall_ms"] > hi)].reset_index(drop=True)
-    p = parity(everyday)
-    print(f"Parity with the phone: {p['rows']} rows, {p['mismatches']} decisions differ "
+    # the phone may have run any app version: check each, and judge parity by the one that matches best
+    checked = {c.name: parity(everyday, c) for c in APP_VERSIONS}
+    for name, q in checked.items():
+        print(f"  parity if the phone ran {name}: {q['mismatches']} of {q['rows']} decisions differ")
+    best = min(checked, key=lambda n: checked[n]["mismatches"])
+    p = checked[best]
+    print(f"Parity with the phone ({best}): {p['rows']} rows, {p['mismatches']} decisions differ "
           f"(phone logged {p['alarms_logged']} alarms, replay gives {p['alarms_replayed']})")
     if p["mismatches"]:
         print(f"  WARNING: the replay does not match the phone (first rows {p['first_mismatch_rows']}); "
               "treat the comparison below with care.")
     staged = read_diary(a.staged) if a.staged else None
-    events = read_events(a.events, DANGER_SCENES) if a.events else []
+    events = read_events(a.events, SELECTION_SCENES) if a.events else []
     table = evaluate(everyday, staged, events)
     pd.set_option("display.width", 160)
     print(table.to_string(index=False))
-    print(f"\nChosen by the declared rule: {choose(table)}")
+    note = "" if events else " (no staged events given: fewest checks only, recall NOT checked)"
+    print(f"\nChosen by the declared rule: {choose(table)}{note}")
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out, index=False)

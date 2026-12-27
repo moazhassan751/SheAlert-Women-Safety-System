@@ -64,6 +64,10 @@ class MonitorService : Service() {
     private val main = Handler(Looper.getMainLooper())
     private val lock = Any()
     @Volatile private var simulatingUntil = 0.0
+    @Volatile private var screamCheck: ScreamCheck? = null
+    private val screamRule = ScreamRule(Config.SCREAM_POINT, Config.SCREAM_REFRACTORY_S)
+    private var screamMsSum = 0.0
+    private var screamCalls = 0
     private var lastTick = 0L
     private var lastLoc: Location? = null
     private var zonesSeen: List<SafeZone>? = null
@@ -104,13 +108,15 @@ class MonitorService : Service() {
             runCatching {
                 if (settings.mode != Mode.MOTION) {
                     judge = AudioJudge(this)
-                    audio = AudioEngine(judge!!) { t, pRaw, p, voice -> onAudio(t, pRaw, p, voice) }.also { it.start() }
+                    // the scream check is an extra: if it cannot load, the judge still runs
+                    screamCheck = runCatching { ScreamCheck(this) }.onFailure { AppState.log("Scream check not loaded: ${it.message}") }.getOrNull()
+                    audio = AudioEngine(judge!!, screamCheck) { t, pRaw, p, voice, ps -> onAudio(t, pRaw, p, voice, ps) }.also { it.start() }
                 }
                 if (settings.mode != Mode.AUDIO) {
                     val forest = MotionForest(assets.open("motion_rf_v2.bin"))
                     motion = MotionEngine(this, forest) { t, p, _ -> onMotion(t, p) }.also { it.start() }
                 }
-                AppState.log("Models loaded: ${listOfNotNull(judge?.let { "audio judge" }, motion?.let { "motion forest" }).joinToString(" + ")}")
+                AppState.log("Models loaded: ${listOfNotNull(judge?.let { "audio judge" }, screamCheck?.let { "scream check (${if (settings.screamRings) "asks" else "record only"})" }, motion?.let { "motion forest" }).joinToString(" + ")}")
             }.onFailure { AppState.log("Could not start the detectors: ${it.message}", Decision.SOS) }
         }.start()
         watchLocation()
@@ -121,14 +127,32 @@ class MonitorService : Service() {
 
     // ---------------------------------------------------------------- inputs
     /** [pRaw] = the judge's score for this window, [p] = the smoothed score the rules use. */
-    private fun onAudio(t: Double, pRaw: Double?, p: Double?, voice: Boolean) {
+    private fun onAudio(t: Double, pRaw: Double?, p: Double?, voice: Boolean, pScream: Double? = null) {
         AppState.live.update {
             if (voice) it.copy(voice = true, pDistress = p, judgeMs = judge?.lastMs, judgeCalls = it.judgeCalls + 1) else it.copy(voice = false)
         }
         if (voice) judge?.lastMs?.let { ms -> Store.updateStatsLight(ms) }
-        if (t < simulatingUntil) { diary?.audio(t, voice, pRaw, p, "PAUSED"); return }
+        if (pScream != null) screamCheck?.lastMs?.let { ms ->
+            screamMsSum += ms; screamCalls++
+            if (screamCalls == 20) AppState.log("Scream check speed: %.0f ms per window (first 20)".format(Locale.US, screamMsSum / 20))
+        }
+        if (t < simulatingUntil) { diary?.audio(t, voice, pRaw, p, "PAUSED", pScream); return }
         val d = decideAudio(t, p, "audio: distress sound (p = %.2f)".format(Locale.US, p ?: 0.0))
-        diary?.audio(t, voice, pRaw, p, d.name)
+        val screamed = screamRule.push(t, pScream)
+        if (screamed) onScream(pScream ?: 0.0)
+        diary?.audio(t, voice, pRaw, p, d.name, pScream, screamed)
+    }
+
+    /** Scream check: record only (Activity + diary) unless Settings.screamRings, then a normal 30 s check. */
+    private fun onScream(p: Double) {
+        val why = "audio: scream (YAMNet p = %.2f)".format(Locale.US, p)
+        if (settings.screamRings) { handle(Decision.CHECK, why, Source.AUDIO); return }
+        main.post {
+            val s = AppState.live.value
+            // our own alarm ringing is not a scream
+            if (!CheckAlarmPlan.judgeSound(s.pendingCheckUntil != null || s.sosActive, SystemClock.elapsedRealtime(), lastBusyMs)) return@post
+            AppState.log("Scream heard (record only, no alarm): $why")
+        }
     }
 
     private fun onMotion(t: Double, p: Double) {
@@ -194,11 +218,12 @@ class MonitorService : Service() {
         AppState.log("DEMO: simulating \"$kind\" (real detections paused for 8 s)")
         fun audioAt(dt: Double, p: Double) = main.postDelayed({ decideAudio(clockS(), p, "audio: distress sound (p = %.2f, simulated)".format(Locale.US, p)) }, (dt * 1000).toLong())
         fun motionAt(dt: Double, p: Double) = main.postDelayed({ decideMotion(clockS(), p, "motion: struggle pattern (p = %.2f, simulated)".format(Locale.US, p)) }, (dt * 1000).toLong())
+        val d = DemoScores
         when (kind) {
-            "scream" -> repeat(4) { audioAt(0.5 * it, 0.93) }                          // strict audio point
-            "shout" -> repeat(4) { audioAt(0.5 * it, 0.76) }                           // medium point only
-            "struggle" -> repeat(3) { motionAt(1.0 * it, 0.97) }                       // motion point only
-            "shout+struggle" -> { repeat(4) { audioAt(0.5 * it, 0.76) }; repeat(3) { motionAt(1.0 + it, 0.97) } }
+            "scream" -> repeat(d.WINDOWS) { audioAt(0.5 * it, d.SCREAM) }               // strict audio point
+            "shout" -> repeat(d.WINDOWS) { audioAt(0.5 * it, d.SHOUT) }                 // medium point only
+            "struggle" -> repeat(3) { motionAt(1.0 * it, d.STRUGGLE) }                  // motion point only
+            "shout+struggle" -> { repeat(d.WINDOWS) { audioAt(0.5 * it, d.SHOUT) }; repeat(3) { motionAt(1.0 + it, d.STRUGGLE) } }
         }
     }
 
@@ -291,7 +316,8 @@ class MonitorService : Service() {
         locationListener?.let { l -> runCatching { getSystemService(LocationManager::class.java).removeUpdates(l) } }
         main.removeCallbacksAndMessages(null)
         val j = judge
-        Handler(Looper.getMainLooper()).postDelayed({ j?.close() }, 1500)
+        val sc = screamCheck
+        Handler(Looper.getMainLooper()).postDelayed({ j?.close(); sc?.close() }, 1500)
         wake?.let { if (it.isHeld) it.release() }
         Store.flushStats()
         AppState.live.update { it.copy(running = false, pendingCheckUntil = null, checkReason = null, checkStrong = false, checkTotalMs = null, voice = false) }

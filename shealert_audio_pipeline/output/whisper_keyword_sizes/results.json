@@ -1,0 +1,102 @@
+{
+  "label": "VALIDATION ONLY: clean custom clips, dev folds 1-4; frozen fold 0 not used; laptop CPU",
+  "seed": 26,
+  "language": "hi",
+  "prompt": "bachao, madad karo, choro mujhe, help",
+  "rule": {
+    "urdu_word_found_pct_min": 70.0,
+    "non_distress_flagged_pct_max": 2.0
+  },
+  "clips": {
+    "per_alarm_phrase": 40,
+    "aggression": 80,
+    "normal": 80,
+    "speakers": 53
+  },
+  "settings": {
+    "tiny|no-prompt": {
+      "urdu_word_found_pct": 26.7,
+      "non_distress_flagged_pct": 0.0,
+      "by_phrase_pct": {
+        "BCH": 10.0,
+        "CHM": 32.5,
+        "HLP": 50.0,
+        "MAD": 37.5
+      },
+      "aggression_flagged_pct": 0.0,
+      "normal_flagged_pct": 0.0,
+      "worth_building": false,
+      "ms_per_window_laptop_cpu": 548
+    },
+    "tiny|prompt": {
+      "urdu_word_found_pct": 96.7,
+      "non_distress_flagged_pct": 11.2,
+      "by_phrase_pct": {
+        "BCH": 95.0,
+        "CHM": 95.0,
+        "HLP": 95.0,
+        "MAD": 100.0
+      },
+      "aggression_flagged_pct": 12.5,
+      "normal_flagged_pct": 10.0,
+      "worth_building": false,
+      "ms_per_window_laptop_cpu": 532
+    },
+    "base|no-prompt": {
+      "urdu_word_found_pct": 39.2,
+      "non_distress_flagged_pct": 0.6,
+      "by_phrase_pct": {
+        "BCH": 32.5,
+        "CHM": 25.0,
+        "HLP": 62.5,
+        "MAD": 60.0
+      },
+      "aggression_flagged_pct": 1.2,
+      "normal_flagged_pct": 0.0,
+      "worth_building": false,
+      "ms_per_window_laptop_cpu": 1410
+    },
+    "base|prompt": {
+      "urdu_word_found_pct": 96.7,
+      "non_distress_flagged_pct": 16.9,
+      "by_phrase_pct": {
+        "BCH": 92.5,
+        "CHM": 100.0,
+        "HLP": 97.5,
+        "MAD": 97.5
+      },
+      "aggression_flagged_pct": 23.8,
+      "normal_flagged_pct": 10.0,
+      "worth_building": false,
+      "ms_per_window_laptop_cpu": 1160
+    },
+    "small|no-prompt": {
+      "urdu_word_found_pct": 35.0,
+      "non_distress_flagged_pct": 0.0,
+      "by_phrase_pct": {
+        "BCH": 50.0,
+        "CHM": 0.0,
+        "HLP": 2.5,
+        "MAD": 55.0
+      },
+      "aggression_flagged_pct": 0.0,
+      "normal_flagged_pct": 0.0,
+      "worth_building": false,
+      "ms_per_window_laptop_cpu": 4217
+    },
+    "small|prompt": {
+      "urdu_word_found_pct": 95.8,
+      "non_distress_flagged_pct": 7.5,
+      "by_phrase_pct": {
+        "BCH": 92.5,
+        "CHM": 100.0,
+        "HLP": 100.0,
+        "MAD": 95.0
+      },
+      "aggression_flagged_pct": 13.8,
+      "normal_flagged_pct": 1.2,
+      "worth_building": false,
+      "ms_per_window_laptop_cpu": 4013
+    }
+  }
+}

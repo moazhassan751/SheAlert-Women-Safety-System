@@ -75,6 +75,9 @@ class Settings(context: Context) {
     var scoreDiary: Boolean        // testing aid: keep detector scores (numbers only, no audio) on the phone for 14 days
         get() = p.getBoolean("score_diary", true)
         set(v) = p.edit().putBoolean("score_diary", v).apply()
+    var screamRings: Boolean       // scream check: off = record only (diary + Activity), on = asks "Are you safe?"
+        get() = p.getBoolean("scream_rings", false)
+        set(v) = p.edit().putBoolean("scream_rings", v).apply()
     var followUpMin: Int           // send an updated location every N minutes while an SOS is active (0 = off)
         get() = p.getInt("follow_up_min", 2)
         set(v) = p.edit().putInt("follow_up_min", v).apply()
