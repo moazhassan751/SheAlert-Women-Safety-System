@@ -3,6 +3,18 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-27: scream check, record only (v5)
+
+- **Why**: the experiment-5 judge learned Distress from spoken phrases, so it caught **0 %** of unseen screams offline (and 1 of 3 screams in the 26 Dec phone shout test).
+- **Offline check** (`shealert_audio_pipeline/analysis/scream_check.py`, results in `output/scream_check/results.json`): YAMNet's own AudioSet "Screaming" score, exported as a 3 s TFLite (`android_export/export_phone_scream.py`; FP32 passes parity, FP16 fails on 1 of 122 windows, so FP32 is used). Rule declared beforehand, chosen on one half (by recording), judged once on the other half:
+  - Chosen: **0.45 in 2 of 4 windows**, then 30 s quiet.
+  - Unseen Nonspeech7k screams: **62.4 % [52.8, 71.8]** (judge: 0 %). Pocket-like muffled: 5.7 %. Cheap-mic band-pass: 42.0 %.
+  - Own Urdu talk, own angry shouting, other Urdu speech, acted English anger/fear: **0 %**. Laughter 1.1 %, children playing 1.1 %, body sounds 0.9 %, everyday sounds 0.3 %, **crying 8.6 %**.
+  - Clean recordings fed straight into the model, not through a phone microphone.
+- **App (commit ae5631e)**: the scream model scores the same voice windows as the judge. **By default it only records**: Activity shows "Scream heard (record only, no alarm)" and the score diary gets `p_scream` and `scream` columns. Settings → "Scream check rings (test)" turns it into a normal 30 s "Are you safe?" check. The judge, its lines and the Standard settings are unchanged. If the scream model cannot load, the app runs as v4.
+- `analysis/scream_diary.py` replays the rule on phone diaries and lists every time it fired.
+- **Checked**: 99 Kotlin tests (93 before), `pytest` 222 passed. **Not yet on the phone**: speed, battery, and how often it fires in everyday life. APK 113 MB (v4: 98 MB).
+
 ## 2026-12-26 to 12-27: sound lines set on the real phone (v3, v4) and offline checks
 
 - **Why**: everyday use of the 22 Dec app on the Infinix X6878 still gave "Are you safe?" checks on ordinary talk, loud name-calling and laughter.
