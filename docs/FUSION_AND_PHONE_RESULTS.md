@@ -124,3 +124,21 @@ too few for a false-alarm rate.
 - Emulator: the check rings, vibrates and opens over a locked screen (with a PIN, app in the background), two alarms
   in a row. **Still to do on the real phone**: the same lock-screen test, and a day of use with the score diary to
   count checks per hour (`shealert_audio_pipeline/analysis/replay_score_diary.py`).
+
+## 6. Sound lines set on the phone and the scream check (2026-12-26 to 2026-12-27)
+
+One phone (Infinix X6878), one person, everyday use with the score diary on. Too few hours for a false-alarm rate;
+each line below was checked on a diary it was not chosen on, except where said.
+
+| Version | Sound change | Everyday checks per hour (diary) | 26 Dec shout test |
+|---|---|---|---|
+| 22 Dec | simulated lines (0.8377 in 1 of 4, 0.7351 in 3 of 4) | 1.88/h (21-23 Dec, 7.98 h) | 9/9 words, 1/3 screams |
+| v3, 26 Dec | strict 0.88 in 1 of 4, medium 0.82 in 4 of 4 | 0.25/h (same diary, used for choosing) | 9/9 words, 1/3 screams |
+| v4, 27 Dec | strict 0.92 | 0.93/h → 0.37/h (26-27 Dec evening, 5.37 h; chosen after seeing it) | 9/9 words, 1/3 screams |
+| v5, 27 Dec | + scream check, record only by default | not yet measured | not yet measured |
+
+**Scream check (v5)**: YAMNet's own "Screaming" score, 0.45 in 2 of 4 windows (`analysis/scream_check.py`).
+Offline on unseen recordings: screams 62.4 % [52.8, 71.8] (judge 0 %), muffled 5.7 %, Urdu talk and angry shouting
+0 %, laughter 1.1 %, crying 8.6 %. By default it only writes "Scream heard" to Activity and the diary; a Settings switch
+makes it ring a 30 s check. **Still to do on the phone**: its speed ("Scream check speed" in Activity), battery, and
+how often it fires in a day (`analysis/scream_diary.py <diary>`).
