@@ -3,6 +3,24 @@
 Every change lists why (evidence) and its before/after numbers. Reported public CV numbers
 (73.30 % Ridge, 75.05 % E2, 42.87 % recall at 5 % FAR) are unchanged by everything below.
 
+## 2026-12-26 to 12-27: sound lines set on the real phone (v3, v4) and offline checks
+
+- **Why**: everyday use of the 22 Dec app on the Infinix X6878 still gave "Are you safe?" checks on ordinary talk, loud name-calling and laughter.
+- **v3 (commit 8568470, 26 Dec)**: the sound lines were re-set from the phone's own score diary (simulated points before: strict 0.8377 in 1 of 4, medium 0.7351 in 3 of 4).
+  - New lines: strict 0.88 in 1 of 4, medium 0.82 in 4 of 4.
+  - 21-23 Dec diary (7.98 h of normal life): 1.88 checks/h before, 0.25/h after.
+  - 26 Dec shout test: still all 9 shouted words and 1 of 3 screams.
+  - The demo buttons take their scores from the config, so "Shout" still rings.
+- **v4 (commit ef57f52, 27 Dec 00:16)**: strict line 0.88 → **0.92**.
+  - 26-27 Dec evening diary (5.37 h, not used for the 0.88 choice): 0.88 rang 5 times (0.93/h), each a single burst of loud voice (name-calling, a laugh with talk, an unknown 2 s sound). 0.92 gives 2 checks (0.37/h), both ordinary 30 s checks. The 22 Dec app would have rung 21 times.
+  - Shout test unchanged: 9/9 shouted words, 1/3 screams.
+  - 0.92 was chosen after seeing that diary, so later days are its clean test.
+- **Offline checks (no app change)**:
+  - Laughter (`analysis/laughter_check.py`): 0 of 440 unseen laughs (ESC-50 and VocalSound, female and male) ring with the v3/v4 lines. Control: own Urdu Distress clips ring 28-35 % in the same set-up.
+  - Bigger Whisper or a word hint (`custom/whisper_keyword_sizes.py`, dev folds only): no setting passed the rule declared beforehand (≥ 70 % of Urdu alarm words found with ≤ 2 % false). A hint makes Whisper find the words, but it also writes them when nobody said them (7.5-17 % false).
+  - `analysis/verify_app_versions.py` replays every app version on every phone diary and on the shout test.
+- **Checked**: 93 Kotlin tests. Phone diaries are one person on one phone, too few hours for a false-alarm rate.
+
 ## 2026-12-22: final app for the 28 Dec presentation (Standard default, ringing check, "I'm safe" SMS)
 
 - **Why**: real-phone use (Infinix X6878). 18-21 Dec, 6.26 h: 9 automatic SOS on ordinary talk and 1 while a friend handled the phone (fixed on 21 Dec by confirm-first and the pocket-only motion gate, commit a29eef5). On 22 Dec, with the 21 Dec default **High**, a phone in a pocket on stairs started a motion-only check. The check was one 1.5 s buzz with no sound, it was missed, and the SOS was sent. Stairs are the motion forest's known weak spot.
