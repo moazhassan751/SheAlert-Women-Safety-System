@@ -33,12 +33,16 @@ assumed). Phone latency, battery and real false-alarm rates have to be measured 
 Tools (installed on the audio laptop under `F:\android-tools`): JDK 17, Android SDK (platform 35, build-tools 35),
 Gradle 8.9 via the wrapper.
 
-1. Make the two large model files (not in git, over 10 MB):
+1. Make the three large model files (not in git, over 10 MB):
    ```
    cd shealert_audio_pipeline && python android_export/export_phone_judge.py     # ~3 min, writes output/phone_models
+   python android_export/export_phone_scream.py                                  # ~1 min, scream check (v5), FP32
    cd ../shealert_motion_pipeline && python -m src.export_rf_android             # writes the app asset directly
    copy ..\shealert_audio_pipeline\output\phone_models\shealert_judge_fp16.tflite ..\shealert_android\app\src\main\assets\
+   copy ..\shealert_audio_pipeline\output\phone_models\shealert_scream_fp32.tflite ..\shealert_android\app\src\main\assets\
    ```
+   The scream model is optional: without it the app runs as before (v4) and Activity shows "Scream check not loaded".
+   Its FP16 copy failed the parity check (`output/phone_models/phone_scream_parity.json`), so the app uses FP32.
 2. Build and test: `set JAVA_HOME=F:\android-tools\jdk-17.0.21.1+2` then `gradlew testDebugUnitTest assembleDebug`
    (`local.properties` points to the SDK: `sdk.dir=F\:\\android-tools\\sdk`).
 3. Phone: Settings → About phone → tap *Build number* 7 times → Developer options → *USB debugging* on.
