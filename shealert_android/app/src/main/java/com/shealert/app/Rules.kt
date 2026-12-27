@@ -135,3 +135,17 @@ class TieredFusion(private val c: TieredConfig) : Policy {
 
 /** One clock for audio, motion and the demo simulator: seconds since boot. */
 fun clockS(): Double = android.os.SystemClock.elapsedRealtimeNanos() / 1e9
+
+/**
+ * Scream check rule (27 Dec 2026, analysis/scream_check.py): YAMNet "Screaming" >= threshold in k of the last n
+ * windows; a window the voice check rejected counts 0. After it fires it stays quiet for [refractoryS] seconds, so one
+ * scream asks once. Offline (clean recordings): 62 % of unseen screams [53, 72], 0 % of talk and angry shouting,
+ * about 1 % of laughs and children playing, 9 % of crying; muffled (pocket-like) screams only 6 %.
+ */
+class ScreamRule(private val point: AudioPoint, refractoryS: Double = 30.0) {
+    private val kofn = KOfN(point.k, point.n)
+    private val ref = Refractory(refractoryS)
+
+    /** pScream = null for a window the voice check rejected. True on the window where the rule fires. */
+    fun push(t: Double, pScream: Double?): Boolean = ref.fire(t, kofn.push((pScream ?: 0.0) >= point.threshold))
+}

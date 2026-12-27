@@ -7,6 +7,14 @@ package com.shealert.app
  * (output/fusion_study/fusion_val_choices.csv). All of them come from SIMULATED streams, not from phone tests.
  */
 object Config {
+    /**
+     * Scream check (27 Dec 2026): chosen on the selection half of analysis/scream_check.py by the rule declared there
+     * (most screams with negatives <= 1 %, own Urdu talk 0, laughter <= 2 %); judged once on the report half: PASS.
+     * Record-only unless Settings.screamRings is on; then a scream asks "Are you safe?" (30 s, not a strong sign).
+     */
+    val SCREAM_POINT = AudioPoint(0.45, 2, 4)
+    const val SCREAM_REFRACTORY_S = 30.0
+
     /** Audio points keyed by the false-alarm budget (per hour) they were fitted for. */
     val AUDIO = mapOf(
         0.5 to AudioPoint(0.8377, 1, 4),

@@ -547,6 +547,7 @@ fun SettingsScreen(running: Boolean, a: AppActions) {
     var test by remember { mutableStateOf(set.testMode) }
     var siren by remember { mutableStateOf(set.siren) }
     var diary by remember { mutableStateOf(set.scoreDiary) }
+    var screamRings by remember { mutableStateOf(set.screamRings) }
     var countdown by remember { mutableIntStateOf(set.countdownS) }
     var follow by remember { mutableIntStateOf(set.followUpMin) }
     var sens by remember { mutableStateOf(set.sensitivity) }
@@ -568,6 +569,8 @@ fun SettingsScreen(running: Boolean, a: AppActions) {
         Text("\"Are you safe?\" countdown", fontWeight = FontWeight.Medium)
         Segmented(Defaults.COUNTDOWN_CHOICES.map { it to "$it s" }, countdown, enabled = !running) { countdown = it; set.countdownS = it }
         Muted("Every automatic alarm rings and vibrates, and asks first. A strong sign gives at most ${ConfirmFirst.STRONG_COUNTDOWN_S} s; no answer sends the SOS.", size = 12)
+        SwitchRow(Icons.Rounded.Science, "Scream check rings (test)", if (screamRings) "A scream asks \"Are you safe?\" (30 s)"
+            else "Record only: screams are listed in Activity, nothing rings", screamRings, enabled = !running) { screamRings = it; set.screamRings = it }
         SwitchRow(Icons.Rounded.Science, "Score diary", if (diary) "Keeps detector scores (numbers only, no audio) for 14 days to tune alarms"
             else "Off: no scores are kept", diary, enabled = !running) { diary = it; set.scoreDiary = it }
     }
