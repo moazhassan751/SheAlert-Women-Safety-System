@@ -1,0 +1,382 @@
+{
+  "declared": {
+    "score": "Screaming output of shealert_scream_fp32.tflite, voiced windows only",
+    "grid_t": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "grid_kn": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "selection_limits": {
+      "neg_avg": 0.01,
+      "own_talk": 0.0,
+      "laughter": 0.02
+    },
+    "pass_limits": {
+      "recall": 0.5,
+      "neg_avg": 0.02,
+      "own_talk": 0.005,
+      "laughter": 0.03
+    },
+    "halves": "md5 of the group; 0 = selection, 1 = report"
+  },
+  "clips": {
+    "acted angry/fearful English": {
+      "0": 172,
+      "1": 202
+    },
+    "body sounds": {
+      "0": 247,
+      "1": 223
+    },
+    "children playing": {
+      "0": 455,
+      "1": 545
+    },
+    "crying": {
+      "0": 128,
+      "1": 117
+    },
+    "everyday sounds": {
+      "0": 1356,
+      "1": 1304
+    },
+    "laughter": {
+      "0": 363,
+      "1": 367
+    },
+    "other Urdu speech": {
+      "0": 195,
+      "1": 360
+    },
+    "own Distress (bonus)": {
+      "0": 241,
+      "1": 197
+    },
+    "own Urdu angry shouting": {
+      "0": 157,
+      "1": 133
+    },
+    "own Urdu talk": {
+      "0": 142,
+      "1": 113
+    },
+    "scream": {
+      "0": 448,
+      "1": 157
+    },
+    "scream (seen by YAMNet)": {
+      "0": 92,
+      "1": 108
+    }
+  },
+  "selection_top": [
+    {
+      "t": 0.45,
+      "k": 2,
+      "n": 4,
+      "recall": 22.54,
+      "neg_avg": 0.94,
+      "own_talk": 0.0,
+      "laughter": 1.93,
+      "allowed": true
+    },
+    {
+      "t": 0.35,
+      "k": 3,
+      "n": 4,
+      "recall": 22.1,
+      "neg_avg": 0.96,
+      "own_talk": 0.0,
+      "laughter": 1.93,
+      "allowed": true
+    },
+    {
+      "t": 0.45,
+      "k": 2,
+      "n": 3,
+      "recall": 21.43,
+      "neg_avg": 0.86,
+      "own_talk": 0.0,
+      "laughter": 1.65,
+      "allowed": true
+    },
+    {
+      "t": 0.45,
+      "k": 2,
+      "n": 2,
+      "recall": 19.87,
+      "neg_avg": 0.7,
+      "own_talk": 0.0,
+      "laughter": 1.38,
+      "allowed": true
+    },
+    {
+      "t": 0.5,
+      "k": 2,
+      "n": 4,
+      "recall": 19.64,
+      "neg_avg": 0.63,
+      "own_talk": 0.0,
+      "laughter": 1.38,
+      "allowed": true
+    },
+    {
+      "t": 0.6,
+      "k": 1,
+      "n": 1,
+      "recall": 19.42,
+      "neg_avg": 0.79,
+      "own_talk": 0.0,
+      "laughter": 1.38,
+      "allowed": true
+    },
+    {
+      "t": 0.5,
+      "k": 2,
+      "n": 3,
+      "recall": 19.42,
+      "neg_avg": 0.58,
+      "own_talk": 0.0,
+      "laughter": 1.1,
+      "allowed": true
+    },
+    {
+      "t": 0.4,
+      "k": 3,
+      "n": 4,
+      "recall": 18.75,
+      "neg_avg": 0.75,
+      "own_talk": 0.0,
+      "laughter": 1.65,
+      "allowed": true
+    }
+  ],
+  "chosen": {
+    "t": 0.45,
+    "k": 2,
+    "n": 4
+  },
+  "report_half": {
+    "screams_clean": {
+      "clips": 157,
+      "groups": 106,
+      "scream_rule_pct": 62.4,
+      "scream_rule_ci": [
+        52.8,
+        71.8
+      ],
+      "scream_rule_per_recording_pct": 62.3,
+      "judge_v4_pct": 0.0,
+      "judge_v4_ci": [
+        0.0,
+        0.0
+      ],
+      "judge_v4_strong_pct": 0.0,
+      "either_pct": 62.4,
+      "either_ci": [
+        52.8,
+        71.8
+      ]
+    },
+    "screams_pocket": {
+      "clips": 157,
+      "groups": 106,
+      "scream_rule_pct": 5.7,
+      "scream_rule_ci": [
+        2.1,
+        10.3
+      ],
+      "scream_rule_per_recording_pct": 6.8,
+      "judge_v4_pct": 0.0,
+      "judge_v4_ci": [
+        0.0,
+        0.0
+      ],
+      "judge_v4_strong_pct": 0.0,
+      "either_pct": 5.7,
+      "either_ci": [
+        2.1,
+        10.3
+      ]
+    },
+    "screams_cheapmic": {
+      "clips": 157,
+      "groups": 106,
+      "scream_rule_pct": 42.0,
+      "scream_rule_ci": [
+        32.5,
+        52.5
+      ],
+      "scream_rule_per_recording_pct": 42.8,
+      "judge_v4_pct": 0.0,
+      "judge_v4_ci": [
+        0.0,
+        0.0
+      ],
+      "judge_v4_strong_pct": 0.0,
+      "either_pct": 42.0,
+      "either_ci": [
+        32.5,
+        52.5
+      ]
+    },
+    "audioset_seen_all_halves": {
+      "clips": 200,
+      "scream_rule_pct": 39.0,
+      "judge_v4_pct": 1.0
+    },
+    "selection_half_screams": {
+      "clips": 448,
+      "scream_rule_pct": 22.5,
+      "scream_rule_per_recording_pct": 47.9,
+      "note": "three long recordings (129, 45 and 36 pieces) that almost never fire sit in this half"
+    },
+    "ns7k_test_both_halves": {
+      "clips": 70,
+      "scream_rule_pct": 57.1,
+      "judge_v4_pct": 0.0
+    }
+  },
+  "report_families": {
+    "laughter": {
+      "clips": 367,
+      "fires": 4,
+      "pct": 1.09,
+      "ci": [
+        0.3,
+        2.2
+      ],
+      "max_screaming_p99": 0.632
+    },
+    "crying": {
+      "clips": 117,
+      "fires": 10,
+      "pct": 8.55,
+      "ci": [
+        3.2,
+        15.1
+      ],
+      "max_screaming_p99": 0.821
+    },
+    "body sounds": {
+      "clips": 223,
+      "fires": 2,
+      "pct": 0.9,
+      "ci": [
+        0.0,
+        2.4
+      ],
+      "max_screaming_p99": 0.455
+    },
+    "own Urdu talk": {
+      "clips": 113,
+      "fires": 0,
+      "pct": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "max_screaming_p99": 0.101
+    },
+    "own Urdu angry shouting": {
+      "clips": 133,
+      "fires": 0,
+      "pct": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "max_screaming_p99": 0.106
+    },
+    "other Urdu speech": {
+      "clips": 360,
+      "fires": 0,
+      "pct": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "max_screaming_p99": 0.114
+    },
+    "acted angry/fearful English": {
+      "clips": 202,
+      "fires": 0,
+      "pct": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "max_screaming_p99": 0.199
+    },
+    "children playing": {
+      "clips": 545,
+      "fires": 6,
+      "pct": 1.1,
+      "ci": [
+        0.2,
+        2.2
+      ],
+      "max_screaming_p99": 0.602
+    },
+    "everyday sounds": {
+      "clips": 1304,
+      "fires": 4,
+      "pct": 0.31,
+      "ci": [
+        0.1,
+        0.6
+      ],
+      "max_screaming_p99": 0.443
+    },
+    "own Distress (bonus)": {
+      "clips": 197,
+      "fires": 0,
+      "pct": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "max_screaming_p99": 0.13
+    }
+  },
+  "report_neg_avg_pct": 1.33,
+  "verdict": "PASS",
+  "caveat": "clean recordings fed to the model directly; real-life false alarms need phone data (record-only mode)"
+}

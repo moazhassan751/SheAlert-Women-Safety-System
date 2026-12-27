@@ -1,0 +1,72 @@
+{
+  "clips": "90 fold-2 custom clips (30 per class, seed 0) + 30 AudioSet_Screaming clips + silence + hiss",
+  "weights": "YAMNet SavedModel (kaggle_custom/package/yamnet_savedmodel), Google's AudioSet classifier, no training by us",
+  "outputs": [
+    {
+      "index": 0,
+      "yamnet_class": 11,
+      "name": "Screaming"
+    },
+    {
+      "index": 1,
+      "yamnet_class": 6,
+      "name": "Shout"
+    },
+    {
+      "index": 2,
+      "yamnet_class": 9,
+      "name": "Yell"
+    },
+    {
+      "index": 3,
+      "yamnet_class": 10,
+      "name": "Children shouting"
+    },
+    {
+      "index": 4,
+      "yamnet_class": 19,
+      "name": "Crying, sobbing"
+    },
+    {
+      "index": 5,
+      "yamnet_class": 22,
+      "name": "Wail, moan"
+    },
+    {
+      "index": 6,
+      "yamnet_class": 13,
+      "name": "Laughter"
+    },
+    {
+      "index": 7,
+      "yamnet_class": 0,
+      "name": "Speech"
+    }
+  ],
+  "output_meaning": "highest score over YAMNet's 0.96 s frames inside the 3 s window, after peak normalisation",
+  "tf_graph_vs_eager": {
+    "max_abs_diff": 0.0,
+    "class_agreement": 1.0
+  },
+  "fp32": {
+    "file": "shealert_scream_fp32.tflite",
+    "size_mb": 14.32,
+    "max_abs_diff": 3.921985626220703e-05,
+    "screaming_max_abs_diff": 2.1755695343017578e-05,
+    "class_agreement": 1.0,
+    "non_finite_windows": [],
+    "host_cpu_median_ms": 14.3,
+    "passed": true
+  },
+  "fp16": {
+    "file": "shealert_scream_fp16.tflite",
+    "size_mb": 7.18,
+    "max_abs_diff": 0.07743674516677856,
+    "screaming_max_abs_diff": 0.016229018568992615,
+    "class_agreement": 0.9918032786885246,
+    "non_finite_windows": [],
+    "host_cpu_median_ms": 15.5,
+    "passed": false
+  },
+  "note": "host CPU latency is not Android latency; measure on the phone"
+}

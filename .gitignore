@@ -78,3 +78,6 @@ shealert_motion_pipeline/outputs/continuous_probs.csv
 
 # phone judge TFLite (22-45 MB): regenerate with shealert_audio_pipeline/android_export/export_phone_judge.py
 shealert_audio_pipeline/output/phone_models/*.tflite
+
+# scream check window caches (regenerate: python analysis/scream_check.py score)
+shealert_audio_pipeline/output/scream_check/cache/
