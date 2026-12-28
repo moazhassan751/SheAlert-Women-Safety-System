@@ -4,6 +4,12 @@ This document tracks all completed engineering milestones, algorithmic choices, 
 
 ---
 
+## Log Entry: 2026-12-27 to 12-28 — Real-phone test of the final app (v5)
+* v5 installed on the phone 27 Dec 19:50 (data kept). Guided test (`analysis/phone_full_test.py`), results report (`analysis/phone_full_results.py`), CPU/memory/battery sampler (`analysis/phone_resources.py`).
+* Staged acts: 5 of 8 danger acts rang, 0 of 12 must-not-ring acts; median 4.9 s to the ring. Everyday: 0 checks in 14.2 h (night, home, road traffic, a salon). Judge 184 ms; SheAlert about 0.53 % battery per hour (Android's estimate). Checklist 12 of 12 pass; protection is off after a restart.
+* Report fix: acts keep their alarms 1.5 s longer (the app's 3-window smoothing), battery spans start at an "unplug now" mark, checklist spans are left out of the delay.
+* Docs: `docs/FUSION_AND_PHONE_RESULTS.md` section 7, `docs/HOW_SHEALERT_WORKS.md`, `docs/FYP2_DEMO_SLIDES_CONTENT.md` (+ PDFs), `docs/PHONE_TEST_PLAN_27_28_DEC.md`. Report: `shealert_audio_pipeline/output/phone_tests_2026-12-27/`.
+
 ## Log Entry: 2026-12-27 — Scream check, record only (v5)
 * Cause: the judge learned Distress from spoken phrases and caught 0 % of unseen screams offline.
 * Offline check (`analysis/scream_check.py`): YAMNet's "Screaming" score, 0.45 in 2 of 4 windows (chosen on one half by a rule declared beforehand, judged once on the other half). Unseen Nonspeech7k screams 62.4 % [52.8, 71.8]; Urdu talk and angry shouting 0 %; laughter and children about 1 %; crying 8.6 %; muffled (pocket-like) 5.7 %. Clean recordings, not through a phone.
