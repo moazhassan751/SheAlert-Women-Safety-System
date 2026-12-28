@@ -135,10 +135,38 @@ each line below was checked on a diary it was not chosen on, except where said.
 | 22 Dec | simulated lines (0.8377 in 1 of 4, 0.7351 in 3 of 4) | 1.88/h (21-23 Dec, 7.98 h) | 9/9 words, 1/3 screams |
 | v3, 26 Dec | strict 0.88 in 1 of 4, medium 0.82 in 4 of 4 | 0.25/h (same diary, used for choosing) | 9/9 words, 1/3 screams |
 | v4, 27 Dec | strict 0.92 | 0.93/h → 0.37/h (26-27 Dec evening, 5.37 h; chosen after seeing it) | 9/9 words, 1/3 screams |
-| v5, 27 Dec | + scream check, record only by default | not yet measured | not yet measured |
+| v5, 27 Dec | + scream check, record only by default | **0 checks in 14.2 h** (28 Dec, section 7) | 5/5 shouts, 0/1 scream (scream check heard it) |
 
 **Scream check (v5)**: YAMNet's own "Screaming" score, 0.45 in 2 of 4 windows (`analysis/scream_check.py`).
 Offline on unseen recordings: screams 62.4 % [52.8, 71.8] (judge 0 %), muffled 5.7 %, Urdu talk and angry shouting
 0 %, laughter 1.1 %, crying 8.6 %. By default it only writes "Scream heard" to Activity and the diary; a Settings switch
 makes it ring a 30 s check. **Still to do on the phone**: its speed ("Scream check speed" in Activity), battery, and
 how often it fires in a day (`analysis/scream_diary.py <diary>`).
+
+## 7. Real-phone test of the final app, v5 (2026-12-27 to 2026-12-28)
+
+The final app (v5) on the phone (Infinix X6878, Android 16): Smart mode, Standard sensitivity, test mode on. A laptop
+script led the tester through the acts and wrote their times in the phone's clock (`analysis/phone_full_test.py`);
+`analysis/phone_full_results.py` read the phone's score diary against them; `analysis/phone_resources.py` sampled CPU,
+memory and battery. Report and inputs: `shealert_audio_pipeline/output/phone_tests_2026-12-27/` (the raw diary is not
+committed). One tester (male voice), so every number here is small.
+
+| What | Result |
+|---|---|
+| Replay of the app's rules vs the phone | 0 of 125,031 rows differ (staged acts and the night/day); 1 of 162,923 with the Motion-only test, which the replay does not model |
+| Tester's answers vs the phone's log | 20 of 20 acts agree |
+| Staged danger acts | **5 of 8** rang: bachao, madad karo, choro mujhe (table), shout + struggle and shout standing still (locked, in a pocket); missed: angry shout, scream, silent struggle |
+| Must-not-ring acts | **0 of 12** rang (talk, laugh, walking, sitting down hard, stairs, calling a name, clapping, loud phone call, singing, cough, door knock, children) |
+| Same acts, sound and motion recorded together (replay) | Smart 4/6 shouts, 0/12 false; sound only 4/6, 0/12; motion only 0/6 shouts, 1/12 false, caught the silent struggle |
+| Time from the start of the shout to the ring | median **4.9 s** (5 acts, fastest 4.5 s) |
+| Everyday life (tests not counted) | **0 checks in 14.2 protected hours** (night, home, busy road traffic, a loud salon); 0 scream-check fires; of 101,367 sound windows 29 % voiced, 0.03 % reached 0.82, none reached 0.92 |
+| Scream check | heard the one staged scream (the judge did not); 26–32 ms per window |
+| Judge time | 184 ms per 3 s window (36,416 calls) |
+| CPU (share of one core, mean) / memory | quiet 16 %, talking 41 %, screen locked 26 % / 215–231 MB |
+| Battery | SheAlert about **0.53 % per hour** (Android's batterystats estimate: 428 mAh in 12 h 20 min of protection, 6,500 mAh battery; 4.8 % of all the phone's use). Whole phone 66 % → 13 % in 11 h of normal use; a second, unused phone with protection on 74 % → 50 % in 11 h (reported by the tester) |
+| Checklist (`checklist.csv`) | pass: locked screen, wrong PIN refused, no answer → SOS, airplane mode, SOS hold button, siren stopped only by the PIN, location updates, GPS off, app swiped away, battery saver, headphones, microphone blocked in Motion-only mode (rang on hard, long movement). After a restart protection is off (no start at boot) |
+
+Limits: one tester and one phone model; zero false alarms in 14.2 h only bounds the rate below about 0.2 per hour;
+motion alone needs strong, long movement (6 training people, mostly men in trousers), so more motion data from women,
+in kameez pockets and bags, is the next lever.
+

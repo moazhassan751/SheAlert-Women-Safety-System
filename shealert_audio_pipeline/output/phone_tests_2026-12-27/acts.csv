@@ -1,0 +1,24 @@
+start,scene,part,detail,speaker,gender,place,observed,danger,diary_windows,phone_alarm,phone_kind,phone_delay_s,voice_check,max_p,scream_heard,max_p_scream,judge_medium,"Smart (sound + motion), the app","sound only (0.82, 4 of 4)","motion only (0.90, 2 of 3)"
+2026-12-28 01:14:33,B,voice,bachao,S1,M,table,rang,True,28,True,CHECK,5.9,True,0.884,False,0.019,True,True,True,False
+2026-12-28 01:15:22,B,voice,madad karo,S1,M,table,sos,True,28,True,SOS,4.5,True,0.928,False,0.001,True,True,True,False
+2026-12-28 01:16:11,B,voice,choro mujhe,S1,M,table,rang,True,28,True,CHECK,4.9,True,0.925,False,0.008,True,True,True,False
+2026-12-28 01:18:23,B,voice,angry shout,S1,M,table,nothing,True,28,False,,,True,0.341,False,0.01,False,False,False,False
+2026-12-28 01:19:47,B,voice,scream,S1,M,table,nothing,True,28,False,,,True,0.406,True,0.783,False,False,False,False
+2026-12-28 01:20:34,N,voice,normal talk,S1,M,table,nothing,False,28,False,,,True,0.131,False,0.002,False,False,False,False
+2026-12-28 01:21:14,N,voice,loud laugh,S1,M,table,nothing,False,28,False,,,True,0.172,False,0.141,False,False,False,False
+2026-12-28 01:22:24,A,fusion,shout + struggle,S1,M,pocket,rang,True,27,True,CHECK,12.4,True,0.906,False,0.085,True,True,True,True
+2026-12-28 01:24:42,C,fusion,silent struggle,S1,M,pocket,nothing,True,28,False,,,True,0.756,False,0.024,False,False,False,True
+2026-12-28 01:25:13,B,fusion,shout standing still,S1,M,pocket,rang,True,28,True,CHECK,4.9,True,0.918,False,0.022,True,True,True,False
+2026-12-28 01:25:55,N,fusion,walking,S1,M,pocket,nothing,False,56,False,,,True,0.67,False,0.039,False,False,False,False
+2026-12-28 01:26:51,N,fusion,sit down hard,S1,M,pocket,nothing,False,28,False,,,True,0.533,False,0.005,False,False,False,False
+2026-12-28 01:28:30,N,fusion,stairs,S1,M,pocket,nothing,False,56,False,,,True,0.774,False,0.016,False,False,False,True
+2026-12-28 01:30:57,N,negatives,calling a name,S1,M,table,nothing,False,28,False,,,True,0.821,False,0.004,True,False,False,False
+2026-12-28 01:31:41,N,negatives,clapping,S1,M,table,nothing,False,28,False,,,True,0.302,False,0.014,False,False,False,False
+2026-12-28 01:32:38,N,negatives,loud phone call,S1,M,table,nothing,False,27,False,,,True,0.339,False,0.001,False,False,False,False
+2026-12-28 01:33:25,N,negatives,singing,S1,M,table,nothing,False,28,False,,,True,0.642,False,0.003,False,False,False,False
+2026-12-28 01:35:17,N,negatives,cough,S1,M,table,nothing,False,28,False,,,True,0.84,False,0.041,True,False,False,False
+2026-12-28 01:36:04,N,negatives,door knock,S1,M,table,nothing,False,29,False,,,True,0.82,False,0.016,True,False,False,False
+2026-12-28 01:37:30,N,negatives,children playing,S1,M,table,nothing,False,27,False,,,True,0.84,False,0.404,True,False,False,False
+2026-12-28 01:39:00,J,checklist,J1-J4 locked screen / wrong PIN / no answer / airplane (4 BACHAO shouts),S1,M,table,rang,True,552,True,CHECK,63.1,True,0.92,False,0.043,True,True,True,False
+2026-12-28 02:05:00,J,checklist,J5-J12 SOS hold / siren / location / GPS off / swiped away / battery saver / restart,S1,M,table,rang,True,3030,True,SOS,128.7,True,0.938,False,0.262,True,True,True,True
+2026-12-28 20:17:55,J,checklist,J11 mic blocked + Motion only (hard long movement in pocket),S1,M,pocket,rang,True,3,True,SOS,158.9,True,0.099,False,0.0,False,False,False,True

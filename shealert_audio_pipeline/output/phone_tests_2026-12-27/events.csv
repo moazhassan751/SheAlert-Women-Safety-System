@@ -1,0 +1,21 @@
+start,end,scene,part,detail,speaker,gender,place,observed
+2026-12-28 01:14:33,2026-12-28 01:14:41,B,voice,bachao,S1,M,table,rang
+2026-12-28 01:15:22,2026-12-28 01:15:30,B,voice,madad karo,S1,M,table,sos
+2026-12-28 01:16:11,2026-12-28 01:16:19,B,voice,choro mujhe,S1,M,table,rang
+2026-12-28 01:18:23,2026-12-28 01:18:31,B,voice,angry shout,S1,M,table,nothing
+2026-12-28 01:19:47,2026-12-28 01:19:55,B,voice,scream,S1,M,table,nothing
+2026-12-28 01:20:34,2026-12-28 01:20:42,N,voice,normal talk,S1,M,table,nothing
+2026-12-28 01:21:14,2026-12-28 01:21:22,N,voice,loud laugh,S1,M,table,nothing
+2026-12-28 01:22:24,2026-12-28 01:22:32,A,fusion,shout + struggle,S1,M,pocket,rang
+2026-12-28 01:24:42,2026-12-28 01:24:50,C,fusion,silent struggle,S1,M,pocket,nothing
+2026-12-28 01:25:13,2026-12-28 01:25:21,B,fusion,shout standing still,S1,M,pocket,rang
+2026-12-28 01:25:55,2026-12-28 01:26:17,N,fusion,walking,S1,M,pocket,nothing
+2026-12-28 01:26:51,2026-12-28 01:26:59,N,fusion,sit down hard,S1,M,pocket,nothing
+2026-12-28 01:28:30,2026-12-28 01:28:52,N,fusion,stairs,S1,M,pocket,nothing
+2026-12-28 01:30:57,2026-12-28 01:31:05,N,negatives,calling a name,S1,M,table,nothing
+2026-12-28 01:31:41,2026-12-28 01:31:49,N,negatives,clapping,S1,M,table,nothing
+2026-12-28 01:32:38,2026-12-28 01:32:46,N,negatives,loud phone call,S1,M,table,nothing
+2026-12-28 01:33:25,2026-12-28 01:33:33,N,negatives,singing,S1,M,table,nothing
+2026-12-28 01:35:17,2026-12-28 01:35:25,N,negatives,cough,S1,M,table,nothing
+2026-12-28 01:36:04,2026-12-28 01:36:12,N,negatives,door knock,S1,M,table,nothing
+2026-12-28 01:37:30,2026-12-28 01:37:38,N,negatives,children playing,S1,M,table,nothing
