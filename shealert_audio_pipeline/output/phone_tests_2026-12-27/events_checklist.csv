@@ -1,0 +1,4 @@
+start,end,scene,part,detail,speaker,gender,place,observed
+2026-12-28 01:39:00,2026-12-28 01:43:30,J,checklist,J1-J4 locked screen / wrong PIN / no answer / airplane (4 BACHAO shouts),S1,M,table,rang
+2026-12-28 02:05:00,2026-12-28 02:32:00,J,checklist,J5-J12 SOS hold / siren / location / GPS off / swiped away / battery saver / restart,S1,M,table,rang
+2026-12-28 20:17:55,2026-12-28 20:20:46,J,checklist,J11 mic blocked + Motion only (hard long movement in pocket),S1,M,pocket,rang

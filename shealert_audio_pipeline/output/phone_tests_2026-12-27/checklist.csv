@@ -1,0 +1,14 @@
+time,item,result
+2026-12-28 01:45,J locked screen rings,pass
+2026-12-28 01:45,J wrong PIN rejected then right PIN stops,pass
+2026-12-28 01:45,J no answer -> SOS screen (test mode),pass
+2026-12-28 01:45,J airplane mode still rings,pass
+2026-12-28 02:30,J SOS hold button starts SOS,pass
+2026-12-28 02:30,J siren plays and only PIN stops it,pass
+2026-12-28 02:30,J location updates during SOS (5 min),pass
+2026-12-28 02:30,J GPS off - SOS still starts,pass
+2026-12-28 02:30,J app swiped away still rings,pass
+2026-12-28 02:30,J battery saver still rings,pass
+2026-12-28 02:31,J restart - protection OFF afterwards (known limit; no boot receiver),as expected (limit)
+2026-12-28 (afternoon),J mic blocked + Motion only: rang (phone in pocket, hard long leg movement),pass (reported by the person)
+2026-12-28 (day),J headphones connected - protection still works,pass (reported by the person)

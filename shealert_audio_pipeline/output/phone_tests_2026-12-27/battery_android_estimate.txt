@@ -1,0 +1,10 @@
+Android's own battery estimate (dumpsys batterystats, "Statistics since last charge", taken 2026-12-28 14:31; start clock 2026-12-27 22:02)
+Battery capacity 6500 mAh. Whole phone on battery: 10503 mAh drained in that period.
+SheAlert (UID u0a411): 505 mAh in total = 4.8 % of everything the phone used.
+  of which the protection service (fgs): 428 mAh over 12 h 20 min = about 35 mAh per hour = about 0.53 % of the battery per hour
+  app screens open (fg): 55 mAh over 31 min
+These are Android's model-based estimates (power profile), not a meter reading.
+Battery marks: 66 % at 03:30 -> 13 % at 14:31 (11.0 h unplugged) = 4.8 %/h for the whole phone, with about 4 h of heavy use (a call, reels, WhatsApp).
+
+Second phone (reported by the person, not connected to the laptop): SheAlert protection on, phone not used.
+  03:31 74 %  ->  14:36 50 %  = 24 points in 11.1 h = about 2.2 % per hour for the whole idle phone with protection on.
